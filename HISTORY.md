@@ -4,6 +4,8 @@ Dated milestones and comparison history retained from the main README. [Current 
 
 ## Recent updates
 
+28 November 2026 — [Joint parity rephasing](verifications/improved/dim60-joint-parity-banks/) raises **60D to 86,423,592**, up **3,569,664** (4.308%) from 82,853,928. It preserves every old support's population, not every old vector, and adds 1,813 verified sign banks.
+
 28 November 2026 — Sixteen [affine-translate sign banks](verifications/improved/dim60-affine-translate-banks/) add **32,768** points to the verified D4-fold configuration, with no deletions, raising **60D to 82,853,928**.
 
 **28 November 2026 — 39D QR body permutation and parity adjustment.** The new column embedding and five independently chosen octad parities raise the certified count from 783,468 to [**783,484**](verifications/improved/dim39-qr-body-parity-783484/).

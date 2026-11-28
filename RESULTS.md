@@ -1,5 +1,7 @@
 # Results
 
+28 November 2026 — [Joint parity rephasing](verifications/improved/dim60-joint-parity-banks/) raises **60D to 86,423,592**, up **3,569,664** (4.308%) from 82,853,928. It preserves every old support's population, not every old vector, and adds 1,813 verified sign banks.
+
 28 November 2026 — Sixteen [affine-translate sign banks](verifications/improved/dim60-affine-translate-banks/) add **32,768** points to the verified D4-fold configuration, with no deletions, raising **60D to 82,853,928**.
 
 27 November 2026 — A [root–star matching exchange](verifications/improved/dim33-root-star-exchange/) raises the repository construction to **370,556 in 33D**, +28. This remains below [P. Carder's reported 370,568](https://doi.org/10.5281/zenodo.24577265).
@@ -379,7 +381,7 @@ The 28 October fill/correct continuation gives 13290553536 in 96D (+294912 over 
 | 57 | 52 416 306 | **54 766 981** | 1.04 | `classes` | [global P48 owner exchanges and exact tetrahedral tail geometry](verifications/improved/dim50-60-p48-global-owner-refill/) |
 | 58 | 52 416 510 | **56 281 695** | 1.07 | `classes` | [global P48 owner exchanges and exact tetrahedral tail geometry](verifications/improved/dim50-60-p48-global-owner-refill/) |
 | 59 | 52 416 604 | **56 969 166** | 1.09 | `classes` | [Eight-for-six pure-tail exchange](verifications/improved/dim59-p48-signed103/)
-| 60 | 52 416 841 | **82 853 928** | 1.58 | `classes` | [Affine-translate Hamming sign banks on the D4 fold](verifications/improved/dim60-affine-translate-banks/) |
+| 60 | 52 416 841 | **86 423 592** | 1.65 | `classes` | [Joint parity rephasing on the D4 fold](verifications/improved/dim60-joint-parity-banks/) |
 | 61 | 52 417 154 | **120 324 786** | 2.30 | `codes` | [Delsarte–Goethals spikes on transferred banks](verifications/improved/dim60-61-dg-spike-banks/) |
 | 62 | 52 417 932 | **173 733 268** | 3.31 | `codes` | [Four spike prefixes with a Kerdock subcode](verifications/improved/dim62-dg-fourth-kerdock/) |
 | 63 | 52 418 564 | **234 222 852** | 4.47 | `codes` | [Doubled spike quotient](verifications/improved/dim63-doubled-spike-quotient/) |
@@ -491,6 +493,7 @@ refreshed table, not more search.
 | 49 | `dim49-joint-signed-exchange` | final.py: exact complete signed class geometry |
 | 50-60 | `dim50-60-p48-global-owner-refill` | verify.py: exact changed-class pairs, signed ownership and tetrahedral tail replay |
 | 60 | `dim60-affine-translate-banks` | verify.py: predecessor replay and exact 16-bank addition |
+| 60 | `dim60-joint-parity-banks` | verify.py: inherited replay, all support intersections and opposite Hamming phases |
 | 60 | `dim60-d4-affine-cube-fold` | verify.py: exact D4 fold, sparse support guards and angular replay |
 | 60 | `dim60-p48-n12-blockers` | verify.py and audit_angles.py: exact paired latitude and conservative blocker union |
 | 60 | `dim60-p48-frame48-tail` | verify.py and audit_angles.py: frame, exact tail geometry and signed retirement |
