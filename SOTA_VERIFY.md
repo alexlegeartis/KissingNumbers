@@ -1,5 +1,7 @@
 # Verification of the retained SOTA results
 
+28 November 2026 — Sixteen [affine-translate sign banks](verifications/improved/dim60-affine-translate-banks/) add **32,768** points to the verified D4-fold configuration, with no deletions, raising **60D to 82,853,928**. The Python wrapper replays the inherited D4 geometry and the new Node verifier; the binary parent minimum remains inherited from its pinned package.
+
 27 November 2026 — Folding eight affine-cube coordinates into four D4 head coordinates raises **60D to 82,821,160** (+13,116,536, or 18.82%), with an exact guarded sparse layer. [Exact replay](verifications/improved/dim60-d4-affine-cube-fold/).
 
 The 60D replay needs Node.js. It reconstructs the guarded sparse support/sign families; the minimum distance of the hash-pinned 80-coset parent is checked in its own package.
