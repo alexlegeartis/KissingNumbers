@@ -4,6 +4,8 @@ Dated milestones and comparison history retained from the main README. [Current 
 
 ## Recent updates
 
+29 November 2026 (Moscow time) — [Rank-32 outer support extension](verifications/improved/dim64-rank32-outer-banks/) raises **64D to 423,994,112** (+401,408) using 196 complete sign banks outside the earlier rank-30 support space. The 65D and 66D bounds in the table are unchanged.
+
 29 November 2026 (Moscow time) — [A certified diagonal hybrid](verifications/improved/dim65-66-tag3-hybrid/) brings **65D to 429,784,834** (+4,614,064 from the pre-weight-14 bound) and **66D to 437,862,150** (+3,390,818), by embedding an exactly verified 4,767-bank antipodal slice into the anisotropic shell.
 
 29 November 2026 (Moscow time) — [Anisotropic weight-14 support banks](verifications/improved/dim65-66-anisotropic-q14/) give **428,888,834** kissing contacts in **65D** (+3,718,064) and **436,988,678** in **66D** (+2,517,346), relative to the preceding verified configurations. They preserve the embedded 64D sparse and four-site stocks, replace the heavy dense profiles and use a new higher-dimensional outer layer.
