@@ -4,6 +4,8 @@ Dated milestones and comparison history retained from the main README. [Current 
 
 ## Recent updates
 
+29 November 2026 (Moscow time) — [A certified diagonal hybrid](verifications/improved/dim65-66-tag3-hybrid/) brings **65D to 429,784,834** (+4,614,064 from the pre-weight-14 bound) and **66D to 437,862,150** (+3,390,818), by embedding an exactly verified 4,767-bank antipodal slice into the anisotropic shell.
+
 29 November 2026 (Moscow time) — [Anisotropic weight-14 support banks](verifications/improved/dim65-66-anisotropic-q14/) give **428,888,834** kissing contacts in **65D** (+3,718,064) and **436,988,678** in **66D** (+2,517,346), relative to the preceding verified configurations. They preserve the embedded 64D sparse and four-site stocks, replace the heavy dense profiles and use a new higher-dimensional outer layer.
 
 28 November 2026 — [Joint guard transfer across the full rank-30 carrier](verifications/improved/dim64-65-rank30-guard-transfer/) gives **423,592,704** contacts in **64D** (+919,552) and **425,170,770** in **65D** (+858,112). It adds 449 complete sparse sign banks, preserves existing support populations, and drops 30 atlas fibres in 65D. The 65D total uses the same Bao–Ji existence theorem as its predecessor (explicit four-site input fallback: 425,170,530).
