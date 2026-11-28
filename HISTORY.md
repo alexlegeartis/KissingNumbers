@@ -4,6 +4,8 @@ Dated milestones and comparison history retained from the main README. [Current 
 
 ## Recent updates
 
+29 November 2026 (Moscow time) — [Anisotropic weight-14 support banks](verifications/improved/dim65-66-anisotropic-q14/) give **428,888,834** kissing contacts in **65D** (+3,718,064) and **436,988,678** in **66D** (+2,517,346), relative to the preceding verified configurations. They preserve the embedded 64D sparse and four-site stocks, replace the heavy dense profiles and use a new higher-dimensional outer layer.
+
 28 November 2026 — [Joint guard transfer across the full rank-30 carrier](verifications/improved/dim64-65-rank30-guard-transfer/) gives **423,592,704** contacts in **64D** (+919,552) and **425,170,770** in **65D** (+858,112). It adds 449 complete sparse sign banks, preserves existing support populations, and drops 30 atlas fibres in 65D. The 65D total uses the same Bao–Ji existence theorem as its predecessor (explicit four-site input fallback: 425,170,530).
 
 28 November 2026 — [Jointly rephased Hamming banks transferred to 61D](verifications/improved/dim61-joint-hamming-transfer/) give **122,604,210** contacts, up **2,279,424** (+1.8944%) from 120,324,786. The construction adds 1,113 full banks and preserves old support populations; it does not assert that all old sparse vectors are unchanged.
