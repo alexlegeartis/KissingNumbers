@@ -1,0 +1,17 @@
+{
+  "dimension": 43,
+  "parent_commit": "3cc7d1bfe55ca8b9ce5be3666d0f31e07f2078fb",
+  "parent_npz": "../dim41-43-affine-sections/configuration_43.npz",
+  "parent_git_blob": "2f87927b7003c03b53a377f258072dc762f17fa4",
+  "old_size": 2921073,
+  "new_size": 2921074,
+  "new_pure_head": [
+    -262749912,
+    -915211823,
+    -305532000
+  ],
+  "strict_upper_bound": [
+    12,
+    25
+  ]
+}
