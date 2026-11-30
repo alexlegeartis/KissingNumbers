@@ -9,6 +9,58 @@ Against [Takhanov v0.2](https://github.com/k-nic/KissingNumbers/tree/77f0860bf93
 
 For five pure heads with largest cyclic gap no greater than `g=acos(-1/16)` (~93.58 degrees), the same loss of at least 16 applies. Indeed the transverse norms are at most `R=sqrt(8/15)`. For a pair on one body ray the full dot is `sqrt(1-a²)sqrt(1-b²)+ab cos(theta)`; its minimum on `[0,R]²` is at a corner by separate concavity. Thus every allowed pair of transverse directions is at least `pi-g` apart. If four copies exist, each of the four has an adjacent one within angle g. If its transverse norm were at most `sqrt(2/5)`, the corner bound for that pair would give a dot of at least `sqrt(7)/5-1/(20 sqrt(3)) > 1/2`, impossible. Hence all four directions must occupy head gaps wider than `acos(1/4)>75 degrees`. There are at most three such gaps because the fifth gap is at least 60 degrees, and no such gap can hold two of these directions: their eligible angular interval has length at most `g-acos(1/4)<pi-g`. This excludes the five-head replacement within that gap cap on the fixed body stock, not large-gap heads or new body directions. The [algebraic 26D tie](https://github.com/alexlegeartis/KissingNumbers/commit/e74d35257e390dca99bf97e9dba4f171a3980257) is separate.
 
+### 26D: swapping whole midpoint components does not unlock the central ten-flat
+
+Start from [Takhanov v0.2's compact 201,212 witness](https://github.com/k-nic/KissingNumbers/blob/77f0860bf93a745140e6e25481d3f60773b11441/version2/certificates/data/d26_certificate.npz), not from the earlier 201,180/201,204 stocks. Its 8,832 midpoint rows have 4,416 distinct 24D bodies, each with two opposite tails on one of the two diagonal axes. Keep the bodies and the two tail axes fixed but allow either axis at every body. Two bodies with dot above 32 must be assigned opposite axes (and the original assignment witnesses that these dots are at most 64). Conversely different axes contribute zero for all four pairs; dots at most 32 allow either assignment. The resulting bipartite graph has 18 connected components, of sizes 4,096, 256 and sixteen copies of 4. An assignment differs from the original by independent whole-component swaps.
+
+The 17 smaller components can be flipped independently while keeping all other rows, including all 104 rational rows; their bodies do not move so equatorial clearance is unchanged. The largest component cannot flip with the rational rows fixed: every one of the 104 rational rows has a conflict with it after the swap. Thus the smaller swaps yield 2^17 distinct embedded equal-count witnesses (no claim of nonisometry), with up to 640 actual rows replaced, but they **cannot change the compatibility of any test point in the central ten-flat**. That flat uses the eight coordinates `0,2,4,5,6,10,11,23` (zero-based) and the two tail coordinates. In each smaller component, the sets of projected bodies on the eight coordinates agree between the two tail axes; therefore the entire set of projected midpoint rows on the ten-flat is unchanged by every such flip. The statement does not exclude rephasing by continuous angles, removing rational rows to flip the largest component, donors off the ten-flat, or changing midpoint bodies.
+
+```python
+# python replay_26.py path/to/d26_certificate.npz
+import collections, hashlib, pathlib, sys
+import numpy as np
+from scipy.sparse import csr_matrix
+from scipy.sparse.csgraph import connected_components
+path = pathlib.Path(sys.argv[1])
+assert hashlib.sha256(path.read_bytes()).hexdigest() == "35fd8143cf0c7e6b0146719485e00c86952cbd5e404c7881c5f6b92fa25b21ec"
+A = np.load(path)
+B = A["added_integer"].astype("int64")
+M = A["midpoint_rows"]
+Q, den = A["fraction_numerators"], A["fraction_denominators"]
+U, ix = np.unique(B[M,:24], axis=0, return_inverse=True)
+assert len(U) == 4416 and np.all(np.bincount(ix) == 2)
+T = B[M,24:]
+axis = np.empty(len(U), dtype=int)
+for k in range(len(U)):
+    a,b = T[ix == k]
+    assert np.array_equal(a,-b) and np.all(abs(a) == 4)
+    axis[k] = int(a[0]*a[1] < 0)
+# Binary32 dot products are exact: every partial sum has absolute value <= 24*8*8.
+assert abs(U).max() <= 8
+F = U.astype("float32")
+G = F@F.T
+P = G > 32
+np.fill_diagonal(P,False)
+assert G[P].max() <= 64 and not np.any(P & (axis[:,None] == axis))
+n,C = connected_components(csr_matrix(P), directed=False)
+sizes = np.bincount(C)
+assert collections.Counter(sizes) == {4096:1,256:1,4:16}
+N = B[np.setdiff1d(np.arange(len(B)),M)]
+V = np.c_[np.full(len(U),4),8*axis-4] # one of the two opposite new tails
+DN = U @ N[:,:24].T + abs(V @ N[:,24:].T)
+DQ = U @ Q[:,:24].T + abs(V @ Q[:,24:].T)
+I = [0,2,4,5,6,10,11,23]
+for k in range(n):
+    ix = C == k
+    assert np.all(DN[ix] <= 64)
+    if sizes[k] == 4096:
+        assert np.all(np.any(DQ[ix] > 64*den,axis=0))
+    else:
+        assert np.all(DQ[ix] <= 64*den)
+        assert set(map(tuple,U[ix & (axis == 0)][:,I])) == set(map(tuple,U[ix & (axis == 1)][:,I]))
+assert 2*sum(sizes[sizes<4096]) == 640
+```
+
 ### 27D: do not enumerate the complete signed-pentad / two-tetrahedra replacement
 
 The obvious complete carrier has 1,360,128 bodies. In each Golay octad, keep five of the slots with fixed signs and average the four legal sign patterns on the other three slots. In raw Leech squared norm 128, every body is a signed pentad of fours, with squared norm 80. The four parent Leech vectors have pairwise dot 64. By averaging, every other Leech vector has dot at most 64 with the body, so the four parent vertices are precisely the equatorial blockers. The count is 759 * 56 * 32; each pentad lies in a unique octad. Append all four tails from either parity tetrahedron of (±4,±4,±4). These have norm squared 48 and mutual dot -16 inside each tetrahedron, so each four-point packet is valid.
