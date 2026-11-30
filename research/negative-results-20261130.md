@@ -185,6 +185,57 @@ assert 196560+300+8*int(b)==206436<210108
 print(coef,b,'standalone ceiling',206436)
 ```
 
+### 33D: dense one-erasure and full-sign banks need a whole-layer rebuild
+
+Pin the [370,556-point witness](../verifications/improved/dim33-root-star-exchange/witness.npz) by SHA-256 `bda549debc08b487691747376cb8a4309c9f382bced78cb0b47b29979e0c0960`. Its 131,072 dense rows are a Cheng–Sloane coset on coordinates 0–31, with coordinate 32 zero (squared norm 32, inner-product cap 16).
+
+For a new unit-amplitude sign row with one zero in an ordinary coordinate, the common sign length is 31, and an old dense conflict occurs at Hamming distance at most 7. The exact quotient-weight enumerator below finds that **each such row conflicts with 196–240 old dense rows**, independent of the zero location. This does not require keeping any sparse row. For an unnormalized full-sign row (33 signs, squared norm 33), an old conflict again means projected distance at most 7, since `16 < sqrt(32*33)/2 < 18`. Here every projection outside the old binary coset conflicts with at least 36 old dense rows; a projection in the coset has exactly one blocker. Two full-sign rows with the same projected word are incompatible with one another. A different one-zero row at the original zero position uses the same exact outside-coset calculation and cannot have a projection in the original coset. Consequently, even allowing arbitrary mixing of all these donors, **no trade releasing at most 35 old dense rows can increase the dense-layer count**. No claim about arbitrary releases ≥36 or amplitudes other than these sign rows.
+
+An actual redesign can search variable one-zero supports simultaneously: pair products force at least eight differing signs on the intersection of the two supports, whether or not the zero positions agree. Equivalently this is a family of edges of the 33-dimensional binary cube with minimum inter-edge endpoint Hamming distance eight (one erasure is expanded into its two signs), a fixed-protected-length case of [box codes](https://arxiv.org/abs/2501.05593). A bank of at least 131,093 would beat the current Carder comparator of 370,576 if our 239,484 sparse rays are retained; all of them have L1 norm at most 16, so they impose no additional restriction on the one-zero redesign. No such larger bank has been found by this check.
+
+```python
+# Usage: python verify.py dim33-root-star-exchange/witness.npz
+import sys,math,hashlib,numpy as np
+q=open(sys.argv[1],'rb').read()
+assert hashlib.sha256(q).hexdigest()=='bda549debc08b487691747376cb8a4309c9f382bced78cb0b47b29979e0c0960'
+z=np.load(sys.argv[1])
+G=list(map(int,z['dense_generator']))
+assert len(G)==17 and max(G)<1<<32
+assert sorted(z['dense_positions'])==list(range(32))
+def counts(j):
+ n=32-(j is not None)
+ def cut(v):
+  return v if j is None else (v&((1<<j)-1)) | ((v>>(j+1))<<j)
+ bas={}
+ def red(v):
+  for i,x in sorted(bas.items(),reverse=True):
+   if v>>i&1: v^=x
+  return v
+ for g in G:
+  x=red(cut(g))
+  if x:bas[x.bit_length()-1]=x
+ assert len(bas)==17
+ pos=[i for i in range(n) if i not in bas]
+ def encode(v):
+  v=red(v)
+  return sum((v>>i&1)<<k for k,i in enumerate(pos))
+ K=1<<len(pos); ids=np.arange(K,dtype=np.int32)
+ f=np.zeros((8,K),dtype=np.int32); f[0,0]=1
+ for i in range(n):
+  p=ids ^ encode(1<<i)
+  for w in range(7,0,-1): f[w]+=f[w-1,p]
+ assert (f.sum(1)==[math.comb(n,k) for k in range(8)]).all()
+ admiss=f.sum(0)
+ if j is None:
+  nearest=np.argmax(f>0,axis=0)
+  print('blocker minima by distance',{w:int(admiss[nearest==w].min()) for w in sorted(set(nearest))})
+ return int(admiss.min()),int(admiss.max()),int(np.argmax(f>0,axis=0).max())
+a=counts(None)
+b=[counts(j) for j in range(32)]
+print('fixed coordinate',a)
+print('moving coordinate range',min(b),max(b),set(b))
+```
+
 ## Finite searches that did not improve the bound
 
 - **27D, fixed-incumbent triangle trines.** On the pinned Takhanov v1 stock, a bounded test used 508 seeds and 12,188 admissible triples of omitted, pairwise contacting Leech vectors. All eight signed orientations were tested for the 10,331 triples with at most two compulsory blockers; none permitted a strictly positive three-point trade. This was a sampled family, not all triples or arbitrary matching. Do not rerun these orientations with the same seed selection as a new idea.
