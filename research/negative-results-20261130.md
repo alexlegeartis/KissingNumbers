@@ -32,6 +32,56 @@ assert 196560 + 2*611*4 == 201448 < 210108
 
 Take a single affine binary layer of size at least `2^18`, with weights summing to one, each at most `1/32`, and every nonzero difference of weighted size at least one quarter. Every Hamming-weight-eight difference forces all eight coordinates to weight exactly `1/32`. If the union of these coordinates reaches 31, the scheme fails: retain 31 pinned coordinates and any positive residual coordinate. A vector with exactly seven pinned ones must use the entire residual mass and hence the retained coordinate; every vector has at least seven pinned ones. Thus the projection is injective and gives a binary linear code of length 32, dimension at least 18 and distance 8, ruled out by [Grassl's bound 7](https://www.codetables.de/BKLC/BKLC.php?k=18&n=32&q=2). With 32 pinned coordinates retain them and drop all zero weights. Independently, three coordinates of combined weight strictly less than `1/32` could be deleted to get the same contradiction. This test does not apply to nonlinear banks or interfaces allowing weights above the cap.
 
+### 40D: one signed Smart octad cannot fund a full Walsh replacement
+
+Pin [B. Smart's 4,267 supports](https://aeb.win.tue.nl/codes/cwc/d8/a40.8.8.4267H) by SHA-256 `0566ebf4da8b4997c9a782ea537ba3f35125d9c53201fa0cd94551a803ac47e2`. Fix any supported even sign row `v` on one octad `B`. The candidate bank has up to 64 norm-squared-16 rows: keep `v` on `B`, and on the 32 outside positions put one half of a fixed sign phase times a selected affine Walsh character, with arbitrary bijective labels in GF(2)^5. Remove `v`; since its dot with every candidate is 8 > sqrt(8*16)/2, this one removal is mandatory.
+
+For each Smart octad `W` meeting `B` in four positions, form the four-incidence vector `W minus B`. If the parity on its four outside signs matches the old even row with the inherited signs on the intersection, it forces that specific old row out (dot 6 > sqrt(8*16)/2). Thus a quartet with no forced removal obeys one affine parity equation for *all* retained character frequencies. If those frequencies have affine dimension `k`, the surviving no-loss incidences annihilate `k` independent linear label functions as well as the all-one vector. Their rank is at most `31-k`, irrespective of label bijection, octad signs and phase.
+
+The exact binary replay below covers **all 4,267 owners**. Their incidence ranks have histogram {28: 58, 29: 142, 30: 253, 31: 3814}. Disjoint independent blocks force at least 14 distinct charged octads at frequency dimension 5, and at least 6 at dimension 4. A charged nonconstant quartet in the full bank has exactly eight incompatible old signed rows: its four distinct labels are affinely independent and each of the 16 sign patterns occurs four times. For a full affine frequency flat of dimension 4, a nonconstant quartet has at least three distinct projected labels (each label has multiplicity at most two, and two paired labels give constant parity). Thus it gives at least four wrong old patterns out of at least eight possible ones. A constant parity matching the old even row can only increase the loss.
+
+Consequently, the 64-row full bank costs at least 112 sparse rows, in addition to `v`; a 32-row affine frequency flat costs at least 24, besides `v`; flats of smaller dimension have at most 16 new rows. Even granting the existing independent +39 central split free of cross-conflicts, none beats Carder's 1,139,175. With *no* central split, an arbitrary subbank also cannot win: at most 56 rows misses the needed +56 even before the quartet losses; above 56 at least one nonconstant quartet is forced and at least ceil((m-32)/4) of its old rows must go for `m` retained candidates. Then `m-1-ceil((m-32)/4) <= 55`. This does not exclude arbitrary non-full subbanks combined with the central split, multiple owner octads, different tail families, or simultaneous alterations of the other layers. It is not an upper bound on the 40-dimensional kissing number.
+
+```python
+# python replay.py a40.8.8.4267H
+import collections, hashlib, pathlib, sys
+raw = pathlib.Path(sys.argv[1]).read_bytes()
+assert hashlib.sha256(raw).hexdigest() == "0566ebf4da8b4997c9a782ea537ba3f35125d9c53201fa0cd94551a803ac47e2"
+rows = [int(s, 16) for s in raw.decode().splitlines()[1:]]
+assert len(set(rows)) == len(rows) == 4267 and all(x.bit_count() == 8 for x in rows)
+hist = collections.Counter()
+for B in rows:
+    pool = []
+    for W in rows:
+        if W == B:
+            continue
+        r = (B & W).bit_count()
+        assert r <= 4
+        if r == 4:
+            pool.append(W & ~B)
+    charge5 = charge4 = 0
+    for i in range(10):
+        piv, rest = {}, []
+        for row in pool:
+            x = row
+            while x and x.bit_length() in piv:
+                x ^= piv[x.bit_length()]
+            if x:
+                piv[x.bit_length()] = x
+            else:
+                rest.append(row)
+        r = len(piv)
+        if i == 0:
+            hist[r] += 1
+        charge5 += max(0, r-26)
+        charge4 += max(0, r-27)
+        if r <= 26:
+            break
+        pool = rest
+    assert charge5 >= 14 and charge4 >= 6
+assert hist == {28:58, 29:142, 30:253, 31:3814}
+```
+
 ## Finite searches that did not improve the bound
 
 - **27D, fixed-incumbent triangle trines.** On the pinned Takhanov v1 stock, a bounded test used 508 seeds and 12,188 admissible triples of omitted, pairwise contacting Leech vectors. All eight signed orientations were tested for the 10,331 triples with at most two compulsory blockers; none permitted a strictly positive three-point trade. This was a sampled family, not all triples or arbitrary matching. Do not rerun these orientations with the same seed selection as a new idea.
