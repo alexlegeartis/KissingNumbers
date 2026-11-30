@@ -136,6 +136,55 @@ for B in rows:
 assert hist == {28:58, 29:142, 30:253, 31:3814}
 ```
 
+### 27D: regular tetrahedra over scaled Leech contact midpoints
+
+Keep all 12 original `(±8,±8,0)` tail poles (all permutations, raw norm squared 128). Let `b=(u+v)/2` be the midpoint of any pair of Leech roots with `u·v=64`, so `||b||²=96`. Try replacing ordinary roots with full four-point packets having body `a b` and a regular tetrahedron of tails at that body (`a>=0`). This is a *different* owner family from the prior BW-root tetrahedra or the fixed signed-pentad tests.
+
+For a packet to be legal internally its body has squared norm at most 80, hence its tail radius is at least sqrt(48). At exactly sqrt(48), scale tails by four. A pole-legal vector has squared norm 3 and all pairwise sums of coordinate magnitudes at most 2. If it is not a cube corner, its largest magnitude is at least 5/3 and the other two at most 1/3 (use `a²+2(2-a)²>=3`). Two such axial vertices with the same dominant axis cannot have product -1; hence a tetrahedron has a cube corner. An axial vertex has product -1 with a cube corner only at magnitudes (5/3,1/3,1/3) and with the matching signs; it can meet only one cube corner. This leaves precisely two parity tetrahedra of cube corners and eight reflected tetrahedra with one cube corner and three axial vertices. All ten hit a pole inequality with equality. Any tetrahedron at greater radius would scale down to one of these and therefore violate a pole; thus the *only* possible scale is `a=sqrt(5/6)`.
+
+The ten phases split into two groups. Within either group the largest cross-tail product is at least 368/9. Therefore original midpoint bodies have dot at most (64−368/9)/(5/6) < 28. Leech root products are multiples of 32 (replay `quantize.py` in the archived `tetra_tail27_20261121`), so midpoint products are multiples of 8. Each group's unit body inner products are consequently in `{-12,...,3}/12`. The rational Gegenbauer certificate below caps each group at 1,197. Without any midpoint-pair layer, even crediting the entire Leech shell and 300 auxiliaries/poles without any compatibility charges, the resulting count is at most **206,436**, below [210,108](https://github.com/k-nic/KissingNumbers/tree/dadcb2940f7c3c3bd478b0543931d3eef9f4bd65/version1).
+
+There is also a necessary condition for a hybrid. Any full tetra packet and an original-scale opposite-tail midpoint pair sharing an owner endpoint are incompatible: their unscaled body dot is at least 48, and the tetra frame identity forces some absolute tail dot at least sqrt(48*32/3). Thus the maximum total dot is at least `48*sqrt(5/6)+sqrt(512)>64`; the signs of the midpoint pair allow this absolute value. Such a hybrid must move both layers together and pay the union of all original midpoint pairs incident to the claimed endpoints. This is not an exclusion of all hybrids, unequal tail lengths, nonregular tetrahedra, or constructions changing the poles.
+
+```python
+from itertools import product
+from fractions import Fraction as Q
+P=[tuple(v for v in product((-12,12),repeat=3) if v[0]*v[1]*v[2]==p*12**3) for p in (-1,1)]
+for s in product((-1,1),repeat=3):
+ P.append((tuple(12*a for a in s),)+tuple(tuple((-20 if i==j else 4)*a for i,a in enumerate(s)) for j in range(3)))
+dot=lambda a,b:sum(x*y for x,y in zip(a,b))
+assert len({frozenset(x) for x in P})==10
+for T in P:
+ for i,u in enumerate(T):
+  assert sum(sorted(abs(x) for x in u)[-2:])<=24
+  for j,v in enumerate(T): assert dot(u,v)==(432 if i==j else -144)
+for block in [(0,2,5,7,8),(1,3,4,6,9)]:
+ for i,j in product(block,repeat=2):
+  assert max(dot(u,v) for u,v in product(P[i],P[j]))>=368
+roots=[Q(i,12) for i in (-6,-5,-2,-1,3)]
+def f(t):
+ r=Q(1)
+ for a in roots:r*=t-a
+ return r
+def G(x):
+ out=[Q(1),x]
+ for k in range(1,5):out.append(((24+2*k-2)*x*out[-1]-k*out[-2])/(24+k-2))
+ return out
+A=[G(x)+[f(x)] for x in map(Q,range(6))]
+for i in range(6):
+ j=next(j for j in range(i,6) if A[j][i]); A[i],A[j]=A[j],A[i]
+ A[i]=[a/A[i][i] for a in A[i]]
+ for j in range(6):
+  if j!=i:A[j]=[a-A[j][i]*b for a,b in zip(A[j],A[i])]
+coef=[row[-1] for row in A]
+assert min(coef)>0
+for i in range(-12,4):
+ x=Q(i,12); assert sum(c*p for c,p in zip(coef,G(x)))==f(x)<=0
+b=f(Q(1))/coef[0]; assert 1197<b<1198
+assert 196560+300+8*int(b)==206436<210108
+print(coef,b,'standalone ceiling',206436)
+```
+
 ## Finite searches that did not improve the bound
 
 - **27D, fixed-incumbent triangle trines.** On the pinned Takhanov v1 stock, a bounded test used 508 seeds and 12,188 admissible triples of omitted, pairwise contacting Leech vectors. All eight signed orientations were tested for the 10,331 triples with at most two compulsory blockers; none permitted a strictly positive three-point trade. This was a sampled family, not all triples or arbitrary matching. Do not rerun these orientations with the same seed selection as a new idea.
