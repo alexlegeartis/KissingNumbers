@@ -306,6 +306,42 @@ assert max(res)[0]==QF(19229482472,237498921)<81<128
 assert QF(128)*QF(2,3)**2+64<128
 ```
 
+
+### 34D: the Grassl `[34,18,8]` carrier cannot extend its fixed-erasure half by moving only the new rows
+
+Use [Grassl's `[34,18,8]` construction](https://www.codetables.de/BKLC/BKLC.php?k=18&n=34&q=2), shortening the displayed `[38,22,8]` at positions 35–38 (one-based). Every trial point uses the signs of one of its `262144` codewords, replacing exactly two coordinates by zeros. All norms squared are 32. For erasure supports `E,F` the exact conflict criterion for the XOR word `D` is `34-|E∪F|-2|D\(E∪F)|>16`. This is an alternative carrier; it does not presume that the repository's incumbent dense rows use Grassl's code.
+
+- For 560 of the 561 fixed erasure pairs, the within-support forbidden differences contain `u,v,u+v`; their four-element binary subspace gives a disjoint clique partition and caps that fixed-support layer at **65,536**. This also rules out a 17-dimensional affine layer at those supports.
+- The sole other pair is `F={32,33}` (zero-based). The forbidden differences lie on one affine hyperplane; its kernel gives **131,072** legal points. There are exactly 80 weight-eight differences containing both positions of `F`, all outside that kernel. Each gives a fixed forbidden partner of every new opposite-coset point with **any** erased pair: at most six sign differences survive and the shared support has size at least 30. Consequently using only one of those differences gives an injection from added opposite-coset words to necessarily removed original words. Two rays from the same word conflict even with different erased pairs. Hence adding arbitrary new erasure supports while retaining the original erasure support on the surviving incumbent coset cannot increase the dense layer. This does not exclude changing supports on the two cosets jointly.
+- Every erasure pair is contained in at least one weight-eight difference. If all words were kept, each word's own erasure choice would therefore create a conflict with some other word regardless of the latter's choice. This rules out the full `262144` bank even for arbitrary choices of supports, but **not** an intermediate nonlinear bank larger than `131072`. No new lower bound is claimed.
+
+Exact replay (Python 3.10+, integer masks). The 18 masks below are the shortened matrix, in the row-elimination order obtained by eliminating the last four coordinates from last to first and selecting the first available pivot row.
+
+```python
+from itertools import combinations
+G = [15737028626,1442840622,14506033219,2627764352,1509982469,15311307277,
+     14596211712,2896168967,16106164233,17022590990,916471816,16081059844,
+     3196223499,13396869135,13223100420,16310599695,3328213003,4278190080]
+C = [0]
+for g in G:
+    C += [g ^ x for x in C]
+assert len(set(C)) == 2**18
+assert min(x.bit_count() for x in C[1:]) == 8
+assert all(x.bit_count() % 2 == 0 for x in C)
+W = [(i,x) for i,x in enumerate(C) if x.bit_count() == 8]
+assert len(W) == 988
+F = (1<<32) | (1<<33)
+for a,b in combinations(range(34),2):
+    E = (1<<a) | (1<<b)
+    assert any(x&E == E for _,x in W)
+    S = {i for i,x in W if x&E}
+    if E != F:
+        assert any(i^j in S for i in S for j in S)
+    else:
+        assert all((i&60261).bit_count()%2 == 1 for i in S)
+assert sum(x&F == F for _,x in W) == 80
+```
+
 ## Finite searches that did not improve the bound
 
 - **27D, fixed-incumbent triangle trines.** On the pinned Takhanov v1 stock, a bounded test used 508 seeds and 12,188 admissible triples of omitted, pairwise contacting Leech vectors. All eight signed orientations were tested for the 10,331 triples with at most two compulsory blockers; none permitted a strictly positive three-point trade. This was a sampled family, not all triples or arbitrary matching. Do not rerun these orientations with the same seed selection as a new idea.
