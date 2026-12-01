@@ -745,3 +745,54 @@ int main(){
     }
 }
 ```
+
+
+### 40D: a different quadratic-residue mother code still cannot replace the dense layer
+
+The extended QR42 binary [42,21,10] code (see [the shortening construction](https://www.codetables.de/BKLC/BKLC.php?q=2&n=40&k=19)) is a genuinely different candidate carrier from QR48. Puncture any two coordinates, keep the full [40,21] punctured set of sign vectors as candidates, and admit any nonlinear subset of mutual Hamming distance at least ten, not just full fibres. Its optimum is exactly **524,288**, below the QR48 dense layer's 589,824 even before mixed geometric constraints.
+
+For every pair of puncture positions i,j there exist two weight-ten mother words x,y meeting in five coordinates, with i in x minus y and j in y minus x (or vice versa). Enumerating weight-ten support pairs checks this on all 861 cuts. The four words {0,x,y,x+y} form a subgroup with all three nonzero distances (weights) equal to ten in the mother and at most nine after puncturing (cut patterns 10,01,11). Thus every translated coset of this four-point subgroup contains at most one chosen point, giving 2^21/4. The known shortening (set both punctured coordinates zero) attains 2^19; distinct cut coordinates define independent functionals, since their restrictions to the displayed subgroup are independent. Projection itself is injective by the mother minimum distance. Keeping the same Smart octads and signed roots, the resulting total is at most 1,073,584 versus [Carder's pinned 1,139,175](https://doi.org/10.5281/zenodo.24619144).
+
+More generally, any binary **linear** length-forty carrier of dimension 20 that has even one nonzero word of weight below ten has a perfect matching of forbidden pairs (translate by that word). No arbitrary nonlinear subset inside such a carrier can exceed 2^19. Hence a [40,20,9] carrier is not a plausible near-term dense-layer replacement even when postprocessing is nonlinear; a [40,20,10] construction would be different and is not supplied by this note. Carriers of dimension at least 21 other than QR42, unions of different carriers, and changes of amplitudes remain open.
+
+```python
+# Exact replay: residue-shift generator, append the all-one extension, then Gray traverse.
+from itertools import combinations
+p = 41
+R = sum(1 << x for x in {i*i % p for i in range(1, p)})
+mask = (1 << p)-1
+B = {}
+for v in [((R << j) | (R >> (p-j))) & mask for j in range(p)] + [(1 << 42)-1]:
+    while v:
+        k = v.bit_length()-1
+        if k not in B:
+            B[k] = v
+            break
+        v ^= B[k]
+G = list(B.values())
+assert len(G) == 21
+w = 0
+W = []
+for i in range(1, 1 << 21):
+    w ^= G[(i & -i).bit_length()-1]
+    d = w.bit_count()
+    assert d >= 10
+    if d == 10:
+        W.append(w)
+assert len(W) == 1722
+def support(w):
+    while w:
+        z = w & -w
+        yield z
+        w ^= z
+seen = set()
+for x,y in combinations(W,2):
+    if (x & y).bit_count() != 5:
+        continue
+    for i in support(x & ~y):
+        for j in support(y & ~x):
+            seen.add(i | j)
+    if len(seen) == 861:
+        break
+assert len(seen) == 42*41//2
+```
