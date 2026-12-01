@@ -1006,3 +1006,20 @@ Scope: retain the 10,668 body points of [Kevin Li, Improved Kissing Numbers in N
 Work in the orthogonal-sum chart with four T coordinates of sum zero, and rescale each proposed ray to head entries ±1. Write r=||t|| and Δ=max(t_i)-min(t_i). As t has four entries of mean zero, r²≤Δ²: the mean square is at most Δ²/4, by averaging (t_i-min(t))(max(t)-t_i)≥0. The body contains every tail root 2(e_i-e_j), hence its maximum dot against the proposed vector is at least 2Δ. Both the roots and the mixed octad vectors below have squared norm 8, so the kissing threshold is sqrt(32+2r²). Already the roots imply r≤4.
 
 For each pair i,j of T there is an octad with intersection exactly that pair (there are 16, by Lemma 4.1). On its six head coordinates, the omitted sign word has even parity, since it is in E, the octad is in the dual, and the sign on T is constant. Thus an odd-sign body vector can match all six head signs and assign tail signs +1,-1 in either order; both orders have the required one minus sign on the pair. Taking the maximum-range pair yields a body dot at least 6+Δ≥6+r. But (6+r)²-(32+2r²)=4+12r-r²>0 for 0≤r≤4. Therefore no real tail extends any of these flat heads without changing the body. The next viable change must affect the head amplitudes/support or actual middle layer, not just tail orientations.
+
+
+### 27D: the entire flat-sign carrier with variable amplitudes and arbitrary real tails is insufficient
+
+Keep all 196,560 Leech roots in the 24-dimensional equator, in squared norm 32. Each added row may have its own body $as$, where $a\geq0$ is real and $s\in\{\pm1\}^{24}$ is unrestricted, and its own real tail of squared norm $32-24a^2$ in the other three coordinates. No tail poles are required, no common amplitude or sign coset is assumed, and the zero body is allowed. All existing and new pure poles are already in this class. For this class alone there are at most **10,368 additions**, hence at most **206,928** total, below [Takhanov's 210,108](https://github.com/k-nic/KissingNumbers/tree/dadcb2940f7c3c3bd478b0543931d3eef9f4bd65/version1).
+
+The extended Golay covering radius is at most four, by the perfect length-23 puncture argument in the pole/sign-bank entry above. Use a nearest extended Golay sign word and put the exceptional coordinate of its long Leech root at a disagreement, or anywhere if there is none. Its dot with $s$ is at least 20. Equatorial compatibility therefore requires $a\leq4/5$. Upon normalizing total norm to one, write body length $x=a\sqrt{24/32}\in[0,\sqrt{12/25}]$; every tail is nonzero.
+
+Partition the unit tail sphere by the six dominant-coordinate faces of the cube. Subdivide each $[-1,1]^2$ face into a $6\times6$ grid, assigning ties to one cell. Radial normalization of a face is 1-Lipschitz in intrinsic path length since the face stays at norm at least one. Two directions in one cell thus subtend angle at most $\sqrt2/3$, and their cosine $c$ is at least $1-(\sqrt2/3)^2/2=8/9$. There are 216 cells.
+
+For two rows with sign distance $d\leq11$, the total dot is
+$$
+(1-d/12)xy+c\sqrt{1-x^2}\sqrt{1-y^2}.
+$$
+It is separately concave in $x,y$, so its minimum over the rectangle of allowed lengths is at one of four corners. At the both-positive maximum-length corner it is at least $1/25+(13/25)(8/9)=113/225>1/2$; the other corners are at least $8/9$ or $(8/9)\sqrt{13/25}>1/2$. Thus each cell contains distinct sign words at Hamming distance at least 12, even when individual amplitudes and directions differ. Their normalized sign Gram matrix in dimension 24 has off-diagonal entries in $[-1,0]$, hence $\sum G_{ij}^2\leq2m$ (use $t^2\leq-t$ and $\sum G_{ij}\geq0$). The rank inequality gives $m^2/24\leq2m$, i.e. at most 48 rows per cell. Multiplying gives $216\cdot48=10,368$.
+
+This rules out a stand-alone whole flat-sign extension even without the old poles. It does not bound a mixture with nonflat midpoint or off-ray additions, or an extension that removes Leech roots.
