@@ -917,3 +917,37 @@ e = {j:sum(a.get(h,F(0)) for h in (j,j-1)) for j in range(34)}
 assert min(p) >= 0 and sum(a.values()) == F(58064896,165)
 assert [sum(x*K(33,k,h) for h,x in e.items()) for k in range(34)] == [2*x for x in p]+[0]
 ```
+
+### 34D: antipodal ternary planes with two fixed pairings cannot keep the incumbent octads
+
+Replace the entire dense layer by arbitrary subsets of two antipodal palettes in 17 orthogonal coordinate planes, each using the three unit vectors at angles 0, 120 and 240 degrees, or their negatives (one palette per whole word). Keep all 2,013 signed octad supports in the [391,004 construction](../verifications/improved/dim34-octad-switches/). Test the two fixed ordered pairings `(2i,2i+1)` and `(i,17+i)`, for `0 <= i < 17`. All 131,072 absolute-value patterns per palette are scanned, including non-affine subsets. Only two absolute-value masks can survive the conservative octad test in either pairing, with respectively 16 and 17 binary choices in their nonfixed planes. In one palette and one such mask, two words differing in `h` of those choices have squared distance `3h`; their squared norm is 17, so `h >= 6`. The two-radius Hamming packing bound caps the two palettes together at **2,658** points, irrespective of how masks or palettes are coupled. The retained sparse stock has 259,932 points, so exceeding Carder's 391,008 would require 131,077 dense points. No claim for other phase rotations, unequal amplitudes, coordinate pairings, or a coupled replacement of sparse stock.
+
+Exact replay from repository root (requires NumPy). For an octad supported on eight coordinates, the best even-parity signed dot is at least the sum of magnitudes minus twice their minimum, since at most one sign needs to flip. A valid dot at these scales is at most `sqrt(34)`. The rational bounds below make the discard conservative.
+
+```python
+from pathlib import Path
+from math import comb
+import json
+import numpy as np
+root = Path("verifications/improved")
+S = json.loads((root / "dim32-35-signed-layers/rotated34/certificate.json").read_text())["full_even_supports"]
+for i, old, new in json.loads((root / "dim34-octad-switches/witness.json").read_text())["octads"]:
+    assert S[i] == sum(1 << k for k in old)
+    S[i] = sum(1 << k for k in new)
+supports = [[i for i in range(34) if w >> i & 1] for w in S]
+assert len(S) == len(set(S)) == 2013 and set(map(len, supports)) == {8}
+assert 8660**2 < 75_000_000 < 8661**2 and 58310**2 > 34*10**8
+for pairs in ([(2*i, 2*i+1) for i in range(17)], [(i, 17+i) for i in range(17)]):
+    rows = np.arange(1 << 17, dtype=np.int32)
+    a = np.zeros((len(rows), 34), dtype=np.int16)
+    for i, (x, y) in enumerate(pairs):
+        bit = (rows >> i) & 1
+        a[:, x], a[:, y] = 10000-5000*bit, 8660*bit
+    for support in supports:
+        t = a[rows[:, None], support]
+        m = t.min(axis=1)
+        rows = rows[t.sum(axis=1)-2*(m+(m == 8660)) <= 58310]
+    bits = sorted(int(i).bit_count() for i in rows)
+    assert bits == [16, 17]
+    assert 2*sum((1<<k)//(1+k+comb(k,2)) for k in bits) == 2658
+```
