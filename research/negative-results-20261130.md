@@ -799,11 +799,11 @@ assert len(seen) == 42*41//2
 
 ### 34D: arbitrary shared coordinate amplitudes do not rescue the Grassl dense bank
 
-Continue with the [34,18,8] code obtained by shortening Grassl's displayed [38,22,8] at its last four positions, as in the earlier fixed-erasure entry. This time all 34 amplitudes are real, arbitrary nonnegative, and shared across the bank; arbitrary affine offsets and nonlinear subsets of codewords are allowed. The normalized squared amplitudes are `w_i >= 0` with `sum(w_i) = 1`. Two sign rows with XOR support (D) require (sum_{i\in D}w_i\ge1/4).
+Continue with the [34,18,8] code obtained by shortening Grassl's displayed [38,22,8] at its last four positions, as in the earlier fixed-erasure entry. This time all 34 amplitudes are real, arbitrary nonnegative, and shared across the bank; arbitrary affine offsets and nonlinear subsets of codewords are allowed. The normalized squared amplitudes are `w_i >= 0` with `sum(w_i) = 1`. Two sign rows with XOR support `D` require `sum(w_i for i in D) >= 1/4`.
 
-The 32 codewords and positive integer multiplicities below form an exact balanced fractional cover of the coordinates: each word weighs eight, the total multiplicity is 1105, and each coordinate occurs with total multiplicity 260. Thus at least one of these words has weighted support at most (260/1105=4/17<1/4), for every amplitude vector. Translation by that word partitions the full affine carrier into disjoint incompatible pairs. No nonlinear subset can have more than **131,072** rows. The earlier last-two erasure bank attains this with zero amplitudes allowed. Keeping the rest of the 391,004 stock fixed therefore cannot beat [Carder's 391,008](https://doi.org/10.5281/zenodo.24619144) by this dense-layer replacement. This does not limit independent amplitude vectors per coset/row, a different code, or a coupled redesign of the octad layer.
+The 32 codewords and positive integer multiplicities below form an exact balanced fractional cover of the coordinates: each word weighs eight, the total multiplicity is 1105, and each coordinate occurs with total multiplicity 260. Thus at least one of these words has weighted support at most `260/1105 = 4/17 < 1/4`, for every amplitude vector. Translation by that word partitions the full affine carrier into disjoint incompatible pairs. No nonlinear subset can have more than **131,072** rows. The earlier last-two erasure bank attains this with zero amplitudes allowed. Keeping the rest of the 391,004 stock fixed therefore cannot beat [Carder's 391,008](https://doi.org/10.5281/zenodo.24619144) by this dense-layer replacement. This does not limit independent amplitude vectors per coset/row, a different code, or a coupled redesign of the octad layer.
 
-Exact replay (bits indexed from zero; (G) is the binary basis after shortening; the solver used to find the balanced combination is not needed to verify it):
+Exact replay (bits indexed from zero; `G` is the binary basis after shortening; the solver used to find the balanced combination is not needed to verify it):
 
 ```python
 G = [15737028626,1442840622,14506033219,2627764352,1509982469,15311307277,14596211712,2896168967,16106164233,17022590990,916471816,16081059844,3196223499,13396869135,13223100420,16310599695,3328213003,4278190080]
@@ -817,4 +817,41 @@ assert all(v in C and v.bit_count() == 8 and n > 0 for v,n in W)
 assert sum(n for v,n in W) == 1105
 assert all(sum(n for v,n in W if v >> i & 1) == 260 for i in range(34))
 assert 4 * 260 < 1105
+```
+
+### 26D: replacing complete midpoint fibres by three or four equal-radius tails costs more than it adds
+
+Pin [Takhanov v0.2's 201,212 certificate](https://github.com/k-nic/KissingNumbers/blob/77f0860bf93a745140e6e25481d3f60773b11441/version2/certificates/data/d26_certificate.npz), SHA-256 `35fd8143cf0c7e6b0146719485e00c86952cbd5e404c7881c5f6b92fa25b21ec`. Keep the four poles with tails `(±8,±8)` and squared norm 128. For any of the 4,416 old midpoint body directions, replace its two lifts by at least three new lifts with one equal common body vector and one equal tail radius, with scale and angles arbitrary for each body direction independently. Other old points may be deleted but not moved.
+
+The poles give `|x|+|y| <= 8` for every new tail, so its radius rho is at most 8. Pairwise minimum tail angle is at least 120 degrees if rho is at most sqrt(128/3), and three require rho at least sqrt(128/3). Below 8, tail directions are in four cardinal arcs of halfwidth phi in (0,15 degrees], with `64/rho^2 = 1+sin(2phi)`. The minimum mutual angle is `90 degrees+2phi`. Therefore the three directions need three different arcs, including two adjacent gaps at the common middle arc. Attaining the required angle in each forces opposite extremes of that middle arc, a contradiction. At rho=8 there are at most four, all cardinal. The body then has squared norm 64, so it is the old body scaled by sqrt(2/3). Two selected bodies use at least three of the same four signed tail directions, hence their orientations have nonpositive body dot.
+
+Against any old midpoint pair of body w (opposite tails of form (±4,±4)), either choice of tail sign on w has tail dot 32 with at least one of the at least three new cardinal directions. Thus if the raw dot between old body v and w is at least 40 (equivalently sqrt(2/3) times the raw dot is greater than 32), both old points must be deleted. In particular every new body deletes its own old pair. Define N(v) as the nonself set of old bodies w with raw dot at least 40. Every active new body gives charge 1 split equally over N(v); none of these old bodies can themselves be selected since the selected bodies have nonpositive dots. For each old w, at most five of its neighbors can be mutually nonpositive, since their sum has squared norm at most 96k and dot with w at least 40k. Exhaust all such neighbor subsets: maximum old-body charge is exactly 2/3. Therefore k upgrades force deleting at least k own pairs and 3k/2 additional distinct pairs, against adding at most 4k points. Equal-radius three/four-fold upgrades necessarily lose points regardless of other layers. Unequal radii within one body direction and coordinated motion of the body directions, poles or non-upgraded lifts are outside this conclusion.
+
+```python
+# Run with the certificate path; integer dots are exact in binary32 (24*8*8 < 2**24).
+import hashlib, sys, numpy as np
+from pathlib import Path
+C = Path(sys.argv[1])
+assert hashlib.sha256(C.read_bytes()).hexdigest() == "35fd8143cf0c7e6b0146719485e00c86952cbd5e404c7881c5f6b92fa25b21ec"
+A = np.load(C); V = A['added_integer']; B = V[A['midpoint_rows']]
+assert set(map(tuple,V[(V[:,:24]==0).all(1),24:])) == {(-8,-8),(-8,8),(8,-8),(8,8)}
+assert np.all(abs(B[:,24:]) == 4)
+U,c = np.unique(B[:,:24],axis=0,return_counts=True)
+assert len(U)==4416 and np.all(c==2) and np.max(abs(U))<=8
+Z = U.astype('float32'); G = Z @ Z.T
+assert np.all(G.diagonal()==96)
+N = [[i for i in np.flatnonzero(row>=40) if j!=i] for j,row in enumerate(G)]
+assert sorted(set(map(len,N))) == [2,6,8,42]
+best=0
+def visit(L,score,k):
+    global best
+    best=max(best,score)
+    if k==5:return
+    for j,i in enumerate(L):
+        w=168//len(N[i])
+        if score+w*min(5-k,len(L)-j)<=best:break
+        visit([l for l in L[j+1:] if G[i,l]<=0],score+w,k+1)
+for L in N:
+    visit(sorted(L,key=lambda i:len(N[i])),0,0)
+assert best == 112 # 112/168 = 2/3
 ```
