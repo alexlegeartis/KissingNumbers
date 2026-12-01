@@ -1247,3 +1247,18 @@ For exact spectral replay let \(t=(u\cdot v)/4\). The contact indicator on shell
  \le 9200\,\frac{|B|}{196560}+2000\left(1-\frac{|B|}{196560}\right).
 \]
 Thus \(|B|\ge196560\cdot13/36=70,980\). Attaining the 26D or 27D total record by this formalism would require very substantial off-fibre layers to pay for the penalty. This deduction does not apply to a finite home shell subset that does not come from membership in an additive subgroup, or to a different home lattice.
+
+
+### 40D: a whole regular-hexagon carrier from shortened ternary QR admits exactly two phase banks
+
+Use 20 equal-radius orthogonal planes. Within each plane a unit symbol is \((-1)^b\exp(2\pi i a/3)\) with \(a\in\mathbb F_3\) and \(b\in\mathbb F_2\). Use one pinned [Grassl construction of a ternary \([20,10,7]\) QR-derived code](https://www.codetables.de/BKLC/BKLC.php?q=3&n=20&k=10) \(C\) for the ternary words, repeating precisely that whole \(C\) (or one common affine translate) for every selected global binary phase mask. This is a new nonbinary carrier; no overlaps with the existing sparse stock are needed to bound it.
+
+For two phases differing on binary mask \(z\), and a pair of rows with ternary difference of support mask \(m\), total squared distance before normalization is
+\[
+|z|+3\,d_H(z,m).
+\]
+Indeed the binary/ternary coordinate changes \((0,0),(1,0),(0,1),(1,1)\) have squared costs \(0,4,3,1\) respectively. The required distance squared is at least 20. Let \(D(z)\) be the Hamming distance to the set of ALL support masks of \(C\), including zero. Thus a nonzero phase difference is admissible exactly when \(|z|+3D(z)\ge20\).
+
+Exact replay: take \(g=(2,2,2,1,1,0,2,0,2,0,0,1)\) in increasing powers, one of the degree-11 factors of \(x^{23}-1\) over \(\mathbb F_3\). Take its first 12 cyclic-code shift rows; truncate them to coordinates 0–21 (this punctures coordinate 22 and the separate extension coordinate). Shorten at positions 20,21 by performing elimination mod 3 on these columns, then discard the two pivot rows and columns. Enumerating all \(3^{10}=59,049\) distinct resulting words gives min weight 7 and 27,469 distinct support masks. Initialize \(D(m)=0\) on the support set and 21 elsewhere. For each of 20 axes update each neighboring hypercube pair simultaneously by \((a,b)\leftarrow(\min(a,b+1),\min(b,a+1))\). This exact min-plus transform computes every shortest Hamming distance. The admissible nonzero weight histogram is \(\{11:4,14:2192,17:219,18:84,20:1\}\) (independent JS and NumPy replays).
+
+No three phases coexist. If they did, the three pairwise differences XOR to zero and their weights sum to an even value at most 40. The histogram forces exactly two differences of weight 11 (all even weights are at least 14; pairing 11 with 17 and a third of at least 14 is already too much). The four weight-11 masks are \(408889,636026,832110,1001011\). Their six pairwise XOR weights are \(10,12,10,6,10,12\); none is admissible. Two phases do coexist, taking 0 and the all-one mask. Hence the exact whole-carrier size is **118,098**, far below the incumbent 589,824-point dense layer even before any cross-shell checks. This rules out repeating this fixed QR-derived ternary code through six-symbol phases, not arbitrary additive codes over the hexagon, different ternary cosets assigned per phase, different shortenings, unequal radii, or coupled nonlinear banks.
