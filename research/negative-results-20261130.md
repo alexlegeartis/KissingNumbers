@@ -1095,3 +1095,104 @@ Use Takhanov's pinned [210,108-point 27D certificate](https://github.com/k-nic/K
 A raw equator dot \(s>64\) blocks the projected row for every normal. A raw dot \(s=64\) blocks it whenever the projection strictly reduces its norm, i.e. its tail is not orthogonal to \(u\). Midpoint tails are exactly the twelve \(4(\pm e_i\pm e_j)\). Off coordinate-axis normals no two coordinates of \(u\) vanish. Thus every zero of \(u_i\pm u_j\) comes from two equal nonzero magnitudes, and all zero-tail directions are contained in those for one of the four body-diagonal normals \((1,\pm1,\pm1)\) (choose its signs from those of \(u\), up to simultaneous reversal). For each of these four worst-case zero patterns, match all 26,496 midpoint rows to distinct Leech blockers, using only the two known owner endpoints (\(s>64\)) and \(s\ge64\) when the tail is not orthogonal to the chosen diagonal. This gives at most \(196560+300=196860\). For the three coordinate axes use the same midpoint rule plus the exact auxiliary-row incompatibility \(s>0,\ s^2>32(128-h^2)\), where \(h\) is the dropped integer tail coordinate. Each of the three replays matches 22,176 rows, giving \(196560+26796-22176=201180\). Both signs of every nonzero tail height are included here, unlike the earlier one-sided bound. Arbitrary different carriers, simultaneous independent projections or later modifications of vectors are not covered.
 
 Replay (the two downloaded source arrays are in the integer normalization of the earlier one-sided entry). \(L\) is the full normalized-integer Leech array sorted lexicographically (local `L.npy` SHA-256 68b3f12fa1d7024c6e3fafd91b3ea616526ccb1299b76c3b6e6e7d53d89ff302). Form \(A\) as the original `added_integer` rows at `midpoint_rows` in stored order, \(E\) as the corresponding `midpoint_endpoints`, and \(B\) as the 300 remaining rows in ascending original index order. Use `np.random.default_rng(20261201)`: take the first 32,768 indices of a permutation of the full root array, and in each successive midpoint row use `rng.choice` without replacement to select 24 indices among its sampled \(s\ge64\) blockers. Start each bipartite graph with the two endpoints per midpoint; add these sampled edges for nonzero projected heights only. Diagonal graphs then have one matching covering every midpoint. For the axis graphs additionally scan all roots for each of the 300 auxiliary rows, greedily retaining a random sample of at most 60 of the strict blockers by the same RNG; skip zero vectors. Use maximum bipartite matching on the resulting sparse graph. The four counts are all 26,496, and the three axis counts all 22,176. Independently replay each matching with exact integer dot products, checking both every inequality above and pairwise distinctness of all matched root indices. Floating matrix multiplications used in candidate discovery operate on exact integer data within the exact binary32 range; only the returned matching is used for certification. The four-diagonal witness hash for concatenated little-endian int32 indices in order \((1,-1,-1),(1,-1,1),(1,1,-1),(1,1,1)\) is b8f3ac4fa48c7d6322e11b4e2ab81de2762317582978682d56d921a43398251a in one replay.
+
+
+### 33D: whole tagged quinary cyclic banks on 13 common pentagons are too small
+
+Replace the 131,072 binary dense vectors by full affine banks of an \([13,5]\) cyclic code over \(\mathbb F_5\), allowing independent nonzero coordinate multipliers and affine shifts **in every bank**. Use the same 13 perpendicular planes and the same regular pentagon in each plane for all banks, equally scaled inside each word; add one arbitrary constant real 7-dimensional tag per bank. Tag lengths may vary. This class has at most **118,750** rows, not enough to improve the dense layer while keeping the incumbent nondense count.
+
+Write \(a,b\) for the numbers of \(\pm1,\pm2\) coordinates of a phase difference. Its scalar-product deficit from 1 in the unit body is \([5(a+b)+(b-a)\sqrt5]/52\). The three degree-4 factors of \(x^{13}-1\) over \(\mathbb F_5\) are \((1,1,4,1,1),(1,2,1,2,1),(1,3,0,3,1)\) in ascending coefficient order, plus \(x-1\). All nontrivial irreducibles have degree 4 since \(5\) has order 4 mod 13. Their pair products are all the dimension-5 cyclic generators. Multiplying coordinate indices by 2 and 4 sends the first pair product \(g=(1,3,2,2,0,2,2,3,1)\) to the two other cyclic subspaces. This can be checked on the five shifts \(x^j g\) by polynomial remainder. Coordinate sign changes are isometries, so only multiplication-by-2 masks need be considered. Closure under doubling of every linear bank means both deficit signs must meet the threshold \(26\) in the numerator. The following exact scan leaves 156 viable masks; they are three orbits of 52 under cyclic rotation, multiplication of indices by 5, and complement, with reps 17,21,85. For each rep the minimum nonzero numerator is \(40-6\sqrt5\). In the fixed context of this scan adding any tail could only tighten the within-bank constraint, so there are no additional viable masks with nonzero tags.
+
+```python
+from itertools import product
+g=(1,3,2,2,0,2,2,3,1)
+n=13
+def sign(a,b):
+    if not b:return (a>0)-(a<0)
+    if a>=0 and b>0:return 1
+    if a<=0 and b<0:return -1
+    return ((a*a>5*b*b)-(a*a<5*b*b))*(1 if a>0 else -1)
+bits=(1<<n)-1
+pairs=[]
+for message in product(range(5),repeat=5):
+    if next((a for a in message if a),None)!=1:continue # scalar orbit
+    v=[0]*n
+    for i,a in enumerate(message):
+        for j,b in enumerate(g):v[i+j]=(v[i+j]+a*b)%5
+    u=sum((x!=0)<<i for i,x in enumerate(v))
+    w=sum((x in (2,3))<<i for i,x in enumerate(v))
+    pairs.append((u,w))
+assert len(pairs)==781
+def type_pair(u,w,mask):
+    d=u.bit_count()
+    return d, abs(d-2*(w^(u&mask)).bit_count())
+ok={m for m in range(bits+1) if all(sign(5*d-26,-b)>=0 for d,b in
+     (type_pair(u,w,m) for u,w in pairs))}
+assert len(ok)==156
+def rewrite(m,fn):
+    return sum(1<<fn(i) for i in range(n) if m>>i&1)
+for start in (17,21,85):
+    orbit={rewrite(start,lambda i:(u*i+v)%n)^j
+           for u in (1,5,8,12) for v in range(n) for j in (0,bits)}
+    assert len(orbit)==52 and orbit<=ok
+    ok-=orbit
+    items={type_pair(u,w,start) for u,w in pairs}
+    assert (8,6) in items and all(sign(5*d-40,6-b)>=0 for d,b in items)
+assert not ok
+```
+
+For each of the three representatives, all \(5^8\) affine syndromes have a word of deficit numerator at most \(30-2\sqrt5\); the replay below checks this directly by enumerating the \(5,719,013\) in-ball words including zero and marking their exact modular remainders. If two banks have different linear parts, their difference still contains a coset of either one, so their maximum raw body dot is at least \(q=(22+2\sqrt5)/52\) without any common-code hypothesis.
+
+Within each bank the normalized squared tag length is capped by \(\lambda=(14-6\sqrt5)/(40-6\sqrt5)\), because its body has maximum dot \(c=(12+6\sqrt5)/52\). For two banks of normalized length parameters \(r_1,r_2\in[0,\sqrt\lambda]\) and unit tag dot \(t\), one cross pair has full dot at least \(q\sqrt{1-r_1^2}\sqrt{1-r_2^2}+t r_1r_2\). This expression is separately concave in the lengths. Its three corners with a zero length exceed \(1/2\) already: \(q\sqrt{1-\lambda}>1/2\) is equivalent to \(\sqrt5>134/61\). Its fourth corner exceeds \(1/2\) whenever \(t>(3-\sqrt5)/8<12/125\). A zero tag therefore cannot coexist with any other bank; otherwise the tag directions have maximum dot at most \(s=12/125\). The positive-definite zonal polynomial \((t+1)(t-s)\) in dimension 7 gives \(|T|\le 2(1-s)/(1/7-s)=1582/41<39\), by nonpositive off-diagonal values, positive centered quadratic and linear terms, and constant term \(1/7-s\). Thus \(38\cdot3125=118750\) is the ceiling. The result does not apply to continuously rotated pentagons between banks, noncyclic bodies, other dimensions, or a concurrent upgrade of the sparse layer.
+
+Independent exact syndrome replay (C++17):
+
+```cpp
+#include <array>
+#include <vector>
+#include <iostream>
+#include <cassert>
+#include <algorithm>
+using namespace std;
+constexpr int dims=13, syn=8, num=390625;
+int w[9]={1,3,2,2,0,2,2,3,1};
+int base[dims][syn]={},pow5[syn]={};
+vector<unsigned char> seen;
+int mask=0;unsigned long long leaf=0;
+bool nonpositive(int A,int B){
+  if(B>=0) return A<=0 && A*A >= 5*B*B;
+  return A<=0 || A*A <= 5*B*B;
+}
+void visit(int j,int a,int b, std::array<unsigned char,syn> s){
+  if(!nonpositive(5*(a+b)-30,b-a+2))return;
+  if(j==dims){
+    int h=0;for(int k=0;k<syn;k++)h+=s[k]*pow5[k];
+    seen[h]=1;++leaf;return;
+  }
+  visit(j+1,a,b,s);
+  const int m=(mask>>j&1)?3:1;
+  for(int x=1;x<=4;x++){
+    auto t=s;
+    for(int k=0;k<syn;k++)t[k]=(s[k]+m*x*base[j][k])%5;
+    bool c=x==1||x==4;
+    visit(j+1,a+c,b+!c,t);
+  }
+}
+int main(){
+  pow5[0]=1;for(int k=1;k<syn;k++)pow5[k]=pow5[k-1]*5;
+  for(int j=0;j<dims;j++){
+    auto a=vector<int>(dims,0);a[j]=1;
+    for(int t=dims-1;t>=syn;t--){
+      int c=a[t];
+      for(int v=0;v<=syn;v++)a[t-syn+v]=(a[t-syn+v]+25-c*w[v])%5;
+    }
+    copy(a.begin(),a.begin()+syn,base[j]);
+  }
+  for(int m:{17,21,85}){
+    mask=m;leaf=0;seen.assign(num,0);visit(0,0,0,{});
+    int covered=count(seen.begin(),seen.end(),1);
+    cout<<m<<" covered "<<covered<<"; enumerated "<<leaf<<endl;
+    assert(covered==num);
+  }
+}
+```
