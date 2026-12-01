@@ -342,6 +342,99 @@ for a,b in combinations(range(34),2):
 assert sum(x&F == F for _,x in W) == 80
 ```
 
+
+### 27D: two pure continuous motions of all paired midpoint tails are locally locked
+
+Pin [Takhanov's 210,108-point witness](https://github.com/k-nic/KissingNumbers/tree/dadcb2940f7c3c3bd478b0543931d3eef9f4bd65/version1). Keep each of its 13,248 distinct midpoint bodies, keep antipodal tail pairs at each body and fix all other rows. Each initial representative tail has two coordinates of magnitude 4 and one missing coordinate. Allow either (a) every direction to move in its original coordinate plane, or (b) every direction to move in the plane spanned by its initial direction and its missing coordinate axis. Angles are real and independent at every midpoint body. In each of these **two separate** families there is no nontrivial feasible motion in a neighborhood of the initial configuration. This is not a result about mixed in-plane plus out-of-plane motion, wholesale body/guard replacement, or the kissing number itself.
+
+For each body with tail representative `t_i`, any tangent velocity in the chosen mode is `v_i D_i`, where `D_i` is the missing basis vector or its cross product with `t_i`. At a tight cross constraint with a fixed guard, differentiate `b_i·g_body+|t_i·g_tail|<=64`: when the absolute value is at zero, a nonzero change of its argument is forbidden in either direction; otherwise the signed derivative must be nonpositive. This eliminates the tested velocity signs exactly. For an orthogonal tight midpoint pair in the in-plane mode, the two angular speeds agree because the derivative is proportional to their difference. The 14,144 such edges give 3,142 speed groups. For different planes, the tight absolute product is 16, and the signed derivative has two nonzero coefficients. If one speed takes the sign that increases it, the other speed must take the compensating sign. This supplies 2-SAT implications, a necessary relaxation even when speeds differ in magnitude. Every nonzero sign implies its own negation, in each mode separately. For local isolation, if feasible distinct configurations approached the incumbent, divide coordinate differences by their total Euclidean norm and take a convergent subsequence of unit normalized secants. The limit is a nonzero velocity satisfying the same tangent constraints and lying in the specified planes, a contradiction. No second-order assumption or fixed uniform speed is needed.
+
+Exact replay against the pinned NPZ: supply its path as the sole argument. NumPy and SciPy required; integer-magnitude bounds below ensure binary32 matrix products are exact.
+
+```python
+import hashlib, pathlib, sys
+import numpy as np
+from scipy.sparse import coo_matrix
+from scipy.sparse.csgraph import connected_components
+
+raw=pathlib.Path(sys.argv[1])
+assert hashlib.sha256(raw.read_bytes()).hexdigest()=="8b704bb49503e3a4f6ad6b567690a7a2a9abfb30600f453313eb0510e6d29a94"
+p=np.load(raw)
+X=p["added_integer"].astype("int64")
+M=p["midpoint_rows"]
+U,owner=np.unique(X[M,:24],axis=0,return_inverse=True)
+n=len(U)
+assert n==13248 and np.all(np.bincount(owner)==2)
+T=np.zeros((n,3),dtype="int64")
+for j,i in enumerate(owner):
+    T[i]=X[M[j],24:]
+assert np.all((T*T).sum(1)==32)
+signed=(T[owner]*X[M,24:]).sum(1)
+assert len(np.unique(np.c_[owner,signed],axis=0))==2*n and np.all(abs(signed)==32)
+m=np.argmax(T==0,axis=1)
+assert np.all((T==0).sum(1)==1) and np.all(np.abs(T[T!=0])==4)
+openings=np.eye(3,dtype="int64")[m]
+tangents=np.cross(openings,T)
+G=X[np.setdiff1d(np.arange(len(X)),M)]
+assert len(G)==300 and abs(U).max()<=8
+guard_d=T@G[:,24:].T
+guard_active=(U@G[:,:24].T+abs(guard_d)==64)
+assert guard_active.any(1).all()
+U0,T0=U.astype("float32"),T.astype("float32")
+# Exact: products/partial sums are integers bounded by 24*8^2 and 3*4^2.
+E0=[]; E16=[]
+for i in range(0,n,256):
+    ids=np.arange(i,min(i+256,n))
+    b=U0[ids]@U0.T; d=T0[ids]@T0.T
+    x,y=np.where((b+abs(d)==64)&(ids[:,None]<np.arange(n)))
+    e=d[x,y].astype("int64"); x=ids[x]
+    assert np.all(abs(e[m[x]!=m[y]])==16)
+    E0.append(np.c_[x[e==0],y[e==0]])
+    E16.append(np.c_[x[abs(e)==16],y[abs(e)==16],e[abs(e)==16]])
+O=np.concatenate(E0)
+J=np.concatenate(E16)
+assert len(O)==14144 and np.all(m[O[:,0]]==m[O[:,1]])
+k,c=connected_components(coo_matrix((np.ones(len(O)),(O[:,0],O[:,1])),shape=(n,n)).tocsr(),directed=False)
+assert k==3142
+x,y,d=J.T
+for name,D,Q in (("out-of-plane",openings,np.arange(n)),("in-plane",tangents,c)):
+    q=int(Q.max()+1)
+    N=2*q
+    neg=lambda k:(k+N)%(2*N)
+    s=[];t=[]
+    def imply(u,v):
+        s.extend([u.ravel(),neg(v).ravel()])
+        t.extend([v.ravel(),neg(u).ravel()])
+    keys=2*np.arange(q)
+    imply(keys,neg(keys+1))
+    h=D@G[:,24:].T
+    for sig in (0,1):
+        bad=(guard_active&(h!=0)&((guard_d==0)|((1-2*sig)*h*guard_d>0))).any(1)
+        a=2*Q[bad]+sig
+        imply(a,neg(a))
+    ix=(d*(D[x]*T[y]).sum(1)<0).astype(int)
+    iy=(d*(D[y]*T[x]).sum(1)<0).astype(int)
+    assert np.all((D[x]*T[y]).sum(1)!=0) and np.all((D[y]*T[x]).sum(1)!=0)
+    imply(2*Q[x]+ix,2*Q[y]+1-iy)
+    imply(2*Q[y]+iy,2*Q[x]+1-ix)
+    s=np.concatenate(s);t=np.concatenate(t)
+    E=coo_matrix((np.ones(len(s),dtype=bool),(s,t)),shape=(2*N,2*N)).tocsr()
+    k,ids=connected_components(E,directed=True,connection="strong")
+    assert np.all(ids[:N]!=ids[N:])
+    r,t=E.nonzero()
+    dag=coo_matrix((np.ones(len(r),dtype=bool),(ids[r],ids[t])),shape=(k,k)).tocsr()
+    todo=set(zip(ids[:N],ids[N:]))
+    for a,b in todo:
+        stack=[a];seen={a}
+        while stack and b not in seen:
+            z=stack.pop()
+            for w in dag.indices[dag.indptr[z]:dag.indptr[z+1]]:
+                if w not in seen:
+                    stack.append(w);seen.add(w)
+        assert b in seen
+    print(name, "components", k, "unique tested paths", len(todo), "feasible nonzero signs",0)
+```
+
 ## Finite searches that did not improve the bound
 
 - **27D, fixed-incumbent triangle trines.** On the pinned Takhanov v1 stock, a bounded test used 508 seeds and 12,188 admissible triples of omitted, pairwise contacting Leech vectors. All eight signed orientations were tested for the 10,331 triples with at most two compulsory blockers; none permitted a strictly positive three-point trade. This was a sampled family, not all triples or arbitrary matching. Do not rerun these orientations with the same seed selection as a new idea.
