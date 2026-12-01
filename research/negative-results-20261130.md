@@ -895,3 +895,25 @@ Keep the full 196,560-point minimal Leech shell in the equator. For each additio
 For same-shell pairs write $q=v\cdot w$; the integral values are $-6,-4,\ldots,4,6$ and $-8,-6,\ldots,6,8$, respectively, by applying the minimum-norm condition to the sum and difference when nonzero. The corresponding cap for the transverse cosine is $3/2-q/3$ and $1-q/8$. For different shells $q\in[-5,5]\cap\mathbb Z$, the normalized body dot is $q/\sqrt{48}$, and the cosine cap is $(6-q)\sqrt6/12$.
 
 Instead of adding shell-wise bounds, the [exact joint verifier](mixed-norm6-norm8-leech-27d/verify.py) certifies a single positive kernel using shell-indexed two-by-two positive semidefinite coefficients multiplying products of the normalized 24D and 3D Gegenbauer polynomials. The constant coefficient is the all-ones matrix. All off-diagonal signs are checked on their entire continuous intervals by rational Bernstein subdivision; the mixed algebraic endpoints are safely rounded out and the body argument is covered by the Markov derivative bound. Positivity gives $M^2\le\sum_i F_{ii}(1,1)$ for $M$ additions, since every off-diagonal contribution is nonpositive. Both diagonal values are at most $132212982600709/10^{10}$, so **at most 13,221 additions** fit even with these two carriers mixed. The resulting total is at most **209,781**, 327 under Takhanov's 210,108. This is not a bound for further shells, variable body amplitudes, or deleting any equatorial roots. No record claim.
+
+### 33D: pairwise distance moments cannot decide the moving one-erasure bank
+
+The [one-erasure reduction above](#33d-dense-one-erasure-and-full-sign-banks-need-a-whole-layer-rebuild) asks for at least 131,093 disjoint edges of the binary 33-cube with inter-edge minimum endpoint distance eight, to pass Carder's comparator while retaining the existing sparse bank. I tested the full two-point distance relaxation with equal vs different erased directions separated. At protected distance $h$, the four inter-edge endpoint distances are $(h,h,h+1,h+1)$ for equal directions and $(h,h+1,h+1,h+2)$ for different ones. One can add positive-semidefinite character blocks that distinguish different erased directions.
+
+This does not make the pair screen strong enough: the following **exact fictitious** code-distance distribution places all mass in one erased direction and satisfies all of its 32-cube Krawtchouk inequalities. Its 33-cube endpoint distribution is the convolution with $(1,1)$, so also satisfies all endpoint inequalities and any direction-resolving two-point character blocks (the sole nonzero diagonal block is the 32-cube one; all inter-direction entries vanish). The allowed total is $58064896/165>351908$, far above the decision threshold. This is a feasible moment vector, **not** a code or a claim that the actual bank cannot improve.
+
+```python
+from fractions import Fraction as F
+from math import comb
+a = {0:F(1),8:F(8497,3),10:F(35024,5),12:F(7215782,165),
+     14:F(2281792,33),16:F(5761841,55),18:F(2456032,33),
+     20:F(6173972,165),22:F(162752,15),24:F(1549),
+     26:F(560,3),28:F(10,3)}
+def K(n,k,h):
+    return sum((-1)**i*comb(h,i)*comb(n-h,k-i)
+               for i in range(max(0,k-n+h),min(k,h)+1))
+p = [sum(x*K(32,k,h) for h,x in a.items()) for k in range(33)]
+e = {j:sum(a.get(h,F(0)) for h in (j,j-1)) for j in range(34)}
+assert min(p) >= 0 and sum(a.values()) == F(58064896,165)
+assert [sum(x*K(33,k,h) for h,x in e.items()) for k in range(34)] == [2*x for x in p]+[0]
+```
