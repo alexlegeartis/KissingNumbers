@@ -1196,3 +1196,18 @@ int main(){
   }
 }
 ```
+
+
+### 33D: all mixtures of two global pentagon phases in the same cyclic-bank family
+
+Use the preceding [13,5] cyclic bank family, same common 13 planes, arbitrary 7D tag lengths/orientations and arbitrary affine shifts and coordinate multipliers per bank. More sharply, **each common-pentagon phase can carry at most two entire banks** even if their linear parts are chosen independently. This also handles two phases obtained by a simultaneous half-step in all planes: their two subcollections each obey the bounds independently, for a total of at most 12,500 rows. No constraints between the two phase subcollections are used.
+
+Let \(s=\sqrt5\), and \(\lambda=(14-6s)/(40-6s)\) the upper bound on squared normalized tag length. For any positive cross-body dot \(q\), the cross dot cannot be less than the minimum of \(q\sqrt{1-r^2}\sqrt{1-u^2}-ru\) over \(0\le r,u\le\sqrt\lambda\), since unit tag dot is at least \(-1\). This function is concave in each argument, and its least corner is \(q(1-\lambda)-\lambda\). Thus the maximum cross-body dot must be at most \(q_*=(34-9s)/26\). For any reference bank with linear part \(C\), every affine \(C\)-coset in the cross differences must have minimum deficit numerator at least \(52(1-q_*)=18s-16\).
+
+Repeat the preceding standalone syndrome enumerator with cutoff \(\operatorname{nonpositive}(5(a+b)+16,b-a-18)\) in place of its original cutoff, and list the unmarked syndromes (this cut never equals the irrational threshold). In all three repetitions the exact count enumerated including zero is 3,659,813. No syndromes survive for masks 17 and 85. For mask 21 exactly these survive in base-five index encoding:
+\[
+37015,\quad 60510,\quad 113695,\quad 162740,\quad 167995,\quad 242155,\quad 244285,\quad 374580.
+\]
+Use addition and subtraction digitwise mod 5. The set contains no five-point affine line: for each distinct \(a,b\) in the list, test \(a+t(b-a)\) for \(t=0,\ldots,4\). It also contains no difference \(a-b\) of distinct entries \(a,b\) from itself, checked by the same 56 ordered pairs. Therefore any second bank with a different linear part is impossible: in the reference quotient its affine image would contain a full line. A second possible bank with the identical linear part must use one listed difference syndrome. A third would need two such syndromes whose difference is also listed, impossible. Common-phase two is an upper bound only; this argument need not show it is attained with tags.
+
+A small exact positive check shows why different phases were not dismissed from the other calculation: for mask 21 use shift 0 in the first bank and the global negation of the bank shifted by syndrome 27898 in the second. Its offset before multiplying coordinates 0,2,4 by 2 is \((3,4,0,3,4,3,1,0,0,0,0,0,0)\). Enumerating the 3,125 ordinary words in this translate gives largest deficit numerator \(60+8\sqrt5\), giving negated cross dot \((8+8\sqrt5)/52<1/2\). This shows that distinct phases can bypass the older pair threshold for one pair; it does not produce a competitive layer. More independent phases (or a new body code) would be necessary to scale this interface. Nothing here rules out continuously changing or differing per-plane phases between many banks.
