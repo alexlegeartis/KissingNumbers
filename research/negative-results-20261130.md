@@ -435,6 +435,65 @@ for name,D,Q in (("out-of-plane",openings,np.arange(n)),("in-plane",tangents,c))
     print(name, "components", k, "unique tested paths", len(todo), "feasible nonzero signs",0)
 ```
 
+
+### 35D: three coupled triangle phases on the shortened 32D layer cannot replace it
+
+Replace any three of the 32 equally weighted binary coordinates by three equilateral triangles, on three orthogonal 2D planes. There are 29 binary coordinates and three triangle positions, with every component of squared norm 1, total squared norm 32, and dimension 35. The difference cost between two words is `2*d_binary + (3/2)*d_ternary`, which must be at least 16. Try whole cosets of the corresponding `[29,14,8]` shortening of the pinned even `[32,17,8]` dense code from [the 33D witness](../verifications/improved/dim33-root-star-exchange/witness.npz), each paired with one ternary tag of length three. This is a different mixed-alphabet whole-layer carrier, not a weighted binary deformation. It could in principle offer as many as 27 cosets before cross-constraints, so it needs at least nine to beat the old 131,072-direction layer at fixed sparse count.
+
+The replay below computes the exact coset-leader distance by a min-plus binary-coordinate DP, for **all 4,960 shortenings**. All have covering radius 7. Even weights in the base code make coset parity well defined. Distinct cosets of the **same parity** have even distance at most 6, so their ternary tags must be at distance 3 (distance 2 would cost at most 15). There can be at most three tags in either parity class, because their first triangle symbols must be pairwise distinct. Two different tags at the same coset are also incompatible, and distinct cosets with the same tag would need distance at least 8. Thus the complete scheme has at most **six cosets = 98,304 rays**, for *any* three coordinates shortened and arbitrary triangle rotations in their own planes. Even granting all 284,292 other incumbent rays for free gives at most 382,596, below Carder's 415,364. No sparse compatibility was assumed to get this upper bound on the proposed layer.
+
+This does not exclude incomplete cosets, a different binary carrier whose same-parity quotient has distance-eight differences, unequal block weights, or other mixed-alphabet geometries. It is not a kissing-number upper bound.
+
+```python
+from itertools import combinations
+from collections import Counter
+import numpy as np
+
+G0=[1324400769,614502530,1214288004,508579976,1821397136,4197499040,
+    2864709824,3529539840,2120274432,3093304320,3623933952,3428868096,
+    518062080,2998009856,1953759232,3638034432,4278190080]
+assert all(x.bit_count()%2==0 for x in G0)
+C=[0]
+for g in G0:
+    C += [g^x for x in C]
+assert len(set(C))==2**17 and min(x.bit_count() for x in C[1:])==8
+
+def quotient_radius(I):
+    G=G0[:]
+    for i in I:
+        k=next(j for j,x in enumerate(G) if x>>i&1)
+        a=G.pop(k)
+        G=[x^(a if x>>i&1 else 0) for x in G]
+    B={}
+    for x in G:
+        while x:
+            j=x.bit_length()-1
+            if j not in B:
+                B[j]=x
+                break
+            x^=B[j]
+    assert len(B)==14
+    rest=[i for i in range(32) if i not in I and i not in B]
+    assert len(rest)==15
+    basis=sorted(B.items(),reverse=True)
+    def sig(x):
+        for i,g in basis:
+            if x>>i&1:x^=g
+        return sum(((x>>i)&1)<<j for j,i in enumerate(rest))
+    d=np.full(1<<15,100,dtype=np.int16)
+    d[0]=0
+    ids=np.arange(len(d),dtype=np.int32)
+    for j in range(32):
+        if j not in I:
+            d=np.minimum(d,d[ids^sig(1<<j)]+1)
+    return int(d.max()),int((d>=7).sum())
+
+hist=Counter(quotient_radius(I) for I in combinations(range(32),3))
+assert hist=={(7,3):4480,(7,4):192,(7,5):192,(7,6):96}
+assert 6*2**14+(415364-2**17)==382596<415365
+print(hist)
+```
+
 ## Finite searches that did not improve the bound
 
 - **27D, fixed-incumbent triangle trines.** On the pinned Takhanov v1 stock, a bounded test used 508 seeds and 12,188 admissible triples of omitted, pairwise contacting Leech vectors. All eight signed orientations were tested for the 10,331 triples with at most two compulsory blockers; none permitted a strictly positive three-point trade. This was a sampled family, not all triples or arbitrary matching. Do not rerun these orientations with the same seed selection as a new idea.
