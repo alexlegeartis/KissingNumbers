@@ -236,6 +236,76 @@ print('fixed coordinate',a)
 print('moving coordinate range',min(b),max(b),set(b))
 ```
 
+### 26D: continuous midpoint phases do not unlock radial copies of omitted Leech roots
+
+Use the same [201,212-point v0.2 witness and continuous-motion certificate](continuous-midpoint-components-26d-20261201.md). Keep every nonmidpoint point and every midpoint body, keep the 954 locked components fixed, allow the other 128 components arbitrary paired tail directions (not just the guaranteed small-angle interval), and ask for a norm-squared-128 addition of the form `(a f,x,y)`, where `a>=0` and `f` is any omitted original Leech root. We found an exact exclusion for **all 4,480 omitted directions**, including arbitrary real tails and scales.
+
+- The fixed poles require `|x|+|y|<=8`. For any of the 4,416 midpoint endpoint roots, some midpoint body has ordinary dot 96 with `f`. The two opposite tail signs force `96a<=64` irrespective of phase, so squared norm is at most `128*(2/3)^2+64<128`.
+- For the other 64 roots, keep the 196 integer nonmidpoint guards, 104 rational nonmidpoint guards and the unchanged midpoint tail pairs. Ignore all moving midpoint constraints and the entire retained equator. At each direction, every kept constraint is a halfspace in the three variables `a,x,y`; `0<=a<=1` follows from target norm. The resulting bounded polytope can be relaxed further by selecting only some of its original constraints. Its maximum squared norm occurs at a vertex, found by exact enumeration of triples of tight planes of the relaxed polytope. The largest of the 64 exact relaxed maxima is `19229482472/237498921 < 81`, far below 128.
+
+This does not close new body directions off the Leech rays, removal of incumbent guards, changes in midpoint bodies, or non-antipodal replacement. Do not spend more search on the omitted-root parallel direction family under these hypotheses.
+
+For replay, save the earlier certificate's Python block as `lower_pilots/20261201_continuous26/verify.py`, and run the following from the containing directory with the pinned v0.2 NPZ and canonical `L.npy` (SHA-256 `68b3f12fa1d7024c6e3fafd91b3ea616526ccb1299b76c3b6e6e7d53d89ff302`). The floating convex hull is only a shortcut for choosing a subset of real guard rows; exact bounds are on the bounded relaxation using those rows, so no numerical facet-discovery completeness is assumed.
+
+```python
+import sys,itertools as it,math
+from fractions import Fraction as QF
+import numpy as np
+from scipy.spatial import ConvexHull,HalfspaceIntersection
+source_leech=sys.argv[2]
+sys.argv=sys.argv[:2]
+exec(open('lower_pilots/20261201_continuous26/verify.py').read())
+L=np.load(source_leech).astype('int64')
+e=A['midpoint_endpoints']
+assert np.all(L[e].sum(1)==2*X[M,:24])
+ids=np.setdiff1d(A['deleted_leech_indices'],np.unique(e))
+assert len(ids)==64
+def cross(x,y):return (x[1]*y[2]-x[2]*y[1],x[2]*y[0]-x[0]*y[2],x[0]*y[1]-x[1]*y[0])
+def dot(x,y):return sum(a*b for a,b in zip(x,y))
+def exact(H):
+ out=set()
+ for i,j,k in it.combinations(range(len(H)),3):
+  a,b,c=[H[z][:3] for z in (i,j,k)]
+  x,y,z=cross(b,c),cross(c,a),cross(a,b)
+  D=dot(a,x)
+  if not D:continue
+  B=tuple(sum(e*H[h][3] for e,h in zip(q,(i,j,k))) for q in zip(x,y,z))
+  if D<0: D,B=-D,tuple(-t for t in B)
+  if all(dot(h[:3],B)<=h[3]*D for h in H):out.add(tuple(QF(t,D) for t in B))
+ return out
+res=[]
+for i in ids:
+ f=L[i]
+ H=[(1,0,0,1),(-1,0,0,0)]
+ for V,d in ((Y,np.ones(len(Y),dtype='int64')),(Q,ds)):
+  H.extend((int(g),int(x),int(y),64*int(k))for g,(x,y),k in zip(V[:,:24]@f,V[:,24:],d))
+ for a in [-4,4]:
+  b=int((U[~free &(T[:,1]==a)]@f).max())
+  H.extend([(b,4,a,64),(b,-4,-a,64)])
+ simple=[]
+ for h in H:
+  g=math.gcd(*h); simple.append(tuple(t//g for t in h) if g else h)
+ H=sorted(set(simple))
+ # Include a=0 and a=1 and a literal blocking box from the extant pure tail poles.
+ core={(1,0,0,1),(-1,0,0,0)}
+ for a,b in it.product((-1,1),repeat=2):
+  h=(0,a,b,8); assert h in H; core.add(h)
+ A1=np.array(H,dtype='f8')
+ o=np.array([.25,0.,0.])
+ k=A1[:,3]-A1[:,:3]@o; assert min(k)>0
+ ix=ConvexHull(A1[:,:3]/k[:,None]).vertices
+ H2=sorted(set(H[j] for j in ix)|core)
+ E=exact(H2); assert E
+ radi=sorted((128*a*a+x*x+y*y,(a,x,y))for a,x,y in E)
+ if radi[-1][0]>=128: print('survive',i,len(H2),radi[-1],flush=True)
+ res.append((radi[-1][0],int(i),len(H2)))
+print('survivors',sum(v>=128 for v,_,_ in res), 'max',max(res),'top',sorted(res)[-8:])
+assert len(A['deleted_leech_indices'])==4480
+assert set(map(int,np.unique(e))).issubset(set(map(int,A['deleted_leech_indices'])))
+assert max(res)[0]==QF(19229482472,237498921)<81<128
+assert QF(128)*QF(2,3)**2+64<128
+```
+
 ## Finite searches that did not improve the bound
 
 - **27D, fixed-incumbent triangle trines.** On the pinned Takhanov v1 stock, a bounded test used 508 seeds and 12,188 admissible triples of omitted, pairwise contacting Leech vectors. All eight signed orientations were tested for the 10,331 triples with at most two compulsory blockers; none permitted a strictly positive three-point trade. This was a sampled family, not all triples or arbitrary matching. Do not rerun these orientations with the same seed selection as a new idea.
