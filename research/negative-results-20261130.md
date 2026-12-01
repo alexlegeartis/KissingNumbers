@@ -796,3 +796,25 @@ for x,y in combinations(W,2):
         break
 assert len(seen) == 42*41//2
 ```
+
+### 34D: arbitrary shared coordinate amplitudes do not rescue the Grassl dense bank
+
+Continue with the [34,18,8] code obtained by shortening Grassl's displayed [38,22,8] at its last four positions, as in the earlier fixed-erasure entry. This time all 34 amplitudes are real, arbitrary nonnegative, and shared across the bank; arbitrary affine offsets and nonlinear subsets of codewords are allowed. The normalized squared amplitudes are `w_i >= 0` with `sum(w_i) = 1`. Two sign rows with XOR support (D) require (sum_{i\in D}w_i\ge1/4).
+
+The 32 codewords and positive integer multiplicities below form an exact balanced fractional cover of the coordinates: each word weighs eight, the total multiplicity is 1105, and each coordinate occurs with total multiplicity 260. Thus at least one of these words has weighted support at most (260/1105=4/17<1/4), for every amplitude vector. Translation by that word partitions the full affine carrier into disjoint incompatible pairs. No nonlinear subset can have more than **131,072** rows. The earlier last-two erasure bank attains this with zero amplitudes allowed. Keeping the rest of the 391,004 stock fixed therefore cannot beat [Carder's 391,008](https://doi.org/10.5281/zenodo.24619144) by this dense-layer replacement. This does not limit independent amplitude vectors per coset/row, a different code, or a coupled redesign of the octad layer.
+
+Exact replay (bits indexed from zero; (G) is the binary basis after shortening; the solver used to find the balanced combination is not needed to verify it):
+
+```python
+G = [15737028626,1442840622,14506033219,2627764352,1509982469,15311307277,14596211712,2896168967,16106164233,17022590990,916471816,16081059844,3196223499,13396869135,13223100420,16310599695,3328213003,4278190080]
+W = [[1442840622,38],[16106128992,30],[3855,22],[15579750432,17],[12884945164,51],[12884929072,17],[245866,19],[218627,43],[1611235409,41],[168435920,52],[111935776,49],[14504953864,44],[3180724,21],[3150125,15],[808465152,41],[1351630869,15],[403996753,17],[171246596,43],[12895028224,64],[213909594,29],[12599885,5],[339843073,47],[406932608,15],[1111624976,28],[2219073666,82],[2835349713,40],[855642756,50],[3382722568,37],[1761628226,27],[13172281856,37],[84217345,15],[2169372960,54]]
+C = [0]
+for g in G:
+    C += [v ^ g for v in C]
+C = set(C)
+assert len(C) == 1 << 18
+assert all(v in C and v.bit_count() == 8 and n > 0 for v,n in W)
+assert sum(n for v,n in W) == 1105
+assert all(sum(n for v,n in W if v >> i & 1) == 260 for i in range(34))
+assert 4 * 260 < 1105
+```
