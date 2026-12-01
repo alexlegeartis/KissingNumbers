@@ -604,3 +604,144 @@ This also rules out small batches of partial-fibre exchanges even if old deletio
 Use the 24+3 decomposition, with squared norm 32. Keep the 1,104 sparse two-coordinate and 97,152 signed Golay-octad Leech vectors, and replace the entire 98,304-vector long layer. New points have body a*s, for one fixed a≥0 and arbitrary even-parity 24-coordinate sign patterns s, with arbitrary independent tails of squared norm 32−24a²; no predefined orientations, common tail alphabet, or linearity of the sign bank is assumed. The body sign parity may be shifted globally. The replacement alone has at most 106,496 points, so with the two inherited layers the construction has at most **204,752**, below the pinned [Takhanov 210,108 comparison](https://github.com/k-nic/KissingNumbers/tree/dadcb2940f7c3c3bd478b0543931d3eef9f4bd65/version1). This is separate from the two-flip cost-neutral result, which allows retaining some long vectors but limits carrier distance and amplitude.
 
 For nonzero tails use the 26 directions in R³ obtained by normalizing the nonzero vectors in {-1,0,1}³. Every direction is within strictly 30 degrees of one of these. Indeed, order the absolute coordinates x≥y≥z≥0 and scale them so max(x,(x+y)/sqrt(2),(x+y+z)/sqrt(3))=1. The decreasing vector (1,sqrt(2)−1,sqrt(3)−sqrt(2)) has at least as large a sum of the first j entries for j=1,2,3. Its squared norm therefore majorizes x²+y²+z² (weak majorization for the square function). Its norm squared is 9−2sqrt(2)−2sqrt(6)<33/25<4/3. Assign each point to a covering cap; two tail directions within a cap thus have product strictly above 1/2. If the body signs differ in at most six slots, the raw body dot is at least 12a², and adding the tail dot gives strictly more than 12a²+(32−24a²)/2=16. Hence in one cap the body signs form a binary distance-eight code, using their common parity. Each cap holds at most 4,096 by [the exact binary A(24,8) bound](https://optimization-online.org/wp-content/uploads/2010/05/2625.pdf), even if sign patterns or tail choices are not linear. Zero tails give just one distance-six code instead: a=√(4/3), and distance d requires (4/3)(24−2d)≤16, hence d≥6. Disjoint radius-two Hamming balls give at most floor(2^24/301)=55,738, also below the replacement cap. All counts even ignore incompatibility with the inherited layers. This does not exclude retaining a substantial fraction of old long vectors, mixing amplitudes or sign parities, replacing octads too, or adding a geometrically different midpoint bank.
+
+
+### 40D: any eight-coordinate QR48 cut permits at most nine complete fibres
+
+This strengthens the fixed-cut result above to **all** eight-coordinate cuts of the same mother code. Each full fibre has 65,536 sign rows by dual distance 12 (any eight coordinate functionals are linearly independent). Nine mutually compatible fibres always exist (one prefix and all eight one-bit changes). A projected distance below ten for a given prefix difference is witnessed exactly by a mother word whose cut restriction has that difference and whose remaining weight is below ten. For nonzero projected patterns of cut weight 3 through 8, the only possible witnessing mother weights are 12 or 16. The exact replay below uses 17,296 words of weight 12 and 535,095 of weight 16.
+
+Weights 3 and 4 are universally excluded. The weight-12 supports are a 5-(48,12,8) design (independently checked in the replay), giving `lambda_3=220, lambda_4=44, lambda_5=8`. A fixed six-set occurs in at most seven weight-12 words, since their other six positions must be disjoint by minimum distance 12. For a required triple and five forbidden coordinates, the Bonferroni lower bound on words avoiding all forbidden coordinates is `220−5*44+10*8−10*7=10`. For a required four-set and four forbidden coordinates, the union bound gives `44−4*8=12`.
+
+The other reductions exploit the projective action of PSL(2,47) on the 48 coordinates. The replay verifies invariance under translation and inversion on the linear basis. These generate PSL(2,47); by the sharp 3-transitivity of PGL(2,47), any unordered triple (including with one distinguished member) maps to the canonical triple infinity,0,1. Indeed, interchanging the two nondistinguished positions switches projective determinant square class since −1 is nonsquare mod 47.
+
+- For cut weight 7, canonicalize the forbidden coordinate and two required positions. Weight-12 or weight-16 words avoiding infinity and including 0,1 cover **all 1,221,759** remaining five-sets. Thus no difference of weight 7 is compatible.
+- For cut weight 8, canonicalize three required coordinates. Weight-12 or weight-16 words including them cover **all 1,221,759** remaining five-sets. No weight 8 is compatible.
+- For cut weight 5, fix all three forbidden coordinates. Exactly **423 of 1,221,759** five-sets have no weight-12 witness; these produce all cuts with any compatible weight-5 pattern, after symmetry. Reconstruct the exact graph for each cut using the full list of minimum words (weight 16 cannot obstruct differences of weight 5 or 6). Clique search through prefix zero gives size **9 in all 423 cases**.
+
+For the other cuts the only allowed nonzero distances are 1, 2 and possibly 6. In a mixed-parity clique every cross pair is at distance 1. If both parity sides have two vertices, two distinct same-parity vertices have at most two common distance-one neighbors, so both sides have size at most two. If one side is singleton, the other has at most eight neighbors. In a single-parity clique translate one vertex to zero; its other vertices have weight 2 or 6. Identify each with its size-two support, complementing a weight-six word. The supports are distinct (a complementary duplicate would differ in eight coordinates) and pairwise intersect (disjoint supports would differ in four coordinates regardless of complementing). There are at most seven such supports in an eight-set, by the elementary star-or-triangle structure of pairwise-intersecting two-sets. Single-parity cliques thus have size at most eight.
+
+So changing the puncture alone cannot lift the 589,824-point complete dense layer. This does not exclude nonlinear subsets of more than nine partial fibres, a different mother code, an amplitude change, or a coupled dense/sparse exchange. It is not a kissing-number SOTA. Run the exact enumerator below with `g++ -O3 -std=c++17 verify.cpp -o verify && ./verify` (assertions enabled); observed output: three coverage counts `1221336,1221759,1221759`, design verified on `1712304` five-sets, and `max clique 9: 423 exceptional cuts`.
+
+```cpp
+#include <algorithm>
+#include <array>
+#include <cassert>
+#include <cstdint>
+#include <iostream>
+#include <vector>
+using U=uint64_t;
+constexpr U anchor=(1ULL<<47)|3;
+std::array<U,48> basis{};
+int high(U v){return 63-__builtin_clzll(v);}
+int pop(U v){return __builtin_popcountll(v);}
+int inv(int a){for(int j=1;j<47;j++)if(a*j%47==1)return j;return 0;}
+U perm(U v,bool s){
+    U r=0;
+    for(int i=0;i<48;i++)if(v>>i&1){
+        int j = s ? (i==47 ? 0 : (i==0 ? 47 : 47-inv(i))) : (i==47 ? 47 : (i+1)%47);
+        r|=1ULL<<j;
+    }
+    return r;
+}
+int main(){
+    U R=0,mask=(1ULL<<47)-1;
+    for(int t=1;t<47;t++)R|=1ULL<<(t*t%47);
+    assert(pop(R)==23);
+    for(int j=0;j<47;j++){
+        U v=(((R<<j)|(R>>(47-j)))&mask)|(1ULL<<47);
+        while(v){int k=high(v);if(!basis[k]){basis[k]=v;break;}v^=basis[k];}
+    }
+    auto inside=[](U v){while(v){auto c=basis[high(v)];if(!c)return false;v^=c;}return true;};
+    std::vector<U> g;
+    for(U v:basis)if(v){g.push_back(v);assert(inside(perm(v,0))&&inside(perm(v,1)));}
+    assert(g.size()==24);
+    for(U v:g)for(U w:g)assert(pop(v&w)%2==0);
+    std::array<std::array<unsigned,6>,49> C{};
+    for(int x=0;x<49;x++){C[x][0]=1;for(int y=1;x&&y<=5;y++)C[x][y]=C[x-1][y-1]+C[x-1][y];}
+    std::array<unsigned,3> witness{},counts{};
+    std::vector<unsigned char> mark(C[45][5]);
+    std::array<unsigned,49> words{};
+    std::vector<U> w12;
+    U v=0;
+    for(unsigned z=1;z<(1u<<24);z++){
+        v^=g[__builtin_ctz(z)];
+        auto w=pop(v);words[w]++;if(w==12)w12.push_back(v);
+        if(w!=12&&w!=16)continue;
+        int c=-1;
+        switch(v&anchor){
+        case 0: if(w==12)c=0; break; // weight 5 on cut; three fixed forbidden
+        case 3: c=1; break; // weight 7 on cut; 0,1 required and infinity forbidden
+        case anchor: c=2; break; // weight 8; all three anchors required
+        }
+        if(c<0)continue;
+        witness[c]++;
+        U u=(v>>2)&((1ULL<<45)-1);
+        std::vector<int> s;
+        while(u){s.push_back(__builtin_ctzll(u));u&=u-1;}
+        int n=s.size();
+        for(int a=0;a<n;a++)for(int b=a+1;b<n;b++)for(int j=b+1;j<n;j++)
+          for(int k=j+1;k<n;k++)for(int h=k+1;h<n;h++){
+            unsigned i=s[a]+C[s[b]][2]+C[s[j]][3]+C[s[k]][4]+C[s[h]][5];
+            mark[i]|=1u<<c;
+          }
+    }
+    for(int i=1;i<12;i++)assert(words[i]==0);
+    assert(words[12]==17296&&words[16]==535095);
+    for(auto m:mark)for(int c=0;c<3;c++)counts[c]+=bool(m&(1<<c));
+    std::cout << "total: "<<mark.size()<<"\n";
+    for(int c=0;c<3;c++)std::cout << "case "<<c<<": "<<witness[c]<<" parent words, "<<counts[c]<<" covered\n";
+    assert(counts[0]==1221336&&counts[1]==mark.size()&&counts[2]==mark.size());
+    std::vector<unsigned char> design(C[48][5]);
+    for(U word:w12) {
+        int coords[12],n=0;
+        while(word){coords[n++]=__builtin_ctzll(word);word&=word-1;}
+        assert(n==12);
+        for(int a=0;a<12;a++)for(int b=a+1;b<12;b++)for(int j=b+1;j<12;j++)
+        for(int k=j+1;k<12;k++)for(int h=k+1;h<12;h++){
+            unsigned i=coords[a]+C[coords[b]][2]+C[coords[j]][3]+C[coords[k]][4]+C[coords[h]][5];
+            assert(design[i]<8);
+            design[i]++;
+        }
+    }
+    assert(std::all_of(design.begin(),design.end(),[](auto n){return n==8;}));
+    std::cout<<"weight-12 5-design checked on "<<design.size()<<" subsets\n";
+    std::array<unsigned,257> histogram{};
+    unsigned cuts=0;
+    for(int a=0;a<45;a++)for(int b=a+1;b<45;b++)for(int j=b+1;j<45;j++)
+    for(int k=j+1;k<45;k++)for(int h=k+1;h<45;h++){
+        const unsigned id=a+C[b][2]+C[j][3]+C[k][4]+C[h][5];
+        if(mark[id]&1)continue;
+        cuts++;
+        int coord[]={0,1,a+2,b+2,j+2,k+2,h+2,47};
+        std::array<bool,256> seen{};
+        for(U word:w12){
+            unsigned mask=0;
+            for(int t=0;t<8;t++)mask|=((word>>coord[t])&1)<<t;
+            seen[mask]=true;
+        }
+        auto legal=[&](unsigned m){int w=pop(m);return w==1||w==2||((w==5||w==6)&&!seen[m]);};
+        std::vector<unsigned> candidates;
+        for(unsigned t=1;t<256;t++)if(legal(t))candidates.push_back(t);
+        unsigned best=1;
+        auto rec=[&](auto& self,unsigned depth,const std::vector<unsigned>& A)->void{
+            best=std::max(best,depth);
+            for(unsigned i=0;i<A.size()&&depth+A.size()-i>best;i++){
+                std::vector<unsigned> B;
+                for(unsigned j=i+1;j<A.size();j++)if(legal(A[i]^A[j]))B.push_back(A[j]);
+                self(self,depth+1,B);
+            }
+        };
+        rec(rec,1,candidates);
+        if(best>9) {
+            std::cout<<"NEW CUT:";
+            for(int x:coord)std::cout<<" "<<x;
+            std::cout<<" best "<<best<<"\n";
+        }
+        histogram[best]++;
+    }
+    assert(cuts==423&&histogram[9]==423);
+    for(unsigned i=0;i<histogram.size();i++)if(histogram[i]){
+        std::cout<<"max clique "<<i<<": "<<histogram[i]<<" exceptional cuts\n";
+    }
+}
+```
