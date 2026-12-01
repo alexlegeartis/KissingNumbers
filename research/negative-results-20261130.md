@@ -1023,3 +1023,66 @@ $$
 It is separately concave in $x,y$, so its minimum over the rectangle of allowed lengths is at one of four corners. At the both-positive maximum-length corner it is at least $1/25+(13/25)(8/9)=113/225>1/2$; the other corners are at least $8/9$ or $(8/9)\sqrt{13/25}>1/2$. Thus each cell contains distinct sign words at Hamming distance at least 12, even when individual amplitudes and directions differ. Their normalized sign Gram matrix in dimension 24 has off-diagonal entries in $[-1,0]$, hence $\sum G_{ij}^2\leq2m$ (use $t^2\leq-t$ and $\sum G_{ij}\geq0$). The rank inequality gives $m^2/24\leq2m$, i.e. at most 48 rows per cell. Multiplying gives $216\cdot48=10,368$.
 
 This rules out a stand-alone whole flat-sign extension even without the old poles. It does not bound a mixture with nonflat midpoint or off-ray additions, or an extension that removes Leech roots.
+
+
+### 33D: equal-radius pentagonal phases cannot replace the dense layer by a full affine bank
+
+Take 16 mutually orthogonal real 2-planes, with one regular pentagon of a common circumradius in each plane. A row is the direct sum of one vertex per pentagon, zero in the remaining real dimension. Allow an arbitrary rotation of each entire plane, and arbitrary selection of the words. On normalizing the rows, if a difference word in \(\mathbb Z_5^{16}\) has \(i\) coordinates of type \(\pm1\) and \(j\) of type \(\pm2\), the spherical threshold \(1/2\) is exactly \(32-5(i+j)+(i-j)\sqrt5\le0\).
+
+For the 153 character types \((a,b)\), let \(K_{a,b}\) be the average of all characters with \(a\) coordinates of frequency \(\pm1\) and \(b\) of frequency \(\pm2\). These functions are real and positive definite, normalized to one at zero. The following exact certificate constructs \(F=c_0+\sum c_{a,b}K_{a,b}\) with \(c_0>0\), \(c_{a,b}\ge0\), and \(F\le0\) on all 119 legal nonzero types. Summing \(F\) over all ordered differences of a code of size \(M\) gives \(c_0M^2\le MF(0)\), and \(F(0)/c_0=12302688705436/33333333\) lies strictly between 369,080 and 369,081. The replay counts characters by their five possible residues, and checks signs in \(\mathbb Q(\sqrt5)\) with exact rational arithmetic; the floating-point linear program used to locate the coefficients is not needed to verify them.
+
+Consequently any **single affine \(\mathbb F_5\)-linear bank** has at most \(5^7=78,125\) rows: the first larger possibility \(5^8=390,625\) is excluded even before sparse compatibility. Under the pinned 370,556 witness's nondense layers this gives at most 317,609, not competitive with Carder. The exact 369,080 cap applies even to nonlinear selections in this single untagged equal-radius phase product, but does not individually rule out a nonlinear replacement combined with sparse layers. Variable plane radii, different polygon alphabets, or coupling distinct tags in the extra coordinate are not covered.
+
+Exact standalone replay:
+
+```python
+from collections import defaultdict
+from fractions import Fraction as Q
+from math import comb
+weights={(a,b):Q(v) for a,b,v in [
+    (0,1,'1389983757/100000000'), (0,2,'844272609/50000000'), (0,4,'297024641/25000000'), (0,5,'193939293/10000000'), (0,7,'4279095927/50000000'), (0,11,'81736741011/100000000'),
+    (0,16,'270652250181/100000000'), (1,0,'1239957571/50000000'), (1,1,'4505725787/20000000'), (1,2,'5977947113/25000000'), (1,3,'251815439/100000000'), (1,4,'23976260143/100000000'),
+    (1,5,'32421201603/100000000'), (1,6,'14136035137/100000000'), (1,8,'3579540377/50000000'), (1,11,'600426886/390625'), (1,15,'781357611757/100000000'), (2,0,'6011645019/25000000'),
+    (2,1,'158918286577/100000000'), (2,2,'64317289947/50000000'), (2,4,'139380800719/100000000'), (2,5,'130724017877/100000000'), (2,9,'3923013947/20000000'), (2,12,'30968758723/25000000'),
+    (2,13,'41077060081/100000000'), (2,14,'155112892579/20000000'), (3,0,'142035881949/100000000'), (3,1,'172312629359/25000000'), (3,2,'428123218411/100000000'), (3,3,'20492598089/100000000'),
+    (3,4,'7224409353/2000000'), (3,5,'95022319567/100000000'), (3,7,'4296262613/50000000'), (3,12,'133524268193/100000000'), (3,13,'4287387103/1562500'), (4,0,'102623209831/20000000'),
+    (4,1,'1826923854943/100000000'), (4,2,'87527673459/12500000'), (4,4,'397747641623/100000000'), (4,9,'65831061927/100000000'), (5,0,'683773537967/50000000'), (5,1,'874941538727/25000000'),
+    (5,2,'843816857213/100000000'), (6,0,'588993440281/25000000'), (6,1,'3869241932529/100000000'), (6,10,'47928633437/100000000'), (7,0,'3190695142353/100000000'), (7,1,'798491210971/25000000'),
+    (7,3,'66624884929/50000000'), (8,0,'484460351667/20000000'), (8,1,'88393926569/25000000'), (8,3,'438391684773/100000000'), (8,4,'132266296909/50000000'), (9,0,'744758117359/50000000'),
+    (9,2,'848256976871/100000000'), (9,4,'133736117/312500'), (10,2,'6205928777/800000'), (10,4,'13119796433/12500000'), (11,1,'245255217031/25000000'), (11,2,'68067997811/25000000'),
+    (11,4,'8477046627/12500000'), (12,0,'8692044357/50000000'), (12,1,'407514967381/50000000'), (12,2,'520339161/25000000'), (13,0,'201534783631/100000000'), (13,1,'397448177333/100000000'),
+    (13,3,'11923689573/50000000'), (14,0,'113156617377/100000000'), (14,1,'18910620873/20000000'), (15,0,'35971330223/100000000'), (15,1,'11881825203/100000000'), (16,0,'859770319/20000000'),
+]}
+n=16
+c0=Q(99999999,10**8)
+def le(a,b): # a+b sqrt(5) <= 0
+    if b>=0:return a<=0 and a*a>=5*b*b
+    return a<=0 or a*a<=5*b*b
+assert c0>0 and all(0<a+b<=16 and w>0 for (a,b),w in weights.items())
+modes={k:comb(n,k[0])*comb(n-k[0],k[1])*2**sum(k) for k in weights}
+num=0
+for i in range(17):
+    for j in range(17-i):
+        if not le(32-5*(i+j),i-j): continue
+        num+=1
+        D={(0,0,0):1}
+        for z in [0]*(n-i-j)+[1]*i+[2]*j:
+            C=defaultdict(int)
+            for (a,b,k),v in D.items():
+                C[a,b,k]+=v
+                for d in (-1,1):
+                    C[a+1,b,(k+d*z)%5]+=v
+                    C[a,b+1,(k+2*d*z)%5]+=v
+            D=C
+        A,B=c0,Q(0)
+        for (a,b),w in weights.items():
+            vals=[D.get((a,b,k),0) for k in range(5)]
+            assert vals[1]==vals[4] and vals[2]==vals[3] and sum(vals)==modes[a,b]
+            A+=w*Q(2*vals[0]-vals[1]-vals[2],2*modes[a,b])
+            B+=w*Q(vals[1]-vals[2],2*modes[a,b])
+        assert le(A,B),(i,j,A,B)
+upper=(c0+sum(weights.values()))/c0
+assert num==119 and 369080 < upper < 369081
+assert 5**7 + (370556-2**17)==317609<370577
+print('Verified',num,'allowed types and exact upper',upper)
+```
