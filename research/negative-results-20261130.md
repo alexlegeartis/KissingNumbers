@@ -1336,3 +1336,24 @@ An independent min-plus update over the 40 generator directions obtains the same
 The only radius-nine syndromes are 1560189 and 1845571. Each has exactly two radius-at-least-eight neighbors inside the far set, namely the other radius-nine syndrome and their sum 780094. Hence the sole translated triple of cosets with one radius-nine separation and all separations at least eight is the triple with those two nonzero syndromes. Their low differences include hex `1341059` and `58001159` (each weight nine), with XOR `59340100` of weight eight and syndrome 780094. They give a partition into forbidden triangles by translating the triple simultaneously by each member of C. No arbitrary subset of this best-separated triple can exceed 524,288 either. No claim for all triples with maximum distance eight or for incompatible mixtures of more cosets.
 
 A different amplitude rescue also fails for Grassl's singly shortened, singly punctured [40,20,9] built from the same QR42 at the same marks. Squared coordinate amplitudes are the weights. Average over multiplication by residue units on the surviving coordinates 1–40 (this permutes the code); weights then have total t on residues and 1−t on nonresidues. Weight-nine supports with residue counts 3 and 7 both occur, e.g. 40-bit hex `26820b2000` and `388008008e` in increasing coordinate bit order. Their orbit inequalities for normalized distance ≥1/4 force t≤1/3 and t≥3/5, contradiction. Averaging is valid because all codeword weight constraints are linear and invariant. Some bad difference therefore persists for every common amplitude choice, again giving a perfect matching and the cap 2^19 within an affine copy of that carrier. None of these gates improves the record (Carder 1,139,175); do not keep changing a single coset or shared amplitude in the same code.
+
+### 35D: 30 root-normal orthogonal projections of the actual 506,628-point Coxeter–Todd 36D code
+
+Test a different source from the 35D binary and phase carriers. Use the literal final [neutral-reheat compact witness](../verifications/improved/dim36-ct-neutral-reheat/), not the earlier unedited stock. Null one norm-4 Coxeter–Todd root inside just one of its three 12D blocks, then renormalize to squared norm 12. This screen allows an arbitrary subset after projection. It does not allow row-dependent changes or change the other block coordinates.
+
+Reconstruct all 506,628 different literal rows with the witness ancestry, group by the ordered pair of unchanged 12D blocks, and work independently inside each fibre. For original dot d and deleted-block dot products a,b with the norm-4 root, an exact incompatible pair has `x=4d−ab > 0` and `4x²>(48−a²)(48−b²)`. Disjoint conflicting pairs cost one deletion each; if a three-point fibre is a conflicting triangle, it costs two. No claims about inter-fibre compatibility or optimality are needed for these upper caps. The fibre counts by deleted block, zero indexed, are (200367,195632,199778), of which (62965,65176,65038) are nonsingletons. Exact norms and distinct original tuples were checked.
+
+The ten literal roots (same ordering used in all three blocks) and deletion lower bounds by block are:
+```text
+-1,0,0,-1,0,0,0,0,0,0,0,0: 100311 101559 100277
+0,0,0,-1,0,-1,0,0,0,1,0,0: 100535 101884 100345
+0,0,0,0,0,0,0,1,0,0,0,0: 100787 101828 100814
+0,0,1,-1,0,0,0,-1,0,1,-1,0: 100446 101642 100460
+-1,0,-1,-1,0,-1,1,0,0,1,1,0: 100924 102123 100664
+0,0,-1,0,0,-1,0,1,0,0,1,0: 100501 101765 100566
+1,0,1,0,0,1,-1,0,0,-1,-1,0: 100586 102155 100260
+-1,0,0,-1,0,-1,1,-1,0,1,0,0: 100481 101673 100494
+0,1,-1,-1,1,0,0,0,1,0,0,0: 100388 102310 100331
+-1,-1,0,-1,-1,0,1,0,-1,1,0,-1: 100606 102028 100427
+```
+All 30 projections cap any subset at 406,368 or lower, short of Carder's 415,364 by at least 8,996. This gives no bound for unsampled directions (even other roots) or for other 36D carriers. Do not repeat a finite rerun of these directions.
