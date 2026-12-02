@@ -1426,3 +1426,39 @@ This does not exclude deletion of old midpoint pairs, changes in owner/body dire
 Consider a different dense carrier: normalized full-support sign centers (s_b=(-1)^b/\sqrt{35}), with each point allowed to move **independently** anywhere within Euclidean distance (1/46) of its assigned center on the unit sphere. Consider a bank that contains all labels from each of some full cosets of one binary linear subspace of dimension at least 15. No assumption about octads, roots, or other layers is needed. Distinct legal points have Euclidean distance at least 1. If their sign labels differ in at most 8 coordinates, their distance is at most `sqrt(32/35)+1/23<1`, since `32*23^2=16928 < 16940=35*22^2`. Thus labels (including repeated-label exclusion) must form a binary distance-9 code, irrespective of the rowwise perturbations.
 
 Binary linear `[35,17,9]` is impossible ([Grassl's bounds, upper 8, following D. B. Jaffe](https://www.codetables.de/BKLC/BKLC.php?k=17&n=35&q=2)). With a 16-dimensional common subspace two full cosets already make a 17-dimensional affine code. With a 15-dimensional common subspace any three distinct cosets have all three pairwise difference cosets of minimum weight at least 9. These are exactly the three nonzero cosets of their two-dimensional quotient span, so adjoining the fourth gives a forbidden 17-dimensional affine distance-9 code. This argument uses only the rounded labels; the forbidden fourth coset need not have corresponding deformed geometric points. Higher-dimensional common subspaces are excluded by taking a 17-dimensional subspace. In all these cases the dense bank has at most **65,536** directions, versus the **131,072**-point incumbent dense layer. This does not exclude unrestricted nonlinear label sets, unions of differently oriented subspaces, incomplete cosets, lower-dimensional common subspaces, or larger rowwise deformations. This is not a global upper bound or a new record.
+
+### 27D: mixing arbitrary equal-amplitude eight-, nine- and ten-coordinate bodies over the full Leech equator
+
+Keep all 196,560 unit Leech minimal roots. Allow arbitrary mixtures of bodies supported on any 8, 9 or 10 of the 24 equatorial coordinates. Each body can have its own equal absolute entry magnitude, arbitrary signs, and any three-dimensional tail. Include zero bodies as a special case in the 8-support class. There is no restriction to one Golay dodecad, one orbit, one radius, or one tail palette. The ceiling is **209,898**, including the equator, strictly below Takhanov's **210,108**. This is an upper bound for the stated carrier, not a construction or a global upper bound.
+
+Every 8-set meets a binary Golay octad in at least six positions; exhaustive exact replay over all 735,471 sets yields 637,560 with maximum intersection 6, 97,152 with maximum intersection 7, and 759 with maximum intersection 8. The same lower intersection bound follows for the larger supports by containment. The signed Leech octad layer contains 128 sign choices of fixed parity on each octad, normalized with entries of modulus 1/sqrt(8). At intersection size 6 or 7 some choice agrees on every overlapping sign. At size 8 it agrees in at least seven positions, giving a signed sum at least six. Thus on any allowed support an equatorial root has dot at least 6a/sqrt(8) with a body of entry magnitude a. Compatibility forces a² ≤ 1/18, hence squared body norm at most k/18 for a support of size k.
+
+For a fixed support size k (not fixed support), normalized signed head products are integer multiples of 1/k. Let r=k/18. For two rows with head product at least s>0 and tail directions of dot c, their whole product is bounded below by sxy+c sqrt(1−x²)sqrt(1−y²), where x,y are body lengths in [0,sqrt(r)]. This is separately concave, so check just the four corners. For (k,s) = (8,1/8), (9,1/9), (10,1/5), all corners exceed 1/2 if c is strictly above 4/5, 8/9, or 7/8, respectively. Zero bodies can be assigned any dummy head, as the same four-corner argument excludes doubling in an angular bin. Thus inside those bins the heads respectively have maximum dot 0, 0, or 1/10. The first two bounds give at most 48 by the orthoplex bound in R^24; the last gives 128 by the Delsarte polynomial (t+1/3)^2(t−1/10), with nonnegative Gegenbauer coefficients in R^24, constant coefficient 1/80 and value 8/5 at 1.
+
+Average over all orientations of an open tail cap with radius half the respective separation angle. Its relative area is (1−sqrt((1+c)/2))/2. At most 48, 48, or 128 tails lie in such a cap, so after averaging and exact integer flooring there are at most 1,870, 3,407, or 8,061 rows respectively. Treating the three classes independently is an upper bound even when they can coexist. Their total is 13,338; one would need 13,549 to beat [Takhanov](https://github.com/k-nic/KissingNumbers/tree/dadcb2940f7c3c3bd478b0543931d3eef9f4bd65/version1). The bound does not cover nonuniform entries inside a support, other support sizes, or deletion of any Leech roots.
+
+Exact replay (JavaScript, no dependencies):
+```js
+console.log((()=>{
+const pop=x=>{x-=(x>>>1)&0x55555555;x=(x&0x33333333)+((x>>>2)&0x33333333);return ((x+(x>>>4))&0x0f0f0f0f)*0x01010101>>>24;};
+const poly=0b101011100011, d=[0], g=[];
+for(let i=0;i<12;i++)for(let j=0,n=d.length;j<n;j++)d.push(d[j]^(poly<<i));
+for(let x of d){let y=x|(pop(x)%2<<23);if(pop(y)===8)g.push(y);}
+if(g.length!==759)throw Error(g.length);
+const m=new Uint8Array(1<<24);
+function masks(a,k){let r=[];function f(i,s,k){if(!k){r.push(s);return;}for(let j=i;j<=a.length-k;j++)f(j+1,s|a[j],k-1);}f(0,0,k);return r;}
+for(let o of g){
+ let J=[],K=[];for(let t=0;t<24;t++)((o>>t)&1?J:K).push(1<<t);
+ m[o]=8;
+ for(let s of masks(J,7))for(let a of K)if(m[s|a]<7)m[s|a]=7;
+ for(let s of masks(J,6))for(let a of masks(K,2))if(m[s|a]<6)m[s|a]=6;
+}
+let a=Array.from({length:24},(_,j)=>1<<j), h={}; for(let u of masks(a,8))h[m[u]]=(h[m[u]]??0)+1;
+const W={};for(let w of d){let j=pop(w)+(pop(w)&1);W[j]=(W[j]??0)+1;}if(JSON.stringify(Object.entries(W))!==JSON.stringify([["0",1],["8",759],["12",2576],["16",759],["24",1]]))throw Error("Golay enumerator");if(h[6]!==637560||h[7]!==97152||h[8]!==759||Object.keys(h).length!==3)throw Error("8-subset octad coverage");
+const checks=[[9n,10n,48n,1870n],[17n,18n,48n,3407n],[15n,16n,128n,8061n]];
+for(let [s,t,B,N] of checks){let d=N+1n,u=d-2n*B;if(u<=0||s*d*d>=t*u*u)throw Error("3D cap floor");}
+const total=196560+checks.reduce((s,q)=>s+Number(q[3]),0);
+if(total!==209898||total>=210108||total<=209884)throw Error("record comparison");
+return {h,words:d.length,oct:g.length,total,maxAdd:total-196560};
+})());
+```
