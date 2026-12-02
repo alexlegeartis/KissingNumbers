@@ -43,7 +43,21 @@ const Y=S.map(s=>other.map(v=>{const t=v.slice(24).map((x,i)=>x*s[i]),u=t.reduce
 for(let i=0;i<U.length;i++){let g=other.map(v=>dot(U[i],v));for(let k=0;k<S.length;k++){let B=[];for(let j=0;j<g.length;j++)if(impossible(g[j],Y[k][j]))B.push(j);
  let h=H[k];if(B.length===2){let key=B.join(',');h.buckets[key]??=[];h.buckets[key].push(i);}h.hist[B.length]=(h.hist[B.length]||0)+1;if(B.length<h.min){h.min=B.length;h.w=[]}if(B.length===h.min&&h.w.length<12)h.w.push({i,B});}}
 const O=other.map(v=>v.join(","));const o=new Set(O);
-return {S,nonMidAntipodal:other.filter(v=>o.has(v.map(x=>-x).join(","))).length,H};
+const eligible = [...new Set(H.flatMap(x => Object.values(x.buckets).flat()))];
+if (eligible.length !== 3072) throw Error("candidate union");
+for (const i of eligible) {
+  const forced = [];
+  for (let j=0;j<U.length;j++) if (i!==j && dot(U[i],U[j])>=46) forced.push(j);
+  const used = new Set();
+  let matches = 0;
+  for (const a of forced) if (matches<32 && !used.has(a)) {
+    for (const b of forced) if (a!==b && !used.has(b) && dot(U[a],U[b])>=33) {
+      used.add(a); used.add(b); matches++; break;
+    }
+  }
+  if (matches!==32) throw Error("missing 32-edge matching for body "+i);
+}
+return {eligible:eligible.length,S,nonMidAntipodal:other.filter(v=>o.has(v.map(x=>-x).join(","))).length,H};
 })(bytes.toString("base64"));
 for (const h of r.H) { const s = Object.values(h.buckets).map(v => v.length); if (h.hist[2] !== 3072 || h.min !== 2 || s.length !== 84 || s.filter(x => x===32).length !== 72 || s.filter(x => x===64).length !== 12) throw Error("certificate mismatch"); }
 console.log(r.H.map(x => ({min:x.min,hist:x.hist,buckets:Object.keys(x.buckets).length})));
