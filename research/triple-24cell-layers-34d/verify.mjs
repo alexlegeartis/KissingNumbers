@@ -25,3 +25,19 @@ for(let g=0;g<8;g++)for(let h=g+1;h<8;h++)for(let j=h+1;j<8;j++){
 }
 assert.equal(total,21000);
 console.log("PASS:",total,"signed-template coverage classes");
+
+let small=0;
+for(let g=0;g<8;g++)for(let h=g+1;h<8;h++)for(let j=h+1;j<8;j++){
+  if([g,h,j].includes(3))continue;
+  const G=[groups[g],groups[h],groups[j]],S=mask(G.flat());
+  const ext=occ.filter(O=>O&~S).map(O=>G.map(A=>A.reduce((r,c,k)=>r+((O>>BigInt(c)&1n)?1<<k:0),0)));
+  const hit=(r,t)=>t<4?Boolean(r&(1<<t)):Boolean(r&(r-1));
+  for(let k=0;k<3;k++)for(let a=0;a<5;a++)for(let b=0;b<5;b++)
+  for(let i=0;i<4;i++)for(let j=i+1;j<4;j++){
+    const pair=(1<<i)|(1<<j);
+    assert(ext.some(R=>(R[k]&pair)===pair&&hit(R[(k+1)%3],a)&&hit(R[(k+2)%3],b)),JSON.stringify([g,h,k,a,b,i,j]));
+    small++;
+  }
+}
+assert.equal(small,15750);
+console.log("PASS:",small,"smallest-block pair certificates");

@@ -9,3 +9,14 @@ Fix three occupied blocks and designate the one of smallest radius c. Exact supp
 For 0<c≤8/3, a,b∈[c,4] and a+b≤8−c/2 imply by convexity and monotonicity that a²+b²+c²≤16+(4−c/2)²+c²<32. For 8/3≤c≤16/5, take one radius c and the other 8−3c/2 to maximize the sum of squares; the resulting convex quadratic (8−3c/2)²+2c² is <32 at both endpoints. Larger c is already infeasible from 2c+c/2≤8. This contradicts squared norm 32 for any candidate. No configuration is asserted or numeric record changed.
 
 Replay: `node research/triple-24cell-layers-34d/verify.mjs`, checking 21,000 incidence classes using the pinned current support and switch data.
+
+## Extension: three arbitrary local directions, smallest radius below 2
+
+All three blocks must be ordinary (not the block with four missing roots). No restriction to axes or half signs on the new vector, and all its signs and other radii may vary. This closes the small-third-block escape in this scope.
+
+Let the three components be u,v,w, with c=||w|| the smallest positive local length, and squared total norm 32. Retained intrablock roots give |u_i|+|u_j|≤4 for any pair, and similarly for v,w. In particular all component lengths are at most 4. This local polytope is the convex hull of the eight length-4 signed axes and the sixteen vectors with each entry ±2: in absolute coordinates, if the largest entry x is at most 2 the vector is in the cube, and otherwise one can subtract the convex portion (x-2)/2 of the signed 4-axis, leaving a scaled cube. Thus there exist 24-cell vertices U,V for which U·u≥||u||² and V·v≥||v||². Their signs can be chosen to match the components.
+
+If U is an axis, any octad hitting its coordinate captures absolute amplitude U·u/4≥4−(16−||u||²)/4. If U has four nonzero entries, an octad hitting any two positions captures amplitude at least U·u/2−4≥4−(16−||u||²)/2, by the retained root bound on the complementary pair. Same for V. Exact old-octad support replay confirms in all 15,750 classes (35 triples, 3 designated blocks, 25 axis or half-sign templates for the other two, 6 coordinate pairs) that there is an octad hitting U,V in this sense and both specified largest positions of w, with at least one coordinate outside all three blocks for freely completing even parity. Its dot with the new vector is at least
+    2[8 + ||w|| − ((16−||u||²)+(16−||v||²))/2]
+  = 2[8+c−c²/2].
+We used that the top two absolute coordinates of a four-vector sum to at least its norm. This exceeds 16 for 0<c<2, so no such row is legal. At c=2 it can tie rather than contradict. No conclusion for c≥2, the exceptional block, or a changed old octad/root stock. Combined with prior dominant-mask scan, any remaining ordinary three-block search is compact and only involves the uncovered masks. No record changed.
