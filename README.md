@@ -73,7 +73,7 @@ The [shortening and larger pattern lists](verifications/improved/dim88-95-golay-
 | 65 | 331 737 986 | [ERS64 (1998)](https://arxiv.org/abs/math/0207291) plus two poles *(derived)* | **429 784 834** | **SOTA** | +29.555508% | — | updated 2026-11-29 | [Certified diagonal hybrid of weight-14 banks](verifications/improved/dim65-66-tag3-hybrid/) | — |
 | 66 | 331 737 990 | [Edel–Rains–Sloane 64D (1998)](https://arxiv.org/abs/math/0207291) ⊕ A2 *(derived)* | **437 862 150** | **SOTA** | +31.990355% | — | updated 2026-11-29 | [Certified diagonal hybrid of weight-14 banks](verifications/improved/dim65-66-tag3-hybrid/) | — |
 | 67 | 331 737 996 | [Edel–Rains–Sloane 64D (1998)](https://arxiv.org/abs/math/0207291) ⊕ A3 *(derived)* | **454 416 648** | **SOTA** | +36.980585% | — | updated 2026-11-23 | [Rephased sparse banks and off-axis DG donors](verifications/improved/dim66-68-dg-rephased-banks/) | — |
-| 68 | 331 737 984 | [Edel–Rains–Sloane 64D (1998)](https://arxiv.org/abs/math/0207291), embedded *(derived)* | **486 029 082** | **SOTA** | +46.509928% | — | updated 2026-11-23 | [Rephased sparse banks and off-axis DG donors](verifications/improved/dim66-68-dg-rephased-banks/) | — |
+| 68 | 331 737 984 | [Edel–Rains–Sloane 64D (1998)](https://arxiv.org/abs/math/0207291), embedded *(derived)* | **486 065 946** | **SOTA** | +46.521041% | — | updated 2026-12-03 | [Reinserted atlas hyperplane](verifications/improved/dim68-row89-reinsertion/) | — |
 | 69 | 331 737 984 | [Edel–Rains–Sloane 64D (1998)](https://arxiv.org/abs/math/0207291), embedded *(derived)* | **780 388 888** | **SOTA** | +135.242549% | — | updated 2026-11-17 | [Exact Gamma72 D4 fiber rescaling](verifications/improved/dim68-91-lattice-code-continuation/) | — |
 | 70 | 331 737 984 | [Edel–Rains–Sloane 64D (1998)](https://arxiv.org/abs/math/0207291), embedded *(derived)* | **1 361 151 808** | **SOTA** | 4.10x | — | updated 2026-11-22 | [Mixed Γ72 A2 normal embedding](verifications/improved/dim70-gamma72-mixed-a2-normals/) | — |
 | 71 | 331 737 984 | [Edel–Rains–Sloane 64D (1998)](https://arxiv.org/abs/math/0207291), embedded *(derived)* | **2 623 656 288** | **SOTA** | +690.882086% | — | updated 2026-11-22 | [Single-block Γ72 refill](verifications/improved/dim71-gamma72-single-block-refill/) | — |
@@ -103,6 +103,8 @@ The [shortening and larger pattern lists](verifications/improved/dim88-95-golay-
 | 96 | 137 438 953 472 | [Duursma–Greferath–Litsyn–Schmidt nonlinear Golay code (2001)](https://doi.org/10.1109/18.923742) *(derived by sign embedding)* | **209 300 845 920** | **SOTA** | +52.286408% | — | updated 2026-11-28 | [Concentrated six-coordinate signed layer](verifications/improved/dim96-concentrated-six-coordinate-supports/) | — |
 
 ## Recent updates
+
+**3 December 2026 · 68D gains 36,864.** Reinsert 24 whole fibres on an empty atlas hyperplane with a new cubic shift, paying for six conflicting sparse banks. Total **486,065,946**. [Construction and exact replay](verifications/improved/dim68-row89-reinsertion/).
 
 **29 November 2026 · 39D gains 50,976.** Six whole cosets of the binary carrier from the new 38D construction fit on a rotated orthoplex in the remaining three coordinates. The new dense layer also restores all 1,824 previously omitted octad signs. Total **834,460**, up from 783,484. [Construction and exact checks](verifications/improved/dim39-binary-orthoplex-cosets-834460/).
 
