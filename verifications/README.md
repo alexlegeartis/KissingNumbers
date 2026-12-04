@@ -69,6 +69,7 @@ file, and the history of the lower bound in its dimensions.
 | [`dim91-93-complementary-parity-steiner-append`](improved/dim91-93-complementary-parity-steiner-append/) | 91–93 | Complementary parity frame patterns on Steiner quadruples |
 | [`dim91-92-anisotropic-three-row`](improved/dim91-92-anisotropic-three-row/) | 91–92 | Anisotropic three-row triality; exact replay |
 | [`dim91-93-nonsteiner-triality-append`](improved/dim91-93-nonsteiner-triality-append/) | 91–93 | Mixed triality frames on non-Steiner supports |
+| [`dim93-anisotropic-three-row-transfer`](improved/dim93-anisotropic-three-row-transfer/) | 93 | Anisotropic three-row transfer over the current short and long head parent |
 | [`dim93-z8-long-radius-shell`](improved/dim93-z8-long-radius-shell/) | 93 | Long-radius Z8 coset shell over predecessor; Node.js 18+ for the replay |
 | [`dim93-z8-split-d5-heads`](improved/dim93-z8-split-d5-heads/) | 93 | 46 full Z8 fibres with bipartite D5 heads and head/body roots |
 | [`dim94-95-mixed-tetrad-axis-sign-fibres`](improved/dim94-95-mixed-tetrad-axis-sign-fibres/) | 94–95 | Mixed-tetrad dodecad fibres avoiding the shortened head |

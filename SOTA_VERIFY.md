@@ -213,6 +213,8 @@ The [94–95D coordinate-aligned dodecad fibres](verifications/improved/dim94-95
 
 The [91–93D complementary parity Steiner append](verifications/improved/dim91-93-complementary-parity-steiner-append/) replays with `python verifications/improved/dim91-93-complementary-parity-steiner-append/verify.py`, verifying the mixed frame geometry and retained stock.
 
+The [93D anisotropic three-row transfer](verifications/improved/dim93-anisotropic-three-row-transfer/) replays with `python verifications/improved/dim93-anisotropic-three-row-transfer/verify.py`, pinning the changed-layer verifier and latest long-head parent.
+
 The [91–92D anisotropic three-row triality append](verifications/improved/dim91-92-anisotropic-three-row/) replays with `python verifications/improved/dim91-92-anisotropic-three-row/verify.py`, checking the literal new modes against the pinned old inventories.
 
 The [91–93D non-Steiner triality append](verifications/improved/dim91-93-nonsteiner-triality-append/) replays with `python verifications/improved/dim91-93-nonsteiner-triality-append/verify.py`, checking all affected retained modes and the fourteen new ones.

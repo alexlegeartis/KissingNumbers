@@ -417,7 +417,7 @@ The 28 October fill/correct continuation gives 13290553536 in 96D (+294912 over 
 | 90 | 6 218 183 254 | **21 956 420 122** | 3.53 | `codes` | [Larger ternary QR–Pless phases](verifications/improved/dim86-90-qr-pless-phase7906/) |
 | 91 | 6 218 187 548 | **25 923 339 088** | 4.17 | `codes` | [Anisotropic three-row triality](verifications/improved/dim91-92-anisotropic-three-row/)
 | 92 | 8 589 934 592 | **34 513 273 680** | 4.02 | `codes` | [Anisotropic three-row triality](verifications/improved/dim91-92-anisotropic-three-row/)
-| 93 | 17 179 869 184 | **49 546 479 128** | 2.88 | `codes` | [Long-radius heads with exact Z8 coset shells](verifications/improved/dim93-z8-long-radius-shell/) 
+| 93 | 17 179 869 184 | **49 546 480 216** | 2.88 | `codes` | [Anisotropic three-row transfer](verifications/improved/dim93-anisotropic-three-row-transfer/) 
 | 94 | 34 359 738 368 | **74 147 456 772** | 2.16 | `codes` | [Mixed-tetrad axis and sign fibres](verifications/improved/dim94-95-mixed-tetrad-axis-sign-fibres/)
 | 95 | 68 719 476 736 | **117 097 130 108** | 1.70 | `codes` | [Mixed-tetrad axis and sign fibres](verifications/improved/dim94-95-mixed-tetrad-axis-sign-fibres/)
 | 96 | 137 438 953 472 | **209 299 907 072** | 1.52 | `codes` | [Mixed-tetrad row-alphabet repack](verifications/improved/dim96-mixed-tetrad-row-alphabet-repack/)

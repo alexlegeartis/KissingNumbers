@@ -1217,6 +1217,10 @@ with io.open(os.path.join(IMP, 'dim93-z8-split-d5-heads', 'claims.json'), encodi
     _row = json.load(_file)
 add(_row['dimension'], _row['lower_bound'], 'dim93-z8-split-d5-heads', 'verify.py: 46 full Z8 fibres and head/body roots')
 
+with io.open(os.path.join(IMP, 'dim93-anisotropic-three-row-transfer', 'claims.json'), encoding='utf-8') as _file:
+    _anisotropic93 = json.load(_file)
+add(_anisotropic93['dimension'], _anisotropic93['lower_bound'], 'dim93-anisotropic-three-row-transfer', 'verify.py: anisotropic three-row transfer')
+
 with io.open(os.path.join(IMP, 'dim93-z8-long-radius-shell', 'claims.json'), encoding='utf-8') as _file:
     _row = json.load(_file)
 add(_row['dimension'], _row['lower_bound'], 'dim93-z8-long-radius-shell', 'verify.py: exact long radius and correlated Z8 cosets')
@@ -2949,6 +2953,7 @@ if '--write-results' in sys.argv and not fail:
         'dim81-85-gamma72-apn-complete-dm': 'Complete D-type Γ72 fibres',
         'dim81-84-antipodal-tail-codes': 'Antipodal support codes as Γ72 tails',
         'dim84-85-gamma72-norm4-tail-weave': 'Signed packets and additional norm-four tails',
+        'dim93-anisotropic-three-row-transfer': 'Anisotropic three-row transfer',
         'dim93-z8-long-radius-shell': 'Long-radius heads with exact Z8 coset shells',
         'dim84-85-all-profiles-append': 'Shared phases and horizontal triple components',
         'dim60-61-rm80-guard-transfer': 'Transferred Reed–Muller sign banks',

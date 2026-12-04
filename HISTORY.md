@@ -4,6 +4,8 @@ Dated milestones and comparison history retained from the main README. [Current 
 
 ## Recent updates
 
+4 December 2026 — [Anisotropic three-row transfer](verifications/improved/dim93-anisotropic-three-row-transfer/) adds **1,088** points in 93D without removals, giving **49,546,480,216**.
+
 5 December 2026 — [Ambient guard rebuild](verifications/improved/dim26-ambient-guard-rebuild/) raises **26D to 201,214**, two above Takhanov. Two separately optimized 201,213-point packs were recombined. The final 111-for-113 exchange changes 34 Leech roots outside the central section and 77 of the original rational rows.
 
 4 December 2026 — [Anisotropic three-row triality](verifications/improved/dim91-92-anisotropic-three-row/) adds **1,088** points each in 91D and 92D without removing earlier points, giving **25,923,339,088** and **34,513,273,680**.
