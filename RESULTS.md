@@ -1,5 +1,7 @@
 # Results
 
+4 December 2026 — The [joint octad–star rebuild](verifications/improved/dim40-joint-octad-star-rebuild/) gives **1,140,183 in 40D**, 1,008 above [Carder’s 1,139,175](https://doi.org/10.5281/zenodo.24619144) and 1,024 above our previous 1,139,159.
+
 28 November 2026 — [Jointly rephased Hamming banks transferred to 61D](verifications/improved/dim61-joint-hamming-transfer/) give **122,604,210** contacts, up **2,279,424** (+1.8944%) from 120,324,786. The construction adds 1,113 full banks and preserves old support populations; it does not assert that all old sparse vectors are unchanged.
 
 28 November 2026 — [Joint parity rephasing](verifications/improved/dim60-joint-parity-banks/) raises **60D to 86,423,592**, up **3,569,664** (4.308%) from 82,853,928. It preserves every old support's population, not every old vector, and adds 1,813 verified sign banks.
@@ -363,9 +365,9 @@ The 28 October fill/correct continuation gives 13290553536 in 96D (+294912 over 
 | 35 | 415 308 | **415 372** | 1.00 | `heads` | [dense antipodal-pair splits](verifications/improved/dim35-dense-pair-splits/) |
 | 36 | 484 760 | **506 628** | 1.05 | `cosets` | [Coxeter–Todd cell perturbations and recovery](verifications/improved/dim36-ct-neutral-reheat/) |
 | 37 | 500 008 | **544 666** | 1.09 | `codes` | [QR 12-flat phase repacking](verifications/improved/dim37-qr-flat-repack/) |
-| 38 | 566 652 | **662 540** | 1.17 | `codes` | [Square cosets and signed-star exchange](verifications/improved/dim38-square-star-exchange/) |
+| 38 | 566 652 | **662 552** | 1.17 | `codes` | [Joint octad and star replacement](verifications/improved/dim38-carder-three-swaps-662552/) |
 | 39 | 755 988 | **783 484** | 1.03 | `codes` | [QR body permutation with independently chosen octad parities](verifications/improved/dim39-qr-body-parity-783484/) |
-| 40 | 1 092 000 | **1 139 159** | 1.04 | `heads` | [QR48 central-word split with an exact forty-daughter shell](verifications/improved/dim40-qr-central-split/) |
+| 40 | 1 092 000 | **1 140 183** | 1.04 | `codes` | [Joint octad–star rebuild](verifications/improved/dim40-joint-octad-star-rebuild/) |
 | 41 | 1 324 472 | **1 460 066** | 1.10 | `heads` | [affine body shells with rational heads and fresh counts for every family](verifications/improved/dim41-43-affine-sections/) |
 | 42 | 1 792 386 | **1 991 475** | 1.11 | `heads` | [affine body shells with rational heads and fresh counts for every family](verifications/improved/dim41-43-affine-sections/) |
 | 43 | 2 553 792 | **2 921 073** | 1.14 | `heads` | [affine body shells with rational heads and fresh counts for every family](verifications/improved/dim41-43-affine-sections/) |
@@ -488,10 +490,10 @@ refreshed table, not more search.
 | 35 | `dim35-dense-pair-splits` | Exact integer replay of 415,372 directions from Carder’s archive with two dense pair splits and 32 octad parity flips |
 | 36 | `dim36-ct-triangle-refill` | verify.py: exact root-phase and trine replacement checks |
 | 37 | `dim37-qr-flat-repack` | verify.py: exact signed pairs and inherited-layer interfaces; composes with the radical-family proof |
-| 38 | `dim38-square-star-exchange` | verify.py: exact replay of four dense cosets, Carder’s 3,106 octad supports, 128 stars and the 112 excluded signed roots |
+| 38 | `dim38-carder-three-swaps-662552` | Exact certificate for the joint octad–star replacement; the 662,540 square-star exchange is retained as a separate intermediate construction |
 | 39 | `dim39-deformed-orbits` | verify.py: isolated replay of supplied codes, integer geometry and exact certificate checks |
 | 39 | `dim39-qr-pentapolar` | exact rational head, Hamming quotient, and sparse cross-angle checks |
-| 40 | `dim40-qr-central-split` | verify.py: QR48 reconstruction, exact layer inequalities and pinned Smart support replay |
+| 40 | `dim40-joint-octad-star-rebuild` | verify.py: exact QR reconstruction, octad/support and signed-star checks, root ledger, and radical daughter angles |
 | 41-43 | `dim41-43-affine-sections` | verify.py (fresh affine shell counts, exact ranks and integer angle checks) |
 | 44 | `dim44-d4-section` | verify.py (exact parent minimum, spherical moments and projected class distances) |
 | 45-46 | `dim41-46-p48-heads` | verify.py (integer angles and exact ranks; inherited population tables, not a fresh body enumeration) |
