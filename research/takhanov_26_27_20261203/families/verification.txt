@@ -1,0 +1,12 @@
+base26.npz  dimension 26  points 201212  pairs 20243033866  PASS
+base27.npz  dimension 27  points 210108  pairs 22072580778  PASS
+26D: 201212 points, 512 labeled configurations, 38 distinct counts of unpaired points (104 to 300)
+27D: 210108 points, 512 labeled configurations, 38 distinct counts of unpaired points (0 to 196)
+lines26.npz  dimension 26  points 201204  pairs 20241424206  PASS
+mask511_26.npz  dimension 26  points 201212  pairs 20243033866  PASS
+27D: all 262144 labeled configurations PASS
+26D: all 262144 labeled configurations PASS
+26D: 9805 inequivalent configurations certified, including 81 with every switch paired
+27D: 8385 inequivalent configurations certified, including 84 with every switch paired
+kg_allother27.npz  dimension 27  points 210108  pairs 22072580778  PASS
+26D: 80 independent parameters, |t_i| <= 1/16384, 201212 points, PASS

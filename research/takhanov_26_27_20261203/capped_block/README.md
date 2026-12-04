@@ -1,5 +1,7 @@
 # Orthant restrictions on the five-dimensional replacement block
 
+[Typeset proof](capped_kissing_code.pdf) · [LaTeX source](capped_kissing_code.tex)
+
 Takhanov’s four 26-point blocks in dimension 26 use the same subproblem. Find a unit code in five dimensions with every coordinate of magnitude at most 1/2 and every off-diagonal inner product at most 1/2. A 27-point solution would raise his construction by four points when repeated on all four supports. This checker evaluates necessary conditions for such a solution over real coordinates.
 
 **The computed maximum is exactly 26.** The exact search excludes every 27-point sign pattern. Takhanov’s published rational rows attain 26. Equivalently, a five-dimensional kissing configuration containing the ten vertices of a regular cross-polytope has maximum cardinality 36. After an orthogonal change of basis the ten vertices are `±e[j]`, and compatibility with them is exactly the coordinate cap on every other row.

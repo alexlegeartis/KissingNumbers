@@ -2,6 +2,12 @@
 
 **3 December 2026.** The comparison counts are 201,212 in dimension 26 and 210,108 in dimension 27. The searches in this directory found no larger verified configuration.
 
+## Constructions at the comparison counts
+
+The [coordinate files, generators and verifiers](families/README.md) give 201,212 points in 26D and 210,108 in 27D. In 27D at least 84 pairwise noncongruent examples are fully antipodal, giving 105,054 real projective lines per example. In 26D, 80 rows can move independently while preserving all 201,212 points. The finite switch families contain at least 9,805 orthogonal congruence classes in 26D and 8,385 in 27D.
+
+[Additional section coordinates and search outcomes](SEARCH.md) include four 201,192-point 26D sections, an independently replayable 32-class assignment table, and the scope of the unsuccessful exchanges.
+
 ## An exact five-dimensional subproblem
 
 **Theorem.** A unit spherical code in five dimensions with inner products at most 1/2 and all coordinate magnitudes at most 1/2 has maximum cardinality 26. Equivalently, a five-dimensional kissing configuration containing the ten vertices of a regular cross-polytope has maximum cardinality 36.
