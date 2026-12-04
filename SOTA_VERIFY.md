@@ -1,5 +1,7 @@
 # Verification of the retained SOTA results
 
+4 December 2026 — The [40D joint octad–star rebuild](verifications/improved/dim40-joint-octad-star-rebuild/) proves **1,140,183**. Its self-contained NumPy verifier exactly reconstructs the QR body, reads the pinned octad supports and star banks, and checks all layer interfaces.
+
 28 November 2026 — [Jointly rephased Hamming banks transferred to 61D](verifications/improved/dim61-joint-hamming-transfer/) give **122,604,210** contacts, up **2,279,424** (+1.8944%) from 120,324,786. The construction adds 1,113 full banks and preserves old support populations; it does not assert that all old sparse vectors are unchanged. The extension checker replays every new support overlap and its angles; it inherits the pinned heavy predecessor proof.
 
 28 November 2026 — [Joint parity rephasing](verifications/improved/dim60-joint-parity-banks/) raises **60D to 86,423,592**, up **3,569,664** (4.308%) from 82,853,928. It preserves every old support's population, not every old vector, and adds 1,813 verified sign banks.
@@ -442,7 +444,7 @@ not a new mathematical verification. All commands require assertions enabled.
 | 18 | Reconstruct all 8,358 points and check every pair exactly | None beyond the stated mathematical construction |
 | 25 | Independent Leech rebuild, all 971 circles and 102 moved points; exact biquadratic comparisons | Standard Leech shell kissing property |
 | 27–31 | Complete integer coordinates, all unordered point pairs and direct-int64 inserted-point checks; current 30D/31D modules also have independent exact reconstruction | NumPy; no baseline validity assumption. The retained earlier 31D package additionally provides an integer-only C++ full-pair replay |
-| 40 | Full QR48 Gray replay; exact surd angle gates; pinned 4,267 supports verified separately | Python 3 standard library |
+| 40 | Self-contained exact QR enumeration, octad/support and signed-star checks, root ledger, and radical daughter angles | Python 3, NumPy 2.0+ |
 | 26 | 27D section, exact rational kernel, and every unordered exterior pair with `--full` | NumPy |
 | 38 | Two independent exact proofs rebuild all cap classes, equatorial lines and axes; check 120 cap deletions and all 6,656 expanded latitude points | Golay lattice congruences and weight enumerator prove the parent minimum |
 | 39 | Replay sparse supports and root replacements; check every relative pair of 1,281 dense sign orbits | Bounded integer arithmetic and complete Walsh enumeration |

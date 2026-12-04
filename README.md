@@ -1,33 +1,16 @@
-# Kissing numbers: constructions and verification in dimensions 18 through 96
+# Kissing numbers: constructions and verification in dimensions 18–96
 
-[Henry Cohn’s kissing-number table](https://cohn.mit.edu/kissing-numbers/) was **checked 28 November 2026 (Moscow time)**. It credits this repository in **19 dimensions**: 18, 25, 28, 30–32 and 34–46. [Dated 48-row comparison and attribution](common/cohn_20261128.json).
+This repository gives verified lower bounds for the kissing number in **70 dimensions**. A kissing configuration is a set of unit vectors with every pairwise inner product at most 1/2.
 
-**Current comparisons.** [Takhanov](https://github.com/k-nic/KissingNumbers) leads in **26D** (201,212 vs. our 201,204) and **27D** (210,108 vs. 209,884). **40D is reclaimed:** [1,140,183 by a joint octad–star rebuild](verifications/improved/dim40-joint-octad-star-rebuild/), 1,008 above [P. Carder’s 1,139,175](https://doi.org/10.5281/zenodo.24619144). **33D improves to [370,590](verifications/improved/dim33-recentered-dense-split/)**, two above Carder’s 370,588. **34D improves to [391,010](verifications/improved/dim34-dense-pair-split/)**, two above Carder’s 391,008. **35D improves to [415,372](verifications/improved/dim35-dense-pair-splits/)**, four above Carder’s 415,368. **38D is reclaimed:** [662,552 by joint octad and star replacement](verifications/improved/dim38-carder-three-swaps-662552/), 28 above the 662,524 Cohn attributes to Carder's octads and our dense construction. **39D now has [834,460](verifications/improved/dim39-binary-orthoplex-cosets-834460/)**, up **50,976** from the previous 783,484 in Cohn’s table. **29D is reclaimed:** our 232,248 is 18 above Takhanov’s 232,230 in the dated Cohn comparison. **36D** remains at our listed 506,628. The Carder comparisons were checked against [Cohn’s table](https://cohn.mit.edu/kissing-numbers/) on 4 December 2026.
+[Current bounds](#results-and-construction-history) · [Recent highlights](#recent-updates) · [History](HISTORY.md) · [Verification guide](RESEARCH_GUIDE.md) · [Verification coverage](SOTA_VERIFY.md) · [Sphere-packing companion](https://github.com/alexlegeartis/SpherePackings)
 
-Verified construction lower bounds in **70 dimensions**, with exact proof packages and retained research history. A kissing configuration consists of unit vectors whose pairwise inner products are at most 1/2.
+**Where the comparison stands.** The listed independent bounds in 26D and 27D are 201,204 and 209,884; [the research archive](research/takhanov_26_27_20261203/) also contains verified families matching Takhanov’s 201,212 and 210,108. No construction here beats those counts. The [28 November comparison snapshot](common/cohn_20261128.json) records the table and attribution as they stood on that date.
 
-> [!IMPORTANT]
-> These are lower bounds, not proofs of optimality. Each verification package identifies its exact checks and inherited lattice, population or design premises; some large constructions are existence proofs rather than complete coordinate lists. Comparisons are limited to the named, dated sources, not a worldwide-priority guarantee. The [manuscript update remains deferred](RESEARCH_GUIDE.md#the-write-up).
-
-[Weekly history](#recent-updates) · [Construction and verification guide](RESEARCH_GUIDE.md) · [Replay coverage](SOTA_VERIFY.md) · [Sphere-packing companion](https://github.com/alexlegeartis/SpherePackings)
-
-The twelve-fiber continuation gives **12,884,901,888 in 88D** (+34.34659% over the preceding repository result), also valid in 89D by embedding. Mixed latitudes then raise 89D to **13,958,643,714** (about +8.33333% over that embedding).
-
-[Re-marked axial Pless and Steiner squares](verifications/improved/dim86-87-remarked-square/) yield **8,008,545,838 in 86D** and **8,160,981,972 in 87D**. A [two-coordinate shortening in 88D](verifications/improved/dim88-axial-pless/) gives **13,357,769,652** (+2.52%).
-
-Two asymmetric latitude pairs and [353 new Golay support patterns](verifications/improved/dim88-89-golay-variable-punctures/) raise **89D to 15,177,390,082** (+1,125,793,792 over the prior repository construction). The same new patterns also improve **88D to 13,029,906,432**.
-
-Larger [shifted dodecacode lists](verifications/improved/dim92-96-shifted-dodecacode-outer-extension/) and [BCH and complementary parity flat layers](verifications/improved/dim94-96-hexary-parity-packing/) are retained in the [adapted dodecad sign kernels](verifications/improved/dim96-adapted-dodecad-fibres/), and the [mixed-tetrad axis and sign fibres](verifications/improved/dim96-mixed-tetrad-axis-sign-fibres/) and [row-alphabet repacking](verifications/improved/dim96-mixed-tetrad-row-alphabet-repack/) gave the preceding **209,299,907,072 in 96D**. The separate [108-head E7 construction](verifications/improved/dim95-e7-108-heads/) with [coordinate-aligned dodecad fibres](verifications/improved/dim94-95-coordinate-aligned-dodecad-fibres/) and [mixed-tetrad fibres](verifications/improved/dim94-95-mixed-tetrad-axis-sign-fibres/) gave the preceding **117,097,130,108 in 95D**.
-
-A concentrated six-coordinate signed layer raises the exact project lower bounds to **74,147,571,308 in 94D** and **117,097,244,644 in 95D** (both +114,536; [proof and replay](verifications/improved/dim94-95-concentrated-six-coordinate-supports/)), and **209,300,845,920 in 96D** (+938,848; [proof and replay](verifications/improved/dim96-concentrated-six-coordinate-supports/)). These are relative gains of approximately 0.0001545%, 0.0000978%, and 0.0004486%, respectively.
-
-Individually normalized Z8 fibers and the [enlarged flat layer](verifications/improved/dim91-93-flat-parity-extensions/) reach **25,917,421,568 in 91D**, **34,507,356,160 in 92D**, and **47,392,258,048 in 93D**.
-
-The [shortening and larger pattern lists](verifications/improved/dim88-95-golay-shortening/) extend the Golay–dodecacode method to **88D and 89D**, and further strengthen **92–95D**.
+> These are **lower bounds**, not claims of optimality. Each certificate distinguishes exact checks, inherited inputs, and existence results. “SOTA” refers to the sources reviewed, not a worldwide-priority guarantee.
 
 ## Results and construction history
 
-**Recorded comparison** is the historical, attributed baseline, not necessarily the latest competing result. **Source years** date the cited results or the ingredients of a derived bound, not a standalone publication of the derived total. Earlier dates are retained when a later linked revision contains the same value. **Gain** is measured against that baseline; later improvements and supersessions are kept in the [comparison history](HISTORY.md#record-status-and-retained-results). **SOTA** means best in the reviewed sources, not proven optimal. Cohn’s live table was checked on 28 November 2026 (Moscow time); its 1–48D coverage does not establish the status of higher-dimensional results, which use the separately named sources. [Full column definitions and comparison scope](RESEARCH_GUIDE.md#reading-the-results-table).
+**Recorded comparison** is the historical, attributed baseline, not necessarily the latest competing result. **Source years** date the cited results or the ingredients of a derived bound, not a standalone publication of the derived total. Earlier dates are retained when a later linked revision contains the same value. **Gain** is measured against that baseline; later improvements and supersessions are kept in the [comparison history](HISTORY.md#record-status-and-retained-results). **SOTA** means best in the reviewed sources, not proven optimal. The dated Cohn comparison covers 1–48D; higher dimensions use the separately named sources. [Full column definitions and comparison scope](RESEARCH_GUIDE.md#reading-the-results-table).
 
 | dim | recorded comparison | comparison method / source | **this work** | SOTA value | gain over recorded comparison | later gain | SOTA period | our method | superseding method |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -104,186 +87,15 @@ The [shortening and larger pattern lists](verifications/improved/dim88-95-golay-
 
 ## Recent updates
 
-**4 December 2026** — The [joint octad–star rebuild](verifications/improved/dim40-joint-octad-star-rebuild/) proves **1,140,183 in 40D**, 1,008 above Carder. The exact replay checks all layer interfaces.
-
-**4 December 2026 · 33D gains two.** Move the spare coordinate of the dense layer and split one antipodal pair into two. All of Carder’s octad supports and individually listed directions remain. [Exact 370,590 replay](verifications/improved/dim33-recentered-dense-split/).
-
-**4 December 2026 · 34D gains two.** One dense antipodal pair splits into two. Changing sign parity on 220 complete octads keeps the full support stock and all sparse directions. [Exact 391,010 replay](verifications/improved/dim34-dense-pair-split/).
-
-**4 December 2026 · 35D gains four.** Split two antipodal pairs of dense directions into four pairs and flip the common sign parity on 32 octads. All of Carder’s supports, stars, roots and heads remain. [Exact 415,372 replay](verifications/improved/dim35-dense-pair-splits/).
-
-**4 December 2026 · 38D follow-on.** Three coordinated octad substitutions and 13 full star families give a further 12 points, for [662,552 with an offline exact verifier](verifications/improved/dim38-carder-three-swaps-662552/).
-
-**4 December 2026 · 38D reclaimed.** Eight compatible star families insert 128 rays while removing only 112 roots, because the exchanged families share signed root deletions. Carder's 3,106 octads and the square-lift dense bank are unchanged. [Exact 662,540 construction and standalone replay](verifications/improved/dim38-carder-octads-star-root-662540/).
-
-**3 December 2026 · Atlas replacements in 67D and 68D.** New verified lower bounds **454,420,744** (+4,096) and **486,115,098** (+49,152). [Construction and exact replay](verifications/improved/dim67-68-multi-atlas-replacement/).
-
-**3 December 2026 · 68D gains 36,864.** Reinsert 24 whole fibres on an empty atlas hyperplane with a new cubic shift, paying for six conflicting sparse banks. Total **486,065,946**. [Construction and exact replay](verifications/improved/dim68-row89-reinsertion/).
-
-**29 November 2026 · 39D gains 50,976.** Six whole cosets of the binary carrier from the new 38D construction fit on a rotated orthoplex in the remaining three coordinates. The new dense layer also restores all 1,824 previously omitted octad signs. Total **834,460**, up from 783,484. [Construction and exact checks](verifications/improved/dim39-binary-orthoplex-cosets-834460/).
-
-**29 November 2026 · 38D reclaimed.** Four affine cosets of a binary `[36,16,10]` code, placed at the vertices of a square in the two remaining coordinates, give 262,144 dense vectors. Together with the credited sparse layers of [P. Carder, 2026 release](https://doi.org/10.5281/zenodo.24619144), the total is **660,280**, up 8,192 from Carder's 652,088. [Construction and exact checks](verifications/improved/dim38-binary-square-cosets-660280/).
-
-**29 November 2026**: A [coupled three-colour exchange](verifications/improved/dim29-three-colour-restore/) reassigns ten antipodal tail pairs and restores two midpoint fibres, raising **29D to 232,248** (+4 over the previous verified witness; +18 over Takhanov’s 232,230).
-
-28 November 2026 — [Jointly rephased Hamming banks transferred to 61D](verifications/improved/dim61-joint-hamming-transfer/) give **122,604,210** contacts, up **2,279,424** (+1.8944%) from 120,324,786. The construction adds 1,113 full banks and preserves old support populations; it does not assert that all old sparse vectors are unchanged.
-
-28 November 2026 — [Joint parity rephasing](verifications/improved/dim60-joint-parity-banks/) raises **60D to 86,423,592**, up **3,569,664** (4.308%) from 82,853,928. It preserves every old support's population, not every old vector, and adds 1,813 verified sign banks.
-
-28 November 2026 — Sixteen [affine-translate sign banks](verifications/improved/dim60-affine-translate-banks/) add **32,768** points to the verified D4-fold configuration, with no deletions, raising **60D to 82,853,928**.
-
-**28 November 2026**: A [four-body colour switch](verifications/improved/dim29-four-body-restore/) restores a missing tail pair, giving **232,244 in 29D** (+2 over the shared-tail splice; +14 over Takhanov’s 232,230).
-
-**28 November 2026**: A [shared tail-antipode reflection](verifications/improved/dim29-shared-tail-reflection/) raises **29D to 232,242** (+6 over the preceding exact construction; +12 over Takhanov’s 232,230). The ten new rows need only four distinct old rows removed; the entire predecessor equator is retained.
-
-27 November 2026 — A separate long-head shell raises **93D to 49,546,479,128** (+819,200), retaining all 46 full preceding fibres and the complete sparse stock. [Exact replay](verifications/improved/dim93-z8-long-radius-shell/).
-
-**27 November 2026** — Folding eight affine-cube coordinates into four D4 head coordinates raises **60D to 82,821,160** (+13,116,536, or 18.82%), with an exact guarded sparse layer. [Exact replay](verifications/improved/dim60-d4-affine-cube-fold/).
-
-**27 November 2026** — Independent linear selectors in the contracted quadratic conflict graph double the 63D spike layer and raise **63D to 234,222,852** (+2,031,616), preserving all non-spike points. [Exact replay](verifications/improved/dim63-doubled-spike-quotient/).
-
-**27 November 2026** — Opposite-tail three-donor groups on paired body sites raise **65D to 424,312,658** (+135,166), retaining 30 signed atlas fibres. The four-site layer uses the same cited existence theorem. [Exact replay](verifications/improved/dim65-pair-triple-rails/).
-
-**27 November 2026** — A marked QR16 construction with all old QR15 phase banks retained raises **90D to 21,956,424,500** (+3,620 vs the previous package). Its 4,378 new rays replace the previous 758; they are not counted together. [Proof and exact replay](verifications/improved/dim90-qr16-constant-rails/).
-
-**26 November 2026** — A new weight-18 QR shell over an equal-size rephased QR15 replacement raises **90D to 21,956,420,880** (+758). The packed witness verifies every new cross-layer constraint and retains the previous-size base. [Proof and exact replay](verifications/improved/dim90-qr18-marked-pencil/).
-
-26 November 2026 — Transferring the scaled D4 projection and rational heads from P48m to P48n gives **7,655,249 in 45D** (+36). [Proof and exact replay](verifications/improved/dim45-p48n-d4-heads/).
-
-26 November 2026 — Replacing the P48m normal frame and adding two compatible families raises 45D to **7,655,213** (+122 from the preceding certificate). [Proof and exact replay](verifications/improved/dim45-p48m-d4-heads/).
-
-26 November 2026 — A new scaled D4 embedding in P48m and rational heads give **7,655,091 in 45D** (+35). [Proof and exact replay](https://github.com/alexlegeartis/KissingNumbers/tree/91c1bef4ebe42f0b774adb0f29b069af2697d481/verifications/improved/dim45-p48m-d4-heads/).
-
-**23 November 2026 — 60–63D signed support banks.** Transferred guards and Delsarte–Goethals spike banks give **68,721,704**, **118,850,346**, **172,734,988**, and **232,191,236** in dimensions 60–63, respectively. [60–61D replay](verifications/improved/dim60-61-rm80-guard-transfer/) · [62–63D replay](verifications/improved/dim62-63-dg-spike-banks/).
-
-**23 November 2026 — **Spike-amplified Delsarte–Goethals layers add **982,920** contacts in 60D and **1,474,440** in 61D, for **69,704,624** and **120,324,786** respectively. [Exact replay](verifications/improved/dim60-61-dg-spike-banks/).
-
-**23 November 2026 — **Replacing the Barnes–Wall tail by the 1,154-point Zinoviev–Ericson code raises **85D to 6,297,176,738** (+2,055,936). [Exact replay](verifications/improved/dim85-gamma72-ze99-tail/).
-
-**23 November 2026 — **Split-amplitude Delsarte–Goethals replacements raise **64D to 422,673,152** (+4,194,176) and **65D to 422,678,354** (+3,678,080). The 65D four-site count inherits its existing theorem. [Exact replay](verifications/improved/dim64-65-dg-split-amplitudes/).
-
-**23 November 2026** — Using complete antipodal small-dimensional tails raises **82D to 6,269,068,246** (+14,289,094) and **83D to 6,278,746,180** (+13,542,662), with the Γ72 carrier unchanged. [Exact replay](verifications/improved/dim82-83-gamma72-antipodal-tails/).
-
-**23 November 2026** — Rephasing the overlapping sparse banks and adding off-axis donors raises **66D to 434,471,332**, **67D to 454,416,648**, and **68D to 486,029,082** (+83,966, +348,160 and +638,976). [Exact replay](verifications/improved/dim66-68-dg-rephased-banks/).
-
-**23 November 2026** — Choosing the sign of the norm-eight component separately gives **6,269,087,562 in 82D** (+3,172) and **6,278,767,980 in 83D** (+11,040). [Exact replay](verifications/improved/dim82-83-gamma72-signed-apron/).
-
-**23 November 2026** — Signed norm-4+8 packets with the Zinoviev–Ericson tail raise **85D to 6,297,207,062** (+30,324). [Exact replay](verifications/improved/dim85-gamma72-signed-apron/).
-
-**23 November 2026** — A separate norm-four tail layer gives **6,292,644,032 in 84D** (+255,920 over its preceding public construction) and **6,297,321,110 in 85D** (+114,048 over its signed-mask result). [Exact replay](verifications/improved/dim84-85-gamma72-norm4-tail-weave/).
-
-**23 November 2026** — Delsarte–Goethals layers on D4 tail roots raise **66D to 434,387,366**, **67D to 454,068,488**, and **68D to 485,390,106** (+247,808, +929,792, and +2,052,096). [Exact replay](verifications/improved/dim66-68-dg-d4-tail-donors/).
-
-**23 November 2026** — The D9 root system and an even octad layer give **6,251,562,978 in 81D** (+39,168). [Exact replay](verifications/improved/dim81-gamma72-d9-octad/).
-
-**23 November 2026** — A fourth Delsarte–Goethals spike prefix using a Kerdock subcode gives **173,733,268 in 62D** (+15,360). [Exact replay](verifications/improved/dim62-dg-fourth-kerdock/).
-
-**23 November 2026** — A separate norm-four layer raises **82D to 6,269,102,538** (+14,976) and **83D to 6,278,834,796** (+66,816); the 83D construction uses a perfect matching of the five-cube. [Exact replay](verifications/improved/dim82-83-gamma72-norm4-tail-weave/).
-
-**23 November 2026** — An eight-for-six pure-tail exchange raises **59D to 56,969,166** (+2), with all mixed stock unchanged. [Exact replay](verifications/improved/dim59-p48-signed103/).
-
-**23 November 2026** — A signed pure-tail trade raises **59D to 56,969,164** (+7), keeping all weighted and mixed families. [Exact replay](verifications/improved/dim59-p48-signed101/).
-
-**23 November 2026** — Independent packet choices for each signed tail raise **82D to 6,269,084,390** (+16,144) and **83D to 6,278,756,940** (+10,760). [Exact replay](verifications/improved/dim82-83-gamma72-signed-packets/).
-
-**23 November 2026** — Three-site donors on a tail diagonal raise **66D to 434,139,558**, **67D to 453,138,696**, and **68D to 483,338,010** (gains of +1,327,106, +1,335,298, and +1,409,026). Two additional atlas hyperplanes and the unused coordinate poles raise **65D to 424,177,492**. [Exact replay](verifications/improved/dim65-68-dg-diagonal-triples/).
-
-**23 November 2026 — **Three-site Delsarte–Goethals replacements raise **65D to 424,169,298** (+1,310,720). The four-site count retains its theorem dependency. [Exact replay](verifications/improved/dim65-dg-three-site-donors/).
-
-**23 November 2026 — **Replacing the 7,812-word ternary phase code by an exact 7,906-word one raises **86D to 8,009,440,206**, **87D to 8,161,875,776**, **88D to 13,361,878,540**, and **90D to 21,956,420,122**. The QR–Pless construction does not use the Nebe lattice. [Exact replay](verifications/improved/dim86-90-qr-pless-phase7906/).
-
-**23 November 2026 — **Retaining 44 hyperplanes alongside the split-amplitude donors raises **65D to 422,858,578**, **66D to 432,812,452**, **67D to 451,803,398**, and **68D to 481,928,984**. [Exact replay](verifications/improved/dim65-68-dg-retained-atlas/).
-
-**23 November 2026 — **Three omitted prefixes give **173,717,908** in 62D (+982,920), replacing the single spike layer. [Exact replay](verifications/improved/dim62-dg-three-prefixes/).
-
-**23 November 2026 — 62D two-mark heads.** Adds **1,854,464** to reach **172,134,412** (+1.09%). [Exact replay](verifications/improved/dim62-two-mark-diagonals/).
-
-**23 November 2026 — 84D and 85D shared phases.** The combined profile refill and triple reallocation give **6,292,388,112** and **6,295,120,802**, respectively. [Exact replay](verifications/improved/dim84-85-all-profiles-append/).
-
-**22 November 2026 — 62D partial nonary refill.** An exact sign exchange adds 1,914 and retires 971 old rays, producing **126,571,579** (+943). [Proof and replay](verifications/improved/dim62-partial-nonary-refill/).
-
-**22 November 2026 — 71D single-block refill.** Keeping the entire norm-ten slice, a Leech-block exchange adds 81,952 rays and removes 4,600, giving **2,623,656,288** (+77,352). [Exact proof and replay](verifications/improved/dim71-gamma72-single-block-refill/).
-
-**22 November 2026 — Half-root Γ72 shells.** Exact lattice shells improve **eight bounds in 77–84D**; the largest gains over the preceding certificates are **3,314,392** each in 81D and 82D. [Proof and replay](verifications/improved/dim77-84-gamma72-half-root-shells/).
-
-Expand a week for the main milestones; follow its history link for the full dated sequence, intermediate values and proof notes. Current bounds are in the table above.
-
-**40D, provenance.** The [joint octad–star rebuild](verifications/improved/dim40-joint-octad-star-rebuild/) is the current certificate. Smart’s octads with published Edel–Rains–Sloane layers gave the external **1,139,120** and previously surpassed our P48q construction at **1,126,365**. The historical +39 came from our [QR48 central-word split with an exact forty-daughter shell](verifications/improved/dim40-qr-central-split/). The older **1,092,000** belongs to [Dorofeev–Sun–Wang](https://arxiv.org/html/2607.20359v4). [External comparator replay](verifications/recovered/dim40-smart-ers/).
-
-A joint short-layer exchange in the \(P_{48q}\) complement takes **40D to 1,126,365** (+38 over the \(P_{48n}\) construction). [Exact replay](verifications/improved/dim40-p48q-affine-refill/).
-
-Individual Coxeter–Todd triangle switches and a three-block phase refill raise **36D to 502,902** (+81). [Exact replays](verifications/improved/dim36-ct-triangle-refill/).
-
-<details>
-<summary>16–22 November 2026 (through 19 November)</summary>
-
-A larger radical support packing takes **37D to 544,474** (+10,610 over the original QR result). [37D proof](verifications/improved/dim37-qr-radical-families/). The [536,440-point intermediate](verifications/improved/dim37-qr-shared-stars/) is retained.
-
-A [root–star matching exchange](verifications/improved/dim33-root-star-exchange/) raises the repository construction to **370,556 in 33D**, +28. This remains 12 below [Philip Carder's 370,568](https://doi.org/10.5281/zenodo.24577266), which is listed by Cohn and was [independently replayed](common/carder_33d_replay_20261128.md).
-
-Earlier joint repacking raised **33D to 370,528** (+112). [Exact 33D proof](verifications/improved/dim33-joint-signed-refill/).
-
-Four octad swaps raise **34D to 391,004** (+12). [34D proof](verifications/improved/dim34-octad-switches/).
-
-Joint signed-star and root repacking raises **35D to 415,360** (+2). [35D proof](verifications/improved/dim35-joint-star-root/).
-
-A coordinated pair of octad switches raises **38D to 652,076** (+4). A nonlocal Coxeter–Todd phase rebuild raises **36D to 502,821** (+54). [38D proof](verifications/improved/dim38-qr-octad-switches/) · [36D proof](verifications/improved/dim36-ct-nonlocal/).
-
-QR coordinate compression gives **533,864 in 37D** (+27,155) and **643,836 in 38D** (+32,038). [Exact proofs](verifications/improved/dim37-38-qr-merge/).
-
-Rebuilding the Coxeter–Todd cell layer raises **36D to 502,767** (+945) and **37D to 506,709** (+1,071). [Exact proof](verifications/improved/dim36-37-ct-cell-rebuild/).
-
-Triangular Hamming latitudes raise **38D to 611,798**, a gain of 160. [Exact proof](verifications/improved/dim38-triangle-hamming/).
-
-A rebuilt 10D section of a 27D Leech-based code gives [**201,204 in 26D**](verifications/improved/dim26-section-rational-kernel/), 12 above [Takhanov’s 201,192](https://github.com/k-nic/KissingNumbers/tree/dadcb2940f7c3c3bd478b0543931d3eef9f4bd65/version1). The earlier alternate construction tied Takhanov at 201,192. Fixed-projection obstructions cover the 26D and 27D comparison witnesses. [26D and 27D research](research/26_27_native_projection_obstructions_20261118/)
-
-A [two-colour midpoint switch](verifications/improved/dim29-kempe-tail-switch/) gives **232,236 in 29D**, six above [Takhanov’s 232,230](https://github.com/k-nic/KissingNumbers/tree/77f0860bf93a745140e6e25481d3f60773b11441/version2) and 79 above our preceding witness. It reorients 3,792 full antipodal fibres and replaces six singletons with pairs.
-
-The earlier 29D projected-grid search gives **232,157**, 3 above the preceding repository witness and 4 above Takhanov’s v0.1 release. [14-for-11 even-grid exchange](verifications/improved/dim29-even-grid-exchange/).
-
-Exact exchanges give **223,528 in 28D**, **248,506 in 30D**, and **251,524 in 31D**. [28D proof](verifications/improved/dim28-takhanov-root-exchange/) · [30D proof](verifications/improved/dim30-row-midpoint-packing/) · [31D proof](verifications/improved/dim30-31-midpoint-exchanges/).
-
-A Gram-dominated E6 assignment strengthens 94D to 73,016,281,804 points. Direct high-dimensional layers strengthen 79–96D, while planar-head compression improves 70D. Mixed-shell sections and code constructions also advance 68–69D and 71D. Cohn’s current table explicitly credits this repository in 18D and 25–46D.
-
-[Full weekly history and verification links](HISTORY.md#week-2026-11-16).
-
-</details>
-
-<details>
-<summary>9–15 November 2026</summary>
-
-Exact exchanges and certificate unions advance 26–31D; affine sign families and Gamma72 sections strengthen 61–69D. Further 25D, 36–37D and 49–60D refinements retain their independent proof packages.
-
-[Full weekly history and verification links](HISTORY.md#week-2026-11-09).
-
-</details>
-
-<details>
-<summary>2–8 November 2026</summary>
-
-Algebraic completions, latitude exchanges, Coxeter–Todd switches and pointwise P48 refills improve several lower- and higher-dimensional constructions.
-
-[Full weekly history and verification links](HISTORY.md#week-2026-11-02).
-
-</details>
-
-<details>
-<summary>26 October–1 November 2026</summary>
-
-Joint replacements, shared parity repairs and nonlinear-code sections broaden the construction families. The nonlinear parent attribution is corrected explicitly; its published contribution is separated from our added layers.
-
-[Full weekly history and verification links](HISTORY.md#week-2026-10-26).
-
-</details>
-
-<details>
-<summary>19–25 October 2026</summary>
-
-Midpoint replacements, joint Leech layers, phase codes and nearest-coset constructions establish the earlier checkpoints. Their superseded values remain part of the research record.
-
-[Full weekly history and verification links](HISTORY.md#week-2026-10-19).
-
-</details>
+| Date | Dimensions | Verified result |
+| --- | --- | --- |
+| 4 Dec 2026 | 40D | [1,140,183](verifications/improved/dim40-joint-octad-star-rebuild/), **+1,008** over Carder, by jointly rebuilding the octad and star layers. |
+| 4 Dec 2026 | 33–35D, 38D | [370,590](verifications/improved/dim33-recentered-dense-split/), [391,010](verifications/improved/dim34-dense-pair-split/), [415,372](verifications/improved/dim35-dense-pair-splits/), and [662,552](verifications/improved/dim38-carder-three-swaps-662552/). |
+| 3 Dec 2026 | 67–68D | [454,420,744 and 486,115,098](verifications/improved/dim67-68-multi-atlas-replacement/) by replacing atlas rows. |
+| 29 Nov 2026 | 29D, 39D | [232,248](verifications/improved/dim29-three-colour-restore/) by a three-colour exchange; [834,460](verifications/improved/dim39-binary-orthoplex-cosets-834460/) by a binary-coset orthoplex. |
+| 28 Nov 2026 | 60–61D, 94–96D | [86,423,592](verifications/improved/dim60-joint-parity-banks/) and [122,604,210](verifications/improved/dim61-joint-hamming-transfer/); a [signed-layer rebuild for 94–95D](verifications/improved/dim94-95-concentrated-six-coordinate-supports/) and [209,300,845,920 in 96D](verifications/improved/dim96-concentrated-six-coordinate-supports/). |
+
+[Full chronology, intermediate bounds, and provenance](HISTORY.md) · [Research campaigns and negative results](research/README.md)
 
 ## Reproducing the results
 
@@ -310,8 +122,7 @@ The constructions, the verification code and the write-ups in this repository we
 by the author working with **Claude Code** (Anthropic), **ChatGPT Pro (GPT 6)**, and **Astra & Sol 6.1 in Codex**. The repository is deliberately
 structured so that someone else can pick it up the same way: every package states its idea in
 prose before its code, every negative result says what was tried and why it failed, and
-`KNOWLEDGE.md` is the full working record — 160 sections, most of them about things that
-did not work.
+[KNOWLEDGE.md](KNOWLEDGE.md) preserves the working record, including failed approaches.
 
 Alexey Kravatskiy, MIRIAI (Moscow Independent Research Institute of Artificial Intelligence),
 Moscow, Russia. [kravatskii.a@miriai.org](mailto:kravatskii.a@miriai.org)
