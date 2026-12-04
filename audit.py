@@ -495,6 +495,16 @@ _spec.loader.exec_module(_driver)
 for _row in _driver.results():
     add(_row['dimension'], _row['total'], _package, 'verify.py: exact quotient distances and rational sparse/dense geometry')
 
+# 5 December: ambient motion of the 26D chamber and exterior Leech guards.
+_package = 'dim26-ambient-guard-rebuild'
+_spec = importlib.util.spec_from_file_location(_package.replace('-', '_'),
+    os.path.join(IMP, _package, 'final.py'))
+_driver = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(_driver)
+for _row in _driver.results():
+    add(_row['dimension'], _row['total'], _package,
+        'verify.py: exact ray exchange with optional complete source-pair replay')
+
 # 20 November: a 27D section rebuilt using rational kernel points.
 _package = 'dim26-section-rational-kernel'
 _spec = importlib.util.spec_from_file_location(_package.replace('-', '_'),
@@ -2840,6 +2850,7 @@ if '--write-results' in sys.argv and not fail:
         'dim61-68-95-96-code-layers': 'shared parity-compatible Hamming layers, binary compression and central sections; exact code and geometry replay',
         'dim26-30-asymmetric-exchanges': 'signed-point normal-sector exchanges without antipodal constraints; full independent exact all-pairs replay',
         'dim28-takhanov-root-exchange': 'E8 contact cycles and auxiliary-frame exchange over the pinned Takhanov witness; complete exact geometry',
+        'dim26-ambient-guard-rebuild': '111-for-113 ambient chamber and Leech-guard replacement; full exact geometry',
         'dim26-section-rational-kernel': '27D section with fixed Leech-based exterior and a new 340-point rational kernel; exact replay',
         'dim33-joint-signed-refill': 'joint repacking of individual signed octads, stars and roots',
         'dim33-octad-switches': 'two full-octad swaps and two signed-star families',

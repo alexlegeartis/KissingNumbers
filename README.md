@@ -4,7 +4,7 @@ This repository gives verified lower bounds for the kissing number in **70 dimen
 
 [Current bounds](#results-and-construction-history) · [Recent highlights](#recent-updates) · [History](HISTORY.md) · [Verification guide](RESEARCH_GUIDE.md) · [Verification coverage](SOTA_VERIFY.md) · [Sphere-packing companion](https://github.com/alexlegeartis/SpherePackings)
 
-**Where the comparison stands.** The listed independent bounds in 26D and 27D are 201,204 and 209,884; [the research archive](research/takhanov_26_27_20261203/) also contains verified families matching Takhanov’s 201,212 and 210,108. No construction here beats those counts. The [28 November comparison snapshot](common/cohn_20261128.json) records the table and attribution as they stood on that date.
+**Where the comparison stands.** The [26D ambient guard rebuild](verifications/improved/dim26-ambient-guard-rebuild/) reaches 201,214, two above Takhanov’s 201,212. In 27D, the listed independent lower bound remains 209,884 and [the research archive](research/takhanov_26_27_20261203/) verifies configurations matching Takhanov’s 210,108. The [28 November comparison snapshot](common/cohn_20261128.json) records the table and attribution as they stood on that date.
 
 > These are **lower bounds**, not claims of optimality. Each certificate distinguishes exact checks, inherited inputs, and existence results. “SOTA” refers to the sources reviewed, not a worldwide-priority guarantee.
 
@@ -16,7 +16,7 @@ This repository gives verified lower bounds for the kissing number in **70 dimen
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 18 | 7 654 | [Cohn–Li (2024; v3 2026), BW16 + hexagons](https://arxiv.org/abs/2411.04916v3) | **8 358** | **SOTA** | +9.2% | — | since 2026-09-17 | [BW16](verifications/improved/dim18-bent-hexagon/) | — |
 | 25 | 197 056 | [Ma et al., PackingStar (2025; v4 2026)](https://arxiv.org/abs/2511.13391v4) | **197 586** | **SOTA** | +0.269% | — |2026-08-30 to 2026-09-28; since 2026-10-26 | [Critical-cluster replacement and exact contacts](verifications/improved/dim25-critical-cluster/) | — |
-| 26 | 199 868 | [Takhanov–Yun, deformed caps + free heads (2026)](https://github.com/k-nic/kissing_d25-31/blob/b3768310ba566da5c8947546266c103fbcdce181/paper.pdf) | **201 204** | 201 212 | +0.66844% | +0.00398% | superseded 2026-11-25 | [27D section and rational kernel](verifications/improved/dim26-section-rational-kernel/) | [Takhanov (2026), v0.2: four replacement codes](https://github.com/k-nic/KissingNumbers/tree/77f0860bf93a745140e6e25481d3f60773b11441/version2) |
+| 26 | 199 868 | [Takhanov–Yun, deformed caps + free heads (2026)](https://github.com/k-nic/kissing_d25-31/blob/b3768310ba566da5c8947546266c103fbcdce181/paper.pdf) | **201 214** | **SOTA** | +0.673444% | — | reclaimed 2026-12-05 | [Ambient guard rebuild](verifications/improved/dim26-ambient-guard-rebuild/) | Previous verified: [Takhanov v0.2](https://github.com/k-nic/KissingNumbers/tree/77f0860bf93a745140e6e25481d3f60773b11441/version2), 201 212 |
 | 27 | 201 589 | [Takhanov–Yun, cap colouring (2026)](https://github.com/k-nic/kissing_d25-31/blob/b3768310ba566da5c8947546266c103fbcdce181/paper.pdf) | **209 884** | 210 108 | +4.1148% | +0.10673% | superseded 2026-11-17 | [E8 head-frame replacement](verifications/improved/dim26-27-radical-orbits/) | [Takhanov’s Leech midpoint construction (2026)](https://github.com/k-nic/KissingNumbers/tree/dadcb2940f7c3c3bd478b0543931d3eef9f4bd65/version1) |
 | 28 | 205 172 | [K. Li, Leech lift and auxiliary layers (2026)](https://github.com/Felpix-Studios/kissing-number/blob/b823640f4e98134b9d55b27288132ee954a8affa/preprints/leech-lift-d28-d31/paper.pdf) | **223 528** | **SOTA** | +8.94664% | — | updated 2026-11-18 | [E8 root and auxiliary exchange](verifications/improved/dim28-takhanov-root-exchange/) | — |
 | 29 | 209 496 | [Ma et al., PackingStar (2025; v4 2026)](https://arxiv.org/abs/2511.13391v4) | **232 272** | **SOTA** | +10.87181% | — | reclaimed 2026-11-27; updated 2026-12-04 | [Antipodal recombination](verifications/improved/dim29-31-antipodal-recombination/) | — |
@@ -89,6 +89,7 @@ This repository gives verified lower bounds for the kissing number in **70 dimen
 
 | Date | Dimensions | Verified result |
 | --- | --- | --- |
+| 5 Dec 2026 | 26D | [Ambient guard rebuild](verifications/improved/dim26-ambient-guard-rebuild/) reaches **201,214**, two above Takhanov. |
 | 5 Dec 2026 | 68D | [Outer sparse banks and pointwise refill](verifications/improved/dim68-outer-signed-banks/) reach **487,243,034**, a further **28,160**. |
 | 5 Dec 2026 | 67–68D | [Expanded hyperplane palettes](verifications/improved/dim67-68-expanded-hyperplane-palette/) give **454,682,888** and **487,214,874**, gains of **262,144** and **1,099,776**. |
 | 4 Dec 2026 | 29–31D | [Antipodal recombination](verifications/improved/dim29-31-antipodal-recombination/) gives **232,272**, **248,508**, and **251,536**, gains of 24, 2, and 12. |

@@ -353,7 +353,7 @@ The 28 October fill/correct continuation gives 13290553536 in 96D (+294912 over 
 |---|---|---|---|---|---|
 | 18 | 7 654 | **8 358** | 1.09 | `exhausted` | [odd BW16 in R^16 plus a hexagon of tiers in R^2 whose three six-set families are bent cosets of RM(1,4) with pairwise-bent sums not summing to zero; tier B rises from 256 to 960](verifications/improved/dim18-bent-hexagon/) |
 | 25 | 197 056 | **197 586** | 1.00 | `heads` | [critical-cluster replacement with 926 Leech circles and 247 rational points; rational conic contact preservation and complete independent exact proof](verifications/improved/dim25-critical-cluster/) |
-| 26 | 199 868 | **201 204** | 1.01 | `heads` | [27D section and 340-point rational kernel](verifications/improved/dim26-section-rational-kernel/); complete exact geometry |
+| 26 | 199 868 | **201 214** | 1.01 | `heads` | [111-for-113 ambient chamber and Leech-guard replacement](verifications/improved/dim26-ambient-guard-rebuild/); full exact geometry |
 | 27 | 201 589 | **209 884** | 1.04 | `heads` | [26D radical-orbit and 27D E8 head-frame exchanges over PackingStar; complete exact final geometry and independent integer exchanges](verifications/improved/dim26-27-radical-orbits/) |
 | 28 | 205 172 | **223 528** | 1.09 | `heads` | [E8 contact cycles and auxiliary-frame exchange over the pinned Takhanov witness; complete exact geometry](verifications/improved/dim28-takhanov-root-exchange/) |
 | 29 | 209 496 | **232 236** | 1.11 | `heads` | [Two-colour midpoint switch](verifications/improved/dim29-kempe-tail-switch/) with exact changed-pair replay |

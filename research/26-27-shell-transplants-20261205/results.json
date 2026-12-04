@@ -1,0 +1,245 @@
+{
+  "date": "2026-12-05",
+  "new_verified_lower_bound": {
+    "26": 201214,
+    "27": null
+  },
+  "pinned_comparator": {
+    "26": 201212,
+    "27": 210108
+  },
+  "witness26": {
+    "added": 113,
+    "changed_pairs": 22730741,
+    "dimension": 26,
+    "fixed": 201101,
+    "fixed_pairs": 20220705550,
+    "proof": "full exact pair replay",
+    "removed": 111,
+    "total": 201214
+  },
+  "precursors26": [
+    {
+      "removed": 143,
+      "added": 144,
+      "total": 201213
+    },
+    {
+      "removed": 162,
+      "added": 163,
+      "total": 201213
+    }
+  ],
+  "finite_two_copy_transplants": {
+    "26_first": {
+      "completed": 128,
+      "max_gain": 0,
+      "max_exclusive_donors": 13556,
+      "max_cross_edges": 709586
+    },
+    "27_first": {
+      "completed": 128,
+      "max_gain": 0,
+      "max_exclusive_donors": 39334,
+      "max_cross_edges": 2590120
+    },
+    "27_wide": {
+      "completed": 200,
+      "max_gain": 0,
+      "max_exclusive_donors": 39678,
+      "max_cross_edges": 2567084
+    }
+  },
+  "multi_source_pool26": {
+    "initial": [
+      {
+        "d": 26,
+        "raw": 556697,
+        "distinct": 5271,
+        "root_donors": 4480,
+        "degrees": [
+          0,
+          1,
+          50,
+          21,
+          4481,
+          79,
+          152,
+          306,
+          181
+        ]
+      },
+      {
+        "global_bipartite_unpriced": 3
+      },
+      {
+        "peeled": 590,
+        "remaining": 4681,
+        "owners": 9081,
+        "matching_deficiency": 3
+      }
+    ],
+    "matching_closure": [
+      {
+        "donors": 4681,
+        "alternating": 28,
+        "owners": 25,
+        "deficiency": 3,
+        "degrees": [
+          0,
+          1,
+          12,
+          3,
+          8,
+          2,
+          1,
+          0,
+          1
+        ]
+      },
+      {
+        "state": "INFEASIBLE",
+        "component": 28,
+        "costs": 25,
+        "conflict_edges": 22
+      }
+    ],
+    "normalized_ray_union_donors": 5772,
+    "owners": 236,
+    "exact_union_target_plus_three": "INFEASIBLE",
+    "approximate_union_states": {
+      "softunion26_0.log": "UNKNOWN",
+      "softunion26_1.log": "UNKNOWN",
+      "softunion26_2.log": "UNKNOWN",
+      "softunion26_3.log": "UNKNOWN"
+    },
+    "body_reversal_union": {
+      "reverse26.log": "UNKNOWN"
+    }
+  },
+  "multi_source_pool27": {
+    "initial": [
+      {
+        "d": 27,
+        "raw": 1558317,
+        "distinct": 13778,
+        "root_donors": 13248,
+        "degrees": [
+          0,
+          0,
+          0,
+          0,
+          13370,
+          60,
+          66,
+          118,
+          164
+        ]
+      },
+      {
+        "global_bipartite_unpriced": 0
+      },
+      {
+        "peeled": 44,
+        "remaining": 13734,
+        "owners": 26834,
+        "matching_deficiency": 0
+      }
+    ],
+    "wide": [
+      {
+        "d": 27,
+        "raw": 2102809,
+        "distinct": 93990,
+        "root_donors": 13248,
+        "degrees": [
+          0,
+          0,
+          0,
+          0,
+          22922,
+          5640,
+          7786,
+          3075,
+          9321,
+          8529,
+          15485,
+          8188,
+          11016,
+          140,
+          710,
+          400,
+          778
+        ]
+      },
+      {
+        "global_bipartite_unpriced": 72089
+      },
+      {
+        "peeled": 0,
+        "remaining": 93990,
+        "owners": 28355,
+        "matching_deficiency": 72089
+      }
+    ],
+    "wide_global_closure": [
+      {
+        "donors": 93990,
+        "alternating": 75846,
+        "owners": 3757,
+        "deficiency": 72089,
+        "degrees": [
+          0,
+          0,
+          0,
+          0,
+          10650,
+          5640,
+          7786,
+          3075,
+          6893,
+          8517,
+          14717,
+          8188,
+          8464,
+          140,
+          694,
+          360,
+          722
+        ]
+      },
+      {
+        "state": "COMPONENT_LIMIT",
+        "component": 75846,
+        "costs": 3757
+      }
+    ],
+    "wide_480_release_windows": {
+      "INFEASIBLE": 304,
+      "skip": 80,
+      "UNKNOWN": 96
+    },
+    "wide_480_release_windows_finished": true
+  },
+  "root_restore_prices": {
+    "26": {
+      "no_integer_off_equator_blockers": 64
+    },
+    "27": {
+      "roots": 13248,
+      "midpoint_blockers_per_root": 4,
+      "unit_dot": ".75"
+    }
+  },
+  "numerical_screens": {
+    "best_full_stock_one_point_hole27": 0.5345224838248744,
+    "best_27_section_fit": 0.5909157697166512,
+    "best_27_axial_cap_fit": 0.5763895191290178,
+    "best_27_hole_fit": 0.5485463423747008,
+    "best_27_peak_weighted_fit": 0.5326117501403552,
+    "character_code_target26": 204752,
+    "character_code_target27": 212944,
+    "character_code_best26": 0.5305588042149698,
+    "character_code_best27": 0.5672596188086674
+  }
+}
