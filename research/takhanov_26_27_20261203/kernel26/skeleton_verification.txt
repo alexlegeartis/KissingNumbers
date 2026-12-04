@@ -1,0 +1,3 @@
+A released tetrad support or axis adds only its own signed points outside the old cap cover.
+Cheapest two vacant caps after one signed-axis release: {4: 16, 3: 4}
+No gain from deleting one tetrad and <=3 template rows or one axis and <=2 template rows.

@@ -1,0 +1,4 @@
+1036800 contacts, 672 eligible edges
+1036800 contacts, 16352 eligible edges
+Fixed guards: 16 eligible heads; the signed row layer gains at most 64.
+Variable guards: 816 packets, 40 heads, 736 distinct charges; maximum net row gain 64.

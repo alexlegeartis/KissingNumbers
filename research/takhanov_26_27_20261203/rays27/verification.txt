@@ -1,0 +1,1 @@
+387071038 numerator vectors, 48344 new directions, 45960 blocker classes, 1112651 connected unions, maximum nonempty surplus -2
