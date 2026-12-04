@@ -1,0 +1,2 @@
+Fixed exterior 200864; fixed skeleton 244; caps 128; total at most 201236.
+Excluded all exchanges deleting up to three of the 104 published template rows.

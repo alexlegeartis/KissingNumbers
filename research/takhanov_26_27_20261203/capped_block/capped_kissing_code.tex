@@ -1,0 +1,74 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=21mm,bottom=20mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black]{hyperref}
+\hypersetup{pdftitle={Extending the five-dimensional cross-polytope to a kissing configuration},pdfsubject={A sharp coordinate-capped kissing bound in five dimensions}}
+\newtheorem*{theorem}{Theorem}
+\newtheorem*{lemma}{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\inner}[2]{\langle #1,#2\rangle}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\Large\bfseries Extending the five-dimensional cross-polytope\\[3pt] to a kissing configuration}\par
+\vspace{5pt}
+\end{center}
+\noindent
+A kissing configuration is a set of unit vectors with inner products at most $1/2$ between distinct vectors. How many more vectors can be placed around the ten vertices of a regular cross-polytope in $\R^5$? A rational configuration of Takhanov gives 26 additional vectors. The following computer-assisted upper bound proves that this extension is optimal.
+
+\begin{theorem}
+The largest cardinality of a kissing configuration contained in
+\[
+K=\{u\in S^4:\ |u_i|\leq 1/2\text{ for }1\leq i\leq5\}
+\]
+is $26$. Consequently, the largest five-dimensional kissing configuration containing a regular cross-polytope has $36$ points.
+\end{theorem}
+
+\noindent
+Indeed, put the prescribed ten points at $\{\pm e_i:1\leq i\leq5\}$. Compatibility with both signs of each coordinate vector is precisely the condition $u\in K$. For the lower bound, Takhanov's version~0.2 supplies 26 vectors $n_r/d_r$ with integer numerators and positive denominators. The accompanying checker verifies $\sum_i n_{ri}^2=d_r^2$, $2|n_{ri}|\le d_r$, and $2\inner{n_r}{n_s}\le d_rd_s$ for every $r\ne s$.
+
+\section*{1. Reduction to the five-cube}
+Write a candidate point as $u_i=\sigma_i a_i/2$, where $\sigma_i\in\{-1,1\}$, $0\le a_i\le1$, and $\sum_i a_i^2=4$. A zero coordinate may receive either sign. Two points in the same orthant would satisfy
+\[
+4\inner{u}{v}=\sum_i a_i b_i\ \ge\ \sum_i(a_i+b_i-1)\ \ge\ 3,
+\]
+since $\sum_i a_i\ge\sum_i a_i^2=4$, and similarly for $b$. Thus a 27-point code would occupy 27 different sign words. Its five missing words form one of $\binom{32}{5}=201\,376$ subsets of the five-cube. Permutations and sign changes of the coordinates split these subsets into 131 orbits. It suffices to exclude a code on one representative of each orbit.
+
+\begin{lemma}
+If a point with magnitudes $a_j$ has an occupied neighboring orthant across coordinate $i$, then $a_i^2\geq 1/2$.
+\end{lemma}
+\begin{proof}
+Fix $a$. The raw product $4\inner{u}{v}$ is $\sum_{j\ne i}a_jb_j-a_ib_i$. Increasing $b_i$ and reducing matching magnitudes to restore the norm can only decrease this expression, so its minimum can be attained with $b_i=1$. The four remaining squared magnitudes now belong to $[0,1]$ and sum to three. A minimizer of the concave function $\sum_{j\ne i}a_j\sqrt{b_j^2}$ occurs at a vertex of this slice, with three ones and a zero. The minimum is therefore the sum of the three smallest matching $a_j$, less $a_i$.
+
+The squares of those three magnitudes sum to at least $3-a_i^2$, since the fourth matching square is at most one. Concentrating this much mass into coordinates of capacity one minimizes the sum of the square roots. The raw product is consequently at least $2+\sqrt{1-a_i^2}-a_i$. Compatibility requires it to be at most two, giving $a_i^2\ge1/2$.
+\end{proof}
+\newpage
+\section*{2. Excluding a pair of deficit boxes}
+For each occupied word set $e_i=1-a_i^2$. The deficits are nonnegative and sum to one. The lemma gives $e_i\le1/2$ at each occupied neighbor. During the search a row is restricted to a box $L_i\le e_i\le U_i$ intersected with $\sum_i e_i=1$. For a second row write $f_i$ for the deficits, $N$ for the coordinates where the signs differ, and $P$ for the remaining coordinates. The raw product is
+\begin{equation}
+ \sum_{i\in P}\sqrt{(1-e_i)(1-f_i)}
+ -\sum_{i\in N}\sqrt{(1-e_i)(1-f_i)}. \tag{1}
+\end{equation}
+Only $|N|=1,2$ requires testing. If at least three signs differ, at most two positive terms remain.
+
+To minimize (1), first give the mismatched coordinates their smallest feasible total deficit. Indeed, transferring deficit from $N$ to $P$ weakly decreases (1) with the other row fixed. The resulting total for the first row is
+\[
+ d_N=\max\!\left\{\sum_{i\in N}L_i,\ 1-\sum_{i\in P}U_i\right\};
+\]
+the second row uses its own bounds. With both totals fixed, the two sums in (1) have independent domains. The first sum is jointly concave in the two rows, so its minimum occurs at a pair of vertices of the matching-coordinate slices. Each vertex has at most one coordinate away from an endpoint. This gives a finite enumeration for the positive part.
+
+For one mismatch the negative term is fixed. For two, the magnitude vector on $N$ ranges over a closed arc of a circle in the first quadrant for each row. When their angular intervals overlap, the maximum product is the product of the radii. Otherwise the closest two endpoints attain the maximum. The intervals can be compared using the squared first coordinate divided by the squared radius, with rational cross-multiplication. Together these calculations bound the minimum raw product over the entire pair of boxes.
+
+\section*{3. Finite verification and consequence}
+The accompanying programs \texttt{replay.py} and \texttt{check.cpp} enumerate the 131 representatives and check each one. The checker intersects each box with the unit-sum condition and tests all occupied pairs at Hamming distance one or two. When the lower bound on (1) exceeds two for a coordinate prefix or suffix against a neighboring box, that interval can be discarded. The checker repeats these implications and, when needed, bisects an interval into two closed subintervals. The union of the children covers every real point of the parent, including the split point.
+
+Box endpoints use denominator 512, or 64 in one case. Integer-square tests round each positive radical downward and the subtracted part upward. A class is excluded only when all covering branches have been eliminated. The replay excludes \textbf{all 131 classes in 35\,025 search-tree nodes}. Of these classes, 115 close at the initial node. The inequalities hold throughout each box, which proves the theorem for real coordinates.
+
+Takhanov's 201\,212-point construction in dimension 26 places four copies of a code in $K$ on four five-coordinate supports. Even allowing a different code on each support, the coordinate caps limit the four cardinalities to $4\cdot26=104$. The published construction attains this contribution. Increasing the number of points contributed by these supports would require relaxing the coordinate caps or changing the support geometry.
+
+\smallskip\noindent\footnotesize
+The verification can be replayed from the accompanying files with \texttt{g++ -O3 -std=c++17 check.cpp -o check} followed by \texttt{python3 replay.py d26\_blocks.json}.\par\smallskip\noindent
+R. Takhanov, \emph{Lower bounds for kissing numbers between dimensions 25 and 31}, version~0.2 (2026), Section~3.1. \href{https://github.com/k-nic/KissingNumbers/tree/77f0860bf93a745140e6e25481d3f60773b11441/version2}{Pinned paper and rational coordinates}. The 26-point witness is in \texttt{certificates/data/d26\_blocks.json}.
+\end{document}
