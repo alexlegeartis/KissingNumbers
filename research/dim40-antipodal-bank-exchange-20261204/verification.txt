@@ -1,0 +1,7 @@
+head width 6, subsets 3838380, exceptions 0
+head width 7, subsets 18643560, exceptions 0
+head width 8, subsets 76904685, exceptions 2
+head mask 4345300358, tag 5, distance-six patterns 111, frame lower bound 26
+head mask 88055231040, tag 0, distance-six patterns 63, frame lower bound 32
+head width 9, subsets 273438880, exceptions 0
+All four antipodal exchange gates pass.

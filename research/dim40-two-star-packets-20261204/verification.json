@@ -1,0 +1,38 @@
+{
+  "dimension": 40,
+  "base_count": 1139175,
+  "packets": [
+    {
+      "blocked_octad": 8892977682,
+      "stars_added": 32,
+      "roots_removed": 24,
+      "net_star_root_gain": 8,
+      "points_before_refill": 1139055,
+      "refill_points_required": 121
+    },
+    {
+      "blocked_octad": 17263822085,
+      "stars_added": 32,
+      "roots_removed": 24,
+      "net_star_root_gain": 8,
+      "points_before_refill": 1139055,
+      "refill_points_required": 121
+    },
+    {
+      "blocked_octad": 36649863304,
+      "stars_added": 32,
+      "roots_removed": 24,
+      "net_star_root_gain": 8,
+      "points_before_refill": 1139055,
+      "refill_points_required": 121
+    },
+    {
+      "blocked_octad": 276490641504,
+      "stars_added": 32,
+      "roots_removed": 24,
+      "net_star_root_gain": 8,
+      "points_before_refill": 1139055,
+      "refill_points_required": 121
+    }
+  ]
+}

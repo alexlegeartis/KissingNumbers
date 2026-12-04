@@ -1,0 +1,164 @@
+{
+  "26_chamber_rotations_h5": {
+    "gain": 0,
+    "minimum_toll_histogram": {
+      "1": 8928,
+      "2": 22592,
+      "3": 6144
+    },
+    "pairs_passing_prechecks_by_payer": [
+      0,
+      173600,
+      173600,
+      173600,
+      173600
+    ],
+    "rays_with_at_most_one_tetrad_blocker": 37664
+  },
+  "26_fixed_h5": {
+    "exchange": {
+      "candidates_by_blocker_count": {
+        "1": 20,
+        "2": 1882,
+        "3": 3928,
+        "4": 8245,
+        "5": 14391,
+        "6": 18763,
+        "7": 29131
+      },
+      "clique_tests": 1942190,
+      "distinct_blocker_sets": 42673,
+      "gain": 0,
+      "tested_windows": 1958955,
+      "windows_by_size": {
+        "1": 16,
+        "2": 388,
+        "3": 2842,
+        "4": 12245,
+        "5": 89966,
+        "6": 418021,
+        "7": 1435477
+      }
+    },
+    "grid": "primitive magnitude profiles: 3823; feasible signed rays before blocker cap: 398944; emitted: 76584"
+  },
+  "26_open_certificate": {
+    "dimension_of_open_family": 2600,
+    "independent_unit_sphere_chord_radius": "9/10000",
+    "independently_movable_points": 104,
+    "max_dot_involving_new_points": "49801/100000",
+    "verified_total": 201212
+  },
+  "26_paid_h6_cap4": {
+    "candidates_grid": "primitive magnitude profiles: 2005405; feasible signed rays before blocker cap: 541860596; emitted: 255624",
+    "exchange": {
+      "candidates_by_blocker_count": {
+        "1": 108,
+        "2": 2822,
+        "3": 8297,
+        "4": 25172
+      },
+      "clique_tests": 24072,
+      "distinct_blocker_sets": 6857,
+      "gain": 0,
+      "tested_windows": 24418,
+      "windows_by_size": {
+        "1": 24,
+        "2": 396,
+        "3": 3116,
+        "4": 20882
+      }
+    }
+  },
+  "27_fixed_h2_01": {
+    "exchange": {
+      "candidates_by_blocker_count": {
+        "4": 128,
+        "6": 896,
+        "7": 2560
+      },
+      "clique_tests": 0,
+      "distinct_blocker_sets": 3584,
+      "gain": 0,
+      "tested_windows": 4224,
+      "windows_by_size": {
+        "4": 128,
+        "6": 1024,
+        "7": 3072
+      }
+    },
+    "grid": "primitive magnitude profiles: 57166; feasible signed rays before blocker cap: 66184; emitted: 4040"
+  },
+  "27_fixed_h2_02": {
+    "exchange": {
+      "candidates_by_blocker_count": {
+        "4": 128,
+        "6": 896,
+        "7": 2560
+      },
+      "clique_tests": 0,
+      "distinct_blocker_sets": 3584,
+      "gain": 0,
+      "tested_windows": 4224,
+      "windows_by_size": {
+        "4": 128,
+        "6": 1024,
+        "7": 3072
+      }
+    },
+    "grid": "primitive magnitude profiles: 31772; feasible signed rays before blocker cap: 96864; emitted: 4040"
+  },
+  "27_fixed_h2_12": {
+    "exchange": {
+      "candidates_by_blocker_count": {
+        "4": 128,
+        "6": 896,
+        "7": 2560
+      },
+      "clique_tests": 0,
+      "distinct_blocker_sets": 3584,
+      "gain": 0,
+      "tested_windows": 4224,
+      "windows_by_size": {
+        "4": 128,
+        "6": 1024,
+        "7": 3072
+      }
+    },
+    "grid": "primitive magnitude profiles: 57166; feasible signed rays before blocker cap: 63696; emitted: 4040"
+  },
+  "27_local_jamming_certificate": {
+    "ambient_dimension": 27,
+    "collectively_locally_isolated": 476,
+    "fixed_exterior": 209632,
+    "remaining_poles_pinned_jointly": 12,
+    "single_row_pin_stages": [
+      92,
+      64,
+      212,
+      96
+    ]
+  },
+  "27_paid_h3_01": {
+    "exchange": {
+      "candidates_by_blocker_count": {
+        "3": 40,
+        "4": 128,
+        "6": 896,
+        "7": 3328
+      },
+      "clique_tests": 20,
+      "distinct_blocker_sets": 4168,
+      "gain": 0,
+      "tested_windows": 4820,
+      "windows_by_size": {
+        "3": 8,
+        "4": 128,
+        "5": 12,
+        "6": 1024,
+        "7": 3648
+      }
+    },
+    "grid": "primitive magnitude profiles: 1300962; feasible signed rays before blocker cap: 3092156; emitted: 4868"
+  }
+}
