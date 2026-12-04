@@ -1,0 +1,10 @@
+{
+  "dimension": 36,
+  "lower_bound": 506646,
+  "increase": 18,
+  "added": 362,
+  "removed": 344,
+  "max_changed_to_kept_dot": 6,
+  "max_changed_pair_dot": 6,
+  "sha256": "74c234886807476225573541059b770323bb6393cbeab919b03ca3beb6896f4b"
+}

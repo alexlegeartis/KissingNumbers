@@ -4,6 +4,10 @@ Dated milestones and comparison history retained from the main README. [Current 
 
 ## Recent updates
 
+5 December 2026 — [Outer sparse banks and pointwise refill](verifications/improved/dim68-outer-signed-banks/) raise **68D to 487,243,034** (+28,160). Six full banks and nine partially restored banks survive the literal expanded atlas. The [carrier and low-shelf search notes](research/32plus-second-pass-20261205/) document the larger unsuccessful moves.
+
+5 December 2026 — [Expanded hyperplane palettes](verifications/improved/dim67-68-expanded-hyperplane-palette/) raise **67D to 454,682,888** (+262,144) and **68D to 487,214,874** (+1,099,776). New affine hyperplanes and independent tail choices increase the atlas stock, and sparse sign translations recover 146 banks across the two constructions. Independent smaller exchanges reach **506,646** in [36D](verifications/improved/dim36-ct-rotation-exchange/) and **662,556** in [38D](verifications/improved/dim38-joint-sparse-continuation/).
+
 4 December 2026 — [Antipodal recombination](verifications/improved/dim29-31-antipodal-recombination/) raises 29D to **232,272** (+24), 30D to **248,508** (+2), and 31D to **251,536** (+12). Each full coordinate certificate was checked across all pairs.
 
 See also the [December and late-November milestones retained from the README](#retained-readme-milestones-through-4-december-2026).

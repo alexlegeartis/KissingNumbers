@@ -1,0 +1,9 @@
+{
+  "dimension": 67,
+  "lower_bound": 454682888,
+  "increase": 262144,
+  "fibres_added": 182,
+  "fibres_removed": 48,
+  "additional_signed_sparse_banks_removed": 6,
+  "rephased_signed_sparse_banks": 50
+}

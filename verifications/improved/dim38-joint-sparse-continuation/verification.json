@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "points": 662556,
+  "gain": 4,
+  "dense": 262144,
+  "dense_distances": [
+    10,
+    8,
+    8,
+    6
+  ],
+  "octad_rows": 397568,
+  "stars": 272,
+  "roots": 2572,
+  "removed_roots": 240,
+  "max_star_dot": 4,
+  "max_octad_star_load": 4,
+  "witness_sha256": "807c03d8ab03d1b67a4719036c25825fc0e6d70ebfd8b266de54a128963eb9d1"
+}

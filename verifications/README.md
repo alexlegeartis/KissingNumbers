@@ -7,12 +7,16 @@ shows where the doors are shut.
 
 ## [`improved/`](improved/) — all 70 claims, including retained historical records
 
-181 packages, one per **construction idea** rather than one per dimension, because several
+283 packages, one per **construction idea** rather than one per dimension, because several
 ideas each cover a range. Each has a README with the idea in prose, a description of every
 file, and the history of the lower bound in its dimensions.
 
 | package | dims | status |
 |---|---|---|
+| [`dim68-outer-signed-banks`](improved/dim68-outer-signed-banks/) | 68 | **487,243,034**. Six outer signed banks and pointwise recovery. |
+| [`dim67-68-expanded-hyperplane-palette`](improved/dim67-68-expanded-hyperplane-palette/) | 67–68 | **454,682,888** and **487,214,874**. New atlas planes and recovered sparse sign banks. |
+| [`dim36-ct-rotation-exchange`](improved/dim36-ct-rotation-exchange/) | 36 | **506,646**. Exact rotated-copy coordinate exchange. |
+| [`dim38-joint-sparse-continuation`](improved/dim38-joint-sparse-continuation/) | 38 | **662,556**. Four coupled octad exchanges. |
 | [`dim90-qr16-constant-rails`](improved/dim90-qr16-constant-rails/) | 90 | **21,956,424,500**. Exact marked QR16 donors and explicit shifted QR15 fibers; supersedes the QR18 witness. |
 | [`dim90-qr18-marked-pencil`](improved/dim90-qr18-marked-pencil/) | 90 | **21,956,420,880**. Exact QR18 marked pencil and explicit shifted QR15 fibers. |
 | [`dim40-qr-central-split`](improved/dim40-qr-central-split/) | 40 | **1,139,159**. Exact QR48 central-word split; unchanged Smart octads and roots. |

@@ -936,6 +936,23 @@ with io.open(os.path.join(IMP, 'dim82-83-gamma72-signed-packets', 'claims.json')
 with io.open(os.path.join(IMP, 'dim82-83-gamma72-antipodal-tails', 'claims.json'), encoding='utf-8') as _file:
     for _d, _n in json.load(_file)['lower_bounds'].items():
         add(int(_d), int(_n), 'dim82-83-gamma72-antipodal-tails', 'verify.py: exact algebraic tail Gram and all three horizontal profile replays')
+_package = 'dim68-outer-signed-banks'
+with io.open(os.path.join(IMP, _package, 'verification.json'), encoding='utf-8') as _file:
+    _row = json.load(_file)
+add(68, _row['lower_bound'], _package, 'verify.py: exact outer sparse banks and pointwise atlas refill')
+
+# 5 December: the enlarged atlas and two signed/rotated coordinate exchanges.
+for _d in (67, 68):
+    _package = 'dim67-68-expanded-hyperplane-palette'
+    with io.open(os.path.join(IMP, _package, 'verification%d.json' % _d), encoding='utf-8') as _file:
+        _row = json.load(_file)
+    add(_d, _row['lower_bound'], _package, 'verify.py: full angular replay of the enlarged atlas and recovered sparse signs')
+for _d, _package, _field in ((36, 'dim36-ct-rotation-exchange', 'lower_bound'),
+                            (38, 'dim38-joint-sparse-continuation', 'points')):
+    with io.open(os.path.join(IMP, _package, 'verification.json'), encoding='utf-8') as _file:
+        _row = json.load(_file)
+    add(_d, _row[_field], _package, 'verify.py: exact changed-layer geometry and population')
+
 with io.open(os.path.join(IMP, 'dim66-68-dg-rephased-banks', 'claims.json'), encoding='utf-8') as _file:
     for _d, _n in json.load(_file)['lower_bounds'].items():
         add(int(_d), int(_n), 'dim66-68-dg-rephased-banks', 'verify.py: simultaneous sign guards and exact DG tail clearances')
@@ -2930,6 +2947,10 @@ if '--write-results' in sys.argv and not fail:
         'dim82-83-gamma72-signed-packets': 'Independent signed Γ72 packets',
         'dim65-pair-triple-rails': 'Paired-body Delsarte–Goethals donors with opposite tail signs',
         'dim65-68-dg-diagonal-triples': 'Three-site donors with a 46-hyperplane atlas',
+        'dim68-outer-signed-banks': 'Outer sparse banks and pointwise refill',
+        'dim67-68-expanded-hyperplane-palette': 'Expanded hyperplane palettes and sparse sign recovery',
+        'dim36-ct-rotation-exchange': 'Coxeter–Todd block rotation and exact exchange',
+        'dim38-joint-sparse-continuation': 'Coupled octad–star continuation',
         'dim66-68-dg-rephased-banks': 'Rephased sparse banks and off-axis DG donors',
         'dim66-68-dg-d4-tail-donors': 'Delsarte–Goethals donors on D4 tail roots',
         'dim65-dg-three-site-donors': 'Three-site Delsarte–Goethals donors (partly theorem-dependent)',
