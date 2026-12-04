@@ -21,7 +21,7 @@ The later [38D 3,106-octad input](zenodo-24708014/A38_8_8_3106.txt) and the othe
 14 constant-weight codes are in a separate record. The octad file contains
 zero-based coordinate supports, not a complete kissing witness; it is the
 input for later 38D constructions, including this project's
-[662,540-point witness](../../verifications/improved/dim38-carder-octads-star-root-662540/).
+[662,552-point witness](../../verifications/improved/dim38-carder-three-swaps-662552/).
 The older 652,088-point construction should not be used as the current
 38D comparison target.
 
