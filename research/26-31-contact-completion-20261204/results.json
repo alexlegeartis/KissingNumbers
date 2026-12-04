@@ -1,0 +1,203 @@
+{
+  "origin_revision": "743eb6f55861ca3e473e6be0d8f8491bd1ee1ab9",
+  "baseline": {
+    "26": 201212,
+    "27": 210108,
+    "28": 223528,
+    "29": 232248,
+    "30": 248506,
+    "31": 251524
+  },
+  "best_verified": {
+    "26": 201212,
+    "27": 210108,
+    "28": 223528,
+    "29": 232272,
+    "30": 248508,
+    "31": 251536
+  },
+  "corners": {
+    "26": {
+      "anchors": 5396,
+      "successful_triples": 345141,
+      "new_points": 209195,
+      "with_refunds": 211780,
+      "exact_price_histogram": {
+        "2": 44,
+        "3": 8,
+        "4": 4693,
+        "5": 21,
+        "6": 31,
+        "7": 81,
+        "8": 316,
+        "9": 51,
+        "10": 124
+      }
+    },
+    "27": {
+      "anchors": 5500,
+      "successful_triples": 299760,
+      "new_points": 181242,
+      "with_refunds": 189248,
+      "exact_price_histogram": {
+        "4": 13441,
+        "5": 61,
+        "6": 65,
+        "7": 32,
+        "8": 167,
+        "9": 95,
+        "10": 207
+      }
+    },
+    "28": {
+      "anchors": 6376,
+      "successful_triples": 316866,
+      "new_points": 205856,
+      "with_refunds": 222030,
+      "exact_price_histogram": {
+        "3": 2,
+        "4": 25877,
+        "5": 197,
+        "6": 188,
+        "7": 181,
+        "8": 593,
+        "9": 147,
+        "10": 335
+      }
+    },
+    "29": {
+      "anchors": 7800,
+      "successful_triples": 357518,
+      "new_points": 249895,
+      "with_refunds": 271180,
+      "exact_price_histogram": {
+        "1": 1,
+        "2": 89,
+        "3": 27,
+        "4": 31975,
+        "5": 287,
+        "6": 611,
+        "7": 300,
+        "8": 1154,
+        "9": 306,
+        "10": 351
+      }
+    },
+    "30": {
+      "anchors": 7800,
+      "successful_triples": 337291,
+      "new_points": 241162,
+      "with_refunds": 274037,
+      "exact_price_histogram": {
+        "2": 34,
+        "3": 29,
+        "4": 46180,
+        "5": 435,
+        "6": 445,
+        "7": 236,
+        "8": 1573,
+        "9": 291,
+        "10": 372
+      }
+    },
+    "31": {
+      "anchors": 7800,
+      "successful_triples": 329080,
+      "new_points": 228557,
+      "with_refunds": 262774,
+      "exact_price_histogram": {
+        "2": 27,
+        "3": 58,
+        "4": 48432,
+        "5": 472,
+        "6": 1314,
+        "7": 793,
+        "8": 2973,
+        "9": 477,
+        "10": 1113
+      }
+    }
+  },
+  "selected_released_pair_windows": {
+    "26": {
+      "starting_size": 201212,
+      "best": 201212,
+      "windows": 120,
+      "unresolved": 59
+    },
+    "27": {
+      "starting_size": 210108,
+      "best": 210108,
+      "windows": 61,
+      "unresolved": 0
+    },
+    "28": {
+      "starting_size": 223528,
+      "best": 223528,
+      "windows": 128,
+      "unresolved": 0
+    },
+    "30": {
+      "starting_size": 248508,
+      "best": 248508,
+      "windows": 128,
+      "unresolved": 128
+    }
+  },
+  "compound_windows": {
+    "26": {
+      "compound": {
+        "windows": 60000,
+        "mixed": 59101,
+        "clique_tests": 24444,
+        "branch_caps": 0,
+        "large_skipped": 24669,
+        "wins": 0
+      },
+      "compound_splice": {
+        "windows": 48000,
+        "mixed": 48000,
+        "clique_tests": 11007,
+        "branch_caps": 0,
+        "large_skipped": 36590,
+        "wins": 0
+      }
+    },
+    "27": {
+      "compound": {
+        "windows": 60000,
+        "mixed": 53199,
+        "clique_tests": 12326,
+        "branch_caps": 0,
+        "large_skipped": 0,
+        "wins": 0
+      },
+      "compound_splice": {
+        "windows": 48000,
+        "mixed": 48000,
+        "clique_tests": 260,
+        "branch_caps": 0,
+        "large_skipped": 0,
+        "wins": 0
+      }
+    },
+    "28": {
+      "compound": {
+        "windows": 140000,
+        "mixed": 126958,
+        "clique_tests": 35937,
+        "branch_caps": 0,
+        "large_skipped": 0,
+        "wins": 0
+      },
+      "compound_splice": {
+        "windows": 0,
+        "mixed": 0,
+        "clique_tests": 0,
+        "branch_caps": 0,
+        "large_skipped": 0,
+        "wins": 0
+      }
+    }
+  }
+}

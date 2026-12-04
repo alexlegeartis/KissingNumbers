@@ -4,6 +4,8 @@ Dated milestones and comparison history retained from the main README. [Current 
 
 ## Recent updates
 
+4 December 2026 — [Antipodal recombination](verifications/improved/dim29-31-antipodal-recombination/) raises 29D to **232,272** (+24), 30D to **248,508** (+2), and 31D to **251,536** (+12). Each full coordinate certificate was checked across all pairs.
+
 See also the [December and late-November milestones retained from the README](#retained-readme-milestones-through-4-december-2026).
 
 29 November 2026 (Moscow time) — [Rank-32 outer support extension](verifications/improved/dim64-rank32-outer-banks/) raises **64D to 423,994,112** (+401,408) using 196 complete sign banks outside the earlier rank-30 support space. The 65D and 66D bounds in the table are unchanged.

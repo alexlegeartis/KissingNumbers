@@ -1,5 +1,7 @@
 # Verification of the retained SOTA results
 
+4 December 2026 — [Antipodal recombination in 29–31D](verifications/improved/dim29-31-antipodal-recombination/) verifies **232,272**, **248,508**, and **251,536** with exact integer dot products on all unordered pairs and a second signed-int64 check of all changed interactions.
+
 4 December 2026 — The [40D joint octad–star rebuild](verifications/improved/dim40-joint-octad-star-rebuild/) proves **1,140,183**. Its self-contained NumPy verifier exactly reconstructs the QR body, reads the pinned octad supports and star banks, and checks all layer interfaces.
 
 28 November 2026 — [Jointly rephased Hamming banks transferred to 61D](verifications/improved/dim61-joint-hamming-transfer/) give **122,604,210** contacts, up **2,279,424** (+1.8944%) from 120,324,786. The construction adds 1,113 full banks and preserves old support populations; it does not assert that all old sparse vectors are unchanged. The extension checker replays every new support overlap and its angles; it inherits the pinned heavy predecessor proof.
@@ -315,7 +317,7 @@ Preceding 35D: **415,336**, two above its predecessor. The [shared-root proof](v
 
 Latest 28D: **223,528**, 32 above Takhanov’s pinned construction. The [E8 root exchange](verifications/improved/dim28-takhanov-root-exchange/) checks all **24,982,271,628** unordered final pairs and separately verifies the 320-for-288 exchange in signed int64.
 
-Latest 29D: **232,244**. The [four-body restoration](verifications/improved/dim29-four-body-restore/) inherits 232,234 rows from the 232,242 witness. Signed integer comparisons validate all ten changes at squared norm 128 with dot maxima 64.
+Earlier 29D: **232,244**. The [four-body restoration](verifications/improved/dim29-four-body-restore/) inherits 232,234 rows from the 232,242 witness. Signed integer comparisons validate all ten changes at squared norm 128 with dot maxima 64.
 
 Preceding 29D: **232,242**. The [shared tail-antipode splice](verifications/improved/dim29-shared-tail-reflection/) inherits 232,232 rows from the pinned 232,236 witness, removes four rows and checks all ten additions against the retained stock and each other with signed integer arithmetic. Both maxima are 64 at norm squared 128.
 
@@ -323,7 +325,7 @@ A [two-colour midpoint switch](verifications/improved/dim29-kempe-tail-switch/) 
 
 The earlier 29D witness has **232,157** points, 3 above the previous certificate and 4 above Takhanov’s pinned release. The direct integer replay checks all 3,250,156 donor–incumbent products and 91 donor pairs; `--full` checks all **26,948,320,246** final unordered pairs. [14-for-11 even-grid exchange](verifications/improved/dim29-even-grid-exchange/).
 
-The latest 30D witness has **248,506** points. The verifier checks all **30,877,491,765** unordered pairs and independently checks every pair involving one of the 340 insertions. [30D midpoint packing](verifications/improved/dim30-row-midpoint-packing/)
+The preceding 30D witness has **248,506** points. The verifier checks all **30,877,491,765** unordered pairs and independently checks every pair involving one of the 340 insertions. [30D midpoint packing](verifications/improved/dim30-row-midpoint-packing/)
 
 The preceding 30D witness has **248,416** points, a gain of 65. The verifier checks all **30,855,130,320** unordered pairs and rebuilds the exact 456-for-391 exchange. [30D reflected unions](verifications/improved/dim30-reflected-certificate-unions/)
 

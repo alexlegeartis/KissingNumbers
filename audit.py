@@ -466,6 +466,16 @@ for _package in ('dim26-27-radical-orbits', 'dim30-bw14-module', 'dim30-leech-sl
         add(_row['dimension'], _row['total'], _package,
             'verify.py: complete exact coordinates and independent direct-integer module exchange')
 
+# 4 December: neutral signed-tail recombination and opposite-code matching.
+_package = 'dim29-31-antipodal-recombination'
+_spec = importlib.util.spec_from_file_location(_package.replace('-', '_'),
+    os.path.join(IMP, _package, 'final.py'))
+_driver = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(_driver)
+for _row in _driver.results():
+    add(_row['dimension'], _row['total'], _package,
+        'verify.py: full exact pair geometry and direct signed-integer exchange checks')
+
 # 20 November: shortened QR kernel and several three-coordinate head locations.
 _package = 'dim39-qr-three-coordinate-heads'
 _spec = importlib.util.spec_from_file_location(_package.replace('-', '_'),
@@ -2819,6 +2829,7 @@ if '--write-results' in sys.argv and not fail:
         'dim30-row-midpoint-packing': 'packing of lifted Leech contact midpoints with complete exact geometry',
         'dim30-reflected-certificate-unions': 'four reflected certificate unions and four auxiliary points with complete exact geometry',
         'dim30-contact-sum-exchanges': 'contact-sum continuation with shared deletion pricing and complete exact geometry',
+        'dim29-31-antipodal-recombination': 'signed tail recombinations and antipodal matching; full exact pair geometry',
         'dim30-31-midpoint-exchanges': 'joint row-midpoint, fibre, auxiliary and Leech-root exchanges; complete exact geometry',
         'dim30-certificate-unions': 'exact unions with retained Barnes-Wall and joint-refill certificates; complete final geometry and independent integer exchange',
         'dim26-27-radical-orbits': '26D radical-orbit and 27D E8 head-frame exchanges over PackingStar; complete exact final geometry and independent integer exchanges',

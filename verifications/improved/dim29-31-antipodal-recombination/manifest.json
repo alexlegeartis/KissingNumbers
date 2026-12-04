@@ -1,0 +1,49 @@
+{
+  "records": [
+    {
+      "dimension": 29,
+      "count": 232272,
+      "parent_count": 232248,
+      "gain": 24,
+      "coordinates": "data/coordinates29_232272.npz",
+      "coordinate_file_sha256": "40bbe905f0a55e8469d9030921ac66591deb192ce83d4bfb1824091f0db493b6",
+      "coordinate_set_sha256": "bd00c89cd43e4340dd4717eceab780da794e822a1eb1c227f735661619540252",
+      "exchange": "data/exchange29.npz",
+      "exchange_sha256": "639dc6c9c2e5bc6a75d3956cfd72d6e1c1c32d99c240e7a10ffa9fa3ec9a59f2",
+      "parent_set_sha256": "d6f3754adc286769336958904d2fd3f1d8e4d735b13cbda12ad1718cae1836ed",
+      "inserted": 616,
+      "removed": 592,
+      "method": "opposite-code matching and two neutral tail-chart changes"
+    },
+    {
+      "dimension": 30,
+      "count": 248508,
+      "parent_count": 248506,
+      "gain": 2,
+      "coordinates": "data/coordinates30_248508.npz",
+      "coordinate_file_sha256": "c6c5d2984b351fd2a60daff76bcfcf71af4d6b39120b2ca119ce650a518adfcc",
+      "coordinate_set_sha256": "b4e5b69e962b8954d336a683e246edd91cbee42b9d3da0ae7e35690c517934aa",
+      "exchange": "data/exchange30.npz",
+      "exchange_sha256": "2dbe350abcecf1f214180b323583975d26c68b1351f2ea00e6294e14c3a58245",
+      "parent_set_sha256": "dddd272c46650a89e82c3f29b984ba4a4ec254161c9c8e9d154dc639e564ca78",
+      "inserted": 16,
+      "removed": 14,
+      "method": "direct opposite-code matching"
+    },
+    {
+      "dimension": 31,
+      "count": 251536,
+      "parent_count": 251524,
+      "gain": 12,
+      "coordinates": "data/coordinates31_251536.npz",
+      "coordinate_file_sha256": "0f44334f4d848170e36bfc041c1a6161e8b8433bb59ea05b0950b605b3c5e005",
+      "coordinate_set_sha256": "a87f55f724d58045582d59c13533f751dd558c9c66ca77c09a648888e6c59db1",
+      "exchange": "data/exchange31.npz",
+      "exchange_sha256": "9b21dad0a4fbbba3ee51d5b68af803815a8b5bc45dc2f98295b1be7c72031e69",
+      "parent_set_sha256": "f19261413d1022f3b67b2df2acc753ff8e87d9c68dc4415f2a4109f91e121517",
+      "inserted": 1926,
+      "removed": 1914,
+      "method": "neutral tail-chart changes, opposite-code matching and exact sign repacking"
+    }
+  ]
+}

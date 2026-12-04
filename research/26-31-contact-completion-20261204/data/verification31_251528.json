@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "dimension": 31,
+  "points": 251528,
+  "squared_norm": 128,
+  "inner_product_limit": 64,
+  "antipodal_pairs": 124980,
+  "unpaired_points": 1568,
+  "distinct_line_pairs_checked": 7809937710,
+  "paired_to_unpaired_checks": 195968640,
+  "unpaired_pairs_checked": 1228528,
+  "unordered_point_pairs_covered": 31633041628,
+  "maximum_checked_product": 64,
+  "canonical_point_sha256": "ef29d5e200d6fce1f2c3718fbe4c069a5009cbf3462320b2d5266f88738c9543",
+  "file_sha256": "a04768c097a287403dcb61a54598c7bc7f075a0ae8863569d0568d54114dd91e",
+  "arithmetic": "Exact bounded integer products in binary32; no tolerance",
+  "seconds": 22.461966797709465
+}
