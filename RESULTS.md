@@ -415,8 +415,8 @@ The 28 October fill/correct continuation gives 13290553536 in 96D (+294912 over 
 | 88 | 6 218 179 920 | **13 361 878 540** | 2.15 | `codes` | [Larger ternary QR–Pless phases](verifications/improved/dim86-90-qr-pless-phase7906/) 
 | 89 | 6 218 181 330 | **15 185 856 402** | 2.44 | `codes` | [Restricted Reed–Solomon axis code](verifications/improved/dim89-96-rs-axis-code-repack/)
 | 90 | 6 218 183 254 | **21 956 420 122** | 3.53 | `codes` | [Larger ternary QR–Pless phases](verifications/improved/dim86-90-qr-pless-phase7906/) |
-| 91 | 6 218 187 548 | **25 923 338 000** | 4.17 | `codes` | [Non-Steiner triality append](verifications/improved/dim91-93-nonsteiner-triality-append/)
-| 92 | 8 589 934 592 | **34 513 272 592** | 4.02 | `codes` | [Non-Steiner triality append](verifications/improved/dim91-93-nonsteiner-triality-append/)
+| 91 | 6 218 187 548 | **25 923 339 088** | 4.17 | `codes` | [Anisotropic three-row triality](verifications/improved/dim91-92-anisotropic-three-row/)
+| 92 | 8 589 934 592 | **34 513 273 680** | 4.02 | `codes` | [Anisotropic three-row triality](verifications/improved/dim91-92-anisotropic-three-row/)
 | 93 | 17 179 869 184 | **49 546 479 128** | 2.88 | `codes` | [Long-radius heads with exact Z8 coset shells](verifications/improved/dim93-z8-long-radius-shell/) 
 | 94 | 34 359 738 368 | **74 147 456 772** | 2.16 | `codes` | [Mixed-tetrad axis and sign fibres](verifications/improved/dim94-95-mixed-tetrad-axis-sign-fibres/)
 | 95 | 68 719 476 736 | **117 097 130 108** | 1.70 | `codes` | [Mixed-tetrad axis and sign fibres](verifications/improved/dim94-95-mixed-tetrad-axis-sign-fibres/)

@@ -213,6 +213,8 @@ The [94–95D coordinate-aligned dodecad fibres](verifications/improved/dim94-95
 
 The [91–93D complementary parity Steiner append](verifications/improved/dim91-93-complementary-parity-steiner-append/) replays with `python verifications/improved/dim91-93-complementary-parity-steiner-append/verify.py`, verifying the mixed frame geometry and retained stock.
 
+The [91–92D anisotropic three-row triality append](verifications/improved/dim91-92-anisotropic-three-row/) replays with `python verifications/improved/dim91-92-anisotropic-three-row/verify.py`, checking the literal new modes against the pinned old inventories.
+
 The [91–93D non-Steiner triality append](verifications/improved/dim91-93-nonsteiner-triality-append/) replays with `python verifications/improved/dim91-93-nonsteiner-triality-append/verify.py`, checking all affected retained modes and the fourteen new ones.
 
 The [93D bipartite D5 head construction](verifications/improved/dim93-z8-split-d5-heads/) replays with `python verifications/improved/dim93-z8-split-d5-heads/verify.py`. It checks 46 full Z8 fibres, the interfaces to the retained body layers, and the 1,800 new roots.

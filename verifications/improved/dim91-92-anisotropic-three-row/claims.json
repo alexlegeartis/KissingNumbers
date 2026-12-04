@@ -1,0 +1,18 @@
+{
+  "modes": 17,
+  "points_per_mode": 64,
+  "claims": [
+    {
+      "dimension": 91,
+      "previous": 25923338000,
+      "gain": 1088,
+      "lower_bound": 25923339088
+    },
+    {
+      "dimension": 92,
+      "previous": 34513272592,
+      "gain": 1088,
+      "lower_bound": 34513273680
+    }
+  ]
+}

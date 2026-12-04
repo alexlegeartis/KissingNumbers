@@ -1193,6 +1193,11 @@ with io.open(os.path.join(IMP, 'dim91-93-complementary-parity-steiner-append', '
 for _row in _adapted9495['claims']:
     add(_row['dimension'], _row['lower_bound'], 'dim91-93-complementary-parity-steiner-append', 'verify.py: complementary parity Steiner append')
 
+with io.open(os.path.join(IMP, 'dim91-92-anisotropic-three-row', 'claims.json'), encoding='utf-8') as _file:
+    _anisotropic9192 = json.load(_file)
+for _row in _anisotropic9192['claims']:
+    add(_row['dimension'], _row['lower_bound'], 'dim91-92-anisotropic-three-row', 'verify.py: anisotropic three-row triality')
+
 with io.open(os.path.join(IMP, 'dim91-93-nonsteiner-triality-append', 'claims.json'), encoding='utf-8') as _file:
     _adapted9495 = json.load(_file)
 for _row in _adapted9495['claims']:

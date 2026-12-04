@@ -67,6 +67,7 @@ file, and the history of the lower bound in its dimensions.
 | [`dim94-95-adapted-dodecad-fibres`](improved/dim94-95-adapted-dodecad-fibres/) | 94–95 | Adapted joint dodecad projections, append only |
 | [`dim94-95-coordinate-aligned-dodecad-fibres`](improved/dim94-95-coordinate-aligned-dodecad-fibres/) | 94–95 | Supportwise coordinate alignments and weighted sign kernels |
 | [`dim91-93-complementary-parity-steiner-append`](improved/dim91-93-complementary-parity-steiner-append/) | 91–93 | Complementary parity frame patterns on Steiner quadruples |
+| [`dim91-92-anisotropic-three-row`](improved/dim91-92-anisotropic-three-row/) | 91–92 | Anisotropic three-row triality; exact replay |
 | [`dim91-93-nonsteiner-triality-append`](improved/dim91-93-nonsteiner-triality-append/) | 91–93 | Mixed triality frames on non-Steiner supports |
 | [`dim93-z8-long-radius-shell`](improved/dim93-z8-long-radius-shell/) | 93 | Long-radius Z8 coset shell over predecessor; Node.js 18+ for the replay |
 | [`dim93-z8-split-d5-heads`](improved/dim93-z8-split-d5-heads/) | 93 | 46 full Z8 fibres with bipartite D5 heads and head/body roots |
