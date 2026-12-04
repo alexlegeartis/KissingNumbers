@@ -1,0 +1,17 @@
+{
+  "sha256": "f578ec30b64eaef62d993e39b32fa16eed2bbe3e8454b2997e76dafd5e534cf6",
+  "counts": {
+    "dimension": 40,
+    "dense": 589823,
+    "dense_distance": 10,
+    "daughters": 40,
+    "octad_supports": 4265,
+    "star_banks": 160,
+    "stars": 2560,
+    "root_edges_removed": 320,
+    "roots": 1840,
+    "total": 1140183,
+    "carder": 1139175,
+    "improvement": 1008
+  }
+}

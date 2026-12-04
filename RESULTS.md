@@ -363,7 +363,7 @@ The 28 October fill/correct continuation gives 13290553536 in 96D (+294912 over 
 | 35 | 415 308 | **415 372** | 1.00 | `heads` | [dense antipodal-pair splits](verifications/improved/dim35-dense-pair-splits/) |
 | 36 | 484 760 | **506 628** | 1.05 | `cosets` | [Coxeter–Todd cell perturbations and recovery](verifications/improved/dim36-ct-neutral-reheat/) |
 | 37 | 500 008 | **544 666** | 1.09 | `codes` | [QR 12-flat phase repacking](verifications/improved/dim37-qr-flat-repack/) |
-| 38 | 566 652 | **652 076** | 1.15 | `codes` | [QR offsets, ten octad switches and signed stars](verifications/improved/dim38-qr-octad-switches/) |
+| 38 | 566 652 | **662 540** | 1.17 | `codes` | [Square cosets and signed-star exchange](verifications/improved/dim38-square-star-exchange/) |
 | 39 | 755 988 | **783 484** | 1.03 | `codes` | [QR body permutation with independently chosen octad parities](verifications/improved/dim39-qr-body-parity-783484/) |
 | 40 | 1 092 000 | **1 139 159** | 1.04 | `heads` | [QR48 central-word split with an exact forty-daughter shell](verifications/improved/dim40-qr-central-split/) |
 | 41 | 1 324 472 | **1 460 066** | 1.10 | `heads` | [affine body shells with rational heads and fresh counts for every family](verifications/improved/dim41-43-affine-sections/) |
@@ -488,7 +488,7 @@ refreshed table, not more search.
 | 35 | `dim35-dense-pair-splits` | Exact integer replay of 415,372 directions from Carder’s archive with two dense pair splits and 32 octad parity flips |
 | 36 | `dim36-ct-triangle-refill` | verify.py: exact root-phase and trine replacement checks |
 | 37 | `dim37-qr-flat-repack` | verify.py: exact signed pairs and inherited-layer interfaces; composes with the radical-family proof |
-| 38 | `dim38-qr-octad-switches` | verify.py and audit.py: exact replay of 31 dense fibres, ten new octad supports, 288 stars and the signed-root ledger |
+| 38 | `dim38-square-star-exchange` | verify.py: exact replay of four dense cosets, Carder’s 3,106 octad supports, 128 stars and the 112 excluded signed roots |
 | 39 | `dim39-deformed-orbits` | verify.py: isolated replay of supplied codes, integer geometry and exact certificate checks |
 | 39 | `dim39-qr-pentapolar` | exact rational head, Hamming quotient, and sparse cross-angle checks |
 | 40 | `dim40-qr-central-split` | verify.py: QR48 reconstruction, exact layer inequalities and pinned Smart support replay |
