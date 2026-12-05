@@ -4,6 +4,8 @@ Dated milestones and comparison history retained from the main README. [Current 
 
 ## Recent updates
 
+5 December 2026 — [Balanced Hamming chart restoration](verifications/improved/dim67-balanced-chart-restoration/) completes six previously partial banks and raises **67D to 454,699,272** (6,656 added, 5,376 removed; net +1,280).
+
 5 December 2026 — [Pointwise sparse-bank refill](verifications/improved/dim67-pointwise-sparse-refill/) restores 15,104 signing patterns on eight omitted supports and raises **67D to 454,697,992**, without removing any incumbent point.
 
 4 December 2026 — [Anisotropic three-row transfer](verifications/improved/dim93-anisotropic-three-row-transfer/) adds **1,088** points in 93D without removals, giving **49,546,480,216**.

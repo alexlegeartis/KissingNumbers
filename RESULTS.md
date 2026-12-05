@@ -392,7 +392,7 @@ The 28 October fill/correct continuation gives 13290553536 in 96D (+294912 over 
 | 64 | 331 737 984 | **422 673 152** | 1.27 | `codes` | [Split-amplitude Delsarte–Goethals donors](verifications/improved/dim64-65-dg-split-amplitudes/) |
 | 65 | 331 737 986 | **424 312 658** | 1.28 | `codes` | [Paired-body Delsarte–Goethals donors with opposite tail signs](verifications/improved/dim65-pair-triple-rails/) |
 | 66 | 331 737 990 | **434 471 332** | 1.31 | `codes` | [Rephased sparse banks and off-axis DG donors](verifications/improved/dim66-68-dg-rephased-banks/)
-| 67 | 331 737 996 | **454 697 992** | 1.37 | `codes` | [Pointwise sparse-bank refill](verifications/improved/dim67-pointwise-sparse-refill/)
+| 67 | 331 737 996 | **454 699 272** | 1.37 | `codes` | [Balanced Hamming chart restoration](verifications/improved/dim67-balanced-chart-restoration/)
 | 68 | 331 737 984 | **486 029 082** | 1.47 | `codes` | [Rephased sparse banks and off-axis DG donors](verifications/improved/dim66-68-dg-rephased-banks/)
 | 69 | 331 737 984 | **780 388 888** | 2.35 | `heads` | [mixed norm-8/norm-10 sections and antipodal ternary QR48 head compression with XOR-zero sparse layers; independent finite checks with explicit published source premises](verifications/improved/dim68-91-lattice-code-continuation/) |
 | 70 | 331 737 984 | **1 361 151 808** | 4.10 | `heads` | [Mixed Γ72 A2 normal embedding](verifications/improved/dim70-gamma72-mixed-a2-normals/) |

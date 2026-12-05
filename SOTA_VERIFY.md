@@ -1,5 +1,7 @@
 # Verification of the retained SOTA results
 
+5 December 2026 — [Balanced Hamming chart restoration](verifications/improved/dim67-balanced-chart-restoration/) completes six previously partial banks and raises **67D to 454,699,272** (6,656 added, 5,376 removed; net +1,280).
+
 5 December 2026 — [Pointwise sparse-bank refill](verifications/improved/dim67-pointwise-sparse-refill/) restores 15,104 signing patterns on eight omitted supports and raises **67D to 454,697,992**, without removing any incumbent point.
 
 5 December 2026 — The [38D coupled octad–star continuation](verifications/improved/dim38-joint-sparse-continuation/) replays **662,556** (+4 over the retained 662,552 predecessor). It checks 262,144 dense points, 397,568 signed octad points, 272 stars and 2,572 signed roots using the pinned Carder support file.
