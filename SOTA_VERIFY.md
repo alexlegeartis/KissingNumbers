@@ -1,5 +1,7 @@
 # Verification of the retained SOTA results
 
+5 December 2026 — The [38D coupled octad–star continuation](verifications/improved/dim38-joint-sparse-continuation/) replays **662,556** (+4 over the retained 662,552 predecessor). It checks 262,144 dense points, 397,568 signed octad points, 272 stars and 2,572 signed roots using the pinned Carder support file.
+
 5 December 2026 — The [35D joint three-split exchange](verifications/improved/dim35-dense-pair-splits/) verifies **415,373** with exact integer angles against every retained dense, sparse, and rephased octad layer.
 
 4 December 2026 — [Antipodal recombination in 29–31D](verifications/improved/dim29-31-antipodal-recombination/) verifies **232,272**, **248,508**, and **251,536** with exact integer dot products on all unordered pairs and a second signed-int64 check of all changed interactions.
