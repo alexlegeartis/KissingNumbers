@@ -1,0 +1,327 @@
+{
+  "profiles": 35,
+  "vertices": 24196,
+  "above": 0,
+  "nonzero_bad": 13284,
+  "equality": 13284,
+  "absent_profiles": 14,
+  "absent_vertices_norm_at_least_128": 0,
+  "other_equality": 0,
+  "table": [
+    {
+      "vertices": 252,
+      "present_compatible": true,
+      "nonnegative": 20,
+      "positive": 0,
+      "equator": 0,
+      "nonzero_bad": 20,
+      "other_equality": 0
+    },
+    {
+      "vertices": 322,
+      "present_compatible": true,
+      "nonnegative": 90,
+      "positive": 0,
+      "equator": 0,
+      "nonzero_bad": 90,
+      "other_equality": 0
+    },
+    {
+      "vertices": 224,
+      "present_compatible": false,
+      "nonnegative": 0,
+      "positive": 0,
+      "equator": 0,
+      "nonzero_bad": 0,
+      "other_equality": 0
+    },
+    {
+      "vertices": 350,
+      "present_compatible": true,
+      "nonnegative": 96,
+      "positive": 0,
+      "equator": 0,
+      "nonzero_bad": 96,
+      "other_equality": 0
+    },
+    {
+      "vertices": 350,
+      "present_compatible": true,
+      "nonnegative": 96,
+      "positive": 0,
+      "equator": 0,
+      "nonzero_bad": 96,
+      "other_equality": 0
+    },
+    {
+      "vertices": 322,
+      "present_compatible": true,
+      "nonnegative": 90,
+      "positive": 0,
+      "equator": 0,
+      "nonzero_bad": 90,
+      "other_equality": 0
+    },
+    {
+      "vertices": 534,
+      "present_compatible": true,
+      "nonnegative": 254,
+      "positive": 0,
+      "equator": 0,
+      "nonzero_bad": 254,
+      "other_equality": 0
+    },
+    {
+      "vertices": 838,
+      "present_compatible": true,
+      "nonnegative": 542,
+      "positive": 0,
+      "equator": 0,
+      "nonzero_bad": 542,
+      "other_equality": 0
+    },
+    {
+      "vertices": 448,
+      "present_compatible": false,
+      "nonnegative": 0,
+      "positive": 0,
+      "equator": 0,
+      "nonzero_bad": 0,
+      "other_equality": 0
+    },
+    {
+      "vertices": 838,
+      "present_compatible": true,
+      "nonnegative": 542,
+      "positive": 0,
+      "equator": 0,
+      "nonzero_bad": 542,
+      "other_equality": 0
+    },
+    {
+      "vertices": 448,
+      "present_compatible": false,
+      "nonnegative": 0,
+      "positive": 0,
+      "equator": 0,
+      "nonzero_bad": 0,
+      "other_equality": 0
+    },
+    {
+      "vertices": 534,
+      "present_compatible": true,
+      "nonnegative": 254,
+      "positive": 0,
+      "equator": 0,
+      "nonzero_bad": 254,
+      "other_equality": 0
+    },
+    {
+      "vertices": 938,
+      "present_compatible": true,
+      "nonnegative": 578,
+      "positive": 0,
+      "equator": 0,
+      "nonzero_bad": 578,
+      "other_equality": 0
+    },
+    {
+      "vertices": 1490,
+      "present_compatible": true,
+      "nonnegative": 1098,
+      "positive": 0,
+      "equator": 0,
+      "nonzero_bad": 1098,
+      "other_equality": 0
+    },
+    {
+      "vertices": 2462,
+      "present_compatible": true,
+      "nonnegative": 1910,
+      "positive": 0,
+      "equator": 0,
+      "nonzero_bad": 1910,
+      "other_equality": 0
+    },
+    {
+      "vertices": 224,
+      "present_compatible": false,
+      "nonnegative": 0,
+      "positive": 0,
+      "equator": 0,
+      "nonzero_bad": 0,
+      "other_equality": 0
+    },
+    {
+      "vertices": 448,
+      "present_compatible": false,
+      "nonnegative": 0,
+      "positive": 0,
+      "equator": 0,
+      "nonzero_bad": 0,
+      "other_equality": 0
+    },
+    {
+      "vertices": 152,
+      "present_compatible": false,
+      "nonnegative": 0,
+      "positive": 0,
+      "equator": 0,
+      "nonzero_bad": 0,
+      "other_equality": 0
+    },
+    {
+      "vertices": 160,
+      "present_compatible": false,
+      "nonnegative": 0,
+      "positive": 0,
+      "equator": 0,
+      "nonzero_bad": 0,
+      "other_equality": 0
+    },
+    {
+      "vertices": 224,
+      "present_compatible": false,
+      "nonnegative": 0,
+      "positive": 0,
+      "equator": 0,
+      "nonzero_bad": 0,
+      "other_equality": 0
+    },
+    {
+      "vertices": 838,
+      "present_compatible": true,
+      "nonnegative": 542,
+      "positive": 0,
+      "equator": 0,
+      "nonzero_bad": 542,
+      "other_equality": 0
+    },
+    {
+      "vertices": 838,
+      "present_compatible": true,
+      "nonnegative": 542,
+      "positive": 0,
+      "equator": 0,
+      "nonzero_bad": 542,
+      "other_equality": 0
+    },
+    {
+      "vertices": 838,
+      "present_compatible": true,
+      "nonnegative": 542,
+      "positive": 0,
+      "equator": 0,
+      "nonzero_bad": 542,
+      "other_equality": 0
+    },
+    {
+      "vertices": 838,
+      "present_compatible": true,
+      "nonnegative": 542,
+      "positive": 0,
+      "equator": 0,
+      "nonzero_bad": 542,
+      "other_equality": 0
+    },
+    {
+      "vertices": 448,
+      "present_compatible": false,
+      "nonnegative": 0,
+      "positive": 0,
+      "equator": 0,
+      "nonzero_bad": 0,
+      "other_equality": 0
+    },
+    {
+      "vertices": 448,
+      "present_compatible": false,
+      "nonnegative": 0,
+      "positive": 0,
+      "equator": 0,
+      "nonzero_bad": 0,
+      "other_equality": 0
+    },
+    {
+      "vertices": 160,
+      "present_compatible": false,
+      "nonnegative": 0,
+      "positive": 0,
+      "equator": 0,
+      "nonzero_bad": 0,
+      "other_equality": 0
+    },
+    {
+      "vertices": 534,
+      "present_compatible": true,
+      "nonnegative": 254,
+      "positive": 0,
+      "equator": 0,
+      "nonzero_bad": 254,
+      "other_equality": 0
+    },
+    {
+      "vertices": 152,
+      "present_compatible": false,
+      "nonnegative": 0,
+      "positive": 0,
+      "equator": 0,
+      "nonzero_bad": 0,
+      "other_equality": 0
+    },
+    {
+      "vertices": 896,
+      "present_compatible": true,
+      "nonnegative": 562,
+      "positive": 0,
+      "equator": 0,
+      "nonzero_bad": 562,
+      "other_equality": 0
+    },
+    {
+      "vertices": 896,
+      "present_compatible": true,
+      "nonnegative": 562,
+      "positive": 0,
+      "equator": 0,
+      "nonzero_bad": 562,
+      "other_equality": 0
+    },
+    {
+      "vertices": 1490,
+      "present_compatible": true,
+      "nonnegative": 1098,
+      "positive": 0,
+      "equator": 0,
+      "nonzero_bad": 1098,
+      "other_equality": 0
+    },
+    {
+      "vertices": 168,
+      "present_compatible": false,
+      "nonnegative": 0,
+      "positive": 0,
+      "equator": 0,
+      "nonzero_bad": 0,
+      "other_equality": 0
+    },
+    {
+      "vertices": 3870,
+      "present_compatible": true,
+      "nonnegative": 3070,
+      "positive": 0,
+      "equator": 0,
+      "nonzero_bad": 3070,
+      "other_equality": 0
+    },
+    {
+      "vertices": 224,
+      "present_compatible": false,
+      "nonnegative": 0,
+      "positive": 0,
+      "equator": 0,
+      "nonzero_bad": 0,
+      "other_equality": 0
+    }
+  ]
+}

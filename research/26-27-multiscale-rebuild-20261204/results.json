@@ -1,0 +1,148 @@
+{
+  "26": {
+    "joint_phase_solver_panels": {
+      "4": {
+        "donors": 1757,
+        "solver_status": "UNKNOWN"
+      },
+      "6": {
+        "donors": 2364,
+        "solver_status": "UNKNOWN"
+      },
+      "8": {
+        "donors": 5144,
+        "solver_status": "UNKNOWN"
+      }
+    },
+    "large_tie": {
+      "archive_sha256": "b8ee3f847aa3849398e8290347705213788d680867f7a286382b27eda3767024",
+      "chamber_points_replaced": 104,
+      "integer_allpairs": {
+        "absolute_partial_sum_bound": 1664,
+        "antipodal_pairs": 100464,
+        "count": 201108,
+        "dimension": 26,
+        "inner_product_limit": 64,
+        "kernel": "binary32 exact bounded integers",
+        "matrix_blocks": 525,
+        "maximum_inner_product": 64,
+        "squared_norm": 128,
+        "unordered_pairs": 20222113278,
+        "unpaired_points": 180
+      },
+      "max_dot_involving_new_chamber_points": "49801/100000",
+      "midpoints_replaced": 8192,
+      "size": 201212
+    },
+    "octad_census": {
+      "bank_size": 31668,
+      "dimension": 26,
+      "distinct_fixed_exterior_union": 4992,
+      "donor_labels": 4992,
+      "octads": 759,
+      "octads_with_donors": 35,
+      "outside_budget": 0
+    },
+    "paid_octad_windows": {
+      "budget": 8,
+      "distinct_donors": 5144,
+      "gain": 0,
+      "outside_budget": 3,
+      "replay": {
+        "dimension": 26,
+        "distinct_donors": 5144,
+        "gain": 0,
+        "input_archives": 173,
+        "tested_windows": 58299,
+        "total_blocker_cap": 8
+      },
+      "sources": 160,
+      "tested_windows": 58299
+    },
+    "paid_octad_windows_cap2": {
+      "dimension": 26,
+      "distinct_donors": 4608,
+      "gain": 0,
+      "input_archives": 173,
+      "tested_windows": 27463,
+      "total_blocker_cap": 8
+    },
+    "rational_amplitudes": {
+      "class_histogram": {
+        "0": 100,
+        "320": 2,
+        "4224": 32
+      },
+      "new_residual_options": 135808
+    }
+  },
+  "27": {
+    "joint_phase_solver_panels": {
+      "4": {
+        "donors": 4520,
+        "solver_status": "INFEASIBLE"
+      },
+      "6": {
+        "donors": 6824,
+        "solver_status": "UNKNOWN"
+      },
+      "8": {
+        "donors": 12816,
+        "solver_status": "UNKNOWN"
+      }
+    },
+    "octad_census": {
+      "bank_size": 87708,
+      "dimension": 27,
+      "distinct_fixed_exterior_union": 30848,
+      "donor_labels": 33440,
+      "octads": 759,
+      "octads_with_donors": 187,
+      "outside_budget": 0
+    },
+    "paid_octad_windows": {
+      "budget": 8,
+      "distinct_donors": 12816,
+      "gain": 0,
+      "outside_budget": 3,
+      "replay": {
+        "dimension": 27,
+        "distinct_donors": 12816,
+        "gain": 0,
+        "input_archives": 288,
+        "tested_windows": 71424,
+        "total_blocker_cap": 8
+      },
+      "sources": 160,
+      "tested_windows": 71424
+    },
+    "paid_octad_windows_cap2": {
+      "dimension": 27,
+      "distinct_donors": 9552,
+      "gain": 0,
+      "input_archives": 288,
+      "tested_windows": 40520,
+      "total_blocker_cap": 8
+    },
+    "rational_amplitudes": {
+      "class_histogram": {
+        "0": 11,
+        "112": 1,
+        "144": 1,
+        "16": 2,
+        "208": 1,
+        "256": 32,
+        "32": 12,
+        "320": 8,
+        "432": 1,
+        "560": 8,
+        "64": 8,
+        "732": 16,
+        "760": 8,
+        "80": 16,
+        "96": 8
+      },
+      "new_residual_options": 36896
+    }
+  }
+}

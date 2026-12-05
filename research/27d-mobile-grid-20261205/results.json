@@ -1,0 +1,70 @@
+{
+  "dimension": 27,
+  "benchmark": 210108,
+  "new_record": null,
+  "previous_assembly": 199244,
+  "best_assembly": 199462,
+  "assembly_gain": 218,
+  "witnesses": {
+    "assembly_199462.npz": 199462,
+    "assembly_199461.npz": 199461,
+    "boundary_197614.npz": 197614,
+    "mobile_196757.npz": 196757
+  },
+  "fixed_residual_guard_ranks": {
+    "packets": [
+      0,
+      7
+    ],
+    "partial_sizes_per_packet": [
+      16,
+      32,
+      64,
+      128
+    ],
+    "all_partial_radii_locked": true,
+    "directions_locked_for_16_each": 5,
+    "whole_grid_high_interfaces": 11,
+    "disjoint_whole_grid_high_interfaces": 10,
+    "forced_minimum_angular_movement_degrees": 15
+  },
+  "exact_mobile_patch": {
+    "sites": 48,
+    "fixed_exterior": 195804,
+    "mobile_count": 196757,
+    "control_count": 196736,
+    "retained_novel_rays": 907,
+    "pairs_checked": 19356560146
+  },
+  "exact_boundary": {
+    "count": 197614,
+    "control": 197614,
+    "novel_rays": 11,
+    "pairs_checked": 19525547691
+  },
+  "benchmark_models": {
+    "base_atlas": {
+      "rays": 384,
+      "cap": 5,
+      "gain_upper": 0,
+      "status": "OPTIMAL"
+    },
+    "released_owner_atlas": {
+      "rays": 1928,
+      "cap": 7,
+      "gain_upper": 0,
+      "status": "OPTIMAL"
+    }
+  },
+  "assembly_refund": {
+    "restored": 2,
+    "released": 1,
+    "gain": 1
+  },
+  "heuristic": {
+    "matching_with_tail_permutations": 199452,
+    "point_bank_parent": 199379,
+    "best_point_bank_gain": 78,
+    "alternative_axis_pair_gain": 4
+  }
+}

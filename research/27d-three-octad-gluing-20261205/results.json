@@ -1,0 +1,119 @@
+{
+  "dimension": 27,
+  "benchmark": 210108,
+  "new_record": null,
+  "witnesses": {
+    "packet_197602": 197602,
+    "trio_198844": 198844,
+    "triangles_199228": 199228,
+    "axis_199244": 199244
+  },
+  "midpoint_inventory": {
+    "frame_label_triples": 630,
+    "midpoint_bodies": 1290240
+  },
+  "incumbent_coordinate_axis_pricing": {
+    "total": 276480,
+    "quadratic_survivors": [
+      2432,
+      0,
+      0
+    ],
+    "angular_survivors": [
+      0,
+      0,
+      0
+    ],
+    "angle45": [
+      0,
+      0,
+      0
+    ],
+    "mandatory_cap": 4,
+    "price_census": [
+      {
+        "2": 768,
+        "32": 2432,
+        "36": 1024
+      },
+      {},
+      {}
+    ]
+  },
+  "incumbent_oblique_pricing": {
+    "total": 2211840,
+    "quadratic_survivors": [
+      0,
+      0,
+      0
+    ],
+    "angular_survivors": [
+      0,
+      0,
+      0
+    ],
+    "angle45": [
+      0,
+      0,
+      0
+    ],
+    "mandatory_cap": 4,
+    "price_census": [
+      {},
+      {},
+      {}
+    ]
+  },
+  "cheap_axis_modules_with_nontrivial_minimum": 0,
+  "octad_section_exclusion": {
+    "sections": 294,
+    "closed": 294,
+    "dyadic_boxes": 516730
+  },
+  "released_section_exchange": {
+    "numeric_sections": 588,
+    "seed_rays": 588,
+    "equatorial_refunds": 13248,
+    "matched": 13568,
+    "components": [
+      [
+        192,
+        128
+      ],
+      [
+        192,
+        128
+      ],
+      [
+        244,
+        136
+      ],
+      [
+        152,
+        120
+      ]
+    ],
+    "results": [
+      {
+        "status": "OPTIMAL",
+        "best": -0.0,
+        "bound": -0.0
+      },
+      {
+        "status": "OPTIMAL",
+        "best": -0.0,
+        "bound": -0.0
+      },
+      {
+        "status": "OPTIMAL",
+        "best": -0.0,
+        "bound": -0.0
+      },
+      {
+        "status": "OPTIMAL",
+        "best": -0.0,
+        "bound": -0.0
+      }
+    ]
+  }
+}

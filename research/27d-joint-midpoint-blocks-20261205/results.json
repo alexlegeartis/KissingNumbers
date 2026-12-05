@@ -1,0 +1,647 @@
+{
+  "dimension": 27,
+  "verified_benchmark": 210108,
+  "strict_improvement_found": false,
+  "exact_rewire": {
+    "count": 210108,
+    "replaced": 128,
+    "new": 128,
+    "verified_changed_pairs": 26885568,
+    "all_pairs": 22072580778,
+    "contacts": 424420110,
+    "retained_rows_with_changed_contact_degree": 34880
+  },
+  "transport": {
+    "transforms": 98304,
+    "deleted_owners": 6144,
+    "deleted_and_removals": 512,
+    "modules": 8,
+    "donors": 128,
+    "old_tolls": 512
+  },
+  "composition": {
+    "modules": 8,
+    "composable": [
+      1,
+      8,
+      28,
+      56,
+      70,
+      56,
+      28,
+      8,
+      1
+    ],
+    "best": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "exchange": 128,
+    "touched": 64
+  },
+  "native_tail_fixed_stock": {
+    "all_chords": 2966566,
+    "eligible_bodies": 586918,
+    "eligible_signed_lifts": 4465608,
+    "local_stars": {
+      "roots": 13248,
+      "allowed_roots": 648,
+      "patterns": 17832,
+      "hist": [
+        12600,
+        0,
+        0,
+        0,
+        18,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        246,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        384
+      ],
+      "head_body_count": 586918
+    },
+    "cost_39": {
+      "roots": 13248,
+      "allowed_roots": 0,
+      "patterns": 0,
+      "hist": [
+        13248
+      ],
+      "head_body_count": 24230,
+      "ceiling": 39
+    },
+    "cost_40": {
+      "roots": 13248,
+      "allowed_roots": 128,
+      "patterns": 512,
+      "hist": [
+        13120,
+        0,
+        0,
+        0,
+        128
+      ],
+      "head_body_count": 24230,
+      "ceiling": 40
+    },
+    "upper_bound": 210432,
+    "cost_39_upper_bound": 210108
+  },
+  "rotated_rational_bank": {
+    "max_incumbent_clashes": 38,
+    "local_degrees": {
+      "lifts": 142144,
+      "maximum_local_pool": 256,
+      "capped_at": 8,
+      "old_hist": [
+        0,
+        0,
+        0,
+        0,
+        13248,
+        0,
+        0,
+        0,
+        0
+      ],
+      "new_hist": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "old_over_four": 0,
+      "new_over_two": 0
+    },
+    "upper_bound": 210108
+  },
+  "paid_retained_roots_64_chart": {
+    "owner_roots": 64,
+    "chords": 288256,
+    "head_eligible": 237312,
+    "priced_signed": 146400,
+    "unique_bodies": 15520,
+    "exterior_owners": 3488,
+    "cost_hist": [
+      0,
+      0,
+      0,
+      128,
+      384,
+      1152,
+      768,
+      1280,
+      1280,
+      384,
+      1024,
+      1920,
+      1280,
+      768,
+      1824,
+      832,
+      224,
+      64,
+      480,
+      832,
+      544,
+      64,
+      640,
+      512,
+      0,
+      0,
+      0,
+      0,
+      0,
+      384,
+      4672,
+      5600,
+      11232,
+      12384,
+      11712,
+      10528,
+      10272,
+      10528,
+      8768,
+      6400,
+      4672,
+      6528,
+      8256,
+      7200,
+      10880
+    ]
+  },
+  "exterior_bank": {
+    "old_donors": 116416,
+    "outside": 16384,
+    "new_owners": 224,
+    "tolls": 3113992
+  },
+  "off_chord_simplex_screen": [
+    {
+      "simplex": 3,
+      "total": 4736,
+      "sampled": 4736,
+      "priced": 1024,
+      "cheapest": 20,
+      "hist": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1024,
+        0,
+        0
+      ]
+    },
+    {
+      "simplex": 4,
+      "total": 7360,
+      "sampled": 7360,
+      "priced": 0,
+      "cheapest": 78,
+      "hist": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "combined_local_incidence": {
+    "max_current_clashes": 38,
+    "degree_tests": {
+      "lifts": 159552,
+      "maximum_local_pool": 512,
+      "capped_at": 8,
+      "old_hist": [
+        0,
+        0,
+        0,
+        0,
+        13248,
+        0,
+        0,
+        0,
+        0
+      ],
+      "new_hist": [
+        0,
+        0,
+        0,
+        0,
+        208,
+        16,
+        0,
+        0,
+        0
+      ],
+      "old_over_four": 0,
+      "new_over_two": 224
+    },
+    "upper_bound": 210176
+  },
+  "solver_windows": {
+    "solve": {
+      "attempted": 385,
+      "outcomes": {
+        "screen": 192,
+        "INFEASIBLE": 193
+      }
+    },
+    "solve44": {
+      "attempted": 1536,
+      "outcomes": {
+        "INFEASIBLE": 1533,
+        "UNKNOWN": 3
+      }
+    },
+    "rebased_solve": {
+      "attempted": 1536,
+      "outcomes": {
+        "INFEASIBLE": 1526,
+        "UNKNOWN": 10
+      }
+    },
+    "outside_solve": {
+      "attempted": 3000,
+      "outcomes": {
+        "INFEASIBLE": 3000
+      }
+    },
+    "restore": {
+      "attempted": 1536,
+      "outcomes": {
+        "INFEASIBLE": 1515,
+        "UNKNOWN": 21
+      }
+    },
+    "simplex_solve": {
+      "attempted": 1536,
+      "outcomes": {
+        "INFEASIBLE": 1536
+      }
+    },
+    "neutral": {
+      "attempted": 550,
+      "outcomes": {
+        "INFEASIBLE": 548,
+        "OPTIMAL": 2
+      }
+    },
+    "wide_solve": {
+      "attempted": 5500,
+      "outcomes": {
+        "INFEASIBLE": 5500
+      }
+    },
+    "coupon52_solve": {
+      "attempted": 1536,
+      "outcomes": {
+        "INFEASIBLE": 1534,
+        "UNKNOWN": 2
+      }
+    },
+    "coupon90_solve": {
+      "attempted": 1536,
+      "outcomes": {
+        "INFEASIBLE": 1536
+      }
+    }
+  },
+  "paired_native_plus_axes": {
+    "fixed_auxiliary": {
+      "line_envelopes": [
+        4096,
+        4096,
+        4096,
+        382246,
+        382246,
+        370726,
+        370726,
+        363430,
+        363430
+      ],
+      "any": 586918,
+      "trivalent": 0,
+      "shapes": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "upper_bound": 210108,
+    "two_points_removed_census": {
+      "bodies": 2172966,
+      "head_prices": [
+        640,
+        640,
+        656,
+        656,
+        0,
+        0,
+        0,
+        0,
+        640,
+        656,
+        640,
+        656,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        656,
+        640,
+        656,
+        640,
+        0,
+        0,
+        0,
+        0,
+        656,
+        656,
+        640,
+        640,
+        708,
+        720,
+        720,
+        708,
+        728,
+        728,
+        708,
+        708,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        708,
+        708,
+        728,
+        728,
+        704,
+        720,
+        720,
+        704,
+        704,
+        704,
+        704,
+        704,
+        704,
+        704,
+        704,
+        704,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        704,
+        704,
+        704,
+        704,
+        704,
+        704,
+        704,
+        704
+      ],
+      "active": 48,
+      "maximum": 728,
+      "maxid": [
+        52,
+        53,
+        90,
+        91
+      ]
+    },
+    "paid_head_banks": [
+      {
+        "coupon": 52,
+        "axis": 1,
+        "local_junctions": 728,
+        "retained_candidates": 80520,
+        "new_lifts": 21966,
+        "new_axis_lifts": 1438,
+        "seeds": 1438,
+        "cheapest": 3,
+        "minimum_seeded_axis_clashes": 106
+      },
+      {
+        "coupon": 90,
+        "axis": 1,
+        "local_junctions": 728,
+        "retained_candidates": 78472,
+        "new_lifts": 24772,
+        "new_axis_lifts": 1438,
+        "seeds": 1438,
+        "cheapest": 3,
+        "minimum_seeded_axis_clashes": 106
+      }
+    ]
+  },
+  "paid_retained_roots_648_chart": {
+    "owner_roots": 648,
+    "chords": 2831250,
+    "head_eligible": 1530994,
+    "priced_signed": 77872,
+    "unique_bodies": 15970,
+    "exterior_owners": 1152,
+    "cost_hist": [
+      0,
+      0,
+      0,
+      256,
+      2984,
+      1920,
+      1728,
+      6272,
+      7696,
+      1024,
+      8736,
+      7216,
+      5808,
+      4176,
+      8904,
+      4752,
+      4080,
+      1328,
+      10992
+    ]
+  },
+  "wide_exterior_bank": {
+    "old_donors": 116416,
+    "outside": 77872,
+    "new_owners": 1152,
+    "tolls": 3836856
+  },
+  "numerical_rewires": {
+    "requested": 40,
+    "saved_best_iterates": 25,
+    "fully_completed_records": 1,
+    "best": [
+      0.5304808433937378,
+      "fit16.npz",
+      889,
+      1,
+      0
+    ],
+    "remaining_stopped": true
+  },
+  "rounded_ray_matching": {
+    "incoming": 2589,
+    "distinct": 2589,
+    "priced": 2589,
+    "edges": 1289209,
+    "covered": 2589,
+    "zero": 0,
+    "unmatched": 0
+  }
+}

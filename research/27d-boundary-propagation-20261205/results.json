@@ -1,0 +1,60 @@
+{
+  "dimension": 27,
+  "reference_count": 210108,
+  "new_global_lower_bound": null,
+  "reverse_carrier": {
+    "anchor_dimension": 8,
+    "residual_dimension": 19,
+    "anchors": 2160,
+    "frame_classes": 135,
+    "fixed_radius_orthoplex_limit_per_anchor": 38,
+    "fixed_radius_total_with_larger_floor": 209532,
+    "strong_quotient_degree": 64,
+    "weak_cliques_cover": 9,
+    "arithmetic_targets_if_all_interfaces_fit": [210844, 214940]
+  },
+  "checked_modules": [
+    {
+      "file": "data/joint_golay_96x42.npz",
+      "module": 4032,
+      "anchors": 96,
+      "floor": 123132,
+      "changed_pairs": 504594720,
+      "all_pairs": 8085277866,
+      "violations": 0
+    },
+    {
+      "file": "data/joint_golay_64x42.npz",
+      "module": 2688,
+      "anchors": 64,
+      "floor": 123132,
+      "changed_pairs": 334590144,
+      "all_pairs": 7915273290,
+      "violations": 0
+    },
+    {
+      "file": "data/mixed_golay_48_sites.npz",
+      "module": 2016,
+      "anchors": 48,
+      "floor": 123132,
+      "changed_pairs": 250265232,
+      "violations": 0
+    },
+    {
+      "file": "data/moved_axes_32x42.npz",
+      "module": 1344,
+      "anchors": 32,
+      "floor": 122892,
+      "changed_pairs": 166069344,
+      "all_pairs": 7717229730,
+      "violations": 0
+    }
+  ],
+  "full_incumbent_search": {
+    "boundary_wave_trials": 72,
+    "best_polished_peak": 0.5248143994838638,
+    "admissible_peak": 0.5,
+    "signed_chord_bank_exact_matched": 8736,
+    "signed_chord_bank_max_price_for_matching": 29
+  }
+}

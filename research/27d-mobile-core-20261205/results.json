@@ -1,0 +1,50 @@
+{
+  "dimension": 27,
+  "reference_count": 210108,
+  "new_global_lower_bound": null,
+  "heavy_core": {
+    "rows": 122880,
+    "anchors": 240,
+    "per_fibre": 512,
+    "A2_subsystems": 1120,
+    "whole_shell_witness": {
+      "file": "data/whole_shell_9216_moved.npz",
+      "count": 196572,
+      "moved": 9216,
+      "changed_pairs": 1769135616,
+      "violations": 0
+    }
+  },
+  "larger_rebuilds": [
+    {
+      "file": "data/mobile_5376.npz",
+      "rows": 5376,
+      "core": 122880,
+      "all_pairs": 8224736640,
+      "violations": 0
+    },
+    {
+      "file": "data/mobile_6960.npz",
+      "rows": 6960,
+      "core": 122880,
+      "all_pairs": 8429147880,
+      "violations": 0
+    },
+    {
+      "file": "data/mobile_7392.npz",
+      "rows": 7392,
+      "core": 122880,
+      "all_pairs": 8485331856,
+      "violations": 0
+    }
+  ],
+  "radial_guard_certificates": {
+    "incumbent_profiles": 35,
+    "alternate_profiles": 80,
+    "no_nontrivial_equal_norm_vertex": true
+  },
+  "fixed_core_complete_rim_maxima_for_the_5376_module": {
+    "equatorial": 196572,
+    "reference_incumbent": 197432
+  }
+}

@@ -1,0 +1,249 @@
+{
+  "records": {
+    "26": 201212,
+    "27": 210108
+  },
+  "new_record": false,
+  "retilings": {
+    "26": {
+      "replaced": 128,
+      "unpaired_before": 284,
+      "unpaired_after": 396
+    },
+    "27": {
+      "replaced": 128,
+      "unpaired_before": 180,
+      "unpaired_after": 292
+    }
+  },
+  "charge_cut": {
+    "26": {
+      "donors": 35280,
+      "nonaxial": 4944,
+      "blockers": 1190,
+      "largest_weight": 653117,
+      "denominator": 1000000,
+      "scope": "arbitrary joint trades from literal finite pool"
+    },
+    "27": {
+      "donors": 33648,
+      "nonaxial": 16912,
+      "blockers": 2496,
+      "largest_weight": 981292,
+      "denominator": 1000000,
+      "scope": "arbitrary joint trades from literal finite pool"
+    }
+  },
+  "tail_polytope": {
+    "26D octad": {
+      "bodies": 24870912,
+      "representatives": 404480,
+      "core_possible": 1,
+      "nonaxial": 0,
+      "larger_corners": 0
+    },
+    "26D tetra": {
+      "bodies": 170016,
+      "representatives": 17304,
+      "core_possible": 12,
+      "nonaxial": 0,
+      "larger_corners": 0
+    },
+    "26D line": {
+      "bodies": 48,
+      "representatives": 24,
+      "core_possible": 0,
+      "nonaxial": 0,
+      "larger_corners": 0
+    },
+    "27D octad": {
+      "bodies": 24870912,
+      "representatives": 404480,
+      "core_possible": 2,
+      "nonaxial": 0,
+      "larger_corners": 0
+    },
+    "27D tetra": {
+      "bodies": 170016,
+      "representatives": 17304,
+      "core_possible": 4,
+      "nonaxial": 0,
+      "larger_corners": 0
+    },
+    "27D line": {
+      "bodies": 48,
+      "representatives": 24,
+      "core_possible": 0,
+      "nonaxial": 0,
+      "larger_corners": 0
+    }
+  },
+  "norm6_counts": {
+    "26D part 0": {
+      "bodies": 3108864,
+      "representatives": 78336,
+      "core_feasible_phases": 0,
+      "actual_feasible_phases": 0
+    },
+    "26D part 1": {
+      "bodies": 5275648,
+      "representatives": 82432,
+      "core_feasible_phases": 0,
+      "actual_feasible_phases": 0
+    },
+    "26D part 2": {
+      "bodies": 8388608,
+      "representatives": 131072,
+      "core_feasible_phases": 2304,
+      "actual_feasible_phases": 0
+    },
+    "27D part 0": {
+      "bodies": 3108864,
+      "representatives": 78336,
+      "core_feasible_phases": 0,
+      "actual_feasible_phases": 0
+    },
+    "27D part 1": {
+      "bodies": 5275648,
+      "representatives": 82432,
+      "core_feasible_phases": 0,
+      "actual_feasible_phases": 0
+    },
+    "27D part 2": {
+      "bodies": 8388608,
+      "representatives": 131072,
+      "core_feasible_phases": 0,
+      "actual_feasible_phases": 0
+    }
+  },
+  "exploration": {
+    "26D chamber refunds": {
+      "chamber_refund_0_0.log": {
+        "completed_rows": 64,
+        "terminal_summary": "target 14 8 1.0363135353599948 92 None"
+      },
+      "chamber_refund_0_1.log": {
+        "completed_rows": 64,
+        "terminal_summary": "target 14 8 1.0377209465712451 91 None"
+      },
+      "chamber_refund_2_0.log": {
+        "completed_rows": 64,
+        "terminal_summary": "target 18 10 1.0363135353599948 110 None"
+      },
+      "chamber_refund_2_1.log": {
+        "completed_rows": 64,
+        "terminal_summary": "target 14 10 1.0377209465712451 96 None"
+      },
+      "chamber_refund_6_0.log": {
+        "completed_rows": 64,
+        "terminal_summary": "target 59 9 1.0144900473908343 101 None"
+      },
+      "chamber_refund_6_1.log": {
+        "completed_rows": 64,
+        "terminal_summary": "target 7 9 1.0151471450528127 93 None"
+      }
+    },
+    "26D fibre retilings": {
+      "fibre_opt2_26_-1.log": {
+        "completed_rows": 69,
+        "terminal_summary": "Done 69 4032 21 0.07729650773591612 2949 best 0.04851994580000352"
+      },
+      "fibre_opt2_26_0.log": {
+        "completed_rows": 69,
+        "terminal_summary": "Done 69 1102 17 0.10477129622092729 2949 best 0.06327641929016214"
+      }
+    },
+    "26D paired-frame search": {
+      "paired_frame_26_0_0.log": {
+        "completed_rows": 8,
+        "terminal_summary": "restart 7 best 0.18509990292842804"
+      },
+      "paired_frame_26_0_1.log": {
+        "completed_rows": 8,
+        "terminal_summary": "restart 7 best 0.17851152040005253"
+      },
+      "paired_frame_26_1_0.log": {
+        "completed_rows": 8,
+        "terminal_summary": "restart 7 best 0.2128822107911741"
+      },
+      "paired_frame_26_1_1.log": {
+        "completed_rows": 8,
+        "terminal_summary": "restart 7 best 0.17397640110996848"
+      },
+      "paired_frame_26_3_0.log": {
+        "completed_rows": 8,
+        "terminal_summary": "restart 7 best 0.18450015889265342"
+      },
+      "paired_frame_26_3_1.log": {
+        "completed_rows": 8,
+        "terminal_summary": "restart 7 best 0.20848712834267236"
+      }
+    },
+    "26D shifted-head pivot": {
+      "clone_window_26.log": {
+        "completed_rows": 0,
+        "terminal_summary": "tested partial pivots 93263 best gain 0"
+      }
+    },
+    "27D cycle owner refunds": {
+      "cycle_refund27_0_0.log": {
+        "completed_rows": 33,
+        "terminal_summary": "target 7175 4 0.9354142344434052 0 None"
+      },
+      "cycle_refund27_0_1.log": {
+        "completed_rows": 33,
+        "terminal_summary": "target 7558 4 0.8803407374433345 0 None"
+      },
+      "cycle_refund27_2_0.log": {
+        "completed_rows": 33,
+        "terminal_summary": "target 8259 6 0.9999998800108428 0 None"
+      },
+      "cycle_refund27_4_1.log": {
+        "completed_rows": 33,
+        "terminal_summary": "target 13245 8 0.9999998800038467 0 None"
+      }
+    },
+    "27D fibre retilings": {
+      "fibre_opt2_27_-1.log": {
+        "completed_rows": 69,
+        "terminal_summary": "Done 69 3203 18 0.0955086232549639 3371 best 0.07059116473878413"
+      },
+      "fibre_opt2_27_81.log": {
+        "completed_rows": 68,
+        "terminal_summary": "Done 68 4465 18 0.12446188874203568 8759 best 0.09720571758913699"
+      }
+    },
+    "27D paired-frame search": {
+      "paired_frame_27_0_0.log": {
+        "completed_rows": 8,
+        "terminal_summary": "restart 7 best 0.22598931568520814"
+      },
+      "paired_frame_27_0_1.log": {
+        "completed_rows": 8,
+        "terminal_summary": "restart 7 best 0.20392901285077802"
+      },
+      "paired_frame_27_1_0.log": {
+        "completed_rows": 8,
+        "terminal_summary": "restart 7 best 0.180314648186167"
+      },
+      "paired_frame_27_1_1.log": {
+        "completed_rows": 8,
+        "terminal_summary": "restart 7 best 0.19045453089935205"
+      },
+      "paired_frame_27_3_0.log": {
+        "completed_rows": 8,
+        "terminal_summary": "restart 7 best 0.19303840596810268"
+      },
+      "paired_frame_27_3_1.log": {
+        "completed_rows": 8,
+        "terminal_summary": "restart 7 best 0.20255125409069186"
+      }
+    },
+    "27D shifted-head pivot": {
+      "clone_window_27.log": {
+        "completed_rows": 0,
+        "terminal_summary": "tested partial pivots 0 best gain 0"
+      }
+    }
+  }
+}

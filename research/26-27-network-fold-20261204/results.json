@@ -1,0 +1,77 @@
+{
+  "comparison": {
+    "26": 201212,
+    "27": 210108
+  },
+  "new_record": {
+    "26": false,
+    "27": false
+  },
+  "verified_alternatives": {
+    "26": {
+      "count": 201140,
+      "leech": 192172,
+      "midpoint": 8704,
+      "auxiliary": 264,
+      "witness": "data/folded31_to26.npz"
+    },
+    "27": {
+      "count": 209572,
+      "leech": 183672,
+      "midpoint": 25608,
+      "auxiliary": 292,
+      "witness": "data/folded27.npz"
+    }
+  },
+  "midpoint_atlas": {
+    "28": 25600,
+    "29": 32603,
+    "30": 46685,
+    "distinct_union": 70272
+  },
+  "expanded_exchange": {
+    "26": {
+      "donors": 33508,
+      "core": 27364,
+      "verified_conflicts": 331518,
+      "exhaustive_windows": 216727,
+      "exhaustive_cliques": 10613,
+      "sample_windows": 4400000,
+      "sample_cliques": 177494,
+      "strict_improvements": 0,
+      "hit_branch_cap": 0
+    },
+    "27": {
+      "donors": 63912,
+      "core": 45864,
+      "verified_conflicts": 499076,
+      "exhaustive_windows": 1491040,
+      "exhaustive_cliques": 94424,
+      "sample_windows": 4400000,
+      "sample_cliques": 305843,
+      "strict_improvements": 0,
+      "hit_branch_cap": 0
+    }
+  },
+  "section31": {
+    "26": {
+      "planes": 581,
+      "count": 201108
+    },
+    "27": {
+      "planes": 3255,
+      "count": 209012
+    }
+  },
+  "continuous26": {
+    "eligible_bodies": 6403,
+    "body_excluded": 6127,
+    "auxiliary_body_excluded": 44,
+    "projection_excluded": 232
+  },
+  "limitations": [
+    "No upper bound on the kissing numbers.",
+    "Exchange windows are not exhaustive over the core.",
+    "Pointwise midpoint and rational ejections are heuristic."
+  ]
+}

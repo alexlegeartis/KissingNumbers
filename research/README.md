@@ -1,5 +1,17 @@
 # Research campaigns
 
+## 4–5 December campaigns in 26D and 27D
+
+- [Head retiling](26-27-head-retiling-20261204/) and [multiscale rebuilds](26-27-multiscale-rebuild-20261204/) archive distinct benchmark-size witnesses, exact finite-pool exclusions, and tests of coordinated changes to the exterior.
+- [Shell redesign](26-27-shell-redesign-20261204/) and [midpoint-network folds](26-27-network-fold-20261204/) test alternative carriers and larger-dimensional midpoint imports. The folded 27D witness reaches 209,572 points.
+- [Variable fibres](27d-variable-fibres-20261205/), [signed midpoint blocks](27d-joint-midpoint-blocks-20261205/), and [joint square imports](27d-joint-square-import-20261205/) give distinct checked 210,108-point configurations and scoped exclusions for the tested exchanges.
+- [Contracted seams](27d-contracted-seams-20261205/), [eight-dimensional anchors](27d-boundary-propagation-20261205/), and [mobile Leech cores](27d-mobile-core-20261205/) give exact modules and record the cost of combining them with the surrounding layers.
+- [Three-octad gluing](27d-three-octad-gluing-20261205/) and [mobile light frames](27d-mobile-grid-20261205/) build a separate 199,462-point assembly. The latter also gives a 21-point gain over its original-coordinate control in a 48-site patch. The [square-frame screen](27d-square-frame-screen.py) checks which imported square inventories pass the geometric test used in these experiments.
+
+These packages add research witnesses and restricted results. The registered comparison remains 201,214 in 26D and 210,108 for Takhanov’s 27D configuration.
+
+## 3 December benchmark families
+
 [26D and 27D benchmark ties and exchange bounds, 3 December](takhanov_26_27_20261203/) gives exact coordinate families of sizes 201,212 and 210,108, an 80-parameter deformation in 26D, and at least 84 noncongruent antipodal 27D codes. The package also proves that the capped five-dimensional replacement block has maximum size 26.
 
 [32–35D coded-layer search](32_35_coded_layer_search_20261122/) records the exact 33D signed refill and a coordinate-weight obstruction for two larger binary codes.
