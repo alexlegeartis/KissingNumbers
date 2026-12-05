@@ -1,5 +1,7 @@
 # Verification of the retained SOTA results
 
+5 December 2026 — The [35D joint three-split exchange](verifications/improved/dim35-dense-pair-splits/) verifies **415,373** with exact integer angles against every retained dense, sparse, and rephased octad layer.
+
 4 December 2026 — [Antipodal recombination in 29–31D](verifications/improved/dim29-31-antipodal-recombination/) verifies **232,272**, **248,508**, and **251,536** with exact integer dot products on all unordered pairs and a second signed-int64 check of all changed interactions.
 
 4 December 2026 — The [40D joint octad–star rebuild](verifications/improved/dim40-joint-octad-star-rebuild/) proves **1,140,183**. Its self-contained NumPy verifier exactly reconstructs the QR body, reads the pinned octad supports and star banks, and checks all layer interfaces.

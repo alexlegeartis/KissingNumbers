@@ -100,6 +100,7 @@ DRIVERS.append(('33D octad switches', os.path.join(V, 'dim33-octad-switches'), '
 DRIVERS.append(('34D octad switches', os.path.join(V, 'dim34-octad-switches'), 'final.py'))
 DRIVERS.append(('35D octad switches', os.path.join(V, 'dim35-octad-switches'), 'final.py'))
 DRIVERS.append(('35D shared signed-root trade', os.path.join(V, 'dim35-shared-root-heads'), 'final.py'))
+DRIVERS.append(('35D joint dense-pair splits', os.path.join(V, 'dim35-dense-pair-splits'), 'final.py'))
 DRIVERS.append(('29D even-grid exchange', os.path.join(V, 'dim29-even-grid-exchange'), 'final.py'))
 DRIVERS.append(('29D Takhanov auxiliary exchange', os.path.join(V, 'dim29-takhanov-auxiliary-exchange'), 'final.py'))
 DRIVERS.append(('30D contact-sum exchanges', os.path.join(V, 'dim30-contact-sum-exchanges'), 'final.py'))

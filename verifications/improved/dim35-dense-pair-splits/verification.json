@@ -1,1 +1,11 @@
-{"dimension": 35, "base_count": 415368, "verified_count": 415372, "improvement": 4, "dense_removed": 4, "added_rows": 8, "sparse_removed": 0, "rephased_octads": 32, "status": "PASS"}
+{
+  "dimension": 35,
+  "base_count": 415368,
+  "verified_count": 415373,
+  "improvement": 5,
+  "dense_removed": 6,
+  "added_rows": 12,
+  "sparse_removed": 1,
+  "rephased_octads": 41,
+  "status": "PASS"
+}

@@ -362,7 +362,7 @@ The 28 October fill/correct continuation gives 13290553536 in 96D (+294912 over 
 | 32 | 352 320 | **352 992** | 1.00 | `codes` | [signed octad layers, rational 34D heavy-head rotation and shared root-star deletions; two independent exact proofs](verifications/improved/dim32-35-signed-layers/) |
 | 33 | 370 240 | **370 590** | 1.00 | `heads` | [recentered dense pair split](verifications/improved/dim33-recentered-dense-split/) |
 | 34 | 390 980 | **391 010** | 1.00 | `heads` | [dense antipodal-pair split](verifications/improved/dim34-dense-pair-split/) |
-| 35 | 415 308 | **415 372** | 1.00 | `heads` | [dense antipodal-pair splits](verifications/improved/dim35-dense-pair-splits/) |
+| 35 | 415 308 | **415 373** | 1.00 | `heads` | [dense antipodal-pair splits](verifications/improved/dim35-dense-pair-splits/) |
 | 36 | 484 760 | **506 628** | 1.05 | `cosets` | [Coxeter–Todd cell perturbations and recovery](verifications/improved/dim36-ct-neutral-reheat/) |
 | 37 | 500 008 | **544 666** | 1.09 | `codes` | [QR 12-flat phase repacking](verifications/improved/dim37-qr-flat-repack/) |
 | 38 | 566 652 | **662 552** | 1.17 | `codes` | [Joint octad and star replacement](verifications/improved/dim38-carder-three-swaps-662552/) |
@@ -487,7 +487,7 @@ refreshed table, not more search.
 | 35 | `dim35-joint-star-root` | Integer replay of 415,360 directions with 262 stars and 2,158 signed roots |
 | 33 | `dim33-recentered-dense-split` | Exact integer replay of 370,590 directions after moving the spare coordinate and splitting a dense antipodal pair |
 | 34 | `dim34-dense-pair-split` | Exact integer replay of 391,010 directions from Carder’s archive with one dense pair split and 220 octad parity flips |
-| 35 | `dim35-dense-pair-splits` | Exact integer replay of 415,372 directions from Carder’s archive with two dense pair splits and 32 octad parity flips |
+| 35 | `dim35-dense-pair-splits` | Exact integer replay of 415,373 directions from Carder’s archive with three joint dense-pair splits, one signed star removal and 41 octad parity flips |
 | 36 | `dim36-ct-triangle-refill` | verify.py: exact root-phase and trine replacement checks |
 | 37 | `dim37-qr-flat-repack` | verify.py: exact signed pairs and inherited-layer interfaces; composes with the radical-family proof |
 | 38 | `dim38-carder-three-swaps-662552` | Exact certificate for the joint octad–star replacement; the 662,540 square-star exchange is retained as a separate intermediate construction |

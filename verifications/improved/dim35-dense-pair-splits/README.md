@@ -1,27 +1,29 @@
-# 415,372 kissing directions in dimension 35
+# 415,373 kissing directions in dimension 35
 
-This construction increases [Philip Carder’s 415,368-point lower bound](https://doi.org/10.5281/zenodo.24707886) by **four**. Remove two antipodal pairs from the affine binary layer. In the space freed by each pair, place **two** antipodal pairs of new integer directions. Rechoose the common sign parity on 32 octad supports so the two splits work together. Keep every octad support and all of Carder’s 326 stars, 2,102 roots and 12 heads.
+This construction improves the preceding [415,372-point certificate](https://github.com/alexlegeartis/KissingNumbers/tree/7b9b8000cf253fa023aab1a96fdf41bd0b2c9134/verifications/improved/dim35-dense-pair-splits/) by **1** and [Philip Carder’s 415,368-point lower bound](https://doi.org/10.5281/zenodo.24707886) by **5**.
+
+Three dense-pair splits are chosen jointly. Relative to Carder, six old affine directions and one signed star are removed, 12 raw integer directions are inserted, and 41 octad supports retain their populations but change sign parity. The other sparse directions and every octad support are retained.
 
 | Layer | Carder | This construction |
 | --- | ---: | ---: |
-| Affine binary directions | 131,072 | 131,068 |
+| Affine binary directions | 131,072 | 131,066 |
 | Complete signed octads | 281,856 | 281,856 |
-| Stars, roots and heads | 2,440 | 2,440 |
-| New directions | 0 | 8 |
-| **Total** | **415,368** | **415,372** |
+| Stars, roots and heads | 2,440 | 2,439 |
+| New directions | 0 | 12 |
+| **Total** | **415,368** | **415,373** |
 
-## Witness and proof
+## Witness and exact replay
 
-[The witness](witness.json) lists the four removed binary words **after** the affine shift, eight raw integer rows, and the 32 octad support masks whose parity is flipped. Normalize each direction by its own length. An octad flip changes which 128 signings are used, not how many are used. The four removed dense words are \(x, x\oplus(2^{32}-1)\) for \(x=1703755007\) and \(x=1706508112\).
+[witness.json](witness.json) pins the source archive and contains the actual integer directions, the removed affine words, the zero-based sparse index in the concatenation of heads, roots and stars, and the octad parity changes. Normalize each retained or new direction by its own Euclidean length. The sparse index 2154 is star index 40 in Carder’s file.
 
-The replay verifies the pinned archive from [the local Zenodo mirror](../../../research/carder/), reconstructs the binary code, and checks all changed and inherited angles. For a test vector \(u\) against an octad with entries \(\pm2\), the maximum inner product is twice the absolute sum on the support. If the maximizing signs have the wrong parity, subtract four times the smallest absolute entry on the support. The signs of a zero entry may be chosen at no cost. This checks all 128 signings simultaneously. It also checks the remaining dense directions, all sparse directions, and all new direction pairs. A positive dot product is allowed only if four times its square is at most the product of the squared norms.
+The search transported both previous split orientations to multiple pivot and spare-coordinate choices, solved the shared sign-parity restrictions, and scored compatible bundles with sparse deletions counted only once. The verification is independent of that search.
 
-The search first found rational deformations of individual dense rays, then used linear programs to find an extra ray in each resulting cavity. Binary sign changes transported the successful splits across the affine code. The final compatibility search rejected pairs of splits that require opposite parities on any shared octad. The verifier does not use a solver or floating-point arithmetic.
-
-Run from the repository root with Python 3.10+ and NumPy.
+Reproduce from the repository root (Python 3.10+ and NumPy):
 
 ```sh
-python3 -B verifications/improved/dim35-dense-pair-splits/verify.py
+OPENBLAS_NUM_THREADS=1 python3 -B verifications/improved/dim35-dense-pair-splits/verify.py
 ```
 
-This is a lower bound. It does not assert that 415,372 is optimal.
+The checker reconstructs Carder’s pinned mirrored code, verifies the affine minimum distance and every cross-layer angle, and uses exact integer arithmetic. For all 128 signings of an octad with fixed parity, it checks the greatest possible dot product at once. New-to-new angles are checked using arbitrary-precision integer products. [Verification receipt](verification.json).
+
+This is a lower bound, not an optimality claim.

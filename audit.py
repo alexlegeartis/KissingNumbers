@@ -495,6 +495,16 @@ _spec.loader.exec_module(_driver)
 for _row in _driver.results():
     add(_row['dimension'], _row['total'], _package, 'verify.py: exact quotient distances and rational sparse/dense geometry')
 
+# 5 December: joint dense-pair splits and a signed-star deletion in 35D.
+_package = 'dim35-dense-pair-splits'
+_spec = importlib.util.spec_from_file_location(_package.replace('-', '_'),
+    os.path.join(IMP, _package, 'final.py'))
+_driver = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(_driver)
+for _row in _driver.results():
+    add(_row['dimension'], _row['total'], _package,
+        'verify.py: exact pinned Carder reconstruction and joint signed-layer exchange')
+
 # 5 December: ambient motion of the 26D chamber and exterior Leech guards.
 _package = 'dim26-ambient-guard-rebuild'
 _spec = importlib.util.spec_from_file_location(_package.replace('-', '_'),
