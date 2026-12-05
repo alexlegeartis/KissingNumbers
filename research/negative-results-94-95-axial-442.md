@@ -1,0 +1,16 @@
+# 94D and 95D: no gain from an axial (4,4,2) append with fixed RS and six-site layers
+
+**Scope.** Keep every point of the pinned construction except for arbitrary deletions of grouped roots. Permit arbitrary compatible new vectors on the common 88-coordinate body, with absolute values 4, 4, and 2 on three distinct sites and zero elsewhere. This operation cannot increase the count in either dimension. This is not an upper bound on either kissing number.
+
+## Stock and verification inputs
+
+- [Physical groups and amplitude-four Reed–Solomon shell](../verifications/improved/dim93-96-e7-rs-root-augmentation/README.md), including the [coordinate generator](../verifications/improved/dim93-96-e7-rs-root-augmentation/three_basis_final93_96_20261117/verify_augmentation.py). The six physical groups on the 88-coordinate body have lengths 14, 16, 16, 16, 16, 16. The RS code is given by evaluation of cubics over GF(16) at six distinct arguments, including zero at the 14-symbol group. Every physical site belongs to its group's allowed alphabet; the two omitted symbols in the first group have no physical sites. Coordinate 88 in 95D is outside the body. Each support is populated by every even sign word at amplitude four.
+- [Six-site stock and exact grouped-root deletions](../verifications/improved/dim94-95-concentrated-six-coordinate-supports/README.md), with the [companion verifier](../verifications/improved/dim94-95-concentrated-six-coordinate-supports/verify.cjs). Each six-site support is populated by all even sign words at amplitude two. Exactly those within-group body pairs contained in such a support lose their four signed roots. These references refer to the stock at [518522f](https://github.com/alexlegeartis/KissingNumbers/tree/518522fd983cbd58a5563b8d56d0b34be14c7eb4).
+
+## Proof
+
+For a candidate of squared norm 36, call its two magnitude-four sites the major sites. If they are in different groups, prescribe both RS symbols. If not yet pinned, also prescribe an allowed symbol in the restricted group, choosing it not to hit the minor site when relevant. If the minor is in another still unpinned group, prescribe any different symbol there. These are at most four evaluations, attainable by polynomial interpolation; even sign parity can be adjusted on a spare group. The resulting RS point has squared norm 96 and dot 32 with the candidate, incompatible since `4·32² > 96·36`.
+
+If the two major sites lie in one group and some existing six-site support contains both, place aligned signs on every shared coordinate and adjust parity elsewhere. The dot is at least 16 with a point of squared norm 24, again incompatible since `4·16² > 24·36`. Otherwise all four grouped roots on this pair are still present in the pinned stock. Charge the candidate to the one with the same signs. Its dot with the candidate is `8√48` and its squared norm is 96, so that root must be deleted. Two candidates with the same charge would have dot at least `32 − 4 = 28 > 36/2`. Thus a compatible insertion set requires a distinct old root deletion for each new point, and cannot give a gain.
+
+The argument leaves joint replacement of the RS or six-site layers, changes of amplitude, and non-axial constructions open. No record table changes.
