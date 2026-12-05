@@ -1,5 +1,7 @@
 # Verification of the retained SOTA results
 
+5 December 2026 — [Pointwise sparse-bank refill](verifications/improved/dim67-pointwise-sparse-refill/) restores 15,104 signing patterns on eight omitted supports and raises **67D to 454,697,992**, without removing any incumbent point.
+
 5 December 2026 — The [38D coupled octad–star continuation](verifications/improved/dim38-joint-sparse-continuation/) replays **662,556** (+4 over the retained 662,552 predecessor). It checks 262,144 dense points, 397,568 signed octad points, 272 stars and 2,572 signed roots using the pinned Carder support file.
 
 5 December 2026 — The [35D joint three-split exchange](verifications/improved/dim35-dense-pair-splits/) verifies **415,373** with exact integer angles against every retained dense, sparse, and rephased octad layer.

@@ -4,6 +4,8 @@ Dated milestones and comparison history retained from the main README. [Current 
 
 ## Recent updates
 
+5 December 2026 — [Pointwise sparse-bank refill](verifications/improved/dim67-pointwise-sparse-refill/) restores 15,104 signing patterns on eight omitted supports and raises **67D to 454,697,992**, without removing any incumbent point.
+
 4 December 2026 — [Anisotropic three-row transfer](verifications/improved/dim93-anisotropic-three-row-transfer/) adds **1,088** points in 93D without removals, giving **49,546,480,216**.
 
 5 December 2026 — [Ambient guard rebuild](verifications/improved/dim26-ambient-guard-rebuild/) raises **26D to 201,214**, two above Takhanov. Two separately optimized 201,213-point packs were recombined. The final 111-for-113 exchange changes 34 Leech roots outside the central section and 77 of the original rational rows.
