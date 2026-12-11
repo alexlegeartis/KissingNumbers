@@ -28,14 +28,14 @@
   {
     "status": "PASS",
     "dimension": 43,
-    "points": 2921078,
+    "points": 2921383,
     "complete_families": 119,
     "recounted_body_points": 2917905,
     "inherited_shells": false,
-    "explicit_tiny": 3165,
+    "explicit_tiny": 3470,
     "pure_heads": 8,
-    "distinct_shell_enumerations": 4284,
-    "difference_vectors_in_refinements": 78,
-    "explicit_tiny_pairs": 5007030
+    "distinct_shell_enumerations": 4358,
+    "difference_vectors_in_refinements": 135,
+    "explicit_tiny_pairs": 6018715
   }
 ]

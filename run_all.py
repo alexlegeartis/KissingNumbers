@@ -657,7 +657,7 @@ _CERTIFICATE_REPLAYS = [
     ('dim34-dense-pair-split', [34], ('verify.py',), 'Dense antipodal-pair split'),
     ('dim39-binary-orthoplex-cosets-834460', [39], ('verify.cjs',), 'Orthoplex of affine binary cosets'),
     ('dim40-joint-octad-star-rebuild', [40], ('verify.py',), 'Joint octad and star rebuild'),
-    ('dim45-p48m-partial-section', [45], ('verify.py',), 'P48m section with a partial family'),
+    ('dim45-p48m-partial-section', [45], ('verify.py',), 'P48m section with tilted directions'),
     ('dim59-p48-signed103', [59], ('verify.py',), 'Eight-for-six pure-tail exchange'),
     ('dim62-dg-fourth-kerdock', [62], ('verify.py',), 'Four spike prefixes with a Kerdock subcode'),
     ('dim63-doubled-spike-quotient', [63], ('verify.mjs',), 'Doubled spike quotient'),

@@ -4,15 +4,17 @@
 |---:|:---|---:|---:|---:|---:|---:|---:|
 | 41 | P48q | 151 | 1,460,064 | 0 | 2 | **1,460,066** | 30 |
 | 42 | P48q | 184 | 1,991,469 | 0 | 6 | **1,991,475** | 30 |
-| 43 | P48p | 119 | 2,917,905 | 3,165 | 8 | **2,921,078** | 4 |
+| 43 | P48p | 119 | 2,917,905 | 3,470 | 8 | **2,921,383** | 305 |
 
 ## 43D update on 12 December 2026
 
-The [new heads](heads_43.npz) give 2,917,905 + 3,165 + 8 = **2,921,078** points, four above the [four-head extension](../dim43-affine-pure-extension/) and two above [Kremer’s six-head result](https://github.com/calistra-labs/calistra-math-proofs/tree/244f0fa84ec6b13c999a5c31607353a96c8a4d41/kissing-lower-bounds). The original three pure heads remain in `configuration_43.npz` for historical replays.
+The [updated configuration](heads_43.npz) contains 2,917,905 + 3,470 + 8 = **2,921,383** points. The gain is 305 over our [previous eight-head construction](https://github.com/alexlegeartis/KissingNumbers/tree/324f0fa54fc22ce3cbe33b174ead09bfb4634bbd/verifications/improved/dim41-43-affine-sections/) and 307 over [Kremer’s six-head result](https://github.com/calistra-labs/calistra-math-proofs/tree/244f0fa84ec6b13c999a5c31607353a96c8a4d41/kissing-lower-bounds).
 
-Starting from Kremer’s placement, we optimized the three head coordinates jointly with additional pure directions, penalizing angle violations. We kept each affine body, radius, residue and population fixed. Relative to the original archive, 80 complete families and 1,557 individual points change heads. The new arrays use the original denominators for both body layers. Normalize each pure head separately. Neither the optimizer nor the external file is required for verification.
+The search considered 30,240 short vectors satisfying \(x^T G x=30\) and \(Gx=0\pmod 3\). For each vector we computed the maximum body product against each of the 119 complete families. This identified unused vectors for which the worst product permitted by congruence is never attained. We optimized the three head coordinates jointly for the old and new points, removed candidates involved in persistent violations and repeated the search. All **305** added vectors have distinct bodies absent from the previous configuration.
 
-The default replay enumerates the shells afresh. For a shorter 43D replay, run `python verifications/improved/dim41-43-affine-sections/verify.py 43 --inherit-shells`. For residues \(c,b\), twice the integer body product is congruent to \(2c^T G b\) modulo 18 because \(Gc\) and \(Gb\) vanish modulo 3. The new cutoff must allow at least the largest integer in that residue class allowed by the pinned original proof. The checker applies this comparison to each pair involving a complete family. It directly checks the 5,007,030 individual body pairs and all pure-head inequalities. Use `43 --original` to replay the original shell proof.
+The original 3,165 individual bodies appear first, followed by the rows of `additional_bodies` in the update. The update replaces both arrays of rational head numerators and the eight pure directions. Use the denominators in `configuration_43.npz` and normalize each pure head separately. Relative to the original archive, 101 complete families and 2,263 retained individual points change heads.
+
+The default replay enumerates the shells afresh. With `43 --inherit-shells` the checker reuses the pinned original complete-family proof. For residues \(c,b\), twice the integer body product is congruent to \(2c^T G b\) modulo 18 because \(Gc\) and \(Gb\) vanish modulo 3. For each pair of complete families the new cutoff must allow at least the largest integer in that residue class allowed by the pinned proof. Both modes enumerate short differences between individual points and complete families, check all 6,018,715 individual pairs and verify the pure directions. Use `43 --original` for the original three-head proof.
 
 ## How the constructions were found
 
@@ -32,7 +34,7 @@ For two vectors with body radii \(r,s\), heads \(z/D,w/E\), and \(N=rD^2+z^Tz\),
        \right\rfloor .
 \]
 
-The verifier enumerates each complete shell from the supplied Gram matrix, residue and radius. For two complete families it enumerates every possible nonzero difference shell that could violate the displayed inequality. Evenness of \(G\) and \(Gc\equiv0\pmod3\) fix each difference norm modulo 18. The verifier checks zero differences separately. For an individual point and a complete family it also tests whether adding an enumerated short difference to that individual point produces a member of the specified family. Direct integer products cover all 5,007,030 pairs of individual points in 43D and all comparisons with pure heads. Integer ellipsoid enclosures and exact leaf tests certify the enumeration. [Shared enumerator](../dim40-affine-centre-refill/enumerate_core.cpp).
+The verifier enumerates each complete shell from the supplied Gram matrix, residue and radius. For two complete families it enumerates every possible nonzero difference shell that could violate the displayed inequality. Evenness of \(G\) and \(Gc\equiv0\pmod3\) fix each difference norm modulo 18. The verifier checks zero differences separately. For an individual point and a complete family it also tests whether adding an enumerated short difference to that individual point produces a member of the specified family. Direct integer products cover all 6,018,715 pairs of individual points in 43D and all comparisons with pure heads. Integer ellipsoid enclosures and exact leaf tests certify the enumeration. [Shared enumerator](../dim40-affine-centre-refill/enumerate_core.cpp).
 
 From the repository root, with Python, NumPy and a C++17 compiler installed, run
 

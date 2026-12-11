@@ -1,6 +1,6 @@
 # Results
 
-12 December 2026 — [Seven dense-pair splits in 35D](verifications/improved/dim35-dense-pair-splits/) give **415,382**, [eight pure heads in 43D](verifications/improved/dim41-43-affine-sections/) give **2,921,078** and [one additional point in the 45D P48m section](verifications/improved/dim45-p48m-partial-section/) gives **7,655,897**. These exceed the three Kremer entries in the [Cohn snapshot](common/cohn_20261212.json) by eight, two and one respectively. [Current comparisons and credits](README.md#results-and-construction-history).
+12 December 2026 — [Seven dense-pair splits in 35D](verifications/improved/dim35-dense-pair-splits/) give **415,382**, [305 additional short vectors in 43D](verifications/improved/dim41-43-affine-sections/) give **2,921,383** and [33 tilted directions in the 45D P48m section](verifications/improved/dim45-p48m-partial-section/) give **7,655,929**. These exceed the three Kremer entries in the [Cohn snapshot](common/cohn_20261212.json) by 8, 307 and 33 respectively. [Current comparisons and credits](README.md#results-and-construction-history).
 
 4 December 2026 — The [joint octad–star rebuild](verifications/improved/dim40-joint-octad-star-rebuild/) gives **1,140,183 in 40D**, 1,008 above [Carder’s 1,139,175](https://doi.org/10.5281/zenodo.24619144) and 1,024 above our previous 1,139,159.
 
@@ -374,9 +374,9 @@ The 28 October fill/correct continuation gives 13290553536 in 96D (+294912 over 
 | 40 | 1 092 000 | **1 140 183** | 1.04 | `codes` | [Joint octad and star rebuild](verifications/improved/dim40-joint-octad-star-rebuild/) |
 | 41 | 1 324 472 | **1 460 066** | 1.10 | `heads` | [affine body shells with rational heads and fresh counts for every family](verifications/improved/dim41-43-affine-sections/) |
 | 42 | 1 792 386 | **1 991 475** | 1.11 | `heads` | [affine body shells with rational heads and fresh counts for every family](verifications/improved/dim41-43-affine-sections/) |
-| 43 | 2 553 792 | **2 921 078** | 1.14 | `heads` | [affine body shells with rational heads and fresh counts for every family](verifications/improved/dim41-43-affine-sections/) |
+| 43 | 2 553 792 | **2 921 383** | 1.14 | `heads` | [affine body shells with rational heads and fresh counts for every family](verifications/improved/dim41-43-affine-sections/) |
 | 44 | 4 153 600 | **4 940 961** | 1.19 | `heads` | [scaled D4 section with exact projected shell populations and class distances](verifications/improved/dim44-d4-section/) |
-| 45 | 7 380 090 | **7 655 897** | 1.04 | `heads` | [P48m section with one point from a partial family](verifications/improved/dim45-p48m-partial-section/) |
+| 45 | 7 380 090 | **7 655 929** | 1.04 | `heads` | [P48m section with 33 individually tilted directions](verifications/improved/dim45-p48m-partial-section/) |
 | 46 | 12 309 600 | **13 387 797** | 1.09 | `heads` | [independently normalized P48n body families with rational heads, partial-family 43D points and coordinated 45D motion; angles and exact ranks replay using inherited body populations](verifications/improved/dim41-46-p48-heads/) |
 | 49 | 52 416 002 | **52 431 658** | 1.00 | `classes` | [joint signed P48 exchange with exact full final-class check](verifications/improved/dim49-joint-signed-exchange/) |
 | 50 | 52 416 006 | **52 462 983** | 1.00 | `classes` | [global P48 owner exchanges and exact tetrahedral tail geometry](verifications/improved/dim50-60-p48-global-owner-refill/) |
@@ -467,9 +467,9 @@ bound is known in any dimension here, so no value below is known to be optimal -
 | `heads` | 34 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | one dense antipodal pair split and 220 parity flips (dim34-dense-pair-split/verify.py) |
 | `heads` | 35 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | seven joint dense pair splits with twelve re-signed heads and all stars and roots (dim35-dense-pair-splits/verify.py) |
 | `heads` | 41-42 (2) | joint body-family and head searches remain open; no construction ceiling is claimed | all selected affine shells are freshly enumerated and all angles checked by short differences or direct products (dim41-43-affine-sections/verify.py) |
-| `heads` | 43 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | 119 complete families and 3,165 individual body points admit eight pure heads (dim41-43-affine-sections/verify.py) |
+| `heads` | 43 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | 119 complete families and 3,470 individual body points admit eight pure heads (dim41-43-affine-sections/verify.py) |
 | `heads` | 44 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | scaled D4 section; the parent minimum, projected populations and class distances have exact replays (dim44-d4-section/verify.py) |
-| `heads` | 45 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | P48m section with 56 full families and one exceptional body (dim45-p48m-partial-section/verify.py) |
+| `heads` | 45 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | P48m section with 56 full families, 33 tilted directions and a pole (dim45-p48m-partial-section/verify.py) |
 | `heads` | 46 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | independently normalized P48n body families with rational heads and pure head points; the latest angles and exact ranks replay, while populations inherit the supplied tables and modular-form derivation. Larger coupled family changes, partial families and new body models remain open; finite search optima are not global ceilings. The partial-family 43D and coordinated-motion 45D certificates are installed (dim41-46-p48-heads/README.md, verify.py, POPULATIONS.txt) |
 | `heads` | 68-69 (2) | joint body-family and head searches remain open; no construction ceiling is claimed | actual D7 normals strengthen D4 slice populations by nested orientation averaging and exact moment duals; two independent profile and geometry proofs, with published Gamma72 premises; other normal systems and geometries remain open (dim68-69-gamma72-extended-moments/verify.py) |
 | `heads` | 70 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | D4-profile compression with anisotropic planar heads and independently replayed Gamma72 populations; other profiles and heads remain open; no global-optimality claim (dim70-gamma72-d4-planar-heads/verify.py) |
@@ -501,7 +501,7 @@ refreshed table, not more search.
 | 40 | `dim40-joint-octad-star-rebuild` | verify.py: exact layer and angle checks |
 | 41-43 | `dim41-43-affine-sections` | verify.py (fresh affine shell counts, exact ranks and integer angle checks) |
 | 44 | `dim44-d4-section` | verify.py (exact parent minimum, spherical moments and projected class distances) |
-| 45 | `dim45-p48m-partial-section` | verify.py: lattice minimum, affine moments, scalar heads and 905 direct products |
+| 45 | `dim45-p48m-partial-section` | verify.py: lattice minimum, affine moments, tilted directions and exact comparison shells |
 | 46 | `dim41-46-p48-heads` | verify.py (integer angles and exact ranks; inherited population tables, not a fresh body enumeration) |
 | 49 | `dim49-joint-signed-exchange` | final.py: exact complete signed class geometry |
 | 50-58 | `dim50-60-p48-global-owner-refill` | verify.py: exact owner migration, refill and tail geometry |

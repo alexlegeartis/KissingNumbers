@@ -1,18 +1,56 @@
-"""Recount the D4 section and verify the partial family by exact products."""
+"""Recount the P48m section and certify tilted rays by exact integer bounds."""
 import argparse
 from itertools import product
 import json
+from math import isqrt
 from pathlib import Path
 import runpy
+import subprocess
 import sys
+import tempfile
 
 import numpy as np
+import sympy as sp
 
 HERE = Path(__file__).resolve().parent
 PARENT = HERE.parent / "dim44-d4-section"
 sys.path.insert(0, str(PARENT))
 from moments import K, DET, verify_families
 proof = runpy.run_path(str(PARENT / "verify.py"))
+UNIT = DET**2 // 12
+
+
+def recover_shells(jobs, metric, residues, workers, compiler):
+    """Numerical enumeration supplies candidates. Exact counts prove completeness."""
+    lower = np.linalg.cholesky(metric)
+    diag = lower.diagonal()
+    lines = [" ".join(map(str, row)) for row in (lower / diag).T]
+    lines.append(" ".join(map(str, diag**2)))
+    for i, r in jobs:
+        lines.append(" ".join(map(str, [r/12, *(residues[i]/DET)])))
+    with tempfile.TemporaryDirectory(prefix="p48m_") as tmp:
+        binary = Path(tmp) / "enumerate"
+        subprocess.run([compiler, "-std=c++17", "-O3", "-pthread",
+                        str(HERE / "enumerate.cpp"), "-o", str(binary)], check=True)
+        subprocess.run([str(binary), str(workers), tmp], check=True,
+                       input="\n".join(lines), text=True)
+        for k, ((i, r), count) in enumerate(jobs.items()):
+            v = np.fromfile(Path(tmp) / str(k), dtype=np.int16).reshape(-1, 44)
+            assert len(v) == count == len(np.unique(v.view("V88")))
+            # metric entries are at most 32. Even signed 16-bit coordinates
+            # give 44^2 * 32 * 2^30 < 2^63 in the quadratic form.
+            assert np.all(v % DET == residues[i])
+            assert np.all(((v @ metric) * v).sum(1) == UNIT * r)
+            yield (i, r), v
+
+
+def le_sqrt(x, square):
+    return x <= 0 or x*x <= square
+
+
+def integers(xs, size, bound):
+    assert len(xs) == size and all(type(x) is int and abs(x) < bound for x in xs)
+    return np.array(xs, dtype=np.int64)
 
 
 def check(workers=12, compiler="g++"):
@@ -20,11 +58,13 @@ def check(workers=12, compiler="g++"):
         raise RuntimeError("Python assertions must be enabled")
     path = HERE / "section.npz"
     with np.load(path, allow_pickle=False) as data:
-        gram, normals, section, extra, other = (
-            data[k] for k in ("gram", "normals", "section_points", "exception", "comparison"))
-    for a, n in zip((gram, normals, section, extra, other), (48, 4, 1656, 1, 905)):
+        gram, normals, section, basis, residues = (
+            data[k] for k in ("gram", "normals", "section_points", "basis", "residues"))
+    for a, n in zip((gram, normals, section, basis), (48, 4, 1656, 44)):
         assert a.shape == (n, 48) and a.dtype == np.int64
         assert np.all((-128 < a) & (a < 128))
+    assert residues.shape == (DET, 44) and residues.dtype == np.int64
+    assert np.all((0 <= residues) & (residues < DET))
     assert np.array_equal(gram, gram.T) and not np.any(gram.diagonal() % 2)
     assert proof["load_module"](proof["AFFINE"] / "verify.py").positive_definite(gram) == 1
     assert np.array_equal(normals @ gram @ normals.T, K)
@@ -60,64 +100,119 @@ def check(workers=12, compiler="g++"):
 
     w = json.loads((HERE / "witness.json").read_text())
     scale = w["denominator"]
-    assert scale == 96 and w["pure_head"] == 1
+    assert type(scale) is int and scale > 0 and w["pure_head"] == 1
     assert len(w["families"]) == 56
-    total, rows = 1, []
-    for c, r, h in w["families"] + [w["exception"]]:
+    assert not np.any(basis @ gram @ normals.T)
+    metric = basis @ gram @ basis.T
+    assert abs(metric).max() <= 32 and sp.Matrix(metric).det() == DET
+    # (x B + c N)/324 is integral for every x in the stated residue.
+    assert not np.any((residues @ basis + labels @ normals) % DET)
+
+    def population(i, r):
+        norm = r + int(short[i])
+        assert norm in (72, 96)
+        return int(sizes[orbit[i] + (164 if norm == 96 else 0)])
+
+    def difference(i, j):
+        k = index[tuple((labels[i] - labels[j]) % DET)]
+        dist = 72 - int(short[k])
+        if population(k, dist) == 0:
+            dist += 24
+        return k, dist
+
+    rows = []
+    for c, r, h in w["families"]:
         i = index[tuple(c)]
         assert type(r) is int and type(h) is int and 0 < r <= 72
-        parent_norm = r + int(short[i])
-        assert parent_norm in (72, 96)
-        size = int(sizes[orbit[i] + (164 if parent_norm == 96 else 0)])
+        size = population(i, r)
         assert size > 0
-        norm = r * scale**2 + h*h
-        assert norm <= 72 * scale**2
-        assert h <= 0 or 4*h*h <= norm
+        norm = r*scale**2 + h*h
+        assert norm <= 72*scale**2 and le_sqrt(2*h, norm)
         rows.append((i, r, h, norm, size))
-        total += size if len(rows) <= 56 else 1
     assert len({(i, r) for i, r, *_ in rows}) == len(rows)
-    assert sum(row[4] for row in rows[:-1]) == 7_655_895
-
-    def lift(points, row):
-        i, r = row[:2]
-        u = points @ gram @ normals.T
-        assert np.all((u @ adj) % DET == labels[i])
-        assert np.all(((points @ gram) * points).sum(1) == 6)
-        assert np.all(((u @ adj) * u).sum(1) == 27 * (72-r))
-        assert np.all(u == u[0]) and len(np.unique(points, axis=0)) == len(points)
-        return u
-
-    comparison = index[tuple(w["comparison"])]
-    target, = [row for row in rows[:-1] if row[0] == comparison]
-    assert len(other) == target[4]
-    # The 905 distinct lifts all use the same normal representative.
-    # Their cardinality proves completeness by the affine moment formula.
-    u = lift(extra, rows[-1])
-    v = lift(other, target)
-    products = DET * (extra @ gram @ other.T) - u @ adj @ v.T
-    assert 2 * int(products.max()) == 27 * 16
-    refined = direct = tests = 0
+    total = sum(row[4] for row in rows) + 1
+    assert total == 7_655_896
+    pairs = refined = 0
     for k, (i, r, h, norm, _) in enumerate(rows):
-        for j, t, b, m, _ in rows[:k]:
-            diff = index[tuple((labels[i] - labels[j]) % DET)]
-            dist = 72 - int(short[diff])
-            # An empty norm-six class forces every lift to have norm >= 8.
-            if sizes[orbit[diff]] == 0:
-                dist += 24
-                refined += 1
-            if k == 56 and j == comparison:
-                upper = 2 * int(products.max()) * scale**2
-                direct += 1
-            else:
-                upper = 27 * (r + t - dist) * scale**2
-            limit = upper + 54*h*b
-            assert limit <= 0 or limit**2 <= 27**2 * norm * m, (i,j)
-            tests += 1
-    assert direct == 1 and total == w["count"] == 7_655_897
-    return dict(status="PASS", dimension=45, points=total, complete_families=56,
-                individual_points=1, pure_heads=1, parent_minimum=6,
-                calibration_counts=counts, shell_pairs=tests, empty_class_pairs=refined,
-                direct_products=len(other), maximum_twice_body_product=16)
+        for j, s, b, m, _ in rows[:k]:
+            idx, d = difference(i, j)
+            refined += int(d + int(short[idx]) == 96)
+            assert le_sqrt((r+s-d)*scale**2 + 2*h*b, norm*m)
+            pairs += 1
+
+    jobs = {}
+    comparisons = {}
+    rays = []
+    for item in w["tilted"]:
+        i = index[tuple(item["label"])]
+        u = integers(item["anchor"], 44, 2**15)
+        assert np.array_equal(u % DET, residues[i])
+        r = 44
+        ug = u @ metric
+        length = UNIT*r
+        assert ug @ u == length
+        z = integers(item["ray"], 45, 10**16)
+        t = int(z[-1])
+        z = z[:-1].astype(object)
+        zg = z @ metric.astype(object)
+        zz = zg @ z
+        norm = zz + UNIT*t*t
+        assert norm > 0 and le_sqrt(2*UNIT*t, UNIT*norm)
+        for other, head, m in rays:
+            assert le_sqrt(2*(zg @ other + UNIT*t*head), norm*m)
+        rays.append((z, t, norm))
+        a = zg @ u.astype(object)
+        rem = length*zz - a*a
+        assert a > 0 and rem >= 0
+        for j, s, h, m, size in rows:
+            assert (i, r) != (j, s)
+            diff, d = difference(i, j)
+            bound = UNIT*norm*m
+
+            def certified(dist):
+                # Decompose z along u. Cauchy bounds the residual against
+                # every vector in the family, including unseen shell points.
+                radical = rem * UNIT*s * length
+                ceiling = isqrt(radical)
+                ceiling += int(ceiling**2 < radical)
+                lhs = scale*(a*UNIT*(r+s-dist) + 2*ceiling) + 2*length*UNIT*t*h
+                return lhs <= length*isqrt(bound)
+
+            if certified(d):
+                continue
+            # All squared distances in a given difference class are
+            # congruent modulo 24, by evenness of the parent lattice.
+            assert certified(d + 24)
+            by_difference = population(diff, d) < size
+            key = (diff, d) if by_difference else (j, s)
+            jobs[key] = population(*key)
+            assert jobs[key] > 0
+            comparisons.setdefault(key, []).append(
+                (ug, zg, a, r, s, d, by_difference, t, h, bound))
+
+    direct = touched = 0
+    for key, v in recover_shells(jobs, metric, residues, workers, compiler):
+        for ug, zg, a, r, s, d, by_difference, t, h, bound in comparisons[key]:
+            # Filter either the family v or its image u-v. In the latter
+            # case, testing every possible difference is sufficient.
+            target = r-s+d if by_difference else r+s-d
+            subset = v[2*(v @ ug) == UNIT*target]
+            touched += len(v)
+            direct += len(subset)
+            if not len(subset):
+                continue
+            assert sum(map(abs, zg))*int(abs(subset.astype(np.int64)).max()) < 2**63
+            products = subset @ zg.astype(np.int64)
+            upper = a - int(products.min()) if by_difference else int(products.max())
+            assert le_sqrt(2*(scale*upper + UNIT*t*h), bound)
+    total += len(rays)
+    assert total == w["count"] == 7_655_929
+    return dict(status="PASS", dimension=45, points=total, complete_families=len(rows),
+                individual_points=len(rays), pure_heads=1, parent_minimum=6,
+                calibration_counts=counts, shell_pairs=pairs, empty_class_pairs=refined,
+                tilted_pairs=len(rays)*(len(rays)-1)//2, comparison_shells=len(jobs),
+                comparison_vectors=sum(jobs.values()), distance_tests=touched,
+                direct_products=direct)
 
 
 if __name__ == "__main__":

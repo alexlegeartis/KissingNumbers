@@ -685,5 +685,5 @@ STATUS[37] = ('codes', 'QR phase repacking on a 12-flat (dim37-qr-flat-repack/ve
 STATUS[38] = ('codes', 'four coupled octad exchanges with a signed star bank (dim38-joint-sparse-continuation/verify.py)')
 STATUS[39] = ('codes', 'binary coset orthoplex lift (dim39-binary-orthoplex-cosets-834460/verify.cjs)')
 STATUS[40] = ('codes', 'joint octad and star rebuild (dim40-joint-octad-star-rebuild/verify.py)')
-STATUS[43] = ('heads', '119 complete families and 3,165 individual body points admit eight pure heads (dim41-43-affine-sections/verify.py)')
-STATUS[45] = ('heads', 'P48m section with 56 full families and one exceptional body (dim45-p48m-partial-section/verify.py)')
+STATUS[43] = ('heads', '119 complete families and 3,470 individual body points admit eight pure heads (dim41-43-affine-sections/verify.py)')
+STATUS[45] = ('heads', 'P48m section with 56 full families, 33 tilted directions and a pole (dim45-p48m-partial-section/verify.py)')

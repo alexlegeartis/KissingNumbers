@@ -25,7 +25,7 @@ to replay scripts and helpers omitted from those documents, including frozen pro
 | [`dim33-root-star-exchange`](improved/dim33-root-star-exchange/) | 33 | 370,556 kissing points in dimension 33 |
 | [`dim34-dense-pair-split`](improved/dim34-dense-pair-split/) | 34 | 391,010 kissing directions in dimension 34 |
 | [`dim34-octad-switches`](improved/dim34-octad-switches/) | 34 | Coupled octad swaps and signed stars · [driver `final.py`](improved/dim34-octad-switches/final.py) · [check `replay.py`](improved/dim34-octad-switches/replay.py) |
-| [`dim45-p48m-partial-section`](improved/dim45-p48m-partial-section/) | 45 | 7,655,897 kissing points from a partial P48m family |
+| [`dim45-p48m-partial-section`](improved/dim45-p48m-partial-section/) | 45 | 7,655,929 kissing points from 56 P48m families, 33 tilted rays and a pole |
 | [`dim35-dense-pair-splits`](improved/dim35-dense-pair-splits/) | 35 | 415,382 kissing directions in dimension 35 |
 | [`dim35-joint-star-root`](improved/dim35-joint-star-root/) | 35 | Exact joint signed-star/root repacking |
 | [`dim35-octad-switches`](improved/dim35-octad-switches/) | 35 | Seven octad switches and a signed-star exchange · [driver `final.py`](improved/dim35-octad-switches/final.py) |
@@ -274,7 +274,7 @@ to replay scripts and helpers omitted from those documents, including frozen pro
 | [`dim40-affine-shells`](improved/dim40-affine-shells/) | 40 | **1,126,322**: affine lattice shells and eight minimum-shell refills; exact cross-products |
 | [`dim40-affine-centre-refill`](improved/dim40-affine-centre-refill/) | 40 | Alternate affine centre and thirteen individual short-shell points with an explicit lattice replay |
 | [`dim44-d4-section`](improved/dim44-d4-section/) | 44 | **4,940,961** points from a scaled D4 in P48m, with an exact lattice minimum and shell-moment proof |
-| [`dim41-43-affine-sections`](improved/dim41-43-affine-sections/) | 41–43 | Fresh shell and angle replays for **1,460,066**, **1,991,475** and **2,921,078** |
+| [`dim41-43-affine-sections`](improved/dim41-43-affine-sections/) | 41–43 | Fresh shell and angle replays for **1,460,066**, **1,991,475** and **2,921,383** |
 | [`dim40-p48q-affine-refill`](improved/dim40-p48q-affine-refill/) | 40 | **1,126,365** via a joint short-layer exchange, with a fresh lattice and angular replay |
 | [`dim18-bent-hexagon`](improved/dim18-bent-hexagon/) | 18 | apparently new — Cohn–Li's own ℝ¹⁶ ⊕ ℝ² hexagon over the odd Barnes–Wall lattice, with the three 6-set families taken from bent cosets of RM(1,4) whose pairwise sums are bent but which do not sum to zero; tier B rises from 256 to 960 |
 | [`dim25-lens-heads`](improved/dim25-lens-heads/) | 25 | apparently new — joint work in progress with H. Cohn and B. Lindow; 1016 lens heads (971 from the block family, plus a 45-head maximum independent set over the complete pool), one non-lattice equator point |
@@ -308,7 +308,7 @@ corrects the missed DGLS parent; the new sections and sparse layers are checked
 in `dim88-96-z8-golay`. The older **46D and 47D cross-section values** are in
 [`recovered/`](recovered/): published by other people and not claimed from that
 package. The new 46D family/head configuration is larger and is registered in
-`improved/`. The 43D construction with eight pure heads now registers 2,921,078 points. The older
+`improved/`. The 43D construction with eight pure heads now registers 2,921,383 points. The older
 2,878,155-point seed is retained for replay. The missing writeup target
 2,911,990 is historical and is not used by the current certificate.
 No 47D/48D improvement is claimed. The paper retains its 66-result checkpoint; 32–35D and the improved 95–96D values will be added later.

@@ -48,21 +48,17 @@ def head_rank(rows):
     return len(pivots)
 
 
-def check_inherited_cutoffs(g, residues, radii, points, heads, tiny_heads, d, e):
-    """Reuse the original 43D shell counts and angle bounds for unchanged bodies."""
+def check_inherited_cutoffs(g, residues, radii, heads, d):
+    """Reuse only full-family counts and full-to-full bounds in shortcut mode."""
     path = HERE / "configuration_43.npz"
     assert sha256(path.read_bytes()).hexdigest() == "bea1c397aa6b69c47f786564e402423bc892f5966e4e9899808b6598f2669870"
     with np.load(path, allow_pickle=False) as parent:
-        full = list(zip(residues, parent["heads"], heads, radii.tolist(), [d]*len(heads)))
-        groups = {(tuple(x % 3), tuple(old), tuple(new))
-                  for x, old, new in zip(points, parent["tiny_heads"], tiny_heads)}
-    others = full + [(np.asarray(c), old, new, 10, e) for c, old, new in groups]
-    for i, (c, old, new, r, scale) in enumerate(full):
-        for b, z, w, s, denom in others[i:]:
-            before = body_cutoff(r, old, scale, s, z, denom)
-            after = body_cutoff(r, new, scale, s, w, denom)
-            # Gc and Gb vanish mod 3, so twice the body product is
-            # 2 c^T G b mod 18. Round the certified upper limit down.
+        full = list(zip(residues, parent["heads"], heads, radii.tolist()))
+    for i, (c, old, new, r) in enumerate(full):
+        for b, z, w, s in full[i:]:
+            before = body_cutoff(r, old, d, s, z, d)
+            after = body_cutoff(r, new, d, s, w, d)
+            # Twice the body product is congruent to 2 c^T G b mod 18.
             residue = 2 * int(c @ g @ b)
             assert after >= before - (before - residue) % 18
 
@@ -80,7 +76,10 @@ def verify(dimension, workers, compiler, inherit=False, original=False):
         with np.load(HERE / "heads_43.npz", allow_pickle=False) as new:
             assert all(new[key].dtype == np.dtype("int64") for key in new)
             heads, tiny_heads, pure = new["heads"], new["tiny_heads"], new["pure"]
-            assert heads.shape == (119, 3) and tiny_heads.shape == (3165, 3)
+            extra = new["additional_bodies"]
+            assert extra.ndim == 2 and extra.shape[1] == 40
+            points = np.vstack((points, extra))
+            assert heads.shape == (119, 3) and tiny_heads.shape == (len(points), 3)
             assert pure.shape == (8, 3)
     assert g.shape == (40, 40) and np.array_equal(g, g.T) and np.abs(g).max() < 2**20
     assert not np.any(g.diagonal() % 2) and load_module(AFFINE/"verify.py").positive_definite(g) == 6561
@@ -91,7 +90,7 @@ def verify(dimension, workers, compiler, inherit=False, original=False):
     assert not np.any((residues @ g) % 3)
     assert weights.shape == radii.shape and set(radii) <= {10, 12, 14, 16, 18}
     assert points.shape == (len(tiny_heads), 40) and tiny_heads.shape[1] == pure.shape[1] == width
-    assert np.abs(points).max(initial=0) < 128 and np.all((points @ g * points).sum(1) == 30)
+    assert np.all((-128 < points) & (points < 128)) and np.all((points @ g * points).sum(1) == 30)
     assert not np.any((points @ g) % 3)
     assert len(set(zip(map(tuple, points), map(tuple, tiny_heads)))) == len(points)
     assert all(norm_head(p) > 0 for p in pure)
@@ -100,12 +99,10 @@ def verify(dimension, workers, compiler, inherit=False, original=False):
 
     if inherit:
         assert dimension == 43 and not original
-        check_inherited_cutoffs(g, residues, radii, points, heads, tiny_heads, d, e)
-        jobs, refined_vectors = (), 0
-    else:
-        jobs, refined_vectors = enumerate_shells(
-            dimension, workers, compiler, g, residues, radii, heads, weights,
-            points, tiny_heads, d, e)
+        check_inherited_cutoffs(g, residues, radii, heads, d)
+    jobs, refined_vectors = enumerate_shells(
+        dimension, workers, compiler, g, residues, radii, heads, weights,
+        points, tiny_heads, d, e, inherit)
 
     # Explicit points have the same body radius. Compute their body products
     # exactly in int64, and their rational-head thresholds in Python integers.
@@ -137,7 +134,7 @@ def verify(dimension, workers, compiler, inherit=False, original=False):
 
 
 def enumerate_shells(dimension, workers, compiler, g, residues, radii, heads, weights,
-                     points, tiny_heads, d, e):
+                     points, tiny_heads, d, e, inherit=False):
     # Congruence modulo 18 follows from evenness and Gc = 0 mod 3.
     # Orient short differences up to sign and share their enumerations across all pairs.
     jobs = set()
@@ -177,6 +174,12 @@ def enumerate_shells(dimension, workers, compiler, g, residues, radii, heads, we
             for key, sign in difference_keys(c, np.asarray(cl), bound):
                 refinements[key].append((indices, sign, r))
 
+    if inherit:
+        # The new explicit bodies require independent short-difference tests
+        # even when the pinned complete-family counts are reused.
+        jobs.clear()
+        counts.clear()
+        empty.clear()
     jobs.update(empty)
     jobs.update(refinements)
     jobs = sorted(jobs, key=lambda job: -job[1])
@@ -262,7 +265,7 @@ if __name__ == "__main__":
         parser.error("--inherit-shells requires dimension 43 alone")
     if args.workers < 1:
         parser.error("--workers must be positive")
-    expected = {41: 1_460_066, 42: 1_991_475, 43: 2_921_073 if args.original else 2_921_078}
+    expected = {41: 1_460_066, 42: 1_991_475, 43: 2_921_073 if args.original else 2_921_383}
     for dimension in args.dimensions or expected:
         if dimension not in expected:
             parser.error(f"unsupported dimension {dimension}")

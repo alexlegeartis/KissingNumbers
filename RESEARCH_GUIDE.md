@@ -84,7 +84,7 @@ affected pair category. The
 [P48n family/head package](verifications/improved/dim41-46-p48-heads/) supplies
 the six October 41–46D constructions. In October the 43D certificate checked 3 450 individual small-body points, and the 45D construction used 2 187 complete families and 16 pure heads. The October angle checks use the documented population identities.
 
-The November 41D and 42D constructions use P48q, and the 43D construction uses P48p. Their exact replays count every complete affine family from the Gram matrix and check all angular constraints. The 43D witness contains 3 165 individual small-body points. [Configurations and verification](verifications/improved/dim41-43-affine-sections/).
+The November 41D and 42D constructions use P48q, and the 43D construction uses P48p. Their exact replays count every complete affine family from the Gram matrix and check all angular constraints. The 43D witness contains 3 470 individual small-body points and eight pure directions. [Configurations and verification](verifications/improved/dim41-43-affine-sections/).
 
 The 44D construction takes seventeen complete projected shells in the complement of a scaled D4 in P48m. The choice of normal vectors gives three empty projected shells of squared radius three. The resulting count is **4 940 961**. [Coordinates and moment proof](verifications/improved/dim44-d4-section/).
 

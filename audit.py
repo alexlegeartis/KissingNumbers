@@ -1003,10 +1003,10 @@ with io.open(os.path.join(IMP, _package, 'verification.json'), encoding='utf-8')
 if (_proof45['status'] != 'PASS' or _proof45['dimension'] != 45
         or _proof45['points'] != _partial['count']
         or _proof45['complete_families'] != len(_partial['families'])
-        or _proof45['individual_points'] != 1
+        or _proof45['individual_points'] != len(_partial['tilted'])
         or _proof45['pure_heads'] != _partial['pure_head']):
     bad('45D partial section and verification record disagree')
-add(45, _partial['count'], _package, 'verify.py: lattice minimum, affine moments, scalar heads and 905 direct products')
+add(45, _partial['count'], _package, 'verify.py: lattice minimum, affine moments, tilted directions and exact comparison shells')
 
 # 5 December: the enlarged atlas and two signed/rotated coordinate exchanges.
 for _d in (67, 68):
@@ -3025,7 +3025,7 @@ if '--write-results' in sys.argv and not fail:
         'dim40-affine-centre-refill': 'alternate affine centre and thirteen individual short-shell points',
         'dim44-d4-section': 'scaled D4 section with exact projected shell populations and class distances',
         'dim45-p48m-d4-heads': 'P48m projected shell populations and rational heads',
-        'dim45-p48m-partial-section': 'P48m section with one point from a partial family',
+        'dim45-p48m-partial-section': 'P48m section with 33 individually tilted directions',
         'dim45-p48n-d4-heads': 'P48n projected shell populations and rational heads',
         'dim41-43-affine-sections': 'affine body shells with rational heads and fresh counts for every family',
         'dim40-p48q-affine-refill': 'P48q affine core and joint short-layer exchange',
@@ -3133,7 +3133,7 @@ if '--write-results' in sys.argv and not fail:
     out = []
     out.append("# Results")
     out.append("")
-    out.append('12 December 2026 — [Seven dense-pair splits in 35D](verifications/improved/dim35-dense-pair-splits/) give **415,382**, [eight pure heads in 43D](verifications/improved/dim41-43-affine-sections/) give **2,921,078** and [one additional point in the 45D P48m section](verifications/improved/dim45-p48m-partial-section/) gives **7,655,897**. These exceed the three Kremer entries in the [Cohn snapshot](common/cohn_20261212.json) by eight, two and one respectively. [Current comparisons and credits](README.md#results-and-construction-history).')
+    out.append('12 December 2026 — [Seven dense-pair splits in 35D](verifications/improved/dim35-dense-pair-splits/) give **415,382**, [305 additional short vectors in 43D](verifications/improved/dim41-43-affine-sections/) give **2,921,383** and [33 tilted directions in the 45D P48m section](verifications/improved/dim45-p48m-partial-section/) give **7,655,929**. These exceed the three Kremer entries in the [Cohn snapshot](common/cohn_20261212.json) by 8, 307 and 33 respectively. [Current comparisons and credits](README.md#results-and-construction-history).')
     out.append('')
     out.append('4 December 2026 — The [joint octad–star rebuild](verifications/improved/dim40-joint-octad-star-rebuild/) gives **1,140,183 in 40D**, 1,008 above [Carder’s 1,139,175](https://doi.org/10.5281/zenodo.24619144) and 1,024 above our previous 1,139,159.')
     out.append('')
