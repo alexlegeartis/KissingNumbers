@@ -1,0 +1,50 @@
+[
+  {
+    "dimension": 26,
+    "stock": 201236,
+    "deleted": 4566,
+    "midpoints": 383949,
+    "opposite_bounds": 309168,
+    "full_rank": 73894,
+    "interval_exclusions": 422,
+    "guard_exclusions": 465,
+    "boxes": 43103,
+    "unresolved": 0
+  },
+  {
+    "dimension": 27,
+    "stock": 210108,
+    "deleted": 13248,
+    "midpoints": 2966566,
+    "opposite_bounds": 2779840,
+    "full_rank": 171558,
+    "interval_exclusions": 15168,
+    "guard_exclusions": 0,
+    "boxes": 1326272,
+    "unresolved": 0
+  },
+  {
+    "dimension": 29,
+    "stock": 232392,
+    "deleted": 32240,
+    "midpoints": 16882472,
+    "opposite_bounds": 16425010,
+    "full_rank": 413066,
+    "interval_exclusions": 44396,
+    "guard_exclusions": 0,
+    "boxes": 31278162,
+    "unresolved": 0
+  },
+  {
+    "dimension": 30,
+    "stock": 249300,
+    "deleted": 47164,
+    "midpoints": 35563810,
+    "opposite_bounds": 34884476,
+    "full_rank": 637201,
+    "interval_exclusions": 42133,
+    "guard_exclusions": 0,
+    "boxes": 87607513,
+    "unresolved": 0
+  }
+]

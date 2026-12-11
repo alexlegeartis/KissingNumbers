@@ -495,7 +495,7 @@ _spec.loader.exec_module(_driver)
 for _row in _driver.results():
     add(_row['dimension'], _row['total'], _package, 'verify.py: exact quotient distances and rational sparse/dense geometry')
 
-# 12 December: seven dense-pair splits and three re-signed head quartets in 35D.
+# 12 December: eight dense-pair splits and three re-signed head quartets in 35D.
 _package = 'dim35-dense-pair-splits'
 _spec = importlib.util.spec_from_file_location(_package.replace('-', '_'),
     os.path.join(IMP, _package, 'final.py'))
@@ -2904,7 +2904,7 @@ if '--write-results' in sys.argv and not fail:
         'dim90-qr16-constant-rails': 'QR16 constant rails',
         'dim94-95-concentrated-six-coordinate-supports': 'Concentrated six-coordinate signed layer',
         'dim96-concentrated-six-coordinate-supports': 'Concentrated six-coordinate signed layer',
-        'dim35-dense-pair-splits': 'Seven antipodal splits with twelve re-signed heads',
+        'dim35-dense-pair-splits': 'Eight antipodal splits with twelve re-signed heads',
         'dim40-qr-central-split': 'QR48 central-word split with an exact forty-daughter shell',
         'dim79-86-norm10-triangle-layers': 'Gamma72 norm-ten shells with exact joint-moment and marginal duals, local triangle bounds and blocked independence recurrence',
         'dim70-gamma72-d4-planar-heads': 'D4-profile compression with anisotropic planar heads and independently replayed Gamma72 populations',
@@ -3133,7 +3133,7 @@ if '--write-results' in sys.argv and not fail:
     out = []
     out.append("# Results")
     out.append("")
-    out.append('12 December 2026 — [Seven dense-pair splits in 35D](verifications/improved/dim35-dense-pair-splits/) give **415,382**, [305 additional short vectors in 43D](verifications/improved/dim41-43-affine-sections/) give **2,921,383** and [33 tilted directions in the 45D P48m section](verifications/improved/dim45-p48m-partial-section/) give **7,655,929**. These exceed the three Kremer entries in the [Cohn snapshot](common/cohn_20261212.json) by 8, 307 and 33 respectively. [Current comparisons and credits](README.md#results-and-construction-history).')
+    out.append('12 December 2026 — [Eight dense-pair splits in 35D](verifications/improved/dim35-dense-pair-splits/) give **415,384**, [305 additional short vectors in 43D](verifications/improved/dim41-43-affine-sections/) give **2,921,383** and [33 tilted directions in the 45D P48m section](verifications/improved/dim45-p48m-partial-section/) give **7,655,929**. These exceed the three Kremer entries in the [Cohn snapshot](common/cohn_20261212.json) by 10, 307 and 33 respectively. [Current comparisons and credits](README.md#results-and-construction-history).')
     out.append('')
     out.append('4 December 2026 — The [joint octad–star rebuild](verifications/improved/dim40-joint-octad-star-rebuild/) gives **1,140,183 in 40D**, 1,008 above [Carder’s 1,139,175](https://doi.org/10.5281/zenodo.24619144) and 1,024 above our previous 1,139,159.')
     out.append('')

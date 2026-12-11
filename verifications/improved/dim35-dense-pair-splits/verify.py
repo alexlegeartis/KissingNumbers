@@ -42,7 +42,7 @@ def main():
     with np.load(BytesIO(raw), allow_pickle=False) as z:
         support = [int(x) for x in z["supports"]]
         parity = [int(x) for x in z["parity"]]
-        positions = [int(x) for x in z["dense_positions"]]
+        original_positions = [int(x) for x in z["dense_positions"]]
         generator = [int(x) for x in z["dense_generator"]]
         shift = int(z["dense_shift"])
         stars, roots, heads = (z[k].astype(np.int64)
@@ -50,6 +50,10 @@ def main():
 
     w = json.loads((HERE / "witness.json").read_text())
     check(w["base_witness_sha256"] == SHA, "Base hash in the witness differs")
+    positions = w["dense_positions"]
+    check(all(type(x) is int for x in positions)
+          and sorted(positions) == sorted(original_positions),
+          "The dense coordinates must permute the original 32 positions")
     changed = w["octad_parity_flips"]
     check(len(changed) == len(set(changed)) and set(changed) <= set(support),
           "Unexpected or repeated octad support in parity flips")

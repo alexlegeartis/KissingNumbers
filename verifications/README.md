@@ -26,7 +26,7 @@ to replay scripts and helpers omitted from those documents, including frozen pro
 | [`dim34-dense-pair-split`](improved/dim34-dense-pair-split/) | 34 | 391,010 kissing directions in dimension 34 |
 | [`dim34-octad-switches`](improved/dim34-octad-switches/) | 34 | Coupled octad swaps and signed stars · [driver `final.py`](improved/dim34-octad-switches/final.py) · [check `replay.py`](improved/dim34-octad-switches/replay.py) |
 | [`dim45-p48m-partial-section`](improved/dim45-p48m-partial-section/) | 45 | 7,655,929 kissing points from 56 P48m families, 33 tilted rays and a pole |
-| [`dim35-dense-pair-splits`](improved/dim35-dense-pair-splits/) | 35 | 415,382 kissing directions in dimension 35 |
+| [`dim35-dense-pair-splits`](improved/dim35-dense-pair-splits/) | 35 | 415,384 kissing directions in dimension 35 |
 | [`dim35-joint-star-root`](improved/dim35-joint-star-root/) | 35 | Exact joint signed-star/root repacking |
 | [`dim35-octad-switches`](improved/dim35-octad-switches/) | 35 | Seven octad switches and a signed-star exchange · [driver `final.py`](improved/dim35-octad-switches/final.py) |
 | [`dim35-shared-root-heads`](improved/dim35-shared-root-heads/) | 35 | 415,336 points in dimension 35 · [driver `final.py`](improved/dim35-shared-root-heads/final.py) · [check `verify.py`](improved/dim35-shared-root-heads/verify.py) |

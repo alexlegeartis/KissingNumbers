@@ -4,9 +4,9 @@ Dated milestones and comparison history retained from the main README. [Current 
 
 ## Recent updates
 
-12 December 2026 — [Seven dense-pair splits in 35D](verifications/improved/dim35-dense-pair-splits/) give **415,382**, [305 additional short vectors in 43D](verifications/improved/dim41-43-affine-sections/) give **2,921,383** and [33 tilted directions in the 45D P48m section](verifications/improved/dim45-p48m-partial-section/) give **7,655,929**. These exceed the three Kremer entries in the [Cohn snapshot](common/cohn_20261212.json) by 8, 307 and 33 respectively.
+12 December 2026 — [Eight dense-pair splits in 35D](verifications/improved/dim35-dense-pair-splits/) give **415,384**, [305 additional short vectors in 43D](verifications/improved/dim41-43-affine-sections/) give **2,921,383** and [33 tilted directions in the 45D P48m section](verifications/improved/dim45-p48m-partial-section/) give **7,655,929**. These exceed the three Kremer entries in the [Cohn snapshot](common/cohn_20261212.json) by 10, 307 and 33 respectively.
 
-The [preceding commit](https://github.com/alexlegeartis/KissingNumbers/tree/324f0fa54fc22ce3cbe33b174ead09bfb4634bbd) reached 2,921,078 in 43D and 7,655,897 in 45D. The new witnesses add 305 and 32 points respectively.
+The [preceding commit](https://github.com/alexlegeartis/KissingNumbers/tree/324f0fa54fc22ce3cbe33b174ead09bfb4634bbd) reached 415,382 in 35D, 2,921,078 in 43D and 7,655,897 in 45D. The new witnesses add 2, 305 and 32 points respectively.
 
 5 December 2026 — [Balanced Hamming chart restoration](verifications/improved/dim67-balanced-chart-restoration/) completes six previously partial banks and raises **67D to 454,699,272** (6,656 added, 5,376 removed; net +1,280).
 
@@ -697,9 +697,11 @@ The gap below is the registered construction minus the entry at retrieval. The [
 | 27 | 210,108 | 209,884 | −224 | Takhanov |
 | 29 | 232,392 | 232,272 | −120 | Takhanov |
 | 30 | 249,300 | 248,508 | −792 | Takhanov |
-| 35 | 415,374 | 415,382 | +8 | Kremer |
+| 35 | 415,374 | 415,384 | +10 | Kremer |
 | 43 | 2,921,076 | 2,921,383 | +307 | Kremer |
 | 45 | 7,655,896 | 7,655,929 | +33 | Kremer |
+
+The [contact-midpoint replay](research/26-30-midpoint-obstruction-20261212/) covers all 55,796,797 eligible Leech contact edges across the four Takhanov inputs in 26D, 27D, 29D and 30D. Keeping the input fixed, no single midpoint can be added even when its tail can point in any real direction. Simultaneous exchanges and other projections remain open.
 
 In 26D we combined signed images of the two Takhanov releases, tested symmetries of the integral layer and tried moving exterior points. In 27D we tested signed recombinations. In 29D and 30D we rephased the two signs of candidate directions and searched for simultaneous exchanges. None yielded a verified gain. Some larger 26D and 29D searches reached their time limits. These tests leave open whether the same starting configurations admit further improvements.
 

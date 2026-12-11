@@ -326,6 +326,8 @@ Barnes–Wall value, and the record) exactly.
 
 ## Experimental discovery workbench
 
+The [Takhanov midpoint replay](research/26-30-midpoint-obstruction-20261212/) rules out a single new contact midpoint with any real tail against the fixed 26D, 27D, 29D and 30D inputs. For further searches, vary the projected body or allow existing points to move or leave.
+
 The additive [discovery package](discovery/README.md) runs composable construction
 programs for group representations, finite-ring codes and certified coset unions.
 It includes exact known-result benchmarks, independent proof replay and resource

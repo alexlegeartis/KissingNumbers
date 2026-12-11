@@ -1,6 +1,6 @@
 # Results
 
-12 December 2026 — [Seven dense-pair splits in 35D](verifications/improved/dim35-dense-pair-splits/) give **415,382**, [305 additional short vectors in 43D](verifications/improved/dim41-43-affine-sections/) give **2,921,383** and [33 tilted directions in the 45D P48m section](verifications/improved/dim45-p48m-partial-section/) give **7,655,929**. These exceed the three Kremer entries in the [Cohn snapshot](common/cohn_20261212.json) by 8, 307 and 33 respectively. [Current comparisons and credits](README.md#results-and-construction-history).
+12 December 2026 — [Eight dense-pair splits in 35D](verifications/improved/dim35-dense-pair-splits/) give **415,384**, [305 additional short vectors in 43D](verifications/improved/dim41-43-affine-sections/) give **2,921,383** and [33 tilted directions in the 45D P48m section](verifications/improved/dim45-p48m-partial-section/) give **7,655,929**. These exceed the three Kremer entries in the [Cohn snapshot](common/cohn_20261212.json) by 10, 307 and 33 respectively. [Current comparisons and credits](README.md#results-and-construction-history).
 
 4 December 2026 — The [joint octad–star rebuild](verifications/improved/dim40-joint-octad-star-rebuild/) gives **1,140,183 in 40D**, 1,008 above [Carder’s 1,139,175](https://doi.org/10.5281/zenodo.24619144) and 1,024 above our previous 1,139,159.
 
@@ -366,7 +366,7 @@ The 28 October fill/correct continuation gives 13290553536 in 96D (+294912 over 
 | 32 | 352 320 | **352 992** | 1.00 | `codes` | [signed octad layers, rational 34D heavy-head rotation and shared root-star deletions; two independent exact proofs](verifications/improved/dim32-35-signed-layers/) |
 | 33 | 370 240 | **370 590** | 1.00 | `heads` | [Recentered dense-pair split](verifications/improved/dim33-recentered-dense-split/) |
 | 34 | 390 980 | **391 010** | 1.00 | `heads` | [Dense antipodal-pair split](verifications/improved/dim34-dense-pair-split/) |
-| 35 | 415 308 | **415 382** | 1.00 | `heads` | [Seven antipodal splits with twelve re-signed heads](verifications/improved/dim35-dense-pair-splits/) |
+| 35 | 415 308 | **415 384** | 1.00 | `heads` | [Eight antipodal splits with twelve re-signed heads](verifications/improved/dim35-dense-pair-splits/) |
 | 36 | 484 760 | **506 646** | 1.05 | `cosets` | [Coxeter–Todd block rotation and exact exchange](verifications/improved/dim36-ct-rotation-exchange/) |
 | 37 | 500 008 | **544 666** | 1.09 | `codes` | [QR 12-flat phase repacking](verifications/improved/dim37-qr-flat-repack/) |
 | 38 | 566 652 | **662 556** | 1.17 | `codes` | [Coupled octad–star continuation](verifications/improved/dim38-joint-sparse-continuation/) |
@@ -465,7 +465,7 @@ bound is known in any dimension here, so no value below is known to be optimal -
 | `heads` | 31 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | antipodal recombination verifies 251536 points (dim29-31-antipodal-recombination/verify.py) |
 | `heads` | 33 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | recentered dense antipodal pair split (dim33-recentered-dense-split/verify.py) |
 | `heads` | 34 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | one dense antipodal pair split and 220 parity flips (dim34-dense-pair-split/verify.py) |
-| `heads` | 35 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | seven joint dense pair splits with twelve re-signed heads and all stars and roots (dim35-dense-pair-splits/verify.py) |
+| `heads` | 35 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | eight joint dense pair splits on permuted coordinates with twelve re-signed heads and all stars and roots (dim35-dense-pair-splits/verify.py) |
 | `heads` | 41-42 (2) | joint body-family and head searches remain open; no construction ceiling is claimed | all selected affine shells are freshly enumerated and all angles checked by short differences or direct products (dim41-43-affine-sections/verify.py) |
 | `heads` | 43 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | 119 complete families and 3,470 individual body points admit eight pure heads (dim41-43-affine-sections/verify.py) |
 | `heads` | 44 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | scaled D4 section; the parent minimum, projected populations and class distances have exact replays (dim44-d4-section/verify.py) |
