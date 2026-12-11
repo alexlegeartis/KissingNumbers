@@ -14,7 +14,7 @@ ap=argparse.ArgumentParser()
 ap.add_argument('--siblings',type=Path)
 args=ap.parse_args()
 pins={'claims.json':'6ffb1e9d2fc0cfc73cf3324e057aa7b33c3e7ae5666adb4efe7604a30923c451',
-      'verify.py':'aa1be33e9c667c135beaf4ef2c7432a8b9efc99ec2984678d819bd8c0695f214'}
+      'verify.py':'9a054016125aaef5a76a31881ca353252a322b98747c0852438f0e37f08ce7e4'}
 H=args.siblings.resolve() if args.siblings else P.parent
 target=H/'dim62-dg-three-prefixes'
 full=target.is_dir()

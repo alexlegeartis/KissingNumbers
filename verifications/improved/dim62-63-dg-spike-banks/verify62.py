@@ -9,7 +9,7 @@ from io import StringIO
 import base64,gzip,struct,json,runpy
 def run(here,parent,oldpath,DG,A,cube):
     R=parent/'dim62-two-mark-diagonals'
-    P={'verify.py':'e19538b6ab77d37377a885f3b0237139d3cf05024fdee522285c0730401a37f0',
+    P={'verify.py':'1d31261a30608a40c3a932748dc2a13883926014cee09c05db0324174bbfbf63',
        'merged62.txt.gz.b64':'46e3d3d7042064fd8b8d109eed5a5212d31a30ade783709d60c96997dc152fb0',
        'claims.json':'9370b3d60375ccd16ff0c451469341ccddd5273874ac028167f7fbe8da60b1f6'}
     assert all(sha256((R/p).read_bytes()).hexdigest()==d for p,d in P.items())

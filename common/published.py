@@ -7,7 +7,11 @@ Greferath, Litsyn and Schmidt (2001) was missed by the earlier linear-code
 comparison. Its shortenings now set the prior-code floors in 92--96D.
 Historical discussion below is subject to this correction.
 
-    from published import COHN, FLOOR, floor_for, REFERENCES
+    from published import COHN, COHN_CURRENT, floor_for, REFERENCES
+
+COHN_CURRENT
+    Current lower bounds for 1–48 from cohn_20261212.json. Use these for the
+    December comparison. COHN and floor_for retain the historical baselines.
 
 COHN
     The lower-bound column of H. Cohn, *Table of kissing number bounds*,
@@ -102,6 +106,8 @@ FLOOR
 
     python published.py    prints the table with its provenance.
 """
+import json
+from pathlib import Path
 
 # ---------------------------------------------------------------------------------------
 # H. Cohn, Table of kissing number bounds, lower-bound column.  Verified 2026-08-20,
@@ -223,24 +229,13 @@ assert OTHER[64] == ERS_PUBLISHED[64], (OTHER[64], ERS_PUBLISHED[64])
 
 
 # ---------------------------------------------------------------------------------------
-# The UPPER-bound column of the same table, parsed from the cached copy at
-# verifications/closed/dim32-44-ers-audit/data/cohn_kissing.html.  Dimensions 1, 2, 3, 4, 8
-# and 24 are exact, so the upper bound equals the lower one there.  Nothing in this
-# repository is DERIVED from these numbers; they exist so that audit.py can check that no
-# claim exceeds a PROVEN upper bound, which is the one way a lower bound can be flatly
-# impossible rather than merely unsupported.  Above dimension 48 the table has only n = 72,
-# and monotonicity carries it down: tau(n) <= tau(72) <= 2545617287927 for every n <= 72.
-COHN_UPPER = {
-    1: 2, 2: 6, 3: 12, 4: 24, 5: 44, 6: 77,
-    7: 134, 8: 240, 9: 363, 10: 553, 11: 868, 12: 1355,
-    13: 2064, 14: 3174, 15: 4853, 16: 7320, 17: 10978, 18: 16406,
-    19: 24417, 20: 36195, 21: 53524, 22: 80810, 23: 122351, 24: 196560,
-    25: 265006, 26: 367775, 27: 522212, 28: 752292, 29: 1075991, 30: 1537707,
-    31: 2213487, 32: 3162316, 33: 4494570, 34: 6422593, 35: 9162403, 36: 13017098,
-    37: 18498316, 38: 26496684, 39: 37826766, 40: 53589200, 41: 76287040, 42: 108404055,
-    43: 153813582, 44: 220788272, 45: 316735249, 46: 441900184, 47: 621658419, 48: 867897072,
-    72: 2545617287927,
-}
+# Current comparisons are distinct from the historical construction floors.
+# The recent table ends at dimension 48. Retain the older 72D upper bound
+# for upper_for() and monotonicity above that range.
+COHN_SNAPSHOT = json.loads(Path(__file__).with_name('cohn_20261212.json').read_text(encoding='utf-8'))
+COHN_CURRENT = {r['dimension']: r['lower_bound'] for r in COHN_SNAPSHOT['bounds']}
+COHN_UPPER = {r['dimension']: r['upper_bound'] for r in COHN_SNAPSHOT['bounds']}
+COHN_UPPER[72] = 2545617287927
 
 
 def upper_for(d):

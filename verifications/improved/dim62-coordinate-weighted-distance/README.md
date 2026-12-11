@@ -24,7 +24,7 @@ omitted label and their magnitudes are unchanged, while the same
 
 The sign fibres contain 3,911,680 distinct retained words after
 discarding 20,480 repeated occurrences, giving
-(122,659,076+	ext{3,911,680}-120=	ext{126,570,636}).
+122,659,076 + 3,911,680 − 120 = 126,570,636.
 
 Run `OPENBLAS_NUM_THREADS=1 python verify.py` from this directory.
 The verifier uses the pinned omitted-fibre parent verifier and checks

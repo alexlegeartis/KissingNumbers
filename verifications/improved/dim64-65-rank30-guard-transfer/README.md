@@ -1,9 +1,9 @@
 # 64D and 65D: whole cubic-span support pool and translated parity charts
 
-| Dimension | Previous verified project bound | New verified lower bound | Net gain |
-|---:|---:|---:|---:|
-| 64 | 422,673,152 | **423,592,704** | **919,552** (+0.21756%) |
-| 65 | 424,312,658 | **425,170,770** | **858,112** (+0.20224%) |
+| Dimension | Previous verified project bound | New verified lower bound | Net gain | Current registry |
+|---:|---:|---:|---:|---:|
+| 64 | 422,673,152 | **423,592,704** | **919,552** (+0.21756%) | 423,994,112 |
+| 65 | 424,312,658 | **425,170,770** | **858,112** (+0.20224%) | 429,784,834 |
 
 The new sparse layer adds 449 complete 2,048-point signing banks. It keeps the population of every one of the 40,414 previous support masks and changes some sparse sign charts, so this is not a geometric superset of the previous construction. The 64D result keeps every nonsparse point. The 65D result transfers the entire new sparse layer, not just the extra banks, and drops all 30 atlas fibres (61,440 points); every other point remains. The 65D four-site layer uses the same Bao–Ji existence theorem and leave-link relabeling as its pinned predecessor. These are construction lower bounds, not upper bounds or worldwide-priority claims. Historical independent context: [Edel–Rains–Sloane](https://arxiv.org/abs/math/0207291) give 331,737,984 in 64D, and embedding plus two orthogonal poles gives the derived 65D comparison 331,737,986.
 

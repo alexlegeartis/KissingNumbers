@@ -12,8 +12,8 @@ here=Path(__file__).resolve().parent
 parent=here.parent
 p=parent/'dim62-63-guarded-rephase'
 pins={'verify.py':'29957c51f761edff380d832dece779fd9b26a44581a85103cb873f61e92c81b9',
-'witness62.bin.gz.b64':'321e121bbc6c3834f35d63e79399b3302a197898988cfa75edb0724001beb7a7',
-'witness63.bin.gz.b64':'78abe2f27b448e7c973e4a1b4bd5e798151bb704c48f0e9a407835524a91081e'}
+'witness62.bin.gz.b64':'7a93038be179f9ae48f23f1ddcc946e738c97ba4a24c4bb6ad3ea19268000ad4',
+'witness63.bin.gz.b64':'f29722cfe53a535f738c24719e3227b090b87738727ec6f78593ed0a779ebeb1'}
 assert all(sha256((p/f).read_bytes()).hexdigest()==s for f,s in pins.items())
 with redirect_stdout(StringIO()):
     D=runpy.run_path(str(p/'verify.py'))

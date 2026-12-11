@@ -1,9 +1,9 @@
 # 65D and 66D: anisotropic quadratic-quotient support banks
 
-| Dimension | Previous verified project lower bound | New verified lower bound | Net gain |
-|---|---:|---:|---:|
-| 65 | 425,170,770 | **428,888,834** | +3,718,064 (+0.874%) |
-| 66 | 434,471,332 | **436,988,678** | +2,517,346 (+0.579%) |
+| Dimension | Previous verified project lower bound | New verified lower bound | Net gain | Current registry |
+|---|---:|---:|---:|---:|
+| 65 | 425,170,770 | **428,888,834** | +3,718,064 (+0.874%) | 429,784,834 |
+| 66 | 434,471,332 | **436,988,678** | +2,517,346 (+0.579%) | 437,862,150 |
 
 Start with the **64D** base of **423,592,704** in [rank-30 guard transfer](../dim64-65-rank30-guard-transfer/README.md), not the previous 65D or 66D layout. Keep all its zero-tail sparse and four-site points, and replace its dense profile layer by the published diagonal triple profile in a single tail direction. All original 40,863 zero-tail support banks keep their full size and signs. The new quadratic-quotient outer layer is not a marginal rephase or a geometric superset of either preceding higher-dimensional configuration. The inherited base and comparison rows are pinned at [6c2d2126b86a92c902a43610e1dfe5d5f1e3d866](https://github.com/alexlegeartis/KissingNumbers/tree/6c2d2126b86a92c902a43610e1dfe5d5f1e3d866). Independent historical comparison: [Edel–Rains–Sloane](https://arxiv.org/abs/math/0207291) give 331,737,984 in 64D; orthogonal sums with a two-point or six-point tail yield 331,737,986 or 331,737,990 respectively. The claims are verified lower bounds, not optimality or exhaustive worldwide-priority claims.
 

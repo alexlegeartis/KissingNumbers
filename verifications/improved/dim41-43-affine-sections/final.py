@@ -15,7 +15,13 @@ def results():
             sizes = data["populations"]
             assert sizes.shape == data["radii"].shape and np.all(sizes > 0)
             assert len(data["tiny_bodies"]) == len(data["tiny_heads"])
-            total = int(sizes.sum()) + len(data["tiny_bodies"]) + len(data["pure"])
+            pure_count = len(data["pure"])
+            if dimension == 43:
+                with np.load(HERE / "heads_43.npz", allow_pickle=False) as heads:
+                    for key in ("heads", "tiny_heads"):
+                        assert heads[key].shape == data[key].shape
+                    pure_count = len(heads["pure"])
+            total = int(sizes.sum()) + len(data["tiny_bodies"]) + pure_count
             records.append({"dimension": dimension, "total": total})
     return records
 

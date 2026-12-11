@@ -7,12 +7,130 @@ shows where the doors are shut.
 
 ## [`improved/`](improved/) — all 70 claims, including retained historical records
 
-283 packages, one per **construction idea** rather than one per dimension, because several
-ideas each cover a range. Each has a README with the idea in prose, a description of every
-file, and the history of the lower bound in its dimensions.
+289 packages, one per **construction idea** rather than one per dimension, because several
+ideas each cover a range. Each package reports its own construction. Earlier results are retained constructions.
+For the strongest registered bound in each dimension see [RESULTS.md](../RESULTS.md). The index also links
+to replay scripts and helpers omitted from those documents, including frozen proofs.
 
 | package | dims | status |
 |---|---|---|
+| [`dim29-31-antipodal-recombination`](improved/dim29-31-antipodal-recombination/) | 29–31 | Antipodal recombination in dimensions 29–31 |
+| [`dim29-even-grid-exchange`](improved/dim29-even-grid-exchange/) | 29 | A 232,157-point kissing configuration in dimension 29 · [driver `final.py`](improved/dim29-even-grid-exchange/final.py) |
+| [`dim29-four-body-restore`](improved/dim29-four-body-restore/) | 29 | 232,244 kissing points in dimension 29 |
+| [`dim29-kempe-tail-switch`](improved/dim29-kempe-tail-switch/) | 29 | 232,236 kissing points in dimension 29 |
+| [`dim29-shared-tail-reflection`](improved/dim29-shared-tail-reflection/) | 29 | 232,242 kissing points in dimension 29 |
+| [`dim29-three-colour-restore`](improved/dim29-three-colour-restore/) | 29 | 232,248 kissing points in dimension 29 |
+| [`dim33-octad-switches`](improved/dim33-octad-switches/) | 33 | Two full-octad swaps and two signed star families · [driver `final.py`](improved/dim33-octad-switches/final.py) · [check `replay.py`](improved/dim33-octad-switches/replay.py) |
+| [`dim33-recentered-dense-split`](improved/dim33-recentered-dense-split/) | 33 | 370,590 kissing directions in dimension 33 |
+| [`dim33-root-star-exchange`](improved/dim33-root-star-exchange/) | 33 | 370,556 kissing points in dimension 33 |
+| [`dim34-dense-pair-split`](improved/dim34-dense-pair-split/) | 34 | 391,010 kissing directions in dimension 34 |
+| [`dim34-octad-switches`](improved/dim34-octad-switches/) | 34 | Coupled octad swaps and signed stars · [driver `final.py`](improved/dim34-octad-switches/final.py) · [check `replay.py`](improved/dim34-octad-switches/replay.py) |
+| [`dim45-p48m-partial-section`](improved/dim45-p48m-partial-section/) | 45 | 7,655,897 kissing points from a partial P48m family |
+| [`dim35-dense-pair-splits`](improved/dim35-dense-pair-splits/) | 35 | 415,382 kissing directions in dimension 35 |
+| [`dim35-joint-star-root`](improved/dim35-joint-star-root/) | 35 | Exact joint signed-star/root repacking |
+| [`dim35-octad-switches`](improved/dim35-octad-switches/) | 35 | Seven octad switches and a signed-star exchange · [driver `final.py`](improved/dim35-octad-switches/final.py) |
+| [`dim35-shared-root-heads`](improved/dim35-shared-root-heads/) | 35 | 415,336 points in dimension 35 · [driver `final.py`](improved/dim35-shared-root-heads/final.py) · [check `verify.py`](improved/dim35-shared-root-heads/verify.py) |
+| [`dim36-37-ct-cell-rebuild`](improved/dim36-37-ct-cell-rebuild/) | 36–37 | 502,767 and 506,709 by rebuilding Coxeter–Todd cells · [driver `final.py`](improved/dim36-37-ct-cell-rebuild/final.py) |
+| [`dim36-ct-double-trine`](improved/dim36-ct-double-trine/) | 36 | Two complete trine fibres in 36 dimensions |
+| [`dim36-ct-joint-relocation`](improved/dim36-ct-joint-relocation/) | 36 | Joint Coxeter–Todd trine relocation in 36 dimensions |
+| [`dim36-ct-multicell-fibres`](improved/dim36-ct-multicell-fibres/) | 36 | Multicell Coxeter–Todd fibre reassignment |
+| [`dim36-ct-neutral-reheat`](improved/dim36-ct-neutral-reheat/) | 36 | Coordinated cell perturbations and exact recovery |
+| [`dim36-ct-nonlocal`](improved/dim36-ct-nonlocal/) | 36 | 502,821 by opening several CT fibres jointly · [driver `final.py`](improved/dim36-ct-nonlocal/final.py) |
+| [`dim36-ct-pocket-trade`](improved/dim36-ct-pocket-trade/) | 36 | Coxeter–Todd pocket trades in 36 dimensions |
+| [`dim36-ct-whole-cell-response`](improved/dim36-ct-whole-cell-response/) | 36 | Coxeter–Todd whole-cell reallocation in 36 dimensions |
+| [`dim37-38-qr-merge`](improved/dim37-38-qr-merge/) | 37–38 | 533,864 and 643,836 by compressing QR coset codes · [driver `final.py`](improved/dim37-38-qr-merge/final.py) · [helper `supports37.py`](improved/dim37-38-qr-merge/supports37.py) · [check `verify37.py`](improved/dim37-38-qr-merge/verify37.py) · [check `verify38.py`](improved/dim37-38-qr-merge/verify38.py) |
+| [`dim37-qr-radical-families`](improved/dim37-qr-radical-families/) | 37 | 544,474 by packing six-coordinate radical supports · [driver `final.py`](improved/dim37-qr-radical-families/final.py) |
+| [`dim37-qr-shared-stars`](improved/dim37-qr-shared-stars/) | 37 | 536,440 by sharing signed-root deletions and adding a radical layer · [driver `final.py`](improved/dim37-qr-shared-stars/final.py) · [check `verify_six.py`](improved/dim37-qr-shared-stars/verify_six.py) |
+| [`dim38-binary-square-cosets-660280`](improved/dim38-binary-square-cosets-660280/) | 38 | 38D square lift of a different binary carrier with 660,280 points |
+| [`dim38-carder-octads-star-root-662540`](improved/dim38-carder-octads-star-root-662540/) | 38 | A coordinated star–root exchange gives 662,540 contacts in 38D |
+| [`dim38-carder-three-swaps-662552`](improved/dim38-carder-three-swaps-662552/) | 38 | Jointly changing Carder's octads and the star bank gives 662,552 |
+| [`dim38-qr-free-offsets`](improved/dim38-qr-free-offsets/) | 38 | 652,028 by optimizing the affine offsets after compression · [driver `final.py`](improved/dim38-qr-free-offsets/final.py) |
+| [`dim38-qr-octad-switches`](improved/dim38-qr-octad-switches/) | 38 | Coordinated octad switches and signed stars · [driver `final.py`](improved/dim38-qr-octad-switches/final.py) |
+| [`dim38-qr-star-trades`](improved/dim38-qr-star-trades/) | 38 | 652,044 by coordinated star trades · [driver `final.py`](improved/dim38-qr-star-trades/final.py) |
+| [`dim38-square-star-exchange`](improved/dim38-square-star-exchange/) | 38 | 662,540 kissing directions in dimension 38 |
+| [`dim38-triangle-hamming`](improved/dim38-triangle-hamming/) | 38 | 611,798 by parity-split triangular Hamming latitudes · [driver `final.py`](improved/dim38-triangle-hamming/final.py) |
+| [`dim39-binary-orthoplex-cosets-834460`](improved/dim39-binary-orthoplex-cosets-834460/) | 39 | 39D orthoplex lift with 834,460 kissing points |
+| [`dim40-joint-octad-star-rebuild`](improved/dim40-joint-octad-star-rebuild/) | 40 | 40D joint octad–star rebuild with 1,140,183 directions |
+| [`dim43-affine-pure-extension`](improved/dim43-affine-pure-extension/) | 43 | One additional point in the 43-dimensional affine kissing code |
+| [`dim45-p48m-d4-heads`](improved/dim45-p48m-d4-heads/) | 45 | A 7,655,213-point kissing configuration in 45 dimensions · [driver `final.py`](improved/dim45-p48m-d4-heads/final.py) |
+| [`dim45-p48n-d4-heads`](improved/dim45-p48n-d4-heads/) | 45 | 7,655,249 kissing points in dimension 45 from P48n · [driver `final.py`](improved/dim45-p48n-d4-heads/final.py) |
+| [`dim59-p48-frame-cube`](improved/dim59-p48-frame-cube/) | 59 | A weighted Pless-frame cube |
+| [`dim59-p48-pure94`](improved/dim59-p48-pure94/) | 59 | Sparse antipodal pure-pole replacement |
+| [`dim59-p48-signed101`](improved/dim59-p48-signed101/) | 59 | Pure-pole signed reconfiguration |
+| [`dim59-p48-signed103`](improved/dim59-p48-signed103/) | 59 | Eight new tails in place of six |
+| [`dim60-61-dg-spike-banks`](improved/dim60-61-dg-spike-banks/) | 60–61 | Delsarte–Goethals spike layers in 60D and 61D |
+| [`dim60-61-rm80-guard-transfer`](improved/dim60-61-rm80-guard-transfer/) | 60–61 | Transferred signed support banks in dimensions 60 and 61 |
+| [`dim60-61-rm80-puncture`](improved/dim60-61-rm80-puncture/) | 60–61 | Punctured cubic Reed–Muller codes in dimensions 60 and 61 · [check `verify_independent.py`](improved/dim60-61-rm80-puncture/verify_independent.py) |
+| [`dim60-affine-translate-banks`](improved/dim60-affine-translate-banks/) | 60 | 16 affine-translate sparse banks without deleting any old points |
+| [`dim60-d4-affine-cube-fold`](improved/dim60-d4-affine-cube-fold/) | 60 | Affine-cube compression into a D4 tag constellation · [check `verify.py`](improved/dim60-d4-affine-cube-fold/verify.py) |
+| [`dim60-joint-parity-banks`](improved/dim60-joint-parity-banks/) | 60 | Joint parity rephasing of the affine D4 fold |
+| [`dim60-p48-frame48-tail`](improved/dim60-p48-frame48-tail/) | 60 | A common-class 48-frame and a 32-color tail |
+| [`dim60-p48-n12-blockers`](improved/dim60-p48-n12-blockers/) | 60 | One matched norm-12 layer with shared blocker retirement |
+| [`dim61-joint-hamming-transfer`](improved/dim61-joint-hamming-transfer/) | 61 | Transfer jointly rephased Hamming banks without shortening them |
+| [`dim62-63-dg-spike-banks`](improved/dim62-63-dg-spike-banks/) | 62–63 | Delsarte–Goethals spikes and shorter shared guards in 62–63 dimensions · [helper `dg.py`](improved/dim62-63-dg-spike-banks/dg.py) · [check `verify62.py`](improved/dim62-63-dg-spike-banks/verify62.py) |
+| [`dim62-63-guarded-rephase`](improved/dim62-63-guarded-rephase/) | 62–63 | Simultaneous support rephasing in 62D and 63D |
+| [`dim62-67-rm2-cubic-cosets`](improved/dim62-67-rm2-cubic-cosets/) | 62–67 | Eighty cubic cosets of RM(2,6) · [check `verify63.py`](improved/dim62-67-rm2-cubic-cosets/verify63.py) |
+| [`dim62-67-rm2-selfsparse`](improved/dim62-67-rm2-selfsparse/) | 62–67 | One binary code supplies both the dense and sparse layers in 62–67D |
+| [`dim62-dg-fourth-kerdock`](improved/dim62-dg-fourth-kerdock/) | 62 | A fourth spike prefix via a Kerdock subcode · [helper `dg.py`](improved/dim62-dg-fourth-kerdock/dg.py) |
+| [`dim62-dg-three-prefixes`](improved/dim62-dg-three-prefixes/) | 62 | Three omitted prefixes in the 62D Delsarte–Goethals construction |
+| [`dim62-single-mark-square`](improved/dim62-single-mark-square/) | 62 | Single-mark signed shells in 62D and 63D |
+| [`dim62-two-mark-diagonals`](improved/dim62-two-mark-diagonals/) | 62 | Two-mark sparse heads in 62 dimensions |
+| [`dim63-66-internal-tags-bch`](improved/dim63-66-internal-tags-bch/) | 63–66 | Internal weight-12 tags and BCH polar cells in dimensions 63–66 |
+| [`dim63-67-signed-overlap`](improved/dim63-67-signed-overlap/) | 63–67 | Signed overlap-10 construction in dimension 63–67 |
+| [`dim63-68-affine-hyperplane-heads`](improved/dim63-68-affine-hyperplane-heads/) | 63–68 | Affine-hyperplane heads and signed shelves in 63–68 dimensions |
+| [`dim63-doubled-spike-quotient`](improved/dim63-doubled-spike-quotient/) | 63 | Doubled spike population via the contracted quadratic conflict graph |
+| [`dim64-65-dg-split-amplitudes`](improved/dim64-65-dg-split-amplitudes/) | 64–65 | Split-amplitude Delsarte–Goethals replacements in 64 and 65 dimensions · [helper `dg.py`](improved/dim64-65-dg-split-amplitudes/dg.py) |
+| [`dim64-65-rank30-guard-transfer`](improved/dim64-65-rank30-guard-transfer/) | 64–65 | Whole cubic-span support pool and translated parity charts |
+| [`dim64-rank32-outer-banks`](improved/dim64-rank32-outer-banks/) | 64 | Out-of-span Type-II carrier in 64D |
+| [`dim65-66-anisotropic-q14`](improved/dim65-66-anisotropic-q14/) | 65–66 | Anisotropic quadratic-quotient support banks |
+| [`dim65-66-grouped-four-site-designs`](improved/dim65-66-grouped-four-site-designs/) | 65–66 | Grouped four-site designs in 65–66 dimensions |
+| [`dim65-66-tag3-hybrid`](improved/dim65-66-tag3-hybrid/) | 65–66 | A certified older diagonal slice in the anisotropic shell |
+| [`dim65-68-complete-hyperplane-atlas`](improved/dim65-68-complete-hyperplane-atlas/) | 65–68 | All 126 affine hyperplanes in 65–68 dimensions · [helper `local_bounds.py`](improved/dim65-68-complete-hyperplane-atlas/local_bounds.py) |
+| [`dim65-68-dg-diagonal-triples`](improved/dim65-68-dg-diagonal-triples/) | 65–68 | Three-site donors with a 46-hyperplane atlas |
+| [`dim65-68-dg-retained-atlas`](improved/dim65-68-dg-retained-atlas/) | 65–68 | Atlas-compatible Delsarte–Goethals replacements in dimensions 65–68 · [helper `dg.py`](improved/dim65-68-dg-retained-atlas/dg.py) |
+| [`dim65-dg-three-site-donors`](improved/dim65-dg-three-site-donors/) | 65 | Three-site Delsarte–Goethals replacements in 65 dimensions |
+| [`dim65-optimal-quadruple-layer`](improved/dim65-optimal-quadruple-layer/) | 65 | Exact four-site alphabet cap in 65 dimensions |
+| [`dim65-pair-triple-rails`](improved/dim65-pair-triple-rails/) | 65 | Three weighted donors per two marked body sites and one rail |
+| [`dim65-rm2-polar-lift`](improved/dim65-rm2-polar-lift/) | 65 | Two shifted polar additions in dimension 65 · [check `verify.py`](improved/dim65-rm2-polar-lift/verify.py) |
+| [`dim66-67-rm2-axial-weight12`](improved/dim66-67-rm2-axial-weight12/) | 66–67 | Axial weight-12 additions in 66D and 67D |
+| [`dim66-68-dg-d4-tail-donors`](improved/dim66-68-dg-d4-tail-donors/) | 66–68 | Delsarte–Goethals donors on (D_4) tail roots |
+| [`dim66-68-dg-rephased-banks`](improved/dim66-68-dg-rephased-banks/) | 66–68 | Rephased sparse banks and off-axis DG donors, 66D–68D |
+| [`dim66-68-nested-affine-face-trades`](improved/dim66-68-nested-affine-face-trades/) | 66–68 | Nested affine face trades in 66–68 dimensions |
+| [`dim67-68-multi-atlas-replacement`](improved/dim67-68-multi-atlas-replacement/) | 67–68 | Atlas row replacements in 67D and 68D |
+| [`dim67-balanced-chart-restoration`](improved/dim67-balanced-chart-restoration/) | 67 | Restore six complete sparse sign banks by changing their check charts |
+| [`dim67-pointwise-sparse-refill`](improved/dim67-pointwise-sparse-refill/) | 67 | 67D pointwise refill of eight sparse banks |
+| [`dim68-row89-reinsertion`](improved/dim68-row89-reinsertion/) | 68 | Reinserted hyperplane atlas row in 68 dimensions |
+| [`dim77-79-gamma72-clipped-fibres`](improved/dim77-79-gamma72-clipped-fibres/) | 77–79 | Clipped Γ72 fibres in dimensions 77–79 |
+| [`dim77-79-gamma72-seven-charts`](improved/dim77-79-gamma72-seven-charts/) | 77–79 | Seven-frame Γ72 tail fibres in dimensions 77–79 |
+| [`dim77-80-gamma72-apn-coupled-tails`](improved/dim77-80-gamma72-apn-coupled-tails/) | 77–80 | Complete D5, E6, E7 and E8 tails over Γ72 · [helper `q4tail.py`](improved/dim77-80-gamma72-apn-coupled-tails/q4tail.py) |
+| [`dim77-84-gamma72-half-root-rephased`](improved/dim77-84-gamma72-half-root-rephased/) | 77–84 | Rephased Γ72 half-root shells with exact nonlattice tail appends |
+| [`dim79-84-gamma72-half-root-appends`](improved/dim79-84-gamma72-half-root-appends/) | 79–84 | Nonlattice Γ72 tail fibres in 79–84 dimensions |
+| [`dim80-gamma72-partial-fibres`](improved/dim80-gamma72-partial-fibres/) | 80 | Clipped Γ72–E8 fibres in dimension 80 |
+| [`dim81-82-gamma72-clipped-sidecars`](improved/dim81-82-gamma72-clipped-sidecars/) | 81–82 | Orthogonal sidecars for clipped Γ72–E8 fibres in 81D and 82D |
+| [`dim81-84-antipodal-tail-codes`](improved/dim81-84-antipodal-tail-codes/) | 81, 84 | Antipodal support codes as Γ72 tails · [helper `metric_profiles.py`](improved/dim81-84-antipodal-tail-codes/metric_profiles.py) · [helper `p12a.py`](improved/dim81-84-antipodal-tail-codes/p12a.py) |
+| [`dim81-85-gamma72-apn-complete-dm`](improved/dim81-85-gamma72-apn-complete-dm/) | 81–85 | Complete Γ72–D_m tails with all horizontal contact profiles |
+| [`dim81-85-gamma72-apn-multipartite`](improved/dim81-85-gamma72-apn-multipartite/) | 81–85 | APN-coloured multipartite D_m fibres in 81D–85D |
+| [`dim81-85-gamma72-half-sign`](improved/dim81-85-gamma72-half-sign/) | 81–85 | Tilted half-sign tails and coupled Γ72 contact profiles, 77–85D · [helper `two_profiles.py`](improved/dim81-85-gamma72-half-sign/two_profiles.py) |
+| [`dim81-85-gamma72-norm4-layer`](improved/dim81-85-gamma72-norm4-layer/) | 81–85 | Squared-norm-four tail shells and pure eight-sets in 81D–85D |
+| [`dim81-gamma72-d9-octad`](improved/dim81-gamma72-d9-octad/) | 81 | D9 roots and an even octad on Γ72 |
+| [`dim82-83-gamma72-antipodal-tails`](improved/dim82-83-gamma72-antipodal-tails/) | 82–83 | Γ72 with 510- and 604-point antipodal tails · [helper `components.py`](improved/dim82-83-gamma72-antipodal-tails/components.py) · [helper `refill.py`](improved/dim82-83-gamma72-antipodal-tails/refill.py) |
+| [`dim82-83-gamma72-norm4-tail-weave`](improved/dim82-83-gamma72-norm4-tail-weave/) | 82–83 | Independent norm-four layers in 82D and 83D |
+| [`dim82-83-gamma72-signed-apron`](improved/dim82-83-gamma72-signed-apron/) | 82–83 | Larger signed norm-4+8 packets in 82D and 83D |
+| [`dim82-83-gamma72-signed-packets`](improved/dim82-83-gamma72-signed-packets/) | 82–83 | Independently signed Γ72 augmentations in 82D and 83D · [helper `refill.py`](improved/dim82-83-gamma72-signed-packets/refill.py) |
+| [`dim82-84-gamma72-full-sidecar`](improved/dim82-84-gamma72-full-sidecar/) | 82–84 | Full orthogonal D4 sidecars for clipped Γ72–E8 fibres |
+| [`dim82-85-bw16-tail-sections`](improved/dim82-85-bw16-tail-sections/) | 82–85 | Barnes–Wall-type equality sections as Γ72 tails |
+| [`dim84-85-all-profiles-append`](improved/dim84-85-all-profiles-append/) | 84–85 | Shared phases and independent horizontal triples in 84D and 85D · [helper `components.py`](improved/dim84-85-all-profiles-append/components.py) · [helper `refill.py`](improved/dim84-85-all-profiles-append/refill.py) |
+| [`dim84-85-gamma72-norm4-tail-weave`](improved/dim84-85-gamma72-norm4-tail-weave/) | 84–85 | Additional norm-four tail layers in 84D and 85D · [helper `refill.py`](improved/dim84-85-gamma72-norm4-tail-weave/refill.py) |
+| [`dim85-gamma72-signed-apron`](improved/dim85-gamma72-signed-apron/) | 85 | Signed Γ72/Zinoviev–Ericson packets in dimension 85 · [helper `refill.py`](improved/dim85-gamma72-signed-apron/refill.py) |
+| [`dim85-gamma72-ze99-tail`](improved/dim85-gamma72-ze99-tail/) | 85 | A 13D Zinoviev–Ericson tail for the 85D kissing construction · [helper `components.py`](improved/dim85-gamma72-ze99-tail/components.py) · [helper `refill.py`](improved/dim85-gamma72-ze99-tail/refill.py) |
+| [`dim85-shared-phase-refill`](improved/dim85-shared-phase-refill/) | 85 | Fill vacant contacts on already used phases |
+| [`dim86-90-qr-pless-phase7906`](improved/dim86-90-qr-pless-phase7906/) | 86–88, 90 | 7,906 phase words and four larger QR–Pless kissing configurations |
+| [`dim88-95-golay-shortening`](improved/dim88-95-golay-shortening/) | 88, 89, 92–95 | Shortened Golay–dodecacode augmentations in 88D, 89D and 92–95D |
+| [`dim90-91-a2-rotated-square`](improved/dim90-91-a2-rotated-square/) | 90–91 | Rotated-square and root augmentations in dimensions 90 and 91 · [helper `support.py`](improved/dim90-91-a2-rotated-square/support.py) |
+| [`dim92-96-golay-dodecacode`](improved/dim92-96-golay-dodecacode/) | 92–96 | A Golay–dodecacode augmentation in dimensions 92–96 |
+| [`dim92-96-shifted-dodecacode`](improved/dim92-96-shifted-dodecacode/) | 92–96 | Shifted dodecacode phases in dimensions 92–96 |
+| [`dim94-95-concentrated-six-coordinate-supports`](improved/dim94-95-concentrated-six-coordinate-supports/) | 94–95 | The concentrated six-coordinate layer also works in 94D and 95D |
+| [`dim96-concentrated-six-coordinate-supports`](improved/dim96-concentrated-six-coordinate-supports/) | 96 | Block-concentrated six-coordinate signed layer |
 | [`dim68-outer-signed-banks`](improved/dim68-outer-signed-banks/) | 68 | **487,243,034**. Six outer signed banks and pointwise recovery. |
 | [`dim67-68-expanded-hyperplane-palette`](improved/dim67-68-expanded-hyperplane-palette/) | 67–68 | **454,682,888** and **487,214,874**. New atlas planes and recovered sparse sign banks. |
 | [`dim36-ct-rotation-exchange`](improved/dim36-ct-rotation-exchange/) | 36 | **506,646**. Exact rotated-copy coordinate exchange. |
@@ -23,7 +141,7 @@ file, and the history of the lower bound in its dimensions.
 | [`dim62-partial-nonary-refill`](improved/dim62-partial-nonary-refill/) | 62 | Exact partial signs and individually checked old blockers |
 | [`dim71-gamma72-single-block-refill`](improved/dim71-gamma72-single-block-refill/) | 71 | Exact Leech-block shell refill |
 | [`dim77-84-gamma72-half-root-shells`](improved/dim77-84-gamma72-half-root-shells/) | 77–84 | Half-root Γ72 lattices and exact convolved contact counts |
-| [`dim73-82-gamma72-depth6-lattice`](improved/dim73-82-gamma72-depth6-lattice/) | 73–82 | Explicit Γ72 half-coset lattices and exact modular shell counts |
+| [`dim73-82-gamma72-depth6-lattice`](improved/dim73-82-gamma72-depth6-lattice/) | 73–82 | Explicit Γ72 half-coset lattices and exact modular shell counts · [helper `theta.py`](improved/dim73-82-gamma72-depth6-lattice/theta.py) |
 | [`dim33-joint-signed-refill`](improved/dim33-joint-signed-refill/) | 33 | 370,528 points. Joint exact signed refill. |
 | [`dim29-takhanov-auxiliary-exchange`](improved/dim29-takhanov-auxiliary-exchange/) | 29 | 232,154 points, one above Takhanov. Exact midpoint and auxiliary exchange. |
 | [`dim30-row-midpoint-packing`](improved/dim30-row-midpoint-packing/) | 30 | 248,506 points. Lifted Leech contact midpoints and exact exchange. |
@@ -31,8 +149,8 @@ file, and the history of the lower bound in its dimensions.
 | [`dim30-contact-sum-exchanges`](improved/dim30-contact-sum-exchanges/) | 30 | 248,351 points. Exact contact-sum exchange and complete geometry. |
 | [`dim28-takhanov-root-exchange`](improved/dim28-takhanov-root-exchange/) | 28 | 223,528 points, 32 above Takhanov. Exact source exchange and complete geometry. |
 | [`dim30-31-midpoint-exchanges`](improved/dim30-31-midpoint-exchanges/) | 30, 31 | 248,289 and 251,524 points. Complete exact geometry and separate integer exchange checks. |
-| [`dim89-mixed-matching-rows`](improved/dim89-mixed-matching-rows/) | 89 | Mixed five- through eight-row matching codes; exact replay |
-| [`dim88-89-signed-row-designs`](improved/dim88-89-signed-row-designs/) | 88–89 | Signed plane trades and triality row layers; exact replay |
+| [`dim89-mixed-matching-rows`](improved/dim89-mixed-matching-rows/) | 89 | Mixed five- through eight-row matching codes; exact replay · [helper `supports.py`](improved/dim89-mixed-matching-rows/supports.py) |
+| [`dim88-89-signed-row-designs`](improved/dim88-89-signed-row-designs/) | 88–89 | Signed plane trades and triality row layers; exact replay · [helper `root_rows89.py`](improved/dim88-89-signed-row-designs/root_rows89.py) · [helper `search88.py`](improved/dim88-89-signed-row-designs/search88.py) · [helper `supports.py`](improved/dim88-89-signed-row-designs/supports.py) · [helper `three88.py`](improved/dim88-89-signed-row-designs/three88.py) |
 | [`dim88-full-pless-chord-marks`](improved/dim88-full-pless-chord-marks/) | 88 | Full Pless census and improved chord marks; exact replay |
 | [`dim88-89-golay-variable-punctures`](improved/dim88-89-golay-variable-punctures/) | 88–89 | variable-puncture Golay supports; exact replay |
 | [`dim92-96-flat-rs-layers`](improved/dim92-96-flat-rs-layers/) | 92–96 | flat Reed–Solomon layers; exact replay |
@@ -45,14 +163,14 @@ file, and the history of the lower bound in its dimensions.
 | [`dim91-z8-asymmetric-planes`](improved/dim91-z8-asymmetric-planes/) | 91 | 24 asymmetric variable-radius Z8 fibers; sparse and hexacode replay |
 | [`dim61-62-omitted-fibre-spikes`](improved/dim61-62-omitted-fibre-spikes/) | 61–62 | Omitted-fibre weighted spikes; exact replay |
 | [`dim62-coordinate-weighted-distance`](improved/dim62-coordinate-weighted-distance/) | 62 | Rank-16 marked-coordinate distance and exact deduplication |
-| [`dim61-62-marked-caps`](improved/dim61-62-marked-caps/) | 61–62 | Marked caps and nine-support refill; exact replay |
-| [`dim63-balanced-nine-refill`](improved/dim63-balanced-nine-refill/) | 63 | Balanced signed nine-support refill; exact replay |
+| [`dim61-62-marked-caps`](improved/dim61-62-marked-caps/) | 61–62 | Marked caps and nine-support refill; exact replay · [driver `final.py`](improved/dim61-62-marked-caps/final.py) |
+| [`dim63-balanced-nine-refill`](improved/dim63-balanced-nine-refill/) | 63 | Balanced signed nine-support refill; exact replay · [driver `final.py`](improved/dim63-balanced-nine-refill/final.py) · [helper `section.py`](improved/dim63-balanced-nine-refill/section.py) |
 | [`dim36-ct-triangle-refill`](improved/dim36-ct-triangle-refill/) | 36 | Coxeter–Todd triangle switches and phase refill with an explicit changed-point audit |
-| [`dim37-qr-flat-repack`](improved/dim37-qr-flat-repack/) | 37 | QR 12-flat phase repacking; exact replay |
+| [`dim37-qr-flat-repack`](improved/dim37-qr-flat-repack/) | 37 | QR 12-flat phase repacking; exact replay · [helper `supports37.py`](improved/dim37-qr-flat-repack/supports37.py) · [check `verify37.py`](improved/dim37-qr-flat-repack/verify37.py) · [check `verify_predecessor.py`](improved/dim37-qr-flat-repack/verify_predecessor.py) |
 | [`dim63-64-dense-owner-clones`](improved/dim63-64-dense-owner-clones/) | 63–64 | Cloned cyclic dense owners; exact replay |
-| [`dim63-64-mixed-depth-clones`](improved/dim63-64-mixed-depth-clones/) | 63–64 | Mixed-depth cyclic dense owner clones |
+| [`dim63-64-mixed-depth-clones`](improved/dim63-64-mixed-depth-clones/) | 63–64 | Mixed-depth cyclic dense owner clones · [check `verify.py`](improved/dim63-64-mixed-depth-clones/verify.py) |
 | [`dim63-67-gf8-norm-poles`](improved/dim63-67-gf8-norm-poles/) | 63–67 | GF(8) norm simplex pole exchange; exact replay |
-| [`dim65-mixed-depth-transfer`](improved/dim65-mixed-depth-transfer/) | 65 | Exact BCH-aligned mixed-depth clone transfer |
+| [`dim65-mixed-depth-transfer`](improved/dim65-mixed-depth-transfer/) | 65 | Exact BCH-aligned mixed-depth clone transfer · [check `verify.py`](improved/dim65-mixed-depth-transfer/verify.py) |
 | [`dim66-67-mixed-depth-transfer`](improved/dim66-67-mixed-depth-transfer/) | 66–67 | Mixed-depth clones and short-tail interfaces |
 | [`dim66-67-netto-signed-trades`](improved/dim66-67-netto-signed-trades/) | 66–67 | Signed Netto trades with exterior BCH caps; exact replay |
 | [`dim65-67-bch-exterior-caps`](improved/dim65-67-bch-exterior-caps/) | 65–67 | Exterior BCH cap bodies; exact replay |
@@ -77,26 +195,26 @@ file, and the history of the lower bound in its dimensions.
 | [`dim96-adapted-dodecad-fibres`](improved/dim96-adapted-dodecad-fibres/) | 96 | Dodecad sign kernels adapted to active projections |
 | [`dim96-mixed-tetrad-axis-sign-fibres`](improved/dim96-mixed-tetrad-axis-sign-fibres/) | 96 | Mixed-tetrad dodecad fibres with exact cross-frame sign checks |
 | [`dim96-mixed-tetrad-row-alphabet-repack`](improved/dim96-mixed-tetrad-row-alphabet-repack/) | 96 | Mixed-tetrad row-alphabet repack |
-| [`dim94-96-hexary-parity-packing`](improved/dim94-96-hexary-parity-packing/) | 94–96 | Complementary parity six-row packings; exact replay |
+| [`dim94-96-hexary-parity-packing`](improved/dim94-96-hexary-parity-packing/) | 94–96 | Complementary parity six-row packings; exact replay · [driver `final.py`](improved/dim94-96-hexary-parity-packing/final.py) |
 | [`dim65-dg-dense-owners`](improved/dim65-dg-dense-owners/) | 65 | Delsarte–Goethals dense owners; exact replay |
-| [`dim66-tail-signed-nine-refill`](improved/dim66-tail-signed-nine-refill/) | 66 | Signed tail-support Netto exchange; exact replay |
-| [`dim64-65-partial-nonary-signs`](improved/dim64-65-partial-nonary-signs/) | 64–65 | Partial phase additions, exact replay |
-| [`dim67-signed-nine-refill`](improved/dim67-signed-nine-refill/) | 67 | Exact signed Netto exchange and independent C++ replay |
+| [`dim66-tail-signed-nine-refill`](improved/dim66-tail-signed-nine-refill/) | 66 | Signed tail-support Netto exchange; exact replay · [driver `final.py`](improved/dim66-tail-signed-nine-refill/final.py) · [helper `prep.py`](improved/dim66-tail-signed-nine-refill/prep.py) |
+| [`dim64-65-partial-nonary-signs`](improved/dim64-65-partial-nonary-signs/) | 64–65 | Partial phase additions, exact replay · [driver `final.py`](improved/dim64-65-partial-nonary-signs/final.py) |
+| [`dim67-signed-nine-refill`](improved/dim67-signed-nine-refill/) | 67 | Exact signed Netto exchange and independent C++ replay · [driver `final.py`](improved/dim67-signed-nine-refill/final.py) · [helper `prep.py`](improved/dim67-signed-nine-refill/prep.py) |
 | [`dim70-gamma72-a2-fibers`](improved/dim70-gamma72-a2-fibers/) | 70 | Direct exact A2 normal-fiber counts and projected geometry |
 | [`dim70-gamma72-alternate-a2-normals`](improved/dim70-gamma72-alternate-a2-normals/) | 70 | Alternate Γ72 A2 normal pair and direct affine counts |
 | [`dim70-gamma72-mixed-a2-normals`](improved/dim70-gamma72-mixed-a2-normals/) | 70 | Mixed Γ72 A2 normals; exact link and harmonic fibre counts |
 | [`dim77-85-delta-marginal`](improved/dim77-85-delta-marginal/) | 77–85 | Difference-coordinate marginal, rational duals and exact replay |
-| [`dim74-85-gamma72-harmonic-latitudes`](improved/dim74-85-gamma72-harmonic-latitudes/) | 74–85 | Harmonic-theta shell identities and exact latitude graph bounds |
-| [`dim74-85-gamma72-rooted-exchange`](improved/dim74-85-gamma72-rooted-exchange/) | 74–85 | Rooted double counts and exact triangle bounds for Γ72 latitudes |
+| [`dim74-85-gamma72-harmonic-latitudes`](improved/dim74-85-gamma72-harmonic-latitudes/) | 74–85 | Harmonic-theta shell identities and exact latitude graph bounds · [helper `common.py`](improved/dim74-85-gamma72-harmonic-latitudes/common.py) · [helper `harmonic.py`](improved/dim74-85-gamma72-harmonic-latitudes/harmonic.py) · [helper `ico.py`](improved/dim74-85-gamma72-harmonic-latitudes/ico.py) · [helper `model.py`](improved/dim74-85-gamma72-harmonic-latitudes/model.py) |
+| [`dim74-85-gamma72-rooted-exchange`](improved/dim74-85-gamma72-rooted-exchange/) | 74–85 | Rooted double counts and exact triangle bounds for Γ72 latitudes · [helper `oriented.py`](improved/dim74-85-gamma72-rooted-exchange/oriented.py) |
 | [`dim74-85-gamma72-fine-recurrence`](improved/dim74-85-gamma72-fine-recurrence/) | 74–85 | Finer exact evaluation of the rooted graph bound |
 | [`dim76-85-mixed-shape-norm10`](improved/dim76-85-mixed-shape-norm10/) | 76–85 | Shaped Gamma72 norm-ten latitudes; exact replay |
 | [`dim86-87-90-rotated-plane-trades`](improved/dim86-87-90-rotated-plane-trades/) | 86, 87, 90 | Rotated planar trades and Steiner triples; exact replay |
 | [`dim86-87-remarked-square`](improved/dim86-87-remarked-square/) | 86–87 | Re-marked axial Pless and Steiner squares; exact replay |
-| [`dim75-76-oriented-norm10-latitudes`](improved/dim75-76-oriented-norm10-latitudes/) | 75–76 | Oriented polyhedral norm-ten latitude; exact replay |
+| [`dim75-76-oriented-norm10-latitudes`](improved/dim75-76-oriented-norm10-latitudes/) | 75–76 | Oriented polyhedral norm-ten latitude; exact replay · [helper `d4.py`](improved/dim75-76-oriented-norm10-latitudes/d4.py) · [helper `ico.py`](improved/dim75-76-oriented-norm10-latitudes/ico.py) |
 | [`dim88-axial-pless`](improved/dim88-axial-pless/) | 88 | Shortened ternary sections and induced square design; exact replay |
 | [`dim86-87-axial-pless`](improved/dim86-87-axial-pless/) | 86–87 | Axial Pless layers and a re-marked QR48 section; exact replay |
-| [`dim86-87-ternary-chord-sections`](improved/dim86-87-ternary-chord-sections/) | 86–87 | QR48 chord sections, Pless phases and E8 poles; exact replay |
-| [`dim91-93-triality-matching-transfer`](improved/dim91-93-triality-matching-transfer/) | 91–93 | Triality and matching-row transfer; exact replay |
+| [`dim86-87-ternary-chord-sections`](improved/dim86-87-ternary-chord-sections/) | 86–87 | QR48 chord sections, Pless phases and E8 poles; exact replay · [driver `final.py`](improved/dim86-87-ternary-chord-sections/final.py) |
+| [`dim91-93-triality-matching-transfer`](improved/dim91-93-triality-matching-transfer/) | 91–93 | Triality and matching-row transfer; exact replay · [helper `supports.py`](improved/dim91-93-triality-matching-transfer/supports.py) |
 | [`dim91-93-flat-parity-extensions`](improved/dim91-93-flat-parity-extensions/) | 91–93 | flat six-/seven-row parity layers; exact replay |
 | [`dim94-96-bch-flat-phase`](improved/dim94-96-bch-flat-phase/) | 94–96 | BCH flat syndrome gluing; exact replay |
 | [`dim94-96-bch-paired-group-append`](improved/dim94-96-bch-paired-group-append/) | 94–96 | Paired-group BCH append; exact replay |
@@ -126,9 +244,9 @@ file, and the history of the lower bound in its dimensions.
 | [`dim68-69-gamma72-extended-moments`](improved/dim68-69-gamma72-extended-moments/) | 68, 69 | 471,886,208 and 746,325,051; actual D7 extension, exact population duals, independent direct-profile proof and two 69D poles |
 | [`dim69-gamma72-head-compression`](improved/dim69-gamma72-head-compression/) | 69 | retained 743,522,304-point construction; +54,069,382 (7.8424%); two exact population and angle proofs with published Gamma72 inputs |
 | [`dim49-joint-signed-exchange`](improved/dim49-joint-signed-exchange/) | 49 | Exact joint signed-head exchange (+34) |
-| [`dim54-60-p48-tail-antipodes`](improved/dim54-60-p48-tail-antipodes/) | 54, 55, 57, 59, 60 | Exact predecessor tail and pole trades |
-| [`dim50-59-p48-joint-transport`](improved/dim50-59-p48-joint-transport/) | 50–59 | Transported signed trades with exact changed-pair replay |
-| [`dim50-60-p48-global-owner-refill`](improved/dim50-60-p48-global-owner-refill/) | 50–60 | Global signed owner migration, refill and tetrahedral tail palettes |
+| [`dim54-60-p48-tail-antipodes`](improved/dim54-60-p48-tail-antipodes/) | 54, 55, 57, 59, 60 | Exact predecessor tail and pole trades · [driver `final.py`](improved/dim54-60-p48-tail-antipodes/final.py) |
+| [`dim50-59-p48-joint-transport`](improved/dim50-59-p48-joint-transport/) | 50–59 | Transported signed trades with exact changed-pair replay · [driver `final.py`](improved/dim50-59-p48-joint-transport/final.py) |
+| [`dim50-60-p48-global-owner-refill`](improved/dim50-60-p48-global-owner-refill/) | 50–60 | Global signed owner migration, refill and tetrahedral tail palettes · [helper `base.py`](improved/dim50-60-p48-global-owner-refill/base.py) · [driver `final.py`](improved/dim50-60-p48-global-owner-refill/final.py) · [check `tail60/audit_new_pairs.py`](improved/dim50-60-p48-global-owner-refill/tail60/audit_new_pairs.py) · [driver `tail60/final.py`](improved/dim50-60-p48-global-owner-refill/tail60/final.py) · [check `verify_refill.py`](improved/dim50-60-p48-global-owner-refill/verify_refill.py) |
 | [`dim49-60-p48-signed-refill`](improved/dim49-60-p48-signed-refill/) | 49–60 | asymmetric signed mother classes; gains 24–3,946; preceding 58,631,571 in 60D; complete finite verification |
 | [`dim28-29-november-sextets`](improved/dim28-29-november-sextets/) | 28, 29 | current 222,120 and 231,776; +16 and +2 over PackingStar November 11; complete exact geometry and direct-integer changed pairs |
 | [`dim49-60-p48-pointwise-refill`](improved/dim49-60-p48-pointwise-refill/) | 49–60 | current pointwise-refill bounds, including 58,627,711 in 60D; two exact head proofs, complete tails/poles and ownership checks |
@@ -138,7 +256,7 @@ file, and the history of the lower bound in its dimensions.
 | [`dim27-31-algebraic-completion`](improved/dim27-31-algebraic-completion/) | 27, 31 | retained 209,825 in 27D and 251,196 in 31D; partial signed orbits, shared deletions and an orthogonal sign cube; complete exact geometry and independent direct-integer changes |
 | [`dim27-31-joint-refills`](improved/dim27-31-joint-refills/) | 27–31 | retained earlier certificates; exact full geometry and direct-integer insertion checks |
 | [`dim26-ambient-guard-rebuild`](improved/dim26-ambient-guard-rebuild/) | 26 | **201,214**, two above Takhanov v0.2; full exact coordinate replay |
-| [`dim26-section-rational-kernel`](improved/dim26-section-rational-kernel/) | 26 | Earlier 201,204, 12 above Takhanov v0.1; full exact geometry |
+| [`dim26-section-rational-kernel`](improved/dim26-section-rational-kernel/) | 26 | Earlier 201,204, 12 above Takhanov v0.1; full exact geometry · [driver `final.py`](improved/dim26-section-rational-kernel/final.py) |
 | [`dim26-27-radical-orbits`](improved/dim26-27-radical-orbits/) | 26, 27 | **201,188 and 209,884**, +8 and +22 over PackingStar; complete exact final geometry and independent integer 160-for-152 and 238-for-216 exchanges |
 | [`dim26-30-asymmetric-exchanges`](improved/dim26-30-asymmetric-exchanges/) | 26, 28–30 | 201,136 current in 26D; retained 221,694; 231,638; 247,960; asymmetric integer codes with complete exact all-pairs proofs |
 | [`dim27-quadratic-normal-module`](improved/dim27-quadratic-normal-module/) | 27 | retained 209,600-point quadratic construction, +14 over PackingStar; complete independent exact all-pairs replay |
@@ -151,12 +269,12 @@ file, and the history of the lower bound in its dimensions.
 | [`dim38-joint-latitudes`](improved/dim38-joint-latitudes/) | 38 | 611,638 points; orthogonal Hamming replacement, retained Fano grid and exact cross-layer proofs with the source Golay/Leech minimum-norm premise |
 | [`dim39-deformed-orbits`](improved/dim39-deformed-orbits/) | 39 | current 769,852 from reduced-symmetry dense sign orbits; two independent complete exact proofs; retained 769,180 certificate |
 | [`dim39-qr-body-parity-783484`](improved/dim39-qr-body-parity-783484/) | 39 | **783,484**; simultaneous QR body embedding and exact octad parity choices |
-| [`dim39-qr-three-coordinate-heads`](improved/dim39-qr-three-coordinate-heads/) | 39 | **783,468**; 84 QR fibres with rational three-coordinate heads |
-| [`dim39-qr-pentapolar`](improved/dim39-qr-pentapolar/) | 39 | **774,972**; five rational QR head positions with exact replay |
+| [`dim39-qr-three-coordinate-heads`](improved/dim39-qr-three-coordinate-heads/) | 39 | **783,468**; 84 QR fibres with rational three-coordinate heads · [driver `final.py`](improved/dim39-qr-three-coordinate-heads/final.py) |
+| [`dim39-qr-pentapolar`](improved/dim39-qr-pentapolar/) | 39 | **774,972**; five rational QR head positions with exact replay · [driver `final.py`](improved/dim39-qr-pentapolar/final.py) |
 | [`dim40-affine-shells`](improved/dim40-affine-shells/) | 40 | **1,126,322**: affine lattice shells and eight minimum-shell refills; exact cross-products |
 | [`dim40-affine-centre-refill`](improved/dim40-affine-centre-refill/) | 40 | Alternate affine centre and thirteen individual short-shell points with an explicit lattice replay |
 | [`dim44-d4-section`](improved/dim44-d4-section/) | 44 | **4,940,961** points from a scaled D4 in P48m, with an exact lattice minimum and shell-moment proof |
-| [`dim41-43-affine-sections`](improved/dim41-43-affine-sections/) | 41–43 | Fresh shell and angle replays for **1,460,066**, **1,991,475** and **2,921,073** |
+| [`dim41-43-affine-sections`](improved/dim41-43-affine-sections/) | 41–43 | Fresh shell and angle replays for **1,460,066**, **1,991,475** and **2,921,078** |
 | [`dim40-p48q-affine-refill`](improved/dim40-p48q-affine-refill/) | 40 | **1,126,365** via a joint short-layer exchange, with a fresh lattice and angular replay |
 | [`dim18-bent-hexagon`](improved/dim18-bent-hexagon/) | 18 | apparently new — Cohn–Li's own ℝ¹⁶ ⊕ ℝ² hexagon over the odd Barnes–Wall lattice, with the three 6-set families taken from bent cosets of RM(1,4) whose pairwise sums are bent but which do not sum to zero; tier B rises from 256 to 960 |
 | [`dim25-lens-heads`](improved/dim25-lens-heads/) | 25 | apparently new — joint work in progress with H. Cohn and B. Lindow; 1016 lens heads (971 from the block family, plus a 45-head maximum independent set over the complete pool), one non-lattice equator point |
@@ -190,7 +308,7 @@ corrects the missed DGLS parent; the new sections and sparse layers are checked
 in `dim88-96-z8-golay`. The older **46D and 47D cross-section values** are in
 [`recovered/`](recovered/): published by other people and not claimed from that
 package. The new 46D family/head configuration is larger and is registered in
-`improved/`. The supplied 43D construction now registers 2,919,785 points; the older
+`improved/`. The 43D construction with eight pure heads now registers 2,921,078 points. The older
 2,878,155-point seed is retained for replay. The missing writeup target
 2,911,990 is historical and is not used by the current certificate.
 No 47D/48D improvement is claimed. The paper retains its 66-result checkpoint; 32–35D and the improved 95–96D values will be added later.
@@ -198,13 +316,11 @@ No 47D/48D improvement is claimed. The paper retains its 66-result checkpoint; 3
 
 ## [`recovered/`](recovered/) — already published, re-derived here
 
-One package, and **nothing in it is claimed**. Both of its values were in the literature
-before this project reached them, and both were reached here independently, by a method that
-knows nothing of either. That is exactly why the package is kept: reproducing a published
-count from an independent route is the sharpest check the cross-section machinery has.
+Two packages reproduce published bounds. The original sources retain credit.
 
 | package | dims | who has it |
 |---|---|---|
+| [`dim40-smart-ers`](recovered/dim40-smart-ers/) | 40 | Smart’s octads and the Edel–Rains–Sloane construction give **1,139,120**. |
 | [`dim46-47-p48-cross-sections`](recovered/dim46-47-p48-cross-sections/) | 46, 47 | **47**: Boyvalenkov–Cherkashin, *Results in Mathematics* **80** (2025), Paper No. 3; equation (3) of [arXiv:2312.05121](https://arxiv.org/abs/2312.05121). **46**: Sun–Wang, [arXiv:2607.20359](https://arxiv.org/abs/2607.20359), Table 3; the ingredients were in Ozeki's 2016 Siegel theta tables |
 
 Cohn's table, fetched on 24 October 2026, records 23 766 960 in 47D and

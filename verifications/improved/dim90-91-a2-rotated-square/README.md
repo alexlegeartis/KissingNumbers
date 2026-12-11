@@ -1,9 +1,9 @@
 # Rotated-square and root augmentations in dimensions 90 and 91
 
-| Dimension | Preceding bound | Net increase | New lower bound |
-|---:|---:|---:|---:|
-| 90 | 21,943,640,934 | 459,540 | **21,944,100,474** |
-| 91 | 22,359,345,896 | 459,898 | **22,359,805,794** |
+| Dimension | Preceding bound | Net increase | New lower bound | Current registry |
+|---:|---:|---:|---:|---:|
+| 90 | 21,943,640,934 | 459,540 | **21,944,100,474** | 21,956,424,500 |
+| 91 | 22,359,345,896 | 459,898 | **22,359,805,794** | 25,923,339,088 |
 
 Use the [pinned 90D ternary QR/Pless construction](https://github.com/alexlegeartis/KissingNumbers/tree/0470d09c6a62bddb0aa5294d5bc322332148d7b7/verifications/improved/dim90-92-hexagonal-phase-layers) and the [pinned 91D latitude continuation](https://github.com/alexlegeartis/KissingNumbers/tree/0470d09c6a62bddb0aa5294d5bc322332148d7b7/verifications/improved/dim91-92-direct-latitude-layers). Keep all 90D incumbent points and all 91D incumbent points except the two pure-head poles. The remaining incumbent points have squared norm 45, each body plane is empty, a unit triangle direction, or a root of squared norm 3, and the 91D latitude coordinate has absolute value at most sqrt(3). Every retained point occupies at least 14 body planes.
 

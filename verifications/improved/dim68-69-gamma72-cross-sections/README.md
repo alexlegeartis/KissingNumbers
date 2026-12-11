@@ -21,7 +21,7 @@ See [the self-contained affine package](affine68_69/). Run `python affine68_69/v
 | dimension | 10 November affine lower bound | preceding repository bound | historical gain | current registry |
 |---|---:|---:|---:|---:|
 | 68 | **471 366 656** (retained) | 375 222 168 | 96 144 488 | 471 886 208 (retained) |
-| 69 | **689 442 146** | 627 822 180 | 61 619 966 | 746 325 051 |
+| 69 | **689 442 146** | 627 822 180 | 61 619 966 | 780 388 888 |
 
 The remaining text records the historical central-section method. Statements below that restrict progress to a larger k concern that former central-cell objective, not the affine unions.
 

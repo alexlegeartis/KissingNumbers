@@ -1,5 +1,6 @@
 """Verify rational heads, recount each affine shell, and enumerate short differences."""
 import argparse
+from hashlib import sha256
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
 import json
@@ -47,14 +48,40 @@ def head_rank(rows):
     return len(pivots)
 
 
-def verify(dimension, workers, compiler):
-    assert __debug__, "Run with Python assertions enabled"
+def check_inherited_cutoffs(g, residues, radii, points, heads, tiny_heads, d, e):
+    """Reuse the original 43D shell counts and angle bounds for unchanged bodies."""
+    path = HERE / "configuration_43.npz"
+    assert sha256(path.read_bytes()).hexdigest() == "bea1c397aa6b69c47f786564e402423bc892f5966e4e9899808b6598f2669870"
+    with np.load(path, allow_pickle=False) as parent:
+        full = list(zip(residues, parent["heads"], heads, radii.tolist(), [d]*len(heads)))
+        groups = {(tuple(x % 3), tuple(old), tuple(new))
+                  for x, old, new in zip(points, parent["tiny_heads"], tiny_heads)}
+    others = full + [(np.asarray(c), old, new, 10, e) for c, old, new in groups]
+    for i, (c, old, new, r, scale) in enumerate(full):
+        for b, z, w, s, denom in others[i:]:
+            before = body_cutoff(r, old, scale, s, z, denom)
+            after = body_cutoff(r, new, scale, s, w, denom)
+            # Gc and Gb vanish mod 3, so twice the body product is
+            # 2 c^T G b mod 18. Round the certified upper limit down.
+            residue = 2 * int(c @ g @ b)
+            assert after >= before - (before - residue) % 18
+
+
+def verify(dimension, workers, compiler, inherit=False, original=False):
+    if not __debug__:
+        raise RuntimeError("Run with Python assertions enabled")
     with np.load(HERE / f"configuration_{dimension}.npz", allow_pickle=False) as data:
         assert all(data[key].dtype.kind in "iu" for key in data)
         g, residues, radii, heads, weights, points, tiny_heads, pure = (
             data[k].astype(np.int64) for k in ("gram", "residues", "radii", "heads",
             "populations", "tiny_bodies", "tiny_heads", "pure"))
         d, e = int(data["denominator"]), int(data["tiny_denominator"])
+    if dimension == 43 and not original:
+        with np.load(HERE / "heads_43.npz", allow_pickle=False) as new:
+            assert all(new[key].dtype == np.dtype("int64") for key in new)
+            heads, tiny_heads, pure = new["heads"], new["tiny_heads"], new["pure"]
+            assert heads.shape == (119, 3) and tiny_heads.shape == (3165, 3)
+            assert pure.shape == (8, 3)
     assert g.shape == (40, 40) and np.array_equal(g, g.T) and np.abs(g).max() < 2**20
     assert not np.any(g.diagonal() % 2) and load_module(AFFINE/"verify.py").positive_definite(g) == 6561
     width = heads.shape[1]
@@ -71,6 +98,46 @@ def verify(dimension, workers, compiler):
 
     assert np.all(weights > 0)
 
+    if inherit:
+        assert dimension == 43 and not original
+        check_inherited_cutoffs(g, residues, radii, points, heads, tiny_heads, d, e)
+        jobs, refined_vectors = (), 0
+    else:
+        jobs, refined_vectors = enumerate_shells(
+            dimension, workers, compiler, g, residues, radii, heads, weights,
+            points, tiny_heads, d, e)
+
+    # Explicit points have the same body radius. Compute their body products
+    # exactly in int64, and their rational-head thresholds in Python integers.
+    grouped = defaultdict(list)
+    for i, h in enumerate(tiny_heads):
+        grouped[tuple(h)].append(i)
+    items = list(grouped.items())
+    weighted = points @ g
+    for i, (h, ids) in enumerate(items):
+        for j, (other, js) in enumerate(items[:i+1]):
+            products = 2*(weighted[ids] @ points[js].T)
+            if i == j:
+                np.fill_diagonal(products, -100)
+            assert np.all(products <= body_cutoff(10,h,e,10,other,e))
+    for i, p in enumerate(pure):
+        for q in pure[:i]:
+            x = 2*head_dot(p,q)
+            assert x <= 0 or x*x <= norm_head(p)*norm_head(q)
+        for r,z,den in [*((int(r),z,d) for r,z in zip(radii,heads)), *((10,h,e) for h in grouped)]:
+            x = 2*head_dot(p,z)
+            assert x <= 0 or x*x <= norm_head(p)*(r*den**2+norm_head(z))
+
+    total = int(weights.sum()) + len(points) + len(pure)
+    return dict(status="PASS", dimension=dimension, points=total, complete_families=len(radii),
+                recounted_body_points=0 if inherit else int(weights.sum()), inherited_shells=inherit,
+                explicit_tiny=len(points), pure_heads=len(pure),
+                distinct_shell_enumerations=len(jobs), difference_vectors_in_refinements=refined_vectors,
+                explicit_tiny_pairs=len(points)*(len(points)-1)//2)
+
+
+def enumerate_shells(dimension, workers, compiler, g, residues, radii, heads, weights,
+                     points, tiny_heads, d, e):
     # Congruence modulo 18 follows from evenness and Gc = 0 mod 3.
     # Orient short differences up to sign and share their enumerations across all pairs.
     jobs = set()
@@ -179,32 +246,7 @@ def verify(dimension, workers, compiler):
         assert all(totals[key] == expected for key, expected in counts.items())
         refined_vectors = sum(totals[key] for key in refinements)
 
-    # Explicit points have the same body radius. Compute their body products
-    # exactly in int64, and their rational-head thresholds in Python integers.
-    grouped = defaultdict(list)
-    for i, h in enumerate(tiny_heads):
-        grouped[tuple(h)].append(i)
-    items = list(grouped.items())
-    weighted = points @ g
-    for i, (h, ids) in enumerate(items):
-        for j, (other, js) in enumerate(items[:i+1]):
-            products = 2*(weighted[ids] @ points[js].T)
-            if i == j:
-                np.fill_diagonal(products, -100)
-            assert np.all(products <= body_cutoff(10,h,e,10,other,e))
-    for i, p in enumerate(pure):
-        for q in pure[:i]:
-            x = 2*head_dot(p,q)
-            assert x <= 0 or x*x <= norm_head(p)*norm_head(q)
-        for r,z,den in [*((int(r),z,d) for r,z in zip(radii,heads)), *((10,h,e) for h in grouped)]:
-            x = 2*head_dot(p,z)
-            assert x <= 0 or x*x <= norm_head(p)*(r*den**2+norm_head(z))
-
-    total = int(weights.sum()) + len(points) + len(pure)
-    return dict(status="PASS", dimension=dimension, points=total, complete_families=len(radii),
-                recounted_body_points=int(weights.sum()), explicit_tiny=len(points), pure_heads=len(pure),
-                distinct_shell_enumerations=len(jobs), difference_vectors_in_refinements=refined_vectors,
-                explicit_tiny_pairs=len(points)*(len(points)-1)//2)
+    return jobs, refined_vectors
 
 
 if __name__ == "__main__":
@@ -212,13 +254,18 @@ if __name__ == "__main__":
     parser.add_argument("dimensions", nargs="*", type=int, help="dimensions to replay (default: 41, 42, 43)")
     parser.add_argument("--workers", type=int, default=8)
     parser.add_argument("--compiler", default="g++")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--inherit-shells", action="store_true", help="check the 43D change against the pinned shell proof")
+    mode.add_argument("--original", action="store_true", help="replay the original 43D heads")
     args = parser.parse_args()
+    if args.inherit_shells and args.dimensions != [43]:
+        parser.error("--inherit-shells requires dimension 43 alone")
     if args.workers < 1:
         parser.error("--workers must be positive")
-    expected = {41: 1_460_066, 42: 1_991_475, 43: 2_921_073}
+    expected = {41: 1_460_066, 42: 1_991_475, 43: 2_921_073 if args.original else 2_921_078}
     for dimension in args.dimensions or expected:
         if dimension not in expected:
             parser.error(f"unsupported dimension {dimension}")
-        result = verify(dimension, args.workers, args.compiler)
+        result = verify(dimension, args.workers, args.compiler, args.inherit_shells, args.original)
         assert result["points"] == expected[dimension]
         print(json.dumps(result, indent=2), flush=True)

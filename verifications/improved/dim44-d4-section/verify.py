@@ -20,8 +20,8 @@ sys.path.insert(0, str(CORE))
 from verify_expanded import AFFINE, enclosing_form, load_module
 
 
-def verify_minimum(gram, workers, compiler):
-    scale, diagonal, lower, bound = enclosing_form(gram, HERE/"ambient.npz", 4)
+def verify_minimum(gram, workers, compiler, enclosure=HERE/"ambient.npz"):
+    scale, diagonal, lower, bound = enclosing_form(gram, enclosure, 4)
     dimension = len(gram)
     with tempfile.TemporaryDirectory() as tmp:
         work = Path(tmp)

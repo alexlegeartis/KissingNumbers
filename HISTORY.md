@@ -4,6 +4,8 @@ Dated milestones and comparison history retained from the main README. [Current 
 
 ## Recent updates
 
+12 December 2026 — [Seven dense-pair splits in 35D](verifications/improved/dim35-dense-pair-splits/) give **415,382**, [eight pure heads in 43D](verifications/improved/dim41-43-affine-sections/) give **2,921,078** and [one additional point in the 45D P48m section](verifications/improved/dim45-p48m-partial-section/) gives **7,655,897**. These exceed the three Kremer entries in the [Cohn snapshot](common/cohn_20261212.json) by eight, two and one respectively.
+
 5 December 2026 — [Balanced Hamming chart restoration](verifications/improved/dim67-balanced-chart-restoration/) completes six previously partial banks and raises **67D to 454,699,272** (6,656 added, 5,376 removed; net +1,280).
 
 5 December 2026 — [Pointwise sparse-bank refill](verifications/improved/dim67-pointwise-sparse-refill/) restores 15,104 signing patterns on eight omitted supports and raises **67D to 454,697,992**, without removing any incumbent point.
@@ -682,6 +684,26 @@ its [documented earlier snapshot](common/manuscript_scope.json).
 
 ## Record status and retained results
 
+**12 December 2026.** The [Cohn snapshot](common/cohn_20261212.json) records both bounds and the reference numbers for all 48 dimensions. Reference 10 credits this repository for 18D, 28D, 31–34D, 36–42D, 44D and 46D. These 15 values matched [the repository at retrieval](https://github.com/alexlegeartis/KissingNumbers/tree/f0399e5dcf6b1312f34c24b8c839ecc51d0dfe1b). The [28 November snapshot](common/cohn_20261128.json) uses the numbering of that earlier table.
+
+The gap below is the registered construction minus the entry at retrieval. The [27D research matches](research/takhanov_26_27_20261203/families/) reproduce the published construction and are listed separately from our independent bound.
+
+| Dimension | Cohn | Registered | Gap | Source in Cohn |
+|---:|---:|---:|---:|---|
+| 25 | 197,595 | 197,586 | −9 | Takhanov |
+| 26 | 201,236 | 201,214 | −22 | Takhanov |
+| 27 | 210,108 | 209,884 | −224 | Takhanov |
+| 29 | 232,392 | 232,272 | −120 | Takhanov |
+| 30 | 249,300 | 248,508 | −792 | Takhanov |
+| 35 | 415,374 | 415,382 | +8 | Kremer |
+| 43 | 2,921,076 | 2,921,078 | +2 | Kremer |
+| 45 | 7,655,896 | 7,655,897 | +1 | Kremer |
+
+In 26D we combined signed images of the two Takhanov releases, tested symmetries of the integral layer and tried moving exterior points. In 27D we tested signed recombinations. In 29D and 30D we rephased the two signs of candidate directions and searched for simultaneous exchanges. None yielded a verified gain. Some larger 26D and 29D searches reached their time limits. These tests leave open whether the same starting configurations admit further improvements.
+
+* [Takhanov v0.3](https://github.com/k-nic/KissingNumbers/tree/fde032ddd235aa146bfc1ad37e8f46ba8250c08c/version3), 8 December, gives 197,595 in 25D (+9), 201,236 in 26D (+22), 232,392 in 29D (+120) and 249,300 in 30D (+792). [Version 0.1](https://github.com/k-nic/KissingNumbers/tree/dadcb2940f7c3c3bd478b0543931d3eef9f4bd65/version1) still supplies 210,108 in 27D, 224 above our independent 209,884. The [27D matches](research/takhanov_26_27_20261203/families/) use his starting configuration.
+* [Kremer’s first release](https://github.com/calistra-labs/calistra-math-proofs/tree/d851744bb43b7acef6d4a034d6f109b3bf1df9e7/kissing-lower-bounds), 9 December Moscow time, improved [35D](https://github.com/alexlegeartis/KissingNumbers/tree/f0399e5dcf6b1312f34c24b8c839ecc51d0dfe1b/verifications/improved/dim35-dense-pair-splits/) from 415,373 to 415,374, [43D](verifications/improved/dim43-affine-pure-extension/) from 2,921,074 to 2,921,076 and 45D from 7,655,249 to 7,655,602. Its 232,298 in 29D was already below 232,392. The [10 December P48m section](https://github.com/calistra-labs/calistra-math-proofs/tree/244f0fa84ec6b13c999a5c31607353a96c8a4d41/kissing-lower-bounds) raises 45D to 7,655,896 (+647 over our P48n construction). The new 35D, 43D and 45D witnesses above exceed the snapshot. Its attributions remain as published by Cohn.
+
 **29D, 28 November 2026, continuation.** [Four-body colour switch and restoration](verifications/improved/dim29-four-body-restore/) gives **232,244**, +2 over 232,242 and +14 over Takhanov’s 232,230. It preserves the complete Leech equator and all auxiliary points.
 
 **29D, 28 November 2026.** [Shared tail-antipode reflection](verifications/improved/dim29-shared-tail-reflection/) gives **232,242**, +6 over the exact 232,236 Kempe switch and +12 over Takhanov’s 232,230. Ten new rows share four old conflicts; the exact literal splice is independently verified.
@@ -729,18 +751,18 @@ this repository. The later values below are from
 (28 September 2026). Cohn's table covers dimensions through 48; the higher-dimensional
 comparison is given separately by its source.
 
-| dim | earlier result | intervening result | source | current repository result |
+| dim | earlier result | intervening result | source | repository result on 12 December 2026 |
 |---|---:|---:|---|---:|
 | 25 | 197 579 | 197 583 | [Takhanov–Yun](https://github.com/k-nic/kissing_d25-31) | 197 586 |
-| 29 | 209 968 | 210 495 | [K. Li](https://github.com/Felpix-Studios/kissing-number/tree/main/preprints/leech-lift-d28-d31) | 232 154 |
-| 30 | 221 012 | 222 073 | [K. Li](https://github.com/Felpix-Studios/kissing-number/tree/main/preprints/leech-lift-d28-d31) | 248 506 |
-| 31 | 238 662 | 241 079 | [K. Li](https://github.com/Felpix-Studios/kissing-number/tree/main/preprints/leech-lift-d28-d31) | 251 524 |
-| 38 | 591 612 | 605 322 | [Q. Lin](https://github.com/QH-Lin/kissing-numbers-33-39) | 652 028 |
-| 39 | 756 116 | 768 916 | [Q. Lin](https://github.com/QH-Lin/kissing-numbers-33-39) | 769 852 |
+| 29 | 209 968 | 210 495 | [K. Li](https://github.com/Felpix-Studios/kissing-number/tree/main/preprints/leech-lift-d28-d31) | 232 272 |
+| 30 | 221 012 | 222 073 | [K. Li](https://github.com/Felpix-Studios/kissing-number/tree/main/preprints/leech-lift-d28-d31) | 248 508 |
+| 31 | 238 662 | 241 079 | [K. Li](https://github.com/Felpix-Studios/kissing-number/tree/main/preprints/leech-lift-d28-d31) | 251 536 |
+| 38 | 591 612 | 605 322 | [Q. Lin](https://github.com/QH-Lin/kissing-numbers-33-39) | 662 556 |
+| 39 | 756 116 | 768 916 | [Q. Lin](https://github.com/QH-Lin/kissing-numbers-33-39) | 834 460 |
 
 The retained 29–30D and 38–39D certificates exceed those intervening records.
 PackingStar's October update surpassed the residual-completion values in 26–31D;
-the October 29 continuation exceeded the October 28 public files in 27–31D. The November comparison above now determines current status.
+the October 29 continuation exceeded the October 28 public files in 27–31D. The [December comparison](common/cohn_20261212.json) gives the later table entries.
 The 26 October collective and dual-centre constructions regain 25D and 31D. The table above
 preserves the supersession history.
 

@@ -5,6 +5,7 @@
     "points": 1460066,
     "complete_families": 151,
     "recounted_body_points": 1460064,
+    "inherited_shells": false,
     "explicit_tiny": 0,
     "pure_heads": 2,
     "distinct_shell_enumerations": 3561,
@@ -17,6 +18,7 @@
     "points": 1991475,
     "complete_families": 184,
     "recounted_body_points": 1991469,
+    "inherited_shells": false,
     "explicit_tiny": 0,
     "pure_heads": 6,
     "distinct_shell_enumerations": 4013,
@@ -26,12 +28,13 @@
   {
     "status": "PASS",
     "dimension": 43,
-    "points": 2921073,
+    "points": 2921078,
     "complete_families": 119,
     "recounted_body_points": 2917905,
+    "inherited_shells": false,
     "explicit_tiny": 3165,
-    "pure_heads": 3,
-    "distinct_shell_enumerations": 4286,
+    "pure_heads": 8,
+    "distinct_shell_enumerations": 4284,
     "difference_vectors_in_refinements": 78,
     "explicit_tiny_pairs": 5007030
   }

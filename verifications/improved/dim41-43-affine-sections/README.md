@@ -4,7 +4,15 @@
 |---:|:---|---:|---:|---:|---:|---:|---:|
 | 41 | P48q | 151 | 1,460,064 | 0 | 2 | **1,460,066** | 30 |
 | 42 | P48q | 184 | 1,991,469 | 0 | 6 | **1,991,475** | 30 |
-| 43 | P48p | 119 | 2,917,905 | 3,165 | 3 | **2,921,073** | 1,270 |
+| 43 | P48p | 119 | 2,917,905 | 3,165 | 8 | **2,921,078** | 4 |
+
+## 43D update on 12 December 2026
+
+The [new heads](heads_43.npz) give 2,917,905 + 3,165 + 8 = **2,921,078** points, four above the [four-head extension](../dim43-affine-pure-extension/) and two above [Kremer’s six-head result](https://github.com/calistra-labs/calistra-math-proofs/tree/244f0fa84ec6b13c999a5c31607353a96c8a4d41/kissing-lower-bounds). The original three pure heads remain in `configuration_43.npz` for historical replays.
+
+Starting from Kremer’s placement, we optimized the three head coordinates jointly with additional pure directions, penalizing angle violations. We kept each affine body, radius, residue and population fixed. Relative to the original archive, 80 complete families and 1,557 individual points change heads. The new arrays use the original denominators for both body layers. Normalize each pure head separately. Neither the optimizer nor the external file is required for verification.
+
+The default replay enumerates the shells afresh. For a shorter 43D replay, run `python verifications/improved/dim41-43-affine-sections/verify.py 43 --inherit-shells`. For residues \(c,b\), twice the integer body product is congruent to \(2c^T G b\) modulo 18 because \(Gc\) and \(Gb\) vanish modulo 3. The new cutoff must allow at least the largest integer in that residue class allowed by the pinned original proof. The checker applies this comparison to each pair involving a complete family. It directly checks the 5,007,030 individual body pairs and all pure-head inequalities. Use `43 --original` to replay the original shell proof.
 
 ## How the constructions were found
 

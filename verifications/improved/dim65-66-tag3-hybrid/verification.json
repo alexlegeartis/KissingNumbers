@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "original": 3904,
+  "additional": 863,
+  "oldTag3": 4767,
+  "signsPerTail": 512,
+  "lower_bounds": {
+    "65": 429784834,
+    "66": 437862150
+  }
+}

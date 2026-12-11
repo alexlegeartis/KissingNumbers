@@ -130,11 +130,11 @@ As of 2026-08-19:
 | dim | Cohn's table | Brouwer's table | correct value | who claimed it | Current repo result |
 |-----|--------------|-----------------|---------------|----------------| --- |
 | 32 | 345408 | 346432 | 346432 | Echols 2026 | **352 992** |
-| 33 | 360640 | 362048 | 362048 | Echols 2026 | **370 408** |
-| 34 | 380868 | 381124 | 381124 | Echols 2026 | **390 992** |
-| 37 | 494312 | 496232 | 496232 | Echols 2026 | **505 638** |
-| **38** | 566652 | 566652 | **591612** | this project, but by a different construction — the ERS value here is 570236 | **611 638** |
-| **39** | 755988 | 755988 | **756116** | this project | **769 852** |
+| 33 | 360640 | 362048 | 362048 | Echols 2026 | **370 590** |
+| 34 | 380868 | 381124 | 381124 | Echols 2026 | **391 010** |
+| 37 | 494312 | 496232 | 496232 | Echols 2026 | **544 666** |
+| **38** | 566652 | 566652 | **591612** | this project, but by a different construction — the ERS value here is 570236 | **662 556** |
+| **39** | 755988 | 755988 | **756116** | this project | **834 460** |
 
 The comparison and ERS counts above are historical. The 13 November 2026
 Coxeter–Todd orbit exchange gives **505,638** in dimension 37; see

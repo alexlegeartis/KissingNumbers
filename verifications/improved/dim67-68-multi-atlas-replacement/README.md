@@ -1,9 +1,9 @@
 # Atlas row replacements in 67D and 68D
 
-| Dimension | Verified incumbent | New lower bound | Gain |
-|---|---:|---:|---:|
-| 67 | 454,416,648 | **454,420,744** | 4,096 |
-| 68 | 486,065,946 | **486,115,098** | 49,152 |
+| Dimension | Verified incumbent | New lower bound | Gain | Current registry |
+|---|---:|---:|---:|---:|
+| 67 | 454,416,648 | **454,420,744** | 4,096 | 454,699,272 |
+| 68 | 486,065,946 | **486,115,098** | 49,152 | 487,243,034 |
 
 Use zero-based indices throughout. In [67D](../dim66-68-dg-rephased-banks/)
 remove the two active old fibres on atlas row 38 and the signed sparse

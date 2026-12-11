@@ -1,5 +1,7 @@
 # Results
 
+12 December 2026 — [Seven dense-pair splits in 35D](verifications/improved/dim35-dense-pair-splits/) give **415,382**, [eight pure heads in 43D](verifications/improved/dim41-43-affine-sections/) give **2,921,078** and [one additional point in the 45D P48m section](verifications/improved/dim45-p48m-partial-section/) gives **7,655,897**. These exceed the three Kremer entries in the [Cohn snapshot](common/cohn_20261212.json) by eight, two and one respectively. [Current comparisons and credits](README.md#results-and-construction-history).
+
 4 December 2026 — The [joint octad–star rebuild](verifications/improved/dim40-joint-octad-star-rebuild/) gives **1,140,183 in 40D**, 1,008 above [Carder’s 1,139,175](https://doi.org/10.5281/zenodo.24619144) and 1,024 above our previous 1,139,159.
 
 28 November 2026 — [Jointly rephased Hamming banks transferred to 61D](verifications/improved/dim61-joint-hamming-transfer/) give **122,604,210** contacts, up **2,279,424** (+1.8944%) from 120,324,786. The construction adds 1,113 full banks and preserves old support populations; it does not assert that all old sparse vectors are unchanged.
@@ -263,6 +265,8 @@ On 22 November 2026, lifted Leech contact midpoints raised the 30D lower bound t
 
 Four reflected unions give 248416 in 30D, gaining 65 over 248351. [Exact coordinate proof](verifications/improved/dim30-reflected-certificate-unions/)
 
+A 201192-point alternate construction ties Takhanov in 26D. Fixed-projection proofs cover both Takhanov witnesses in 26D and 27D and the 26D alternate. [Research and verifiers](research/26_27_native_projection_obstructions_20261118/)
+
 A rebuilt 10D section of a 27D Leech-based code gives [**201,204 in 26D**](verifications/improved/dim26-section-rational-kernel/), 12 above [Takhanov’s 201,192](https://github.com/k-nic/KissingNumbers/tree/dadcb2940f7c3c3bd478b0543931d3eef9f4bd65/version1). A preceding 201192-point alternate construction tied Takhanov in 26D. Fixed-projection proofs cover both Takhanov witnesses in 26D and 27D and the 26D alternate. [Research and verifiers](research/26_27_native_projection_obstructions_20261118/)
 
 Two 18 November 2026 contact-sum rounds give 248351 in 30D, gaining 62 over the 248289-point witness. The exact exchange and every final pair replay from verifications/improved/dim30-contact-sum-exchanges/.
@@ -353,26 +357,26 @@ The 28 October fill/correct continuation gives 13290553536 in 96D (+294912 over 
 |---|---|---|---|---|---|
 | 18 | 7 654 | **8 358** | 1.09 | `exhausted` | [odd BW16 in R^16 plus a hexagon of tiers in R^2 whose three six-set families are bent cosets of RM(1,4) with pairwise-bent sums not summing to zero; tier B rises from 256 to 960](verifications/improved/dim18-bent-hexagon/) |
 | 25 | 197 056 | **197 586** | 1.00 | `heads` | [critical-cluster replacement with 926 Leech circles and 247 rational points; rational conic contact preservation and complete independent exact proof](verifications/improved/dim25-critical-cluster/) |
-| 26 | 199 868 | **201 214** | 1.01 | `heads` | [111-for-113 ambient chamber and Leech-guard replacement](verifications/improved/dim26-ambient-guard-rebuild/); full exact geometry |
+| 26 | 199 868 | **201 214** | 1.01 | `heads` | [111-for-113 ambient chamber and Leech-guard replacement; full exact geometry](verifications/improved/dim26-ambient-guard-rebuild/) |
 | 27 | 201 589 | **209 884** | 1.04 | `heads` | [26D radical-orbit and 27D E8 head-frame exchanges over PackingStar; complete exact final geometry and independent integer exchanges](verifications/improved/dim26-27-radical-orbits/) |
 | 28 | 205 172 | **223 528** | 1.09 | `heads` | [E8 contact cycles and auxiliary-frame exchange over the pinned Takhanov witness; complete exact geometry](verifications/improved/dim28-takhanov-root-exchange/) |
-| 29 | 209 496 | **232 236** | 1.11 | `heads` | [Two-colour midpoint switch](verifications/improved/dim29-kempe-tail-switch/) with exact changed-pair replay |
-| 30 | 220 440 | **248 506** | 1.13 | `heads` | [packing of lifted Leech contact midpoints with complete exact geometry](verifications/improved/dim30-row-midpoint-packing/) |
-| 31 | 238 350 | **251 524** | 1.06 | `heads` | [joint row-midpoint, fibre, auxiliary and Leech-root exchanges; complete exact geometry](verifications/improved/dim30-31-midpoint-exchanges/) |
+| 29 | 209 496 | **232 272** | 1.11 | `heads` | [signed tail recombinations and antipodal matching; full exact pair geometry](verifications/improved/dim29-31-antipodal-recombination/) |
+| 30 | 220 440 | **248 508** | 1.13 | `heads` | [signed tail recombinations and antipodal matching; full exact pair geometry](verifications/improved/dim29-31-antipodal-recombination/) |
+| 31 | 238 350 | **251 536** | 1.06 | `heads` | [signed tail recombinations and antipodal matching; full exact pair geometry](verifications/improved/dim29-31-antipodal-recombination/) |
 | 32 | 352 320 | **352 992** | 1.00 | `codes` | [signed octad layers, rational 34D heavy-head rotation and shared root-star deletions; two independent exact proofs](verifications/improved/dim32-35-signed-layers/) |
-| 33 | 370 240 | **370 590** | 1.00 | `heads` | [recentered dense pair split](verifications/improved/dim33-recentered-dense-split/) |
-| 34 | 390 980 | **391 010** | 1.00 | `heads` | [dense antipodal-pair split](verifications/improved/dim34-dense-pair-split/) |
-| 35 | 415 308 | **415 373** | 1.00 | `heads` | [dense antipodal-pair splits](verifications/improved/dim35-dense-pair-splits/) |
-| 36 | 484 760 | **506 628** | 1.05 | `cosets` | [Coxeter–Todd cell perturbations and recovery](verifications/improved/dim36-ct-neutral-reheat/) |
+| 33 | 370 240 | **370 590** | 1.00 | `heads` | [Recentered dense-pair split](verifications/improved/dim33-recentered-dense-split/) |
+| 34 | 390 980 | **391 010** | 1.00 | `heads` | [Dense antipodal-pair split](verifications/improved/dim34-dense-pair-split/) |
+| 35 | 415 308 | **415 382** | 1.00 | `heads` | [Seven antipodal splits with twelve re-signed heads](verifications/improved/dim35-dense-pair-splits/) |
+| 36 | 484 760 | **506 646** | 1.05 | `cosets` | [Coxeter–Todd block rotation and exact exchange](verifications/improved/dim36-ct-rotation-exchange/) |
 | 37 | 500 008 | **544 666** | 1.09 | `codes` | [QR 12-flat phase repacking](verifications/improved/dim37-qr-flat-repack/) |
 | 38 | 566 652 | **662 556** | 1.17 | `codes` | [Coupled octad–star continuation](verifications/improved/dim38-joint-sparse-continuation/) |
-| 39 | 755 988 | **783 484** | 1.03 | `codes` | [QR body permutation with independently chosen octad parities](verifications/improved/dim39-qr-body-parity-783484/) |
-| 40 | 1 092 000 | **1 140 183** | 1.04 | `codes` | [Joint octad–star rebuild](verifications/improved/dim40-joint-octad-star-rebuild/) |
+| 39 | 755 988 | **834 460** | 1.10 | `codes` | [Orthoplex of affine binary cosets](verifications/improved/dim39-binary-orthoplex-cosets-834460/) |
+| 40 | 1 092 000 | **1 140 183** | 1.04 | `codes` | [Joint octad and star rebuild](verifications/improved/dim40-joint-octad-star-rebuild/) |
 | 41 | 1 324 472 | **1 460 066** | 1.10 | `heads` | [affine body shells with rational heads and fresh counts for every family](verifications/improved/dim41-43-affine-sections/) |
 | 42 | 1 792 386 | **1 991 475** | 1.11 | `heads` | [affine body shells with rational heads and fresh counts for every family](verifications/improved/dim41-43-affine-sections/) |
-| 43 | 2 553 792 | **2 921 073** | 1.14 | `heads` | [affine body shells with rational heads and fresh counts for every family](verifications/improved/dim41-43-affine-sections/) |
+| 43 | 2 553 792 | **2 921 078** | 1.14 | `heads` | [affine body shells with rational heads and fresh counts for every family](verifications/improved/dim41-43-affine-sections/) |
 | 44 | 4 153 600 | **4 940 961** | 1.19 | `heads` | [scaled D4 section with exact projected shell populations and class distances](verifications/improved/dim44-d4-section/) |
-| 45 | 7 380 090 | **7 655 249** | 1.04 | `heads` | [P48n projected shell populations and rational heads](verifications/improved/dim45-p48n-d4-heads/) |
+| 45 | 7 380 090 | **7 655 897** | 1.04 | `heads` | [P48m section with one point from a partial family](verifications/improved/dim45-p48m-partial-section/) |
 | 46 | 12 309 600 | **13 387 797** | 1.09 | `heads` | [independently normalized P48n body families with rational heads, partial-family 43D points and coordinated 45D motion; angles and exact ranks replay using inherited body populations](verifications/improved/dim41-46-p48-heads/) |
 | 49 | 52 416 002 | **52 431 658** | 1.00 | `classes` | [joint signed P48 exchange with exact full final-class check](verifications/improved/dim49-joint-signed-exchange/) |
 | 50 | 52 416 006 | **52 462 983** | 1.00 | `classes` | [global P48 owner exchanges and exact tetrahedral tail geometry](verifications/improved/dim50-60-p48-global-owner-refill/) |
@@ -384,43 +388,43 @@ The 28 October fill/correct continuation gives 13290553536 in 96D (+294912 over 
 | 56 | 52 416 240 | **54 267 873** | 1.04 | `classes` | [global P48 owner exchanges and exact tetrahedral tail geometry](verifications/improved/dim50-60-p48-global-owner-refill/) |
 | 57 | 52 416 306 | **54 766 981** | 1.04 | `classes` | [global P48 owner exchanges and exact tetrahedral tail geometry](verifications/improved/dim50-60-p48-global-owner-refill/) |
 | 58 | 52 416 510 | **56 281 695** | 1.07 | `classes` | [global P48 owner exchanges and exact tetrahedral tail geometry](verifications/improved/dim50-60-p48-global-owner-refill/) |
-| 59 | 52 416 604 | **56 969 166** | 1.09 | `classes` | [Eight-for-six pure-tail exchange](verifications/improved/dim59-p48-signed103/)
+| 59 | 52 416 604 | **56 969 166** | 1.09 | `classes` | [Eight-for-six pure-tail exchange](verifications/improved/dim59-p48-signed103/) |
 | 60 | 52 416 841 | **86 423 592** | 1.65 | `classes` | [Joint parity rephasing on the D4 fold](verifications/improved/dim60-joint-parity-banks/) |
 | 61 | 52 417 154 | **122 604 210** | 2.34 | `codes` | [Joint Hamming-bank transfer](verifications/improved/dim61-joint-hamming-transfer/) |
 | 62 | 52 417 932 | **173 733 268** | 3.31 | `codes` | [Four spike prefixes with a Kerdock subcode](verifications/improved/dim62-dg-fourth-kerdock/) |
 | 63 | 52 418 564 | **234 222 852** | 4.47 | `codes` | [Doubled spike quotient](verifications/improved/dim63-doubled-spike-quotient/) |
-| 64 | 331 737 984 | **422 673 152** | 1.27 | `codes` | [Split-amplitude Delsarte–Goethals donors](verifications/improved/dim64-65-dg-split-amplitudes/) |
-| 65 | 331 737 986 | **424 312 658** | 1.28 | `codes` | [Paired-body Delsarte–Goethals donors with opposite tail signs](verifications/improved/dim65-pair-triple-rails/) |
-| 66 | 331 737 990 | **434 471 332** | 1.31 | `codes` | [Rephased sparse banks and off-axis DG donors](verifications/improved/dim66-68-dg-rephased-banks/)
-| 67 | 331 737 996 | **454 699 272** | 1.37 | `codes` | [Balanced Hamming chart restoration](verifications/improved/dim67-balanced-chart-restoration/)
-| 68 | 331 737 984 | **486 029 082** | 1.47 | `codes` | [Rephased sparse banks and off-axis DG donors](verifications/improved/dim66-68-dg-rephased-banks/)
+| 64 | 331 737 984 | **423 994 112** | 1.28 | `codes` | [Rank-32 outer support extension](verifications/improved/dim64-rank32-outer-banks/) |
+| 65 | 331 737 986 | **429 784 834** | 1.30 | `codes` | [Diagonal hybrid of weight-14 banks](verifications/improved/dim65-66-tag3-hybrid/) |
+| 66 | 331 737 990 | **437 862 150** | 1.32 | `codes` | [Diagonal hybrid of weight-14 banks](verifications/improved/dim65-66-tag3-hybrid/) |
+| 67 | 331 737 996 | **454 699 272** | 1.37 | `codes` | [Balanced Hamming chart restoration](verifications/improved/dim67-balanced-chart-restoration/) |
+| 68 | 331 737 984 | **487 243 034** | 1.47 | `heads` | [Outer sparse banks and pointwise refill](verifications/improved/dim68-outer-signed-banks/) |
 | 69 | 331 737 984 | **780 388 888** | 2.35 | `heads` | [mixed norm-8/norm-10 sections and antipodal ternary QR48 head compression with XOR-zero sparse layers; independent finite checks with explicit published source premises](verifications/improved/dim68-91-lattice-code-continuation/) |
 | 70 | 331 737 984 | **1 361 151 808** | 4.10 | `heads` | [Mixed Γ72 A2 normal embedding](verifications/improved/dim70-gamma72-mixed-a2-normals/) |
 | 71 | 331 737 984 | **2 623 656 288** | 7.91 | `heads` | [Single-block Γ72 refill](verifications/improved/dim71-gamma72-single-block-refill/) |
-| 73 | 6 218 175 602 | **6 218 449 010** | 1.00 | `cosets` | [Depth-six Γ72 lattice and exact shortest shell](verifications/improved/dim73-82-gamma72-depth6-lattice/) |
-| 74 | 6 218 175 606 | **6 218 995 830** | 1.00 | `cosets` | [Depth-six Γ72 lattice and exact shortest shell](verifications/improved/dim73-82-gamma72-depth6-lattice/) |
-| 75 | 6 218 175 612 | **6 219 816 924** | 1.00 | `cosets` | [Depth-six Γ72 lattice and exact shortest shell](verifications/improved/dim73-82-gamma72-depth6-lattice/) |
-| 76 | 6 218 175 624 | **6 221 459 976** | 1.00 | `cosets` | [Depth-six Γ72 lattice and exact shortest shell](verifications/improved/dim73-82-gamma72-depth6-lattice/) |
+| 73 | 6 218 175 602 | **6 218 449 010** | 1.00 | `cosets` | [Depth-six Γ72 lattice shell](verifications/improved/dim73-82-gamma72-depth6-lattice/) |
+| 74 | 6 218 175 606 | **6 218 995 830** | 1.00 | `cosets` | [Depth-six Γ72 lattice shell](verifications/improved/dim73-82-gamma72-depth6-lattice/) |
+| 75 | 6 218 175 612 | **6 219 816 924** | 1.00 | `cosets` | [Depth-six Γ72 lattice shell](verifications/improved/dim73-82-gamma72-depth6-lattice/) |
+| 76 | 6 218 175 624 | **6 221 459 976** | 1.00 | `cosets` | [Depth-six Γ72 lattice shell](verifications/improved/dim73-82-gamma72-depth6-lattice/) |
 | 77 | 6 218 175 640 | **6 223 377 992** | 1.00 | `cosets` | [Half-sign tails and coupled Γ72 profiles](verifications/improved/dim81-85-gamma72-half-sign/) |
 | 78 | 6 218 175 672 | **6 227 143 800** | 1.00 | `cosets` | [Half-sign tails and coupled Γ72 profiles](verifications/improved/dim81-85-gamma72-half-sign/) |
-| 79 | 6 218 175 726 | **6 233 438 398** | 1.00 | `cosets` | [Half-sign tails and coupled Γ72 profiles](verifications/improved/dim81-85-gamma72-half-sign/) |
-| 80 | 6 218 175 840 | **6 246 118 720** | 1.00 | `cosets` | [Half-sign tails and coupled Γ72 profiles](verifications/improved/dim81-85-gamma72-half-sign/) |
-| 81 | 6 218 175 906 | **6 251 562 978** | 1.01 | `cosets` | [D9 roots and even-octad tail layer](verifications/improved/dim81-gamma72-d9-octad/) |
-| 82 | 6 218 176 110 | **6 269 102 538** | 1.01 | `cosets` | [D5 and weighted norm-four tail layer](verifications/improved/dim82-83-gamma72-norm4-tail-weave/)
-| 83 | 6 218 176 204 | **6 278 834 796** | 1.01 | `cosets` | [Five-cube matching tail layer](verifications/improved/dim82-83-gamma72-norm4-tail-weave/)
-| 84 | 6 218 176 441 | **6 292 644 032** | 1.01 | `cosets` | [Signed packets and additional norm-four tails](verifications/improved/dim84-85-gamma72-norm4-tail-weave/)
-| 85 | 6 218 176 754 | **6 297 321 110** | 1.01 | `cosets` | [Signed packets and additional norm-four tails](verifications/improved/dim84-85-gamma72-norm4-tail-weave/)
-| 86 | 6 218 177 532 | **8 009 440 206** | 1.29 | `codes` | [Larger ternary QR–Pless phases](verifications/improved/dim86-90-qr-pless-phase7906/) 
-| 87 | 6 218 178 164 | **8 161 875 776** | 1.31 | `codes` | [Larger ternary QR–Pless phases](verifications/improved/dim86-90-qr-pless-phase7906/) 
-| 88 | 6 218 179 920 | **13 361 878 540** | 2.15 | `codes` | [Larger ternary QR–Pless phases](verifications/improved/dim86-90-qr-pless-phase7906/) 
-| 89 | 6 218 181 330 | **15 185 856 402** | 2.44 | `codes` | [Restricted Reed–Solomon axis code](verifications/improved/dim89-96-rs-axis-code-repack/)
-| 90 | 6 218 183 254 | **21 956 420 122** | 3.53 | `codes` | [Larger ternary QR–Pless phases](verifications/improved/dim86-90-qr-pless-phase7906/) |
-| 91 | 6 218 187 548 | **25 923 339 088** | 4.17 | `codes` | [Anisotropic three-row triality](verifications/improved/dim91-92-anisotropic-three-row/)
-| 92 | 8 589 934 592 | **34 513 273 680** | 4.02 | `codes` | [Anisotropic three-row triality](verifications/improved/dim91-92-anisotropic-three-row/)
-| 93 | 17 179 869 184 | **49 546 480 216** | 2.88 | `codes` | [Anisotropic three-row transfer](verifications/improved/dim93-anisotropic-three-row-transfer/) 
-| 94 | 34 359 738 368 | **74 147 456 772** | 2.16 | `codes` | [Mixed-tetrad axis and sign fibres](verifications/improved/dim94-95-mixed-tetrad-axis-sign-fibres/)
-| 95 | 68 719 476 736 | **117 097 130 108** | 1.70 | `codes` | [Mixed-tetrad axis and sign fibres](verifications/improved/dim94-95-mixed-tetrad-axis-sign-fibres/)
-| 96 | 137 438 953 472 | **209 299 907 072** | 1.52 | `codes` | [Mixed-tetrad row-alphabet repack](verifications/improved/dim96-mixed-tetrad-row-alphabet-repack/)
+| 79 | 6 218 175 726 | **6 233 438 398** | 1.00 | `heads` | [Half-sign tails and coupled Γ72 profiles](verifications/improved/dim81-85-gamma72-half-sign/) |
+| 80 | 6 218 175 840 | **6 246 118 720** | 1.00 | `heads` | [Half-sign tails and coupled Γ72 profiles](verifications/improved/dim81-85-gamma72-half-sign/) |
+| 81 | 6 218 175 906 | **6 251 562 978** | 1.01 | `heads` | [D9 roots and even-octad tail layer](verifications/improved/dim81-gamma72-d9-octad/) |
+| 82 | 6 218 176 110 | **6 269 102 538** | 1.01 | `heads` | [Norm-four and five-cube tail layers](verifications/improved/dim82-83-gamma72-norm4-tail-weave/) |
+| 83 | 6 218 176 204 | **6 278 834 796** | 1.01 | `heads` | [Norm-four and five-cube tail layers](verifications/improved/dim82-83-gamma72-norm4-tail-weave/) |
+| 84 | 6 218 176 441 | **6 292 644 032** | 1.01 | `heads` | [Signed packets and additional norm-four tails](verifications/improved/dim84-85-gamma72-norm4-tail-weave/) |
+| 85 | 6 218 176 754 | **6 297 321 110** | 1.01 | `heads` | [Signed packets and additional norm-four tails](verifications/improved/dim84-85-gamma72-norm4-tail-weave/) |
+| 86 | 6 218 177 532 | **8 009 440 206** | 1.29 | `heads` | [Larger ternary QR–Pless phases](verifications/improved/dim86-90-qr-pless-phase7906/) |
+| 87 | 6 218 178 164 | **8 161 875 776** | 1.31 | `codes` | [Larger ternary QR–Pless phases](verifications/improved/dim86-90-qr-pless-phase7906/) |
+| 88 | 6 218 179 920 | **13 361 878 540** | 2.15 | `codes` | [Larger ternary QR–Pless phases](verifications/improved/dim86-90-qr-pless-phase7906/) |
+| 89 | 6 218 181 330 | **15 185 856 402** | 2.44 | `codes` | [Restricted Reed–Solomon axis code](verifications/improved/dim89-96-rs-axis-code-repack/) |
+| 90 | 6 218 183 254 | **21 956 424 500** | 3.53 | `codes` | [QR16 constant rails](verifications/improved/dim90-qr16-constant-rails/) |
+| 91 | 6 218 187 548 | **25 923 339 088** | 4.17 | `codes` | [Anisotropic three-row triality](verifications/improved/dim91-92-anisotropic-three-row/) |
+| 92 | 8 589 934 592 | **34 513 273 680** | 4.02 | `codes` | [Anisotropic three-row triality](verifications/improved/dim91-92-anisotropic-three-row/) |
+| 93 | 17 179 869 184 | **49 546 480 216** | 2.88 | `codes` | [Anisotropic three-row transfer](verifications/improved/dim93-anisotropic-three-row-transfer/) |
+| 94 | 34 359 738 368 | **74 147 571 308** | 2.16 | `codes` | [Concentrated six-coordinate signed layer](verifications/improved/dim94-95-concentrated-six-coordinate-supports/) |
+| 95 | 68 719 476 736 | **117 097 244 644** | 1.70 | `codes` | [Concentrated six-coordinate signed layer](verifications/improved/dim94-95-concentrated-six-coordinate-supports/) |
+| 96 | 137 438 953 472 | **209 300 845 920** | 1.52 | `codes` | [Concentrated six-coordinate signed layer](verifications/improved/dim96-concentrated-six-coordinate-supports/) |
 
 ## Status: what would have to change
 
@@ -432,39 +436,45 @@ bound is known in any dimension here, so no value below is known to be optimal -
 |---|---|---|---|
 | `classes` | 49-60 (12) | larger class families or improved direction and pole codes can help | signed P48 mother-class exchanges with individual ownership; complete finite class and tail checks, independent full seed proof, and published mother-shell inputs (dim49-60-p48-signed-refill/verify.py) |
 | `codes` | 32 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | non-antipodal explicit signed octads on 29 supports; 1824 exceptional points with 380 unpaired, with broader supports and sign selections still open (dim32-35-signed-layers/nonantipodal32/replay.py) |
-| `codes` | 33 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | joint signed refill gives 370528 by selecting octad signs, stars and roots together (dim33-joint-signed-refill/verify.py) |
-| `codes` | 39 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | 32-element nonbinary sign orbits and retained sparse layers; two independent complete exact proofs; larger compatible orbit families remain open (dim39-deformed-orbits/verify.py) |
+| `codes` | 37 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | QR phase repacking on a 12-flat (dim37-qr-flat-repack/verify.py) |
+| `codes` | 38 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | four coupled octad exchanges with a signed star bank (dim38-joint-sparse-continuation/verify.py) |
+| `codes` | 39 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | binary coset orthoplex lift (dim39-binary-orthoplex-cosets-834460/verify.cjs) |
+| `codes` | 40 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | joint octad and star rebuild (dim40-joint-octad-star-rebuild/verify.py) |
 | `codes` | 61-62, 66 (3) | larger input codes or different layer and section geometry can improve these explicit constructions | affine sign-subcode reconstruction with exact affected geometry and independent replay (dim61-62-66-affine-reconstruction/verify.py) |
 | `codes` | 63-65 (3) | larger input codes or different layer and section geometry can improve these explicit constructions | affine sign-subcode reconstruction with exact affected geometry and independent replay (dim63-65-affine-reconstruction/verify.py) |
 | `codes` | 67 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | larger compatible support and sign families in shortened, compressed and extended code layers; exact finite replay; broader support and parity choices remain open (dim61-67-compatible-sign-families/verify.py) |
-| `codes` | 87-89 (3) | larger input codes or different layer and section geometry can improve these explicit constructions | compressed ternary fibers with nonlinear hexagonal phases and pure-head roots; exact union proof with inherited parent minima |
+| `codes` | 87 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | compressed ternary fibers with nonlinear hexagonal phases and pure-head roots; exact union proof with inherited parent minima |
+| `codes` | 88 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | twelve punctured Z8 prefix fibers; exact population, all pair types and full inherited parent replay; 89D by zero-coordinate embedding |
+| `codes` | 89 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | thirteen Z8 fibers with opposite mixed latitudes and exact pointwise normalization; complete pair proof and inherited parent replay |
 | `codes` | 90 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | ternary QR48 fibers, exact compressed heads and sparse augmentation; parent minimum 15 is a published premise |
 | `codes` | 91 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | direct signed-grid latitude layers with exact linear phase codes and independently checked outer membership; inherited published parent minima |
 | `codes` | 92 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | four-row partition heads with three crosspolytope alphabets and exact RS/root augmentation |
 | `codes` | 93, 96 (2) | larger input codes or different layer and section geometry can improve these explicit constructions | three crosspolytope alphabets with E7 head sections and exact Reed-Solomon/root augmentation; full inherited parent replay |
-| `codes` | 94-95 (2) | larger input codes or different layer and section geometry can improve these explicit constructions | E6 and mixed E7 head exchanges with exact Reed-Solomon/root augmentation; full inherited parent replay |
-| `cosets` | 36 (1) | larger phase codes, nearest subsets or improved compatible tail assignments remain open | Individual Coxeter–Todd triangle switches and a repacked three-block phase layer (dim36-ct-triangle-refill/verify.py) |
-| `cosets` | 73-74 (2) | larger phase codes, nearest subsets or improved compatible tail assignments remain open | nearest Gamma72 subsets and repaired group images; exact geometry and the inherited nearestness certificates are replayed (dim73-88-gamma72-cosets/verify.py) |
+| `codes` | 94 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | 68 Gram-dominated E6 heads with exact RS/root augmentation; full inherited parent minimum replay; no global-optimality claim (dim94-95-e6-e7-head-exchange/gram_dominated68/check.py) |
+| `codes` | 95 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | E6 and mixed E7 head exchanges with exact Reed-Solomon/root augmentation; full inherited parent replay |
+| `cosets` | 36 (1) | larger phase codes, nearest subsets or improved compatible tail assignments remain open | block rotation and exact coordinate exchange (dim36-ct-rotation-exchange/verify.py) |
+| `cosets` | 73-76 (4) | larger phase codes, nearest subsets or improved compatible tail assignments remain open | nearest Gamma72 subsets and repaired group images; exact geometry and the inherited nearestness certificates are replayed (dim73-88-gamma72-cosets/verify.py) |
+| `cosets` | 77-78 (2) | larger phase codes, nearest subsets or improved compatible tail assignments remain open | exact norm-ten moments, mixed tails and weighted-priority existence bounds; different tail sets and stronger independence bounds remain open (dim73-88-gamma72-cosets/verify_norm10.py) |
 | `exhausted` | 18 (1) | the mechanism cannot give more; a different construction is needed | the bent-coset hexagon over odd BW16 is exactly at its ceiling: tier B <= 6*M6 and M6 = 160 (the 512-word slot graph is isomorphic to the girth-5 graph whose independence number 160 is CP-SAT-certified), so 8358 is the scheme maximum; poles, family size and vector shapes are all pinned (verifications/improved/dim18-bent-hexagon/README.md) |
 | `heads` | 25 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | critical-cluster replacement with 926 Leech circles and 247 rational points; complete independent exact proof; larger compatible families remain open (dim25-critical-cluster/verify.py) |
-| `heads` | 26 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | radical-orbit continuation: 160 additions and 152 removals from PackingStar 201180; complete exact geometry of all 201188 points (dim26-27-radical-orbits/verify.py) |
+| `heads` | 26 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | ambient chamber and exterior Leech-guard exchange; exact ray geometry (dim26-ambient-guard-rebuild/verify.py) |
 | `heads` | 27 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | E8 head-frame replacement: 238 additions and 216 removals from PackingStar 209862; complete exact geometry of all 209884 points (dim26-27-radical-orbits/verify.py) |
-| `heads` | 28 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | corrected sextet unions over the November 11 release; full exact geometry and direct-integer changed pairs; new radii and coordinated changes remain open (dim28-29-november-sextets/verify.py) |
-| `heads` | 29 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | native partial transversal design, exact oriented module and source exchange, full final geometry (dim29-30-native-partial-design/verify.py) |
-| `heads` | 30 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | lifted Leech contact midpoints give 248506 by a 340-for-250 exchange (dim30-row-midpoint-packing/verify.py) |
-| `heads` | 31 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | annealed E8 orientation and full exterior deletion pricing; 2218 additions and 2052 removals; exact complete geometry (dim31-annealed-design/verify.py) |
-| `heads` | 34 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | four octad switches; exact signed interactions and full rank with unchanged rational heads (dim34-octad-switches/verify.py) |
-| `heads` | 35 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | seven octad switches and a signed-star exchange; the dense code and 12 heads are retained (dim35-octad-switches/verify.py) |
-| `codes` | 37 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | a paired-coordinate parity code repacks a 12-coordinate flat (dim37-qr-flat-repack/verify.py) |
-| `codes` | 38 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | finds 31 complete affine fibres after shortening; signed octads and roots retained (dim38-qr-free-offsets/verify.py) |
-| `heads` | 40 (1) | joint body-family and point searches remain open | P48q affine core and joint short-layer exchange (dim40-p48q-affine-refill/verify.py) |
-| `heads` | 41-43 (3) | joint body-family and head searches remain open; no construction ceiling is claimed | all selected affine shells are freshly enumerated and all angles checked by short differences or direct products (dim41-43-affine-sections/verify.py) |
+| `heads` | 28 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | E8 root and auxiliary exchange (dim28-takhanov-root-exchange/verify.py) |
+| `heads` | 29 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | antipodal recombination verifies 232272 points (dim29-31-antipodal-recombination/verify.py) |
+| `heads` | 30 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | antipodal recombination verifies 248508 points (dim29-31-antipodal-recombination/verify.py) |
+| `heads` | 31 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | antipodal recombination verifies 251536 points (dim29-31-antipodal-recombination/verify.py) |
+| `heads` | 33 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | recentered dense antipodal pair split (dim33-recentered-dense-split/verify.py) |
+| `heads` | 34 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | one dense antipodal pair split and 220 parity flips (dim34-dense-pair-split/verify.py) |
+| `heads` | 35 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | seven joint dense pair splits with twelve re-signed heads and all stars and roots (dim35-dense-pair-splits/verify.py) |
+| `heads` | 41-42 (2) | joint body-family and head searches remain open; no construction ceiling is claimed | all selected affine shells are freshly enumerated and all angles checked by short differences or direct products (dim41-43-affine-sections/verify.py) |
+| `heads` | 43 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | 119 complete families and 3,165 individual body points admit eight pure heads (dim41-43-affine-sections/verify.py) |
 | `heads` | 44 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | scaled D4 section; the parent minimum, projected populations and class distances have exact replays (dim44-d4-section/verify.py) |
-| `heads` | 45-46 (2) | joint body-family and head searches remain open; no construction ceiling is claimed | independently normalized P48n body families with rational heads and pure head points; the latest angles and exact ranks replay, while populations inherit the supplied tables and modular-form derivation. Larger coupled family changes, partial families and new body models remain open; finite search optima are not global ceilings. The partial-family 43D and coordinated-motion 45D certificates are installed (dim41-46-p48-heads/README.md, verify.py, POPULATIONS.txt) |
+| `heads` | 45 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | P48m section with 56 full families and one exceptional body (dim45-p48m-partial-section/verify.py) |
+| `heads` | 46 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | independently normalized P48n body families with rational heads and pure head points; the latest angles and exact ranks replay, while populations inherit the supplied tables and modular-form derivation. Larger coupled family changes, partial families and new body models remain open; finite search optima are not global ceilings. The partial-family 43D and coordinated-motion 45D certificates are installed (dim41-46-p48-heads/README.md, verify.py, POPULATIONS.txt) |
 | `heads` | 68-69 (2) | joint body-family and head searches remain open; no construction ceiling is claimed | actual D7 normals strengthen D4 slice populations by nested orientation averaging and exact moment duals; two independent profile and geometry proofs, with published Gamma72 premises; other normal systems and geometries remain open (dim68-69-gamma72-extended-moments/verify.py) |
-| `heads` | 70 (1) | other normal systems and pairing classes remain open | three direct A2 normal-fiber counts and exact projected geometry (dim70-gamma72-alternate-a2-normals/verify.py) |
+| `heads` | 70 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | D4-profile compression with anisotropic planar heads and independently replayed Gamma72 populations; other profiles and heads remain open; no global-optimality claim (dim70-gamma72-d4-planar-heads/verify.py) |
 | `heads` | 71 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | four normalized slices from two Gamma72 shells; other sections remain open, no global optimality claim |
-| `heads` | 76-85 (10) | other signed-permutation palettes and joint body-family searches remain open | exact source moments, rational triangle duals and blocked independence bounds with the additional difference-coordinate marginal (dim77-85-delta-marginal/verify.py) |
+| `heads` | 79-86 (8) | joint body-family and head searches remain open; no construction ceiling is claimed | joint source moments, local triangle bounds and tail families can improve this existence construction; no optimality claim (dim79-86-norm10-triangle-layers/verify.py) |
 
 So the 12 `classes` dimensions all improve together when a better family of pairwise-disjoint
 classes is found -- which is where compute pays -- and the other 58 need a new idea or a
@@ -476,112 +486,49 @@ refreshed table, not more search.
 |---|---|---|
 | 18 | `dim18-bent-hexagon` | verify18.py (exact: integers on the R^16 side, a + b sqrt3 on the R^2 side, every sign decided by squaring) |
 | 25 | `dim25-critical-cluster` | verify.py: isolated replay of supplied codes, integer geometry and exact certificate checks |
-| 26-27 | `dim26-27-radical-orbits` | verify.py: complete exact coordinates and independent direct-integer module exchange |
+| 26 | `dim26-ambient-guard-rebuild` | verify.py: exact ray exchange with optional complete source-pair replay |
+| 27 | `dim26-27-radical-orbits` | verify.py: complete exact coordinates and independent direct-integer module exchange |
 | 28 | `dim28-takhanov-root-exchange` | verify.py: complete exact coordinates and independent direct-integer module exchange |
-| 29 | `dim29-kempe-tail-switch` | verify.py d29_coordinates.npz: reconstruct using Takhanov v0.2 source, check all new and retained comparisons |
-| 30 | `dim30-row-midpoint-packing` | verify.py: complete exact coordinates and independent direct-integer module exchange |
-| 31 | `dim30-31-midpoint-exchanges` | verify.py: complete exact coordinates and independent direct-integer module exchange |
-| 33 | `dim33-root-star-exchange` | verify.py: complete signed geometry for 370,556 directions with optional all-pairs replay |
-| 34 | `dim34-octad-switches` | Two exact replays of four octad switches and the final 391,004 directions |
-| 32-35 | `dim32-35-signed-layers` | verify.py: isolated replay of supplied codes, integer geometry and exact certificate checks |
-| 35 | `dim35-joint-star-root` | Integer replay of 415,360 directions with 262 stars and 2,158 signed roots |
-| 33 | `dim33-recentered-dense-split` | Exact integer replay of 370,590 directions after moving the spare coordinate and splitting a dense antipodal pair |
-| 34 | `dim34-dense-pair-split` | Exact integer replay of 391,010 directions from Carder’s archive with one dense pair split and 220 octad parity flips |
-| 35 | `dim35-dense-pair-splits` | Exact integer replay of 415,373 directions from Carder’s archive with three joint dense-pair splits, one signed star removal and 41 octad parity flips |
-| 36 | `dim36-ct-triangle-refill` | verify.py: exact root-phase and trine replacement checks |
-| 37 | `dim37-qr-flat-repack` | verify.py: exact signed pairs and inherited-layer interfaces; composes with the radical-family proof |
-| 38 | `dim38-joint-sparse-continuation` | Exact 662,556-point replay; the 662,552 predecessor and 662,540 intermediate are retained |
-| 39 | `dim39-deformed-orbits` | verify.py: isolated replay of supplied codes, integer geometry and exact certificate checks |
-| 39 | `dim39-qr-pentapolar` | exact rational head, Hamming quotient, and sparse cross-angle checks |
-| 40 | `dim40-joint-octad-star-rebuild` | verify.py: exact QR reconstruction, octad/support and signed-star checks, root ledger, and radical daughter angles |
+| 29-31 | `dim29-31-antipodal-recombination` | verify.py: full exact pair geometry and direct signed-integer exchange checks |
+| 32 | `dim32-35-signed-layers` | verify.py: isolated replay of supplied codes, integer geometry and exact certificate checks |
+| 33 | `dim33-recentered-dense-split` | verify.py: exact layer and angle checks |
+| 34 | `dim34-dense-pair-split` | verify.py: exact layer and angle checks |
+| 35 | `dim35-dense-pair-splits` | verify.py: exact pinned Carder reconstruction and joint signed-layer exchange |
+| 36 | `dim36-ct-rotation-exchange` | verify.py: exact changed-layer geometry and population |
+| 37 | `dim37-qr-flat-repack` | verify.py: exact local signed pairs and inherited interfaces |
+| 38 | `dim38-joint-sparse-continuation` | verify.py: exact changed-layer geometry and population |
+| 39 | `dim39-binary-orthoplex-cosets-834460` | verify.cjs: exact layer and angle checks |
+| 40 | `dim40-joint-octad-star-rebuild` | verify.py: exact layer and angle checks |
 | 41-43 | `dim41-43-affine-sections` | verify.py (fresh affine shell counts, exact ranks and integer angle checks) |
 | 44 | `dim44-d4-section` | verify.py (exact parent minimum, spherical moments and projected class distances) |
-| 45-46 | `dim41-46-p48-heads` | verify.py (integer angles and exact ranks; inherited population tables, not a fresh body enumeration) |
+| 45 | `dim45-p48m-partial-section` | verify.py: lattice minimum, affine moments, scalar heads and 905 direct products |
+| 46 | `dim41-46-p48-heads` | verify.py (integer angles and exact ranks; inherited population tables, not a fresh body enumeration) |
 | 49 | `dim49-joint-signed-exchange` | final.py: exact complete signed class geometry |
-| 50-60 | `dim50-60-p48-global-owner-refill` | verify.py: exact changed-class pairs, signed ownership and tetrahedral tail replay |
-| 60 | `dim60-affine-translate-banks` | verify.py: predecessor replay and exact 16-bank addition |
-| 60 | `dim60-joint-parity-banks` | verify.py: inherited replay, all support intersections and opposite Hamming phases |
-| 60 | `dim60-d4-affine-cube-fold` | verify.py: exact D4 fold, sparse support guards and angular replay |
-| 60 | `dim60-p48-n12-blockers` | verify.py and audit_angles.py: exact paired latitude and conservative blocker union |
-| 60 | `dim60-p48-frame48-tail` | verify.py and audit_angles.py: frame, exact tail geometry and signed retirement |
-| 62–67 | `dim62-67-rm2-cubic-cosets` | verify.py: two exact cubic-coset checks and sparse-layer transfer |
-| 62–67 | `dim62-67-rm2-selfsparse` | verify.py: two independent code reconstructions, exact sections and translated support shells |
-| 59 | `dim59-p48-frame-cube` | verify.py: exact Pless head/owner compatibility and variable-radius tails |
-| 59 | `dim59-p48-pure94` | verify.py: integer inequalities against all inherited tail families |
-| 63–66 | `dim63-66-internal-tags-bch` | verify.py: literal tagged support overlaps, an exact section, and normalized BCH polar separation |
-| 80 | `dim80-gamma72-partial-fibres` | verify.py: exact partial-shell clipping in seven charts |
-| 81–82 | `dim81-82-gamma72-clipped-sidecars` | verify.py: exact A1/A2 sidecar fibres and inherited shell |
-| 82–84 | `dim82-84-gamma72-full-sidecar` | verify.py: exact cross-chart short shells and D4 sidecar |
-| 77–79 | `dim77-79-gamma72-clipped-fibres` | verify.py: exact D5, E6 and E7 partial-shell clipping |
-| 77–84 | `dim77-84-gamma72-half-root-rephased` | verify.py: exact rephased half-root and rational append checks |
-| 79–84 | `dim79-84-gamma72-half-root-appends` | verify.py: exact rational append geometry and pinned source stock |
-| 65–68 | `dim65-68-complete-hyperplane-atlas` | verify.py: full affine atlas with exact parity guards and four-site stock |
-| 65 | `dim65-optimal-quadruple-layer` | verify.py: exact composition with cited quadruple packing theorem |
-| 65–66 | `dim65-66-grouped-four-site-designs` | verify.py: grouped four-site designs and exact predecessor replay |
-| 66–68 | `dim66-68-nested-affine-face-trades` | verify.py: exact affine face trades and complete predecessor replay |
-| 36 | `dim36-ct-pocket-trade` | verify.py: exact root-phase pocket trades and Gram replay |
-| 36 | `dim36-ct-joint-relocation` | verify.py: exact joint CT trine relocations and Gram replay |
-| 36 | `dim36-ct-multicell-fibres` | verify.py: exact CT multicell and lifted-fibre reconstruction |
-| 36 | `dim36-ct-whole-cell-response` | verify.py: exact CT whole-cell and heavy-fibre reconstruction |
-| 62–63 | `dim62-single-mark-square` | verify.py: exact RM2 parity, shortened Hamming signs and redirected roots |
-| 81–85 | `dim81-85-gamma72-apn-multipartite` | verify.py: exact APN vertex labels, depth-six and singleton clipping |
-| 62–63 | `dim62-63-guarded-rephase` | verify.py: exact support overlap and simultaneous affine guard parities |
-| 77–80 | `dim77-80-gamma72-apn-coupled-tails` | verify.py: exact full root and B-only tails, coupled singleton contacts |
-| 81–85 | `dim81-85-gamma72-apn-complete-dm` | verify.py: exact full D-type root and horizontal contact shell replay |
-| 81, 84 | `dim81-84-antipodal-tail-codes` | verify.py: exact antipodal tail Grams and coupled profile replay |
-| 60–61 | `dim60-61-rm80-guard-transfer` | verify.py: transferred supports, exact overlap tests and shared Hamming parities |
-| 60–61 | `dim60-61-dg-spike-banks` | verify.py: exact DG spike angles and affine-prefix counts |
-| 61 | `dim61-joint-hamming-transfer` | verify.py: pinned predecessor, exact rephasing and all new support overlaps |
-| 82–83 | `dim82-83-gamma72-antipodal-tails` | verify.py: exact algebraic tail Gram and all three horizontal profile replays |
-| 85 | `dim85-gamma72-signed-apron` | verify.py: exact signed Γ72 and Zinoviev–Ericson tail packets |
-| 85 | `dim85-gamma72-ze99-tail` | verify.py: exact algebraic tail Gram and full horizontal profile replay |
-| 64–65 | `dim64-65-dg-split-amplitudes` | verify.py: exact dense replacements and rephased support guards |
-| 65–68 | `dim65-68-dg-retained-atlas` | verify.py: atlas compatibility and rephased support guards |
-| 66–68 | `dim66-68-dg-rephased-banks` | verify.py: simultaneous sign guards and exact DG tail clearances |
-| 66–68 | `dim66-68-dg-d4-tail-donors` | verify.py: exact cubic, sparse parity and atlas clearance |
-| 59 | `dim59-p48-signed101` | verify.py: exact signed pure-tail separation and inherited interfaces |
-| 82–83 | `dim82-83-gamma72-signed-apron` | verify.py: exact signed norm-4+8 packet replacement and counts |
-| 82–83 | `dim82-83-gamma72-signed-packets` | verify.py: exact signed-tail Gram and horizontal packet replay |
-| 65 | `dim65-pair-triple-rails` | verify.mjs: exact grouped angular and retained atlas checks |
-| 65–68 | `dim65-68-dg-diagonal-triples` | verify.py: exact tagged-bank parity, atlas refill, and diagonal-profile gates |
-| 65 | `dim65-dg-three-site-donors` | verify.py: exact three-site donor geometry and inherited rephased support guards |
-| 86–88, 90 | `dim86-90-qr-pless-phase7906` | verify.py: all ternary phase pairs, exact mixed-layer gates and pinned counts |
-| 62 | `dim62-dg-three-prefixes` | verify.py: exact three-prefix angular and parity gates |
+| 50-58 | `dim50-60-p48-global-owner-refill` | verify.py: exact owner migration, refill and tail geometry |
+| 59 | `dim59-p48-signed103` | verify.py: exact incremental certificate replay |
+| 60 | `dim60-joint-parity-banks` | verify.py: exact incremental certificate replay |
+| 61 | `dim61-joint-hamming-transfer` | verify.py: exact incremental certificate replay |
+| 62 | `dim62-dg-fourth-kerdock` | verify.py: exact incremental certificate replay |
 | 63 | `dim63-doubled-spike-quotient` | verify.mjs: exact contracted conflict graph and 62 linear selectors |
-| 62–63 | `dim62-63-dg-spike-banks` | verify.py: exact cubic-class spike geometry and short-guard bank overlaps |
-| 62 | `dim62-two-mark-diagonals` | verify.py: exact head geometry and simultaneous parity constraints |
-| 59 | `dim59-p48-signed103` | verify.py: exact eight-for-six pure-tail exchange and inherited interfaces |
-| 62 | `dim62-dg-fourth-kerdock` | verify.py: exact Kerdock spike and refitted DG prefixes |
-| 81 | `dim81-gamma72-d9-octad` | verify.py: exact D9 and even-octad horizontal gluing |
-| 82–83 | `dim82-83-gamma72-norm4-tail-weave` | verify.py: exact D5/weighted shell and perfect-matching norm-four tail layers |
-| 84–85 | `dim84-85-gamma72-norm4-tail-weave` | verify.py: exact signed Γ72 packet and orthogonal norm-four tail layers |
-| 84–85 | `dim84-85-all-profiles-append` | verify.py: exact profile intersections and triple component separation |
-| 85 | `dim85-shared-phase-refill` | verify.py: exact shared phase occupancy and separation |
-| 60–61 | `dim60-61-rm80-puncture` | verify_extra.py: exact simultaneous rephasing and dense–sparse contact gates |
-| 36 | `dim36-ct-neutral-reheat` | verify.py: exact whole-cell and reassignments; independent coordinate delta |
-| 82–83, 85 | `dim82-85-bw16-tail-sections` | verify.py: exact equality sections and all three profile graphs |
-| 77–85 | `dim81-85-gamma72-half-sign` | verify.py and verify77.py: exact half-sign and contact-graph replay |
-| 81–85 | `dim81-85-gamma72-norm4-layer` | verify.py: exact norm-four B-only phases and pure eight-set tails |
-| 36 | `dim36-ct-double-trine` | verify.py: exact complete trine swap and base checks |
-| 77–79 | `dim77-79-gamma72-seven-charts` | verify.py: exact transported phase and root-tail construction |
-| 63–68 | `dim63-68-affine-hyperplane-heads` | verify.py: exact signed shelves, 24-cell hyperplane codes, and mixed polar heights |
-| 63–67 | `dim63-67-signed-overlap` | verify.py: exact shared-parity overlaps, section and polar separation |
-| 66–67 | `dim66-67-rm2-axial-weight12` | verify.py: literal support overlaps and exact signed axial tags |
-| 65 | `dim65-rm2-polar-lift` | verify.py: exact polar code, distances and norm checks |
-| 61-62, 66 | `dim61-62-66-affine-reconstruction` | verify.py: complete exact coordinates and independent direct-integer module exchange |
-| 63-65 | `dim63-65-affine-reconstruction` | verify.py: complete exact coordinates and independent direct-integer module exchange |
-| 65–67 | `dim65-67-bch-exterior-caps` | exact extended BCH codes, cap distances, inherited sparse geometry and counts |
-| 68-69, 71 | `dim68-91-lattice-code-continuation` | verify.py: exact slice/head geometry, code ranks, design moments and sparse counts; published source minima retained |
-| 70 | `dim70-gamma72-d4-planar-heads` | verify.py: exact same/cross-fiber geometry and fresh source-bound population replay |
-| 73-78 | `dim73-88-gamma72-cosets` | verify.py: isolated replay of supplied codes, integer geometry and exact certificate checks |
-| 76-85 | `dim76-85-mixed-shape-norm10` | verify.py: shaped lattices, exact moments and graph bounds |
-| 79-86 | `dim79-86-norm10-triangle-layers` | verify.py: exact shell moments, repaired local triangle duals, rational independence recurrence and complete kissing geometry |
-| 87-89 | `dim87-89-hexagonal-phase-unions` | verify.py: audited ternary heads, all nonlinear phase pairs and exact independent union geometry |
-| 90 | `dim90-92-hexagonal-phase-layers` | verify.py: all nonlinear phase pairs, outer membership, exact hexagonal geometry and orthogonal complement; published parent minima |
-| 91 | `dim91-92-direct-latitude-layers` | verify.py: exact parent membership, linear phase enumeration and latitude geometry; inherited published parent minima |
-| 92 | `dim92-four-row-partition-heads` | verify.py: four-row prefix fibers, complete partition-head Grams and independently checked RS/root geometry |
-| 93, 96 | `dim93-96-e7-rs-root-augmentation` | verify.py: complete E7 head Grams, finite-field evaluation and exact root/sparse cross bounds with full parent replay |
-| 94-95 | `dim94-95-e6-e7-head-exchange` | verify.py: exact E6 and mixed E7 head tables, coordinate isometries and unchanged audited RS/root layers |
+| 64 | `dim64-rank32-outer-banks` | verify.cjs: exact layer and angle checks |
+| 65-66 | `dim65-66-tag3-hybrid` | verify.cjs: exact layer and angle checks |
+| 67 | `dim67-balanced-chart-restoration` | verify.py: exact layer and angle checks |
+| 68 | `dim68-outer-signed-banks` | verify.py: exact outer sparse banks and pointwise atlas refill |
+| 69 | `dim68-91-lattice-code-continuation` | verify.py: exact slice/head geometry, code ranks, design moments and sparse counts; published source minima retained |
+| 70 | `dim70-gamma72-mixed-a2-normals` | verify.py: exact mixed A2 link and harmonic population counts |
+| 71 | `dim71-gamma72-single-block-refill` | verify.py: single-Leech-block replacement of 4600 with 81952 |
+| 73-76 | `dim73-82-gamma72-depth6-lattice` | verify.py: explicit depth-six lattice and exact shortest shell |
+| 77-80 | `dim81-85-gamma72-half-sign` | verify.py and verify77.py: exact half-sign and contact-graph replay |
+| 81 | `dim81-gamma72-d9-octad` | verify.py: exact incremental certificate replay |
+| 82-83 | `dim82-83-gamma72-norm4-tail-weave` | verify.py: exact incremental certificate replay |
+| 84-85 | `dim84-85-gamma72-norm4-tail-weave` | verify.py: exact signed Γ72 packet and orthogonal norm-four tail layers |
+| 86-88 | `dim86-90-qr-pless-phase7906` | verify.py: all ternary phase pairs, exact mixed-layer gates and pinned counts |
+| 89 | `dim89-96-rs-axis-code-repack` | verify.py: exact 164-word axis-code repack |
+| 90 | `dim90-qr16-constant-rails` | verify.py: exact incremental certificate replay |
+| 91-92 | `dim91-92-anisotropic-three-row` | verify.py: anisotropic three-row triality |
+| 93 | `dim93-anisotropic-three-row-transfer` | verify.py: anisotropic three-row transfer |
+| 94-95 | `dim94-95-concentrated-six-coordinate-supports` | verify.cjs: exact incremental certificate replay |
+| 96 | `dim96-concentrated-six-coordinate-supports` | verify.cjs: exact incremental certificate replay |
 
 ## Where the previously published figures come from
 
@@ -590,10 +537,10 @@ typed by hand. Sources:
 
 | range | source |
 |---|---|
-| 18, 25-39 | Cohn's pinned table; 28 and 36-37 use the October 2026 comparisons |
+| 18, 25-40 | Historical Cohn table and the attributed comparison overrides in [published.py](common/published.py) |
 | 41-46 | Cohn's comparison entries recorded 23 October 2026 |
 | 49-63 | 52 416 000 + tau(k): the direct sum P_48 (+) best k-dimensional lattice. Cohn's table has no entry between 48 and 72. |
-| 64 | Edel-Rains-Sloane 1998: 331 737 984 | **422 673 152** | 1.27 | `codes` | [Split-amplitude Delsarte–Goethals donors](verifications/improved/dim64-65-dg-split-amplitudes/) 
+| 64 | Edel-Rains-Sloane 1998: 331 737 984 |
 | 65-67 | direct sum of ERS64 and the 1D/2D/3D lattice: 331 737 984 + 2/6/12 |
 | 68-71 | 331 737 984, inherited by monotonicity from dimension 64 (Edel-Rains-Sloane 1998). No table has any entry for 65-71. |
 | 73-91 | 6 218 175 600 + tau(k): the direct sum Gamma_72 (+) best k-dimensional lattice. |
@@ -606,14 +553,14 @@ typed by hand. Sources:
 | 47 | already in the literature. 23 766 960 is Boyvalenkov-Cherkashin, Results Math. 80 (2025), Paper No. 3, equation (3) of the preprint arXiv:2312.05121. The historical 46D value 12 309 600 is Sun-Wang, arXiv:2607.20359, Table 3; the new 46D construction is larger. `verifications/recovered/dim46-47-p48-cross-sections/` |
 | 48 | 52 416 000 is P_48 itself. |
 | 72 | 6 218 175 600 is Gamma_72 itself. |
-| 97 and above | **not evaluated here.** Monotonicity gives at least dimension 96's 206 160 530 240, and nothing in this repository claims anything there. The Edel-Rains-Sloane chain is the thing to evaluate, as it was at 96. |
+| 97 and above | **not evaluated here.** Monotonicity gives at least dimension 96's 209 300 845 920, and nothing in this repository claims anything there. The Edel-Rains-Sloane chain is the thing to evaluate, as it was at 96. |
 | 9-17, 19 | every published record is checked MAXIMAL -- no sphere can be added to any of them, and the margin of each is recorded. `verifications/closed/dim09-19-record-maximality/` |
 | 17, 19-21 | the Cohn-Li mechanism is at its exact ceiling: provably exhausted in 20 and 21, dimension 19 closed at exactly Ho's 11948, and dimension 17 at its two-slot value; the middle dimension of that range left this table for the improved tier (the bent-coset hexagon). `verifications/closed/dim17-23-cohn-li-mechanism/` |
 | 17, 19-24 | one construction, not eight: every Leech minimal vector's part in the 8 coordinates of an octad has norm^2 0, 8, 16 or 32, the multiplicity is CONSTANT on each of those four position shells (4320, 512, 32, 1), and hence tau(Lambda_{16+k}) = 4320 + 513*N_2(L_k) + 32*N_4(L_k) for L = A1, A2, A3, D4, D5, E6, E7, E8.  The records add a flat layer, which is EXACTLY 2048 in 20 and 21 (Koenig on a regular bipartite Cayley graph) -- both are rebuilt there from the Golay code and checked pair by pair.  The one component not at a proved ceiling is the tier size, in [512, 533]. `verifications/closed/dim17-24-layer-identity/` |
 | 22, 23 | Lambda_22 and Lambda_23 are maximal spherical codes, and Leech level sets cap at exactly 93150. `verifications/closed/dim22-23-maximal-cross-sections/` |
 | 24 | 196560 is the Leech lattice, and it is optimal (Odlyzko-Sloane, Levenshtein). |
 
-Dimensions 25 to 31 left this table on 2026-09-15, when dimension 28 became the last of them to be claimed. The cap model still reproduces Cohn's table *exactly* in 26, 28, 29, 30 and 31 --- that is what `verifications/improved/dim73-95-gamma72-caps/scripts/calibrate.py` checks --- and in each of those five a layer now beats the template that calibration validates.
+Dimensions 25 to 31 left this table on 2026-09-15, when dimension 28 became the last of them to be claimed. The cap model reproduces the historical Cohn snapshot *exactly* in 26, 28, 29, 30 and 31 --- that is what `verifications/improved/dim73-95-gamma72-caps/scripts/calibrate.py` checks --- and in each of those five a layer now beats the template that calibration validates.
 
-**Prior-code comparison in dimensions 92-96.** The published nonlinear parent corrects the earlier linear-code-only comparison. In 96D, the standard Edel-Rains-Sloane chain with that parent and the shipped classical auxiliary codes gives 2^37 + 2^32 + 2^21 + 192 = 141 736 018 112. The current construction exceeds that derived baseline by 64 424 512 128 points. This is a construction-based LOWER bound, not an upper bound on what other inputs could achieve or a published tabulated kissing number. Provenance and both arithmetic replays are in `verifications/improved/dim88-96-z8-golay/`.
+**Prior-code comparison in dimensions 92-96.** The published nonlinear parent corrects the earlier linear-code-only comparison. In 96D, the standard Edel-Rains-Sloane chain with that parent and the shipped classical auxiliary codes gives 2^37 + 2^32 + 2^21 + 192 = 141 736 018 112. The current construction exceeds that derived baseline by 67 564 827 808 points. This is a construction-based LOWER bound, not an upper bound on what other inputs could achieve or a published tabulated kissing number. Provenance and both arithmetic replays are in `verifications/improved/dim88-96-z8-golay/`.
 

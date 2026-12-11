@@ -2,13 +2,13 @@
 
 ## Exact counts
 
-| Dimension | Published repository incumbent | New layer | Combined configuration |
-|---:|---:|---:|---:|
-| 92 | 29,797,911,144 | 324,009,984 | 30,121,921,128 |
-| 93 | 42,951,379,608 | 983,564,288 | 43,934,943,896 |
-| 94 | 73,016,281,804 | 983,564,288 | 73,999,846,092 |
-| 95 | 109,523,504,196 | 983,564,288 | 110,507,068,484 |
-| 96 | 206,160,530,240 | 2,708,471,808 | 208,869,002,048 |
+| Dimension | Published repository incumbent | New layer | Combined configuration | Current registry |
+|---:|---:|---:|---:|---:|
+| 92 | 29,797,911,144 | 324,009,984 | 30,121,921,128 | 34,513,273,680 |
+| 93 | 42,951,379,608 | 983,564,288 | 43,934,943,896 | 49,546,480,216 |
+| 94 | 73,016,281,804 | 983,564,288 | 73,999,846,092 | 74,147,571,308 |
+| 95 | 109,523,504,196 | 983,564,288 | 110,507,068,484 | 117,097,244,644 |
+| 96 | 206,160,530,240 | 2,708,471,808 | 208,869,002,048 | 209,300,845,920 |
 
 These are kissing-number lower bounds using the pinned incumbent constructions and their inherited proofs. The appended layer is checked independently. This is not a claim of optimality or an exhaustive claim of worldwide priority.
 

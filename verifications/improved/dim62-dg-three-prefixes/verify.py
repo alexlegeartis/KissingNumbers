@@ -11,8 +11,8 @@ P=Path(__file__).resolve().parent
 H=Path(sys.argv[1]).resolve() if len(sys.argv)>1 else P.parent
 Q=H/'dim62-63-dg-spike-banks'
 checks={
-'verify.py':'4991b47dfb003c2e6c4cc3ede21d3c40b5eb73f5f4602be98d6c4a3b6eebf4b3',
-'verify62.py':'675a8ac01c3bed1360bd9a6d604358977ba218d7741afcf576005e240bdea3a9',
+'verify.py':'45da892bd4f09f83ddf78d7234b0cb6ce07fc661de244e7bc80f470197a5fc04',
+'verify62.py':'9ff48fb381bad1ab703516477bfa6fd2db11f3803c538494327318140d25e54b',
 'dg.py':'eefd262c41ae6d93c3407cf41222b0231d40e1e2cf14573b0691c0fece8f0eba',
 'sign62.json':'1eac36c60851b4e076d30bf17f7bc355233f2ac3ed7be6a6d6f923cdbed085b6',
 'sign63.json':'10178e84e469a71c18f9d3bdf195b9d7d9e9b54b9b0edc788270ebeb7e068f14',

@@ -48,15 +48,15 @@ Worth flagging on its own. Brouwer's constant-weight table carries A(37,8,8) ≥
 Echols (arXiv:2608.13906, 2026), which through Edel–Rains–Sloane gives **496 232**. Cohn's
 table listed 494 312 at that checkpoint.
 
-**Cohn's table is stale in four dimensions for this reason** — 32, 33, 34 and 37 — all from
+**The historical Cohn snapshot lagged in four dimensions** — 32, 33, 34 and 37 — all from
 Echols' 2026 constant-weight improvements, which Brouwer's page already carries:
 
 | dim | Cohn's table | Brouwer / correct | who | Current repo result |
 |---|---|---|---| --- |
 | 32 | 345 408 | **346 432** | Echols 2026 | **352 992** |
-| 33 | 360 640 | **362 048** | Echols 2026 | **370 408** |
-| 34 | 380 868 | **381 124** | Echols 2026 | **390 992** |
-| 37 | 494 312 | **496 232** | Echols 2026 | **505 638** |
+| 33 | 360 640 | **362 048** | Echols 2026 | **370 590** |
+| 34 | 380 868 | **381 124** | Echols 2026 | **391 010** |
+| 37 | 494 312 | **496 232** | Echols 2026 | **544 666** |
 
 The comparison and ERS counts above are historical. The 13 November 2026
 Coxeter–Todd orbit exchange gives **505,638** in dimension 37; see

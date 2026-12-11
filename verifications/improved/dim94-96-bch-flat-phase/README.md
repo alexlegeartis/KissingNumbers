@@ -38,7 +38,7 @@ vectors with entries (0,4,913,1759,417,772) and
 (0,1025,1987,327,1632,1281) respectively. These entries encode elements
 of the 11-bit syndrome space, and combinations use XOR. The signs
 allowed on support (s) form the full affine coset of syndrome
-(igoplus_iphi_i(s_i)).
+$\bigoplus_i \phi_i(s_i)$.
 
 Distinct support words differ in at least two groups. If they differ
 in at least three, they share at most 12 coordinates and clear the

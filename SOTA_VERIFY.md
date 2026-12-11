@@ -1,4 +1,6 @@
-# Verification of the retained SOTA results
+# Verification of repository constructions
+
+12 December 2026 — The [35D witness](verifications/improved/dim35-dense-pair-splits/) checks **415,382** directions from Carder’s pinned archive. The [43D witness](verifications/improved/dim41-43-affine-sections/) checks **2,921,078** points by fresh shell enumeration or by an incremental comparison of the integer product bounds. The [45D witness](verifications/improved/dim45-p48m-partial-section/) checks **7,655,897** points by counting 56 full families and evaluating the exceptional point against 905 lifts. All three exceed [Cohn’s dated entries](common/cohn_20261212.json). The external values in 25–27D and 29–30D are comparisons. The retained certificates in those dimensions prove the numbers in the “this work” column.
 
 5 December 2026 — [Balanced Hamming chart restoration](verifications/improved/dim67-balanced-chart-restoration/) completes six previously partial banks and raises **67D to 454,699,272** (6,656 added, 5,376 removed; net +1,280).
 
@@ -6,7 +8,7 @@
 
 5 December 2026 — The [38D coupled octad–star continuation](verifications/improved/dim38-joint-sparse-continuation/) replays **662,556** (+4 over the retained 662,552 predecessor). It checks 262,144 dense points, 397,568 signed octad points, 272 stars and 2,572 signed roots using the pinned Carder support file.
 
-5 December 2026 — The [35D joint three-split exchange](verifications/improved/dim35-dense-pair-splits/) verifies **415,373** with exact integer angles against every retained dense, sparse, and rephased octad layer.
+5 December 2026 — The [35D joint three-split exchange](https://github.com/alexlegeartis/KissingNumbers/tree/f0399e5dcf6b1312f34c24b8c839ecc51d0dfe1b/verifications/improved/dim35-dense-pair-splits/) verifies **415,373** with exact integer angles against every retained dense, sparse, and rephased octad layer.
 
 4 December 2026 — [Antipodal recombination in 29–31D](verifications/improved/dim29-31-antipodal-recombination/) verifies **232,272**, **248,508**, and **251,536** with exact integer dot products on all unordered pairs and a second signed-int64 check of all changed interactions.
 
@@ -293,13 +295,13 @@ The [shortened Golay–dodecacode replay](verifications/improved/dim88-95-golay-
 
 The [92–96D Golay–dodecacode augmentation](verifications/improved/dim92-96-golay-dodecacode/) verifies three outer pattern lists (309, 938 and 2,583 patterns) and their two exact inner codes. Run `node verifications/improved/dim92-96-golay-dodecacode/verify.js`; the proof checks compatibility with the pinned dense, Reed–Solomon and root layers without enumerating billions of points.
 
-Latest 37D: **544,666** (+192 over the radical-family proof). The [12-flat repacking](verifications/improved/dim37-qr-flat-repack/) replaces 384 octad phases by 576 points, checking every new pair and all inherited-layer interfaces exactly.
+**Earlier 37D certificate** · **544,666** (+192 over the radical-family proof). The [12-flat repacking](verifications/improved/dim37-qr-flat-repack/) replaces 384 octad phases by 576 points, checking every new pair and all inherited-layer interfaces exactly.
 
 Preceding 37D: **544,474**, 10,610 above the original QR construction. The [radical-layer verification](verifications/improved/dim37-qr-radical-families/) checks all 57,797,376 new-layer pairs and exact cross-layer bounds.
 
 Intermediate 37D: **536,440** (+2,576), with 720 stars replacing 576 roots and a further 2,432 seven-site points. Independent exact [sparse-layer checks](verifications/improved/dim37-qr-shared-stars/) cover all affected pairs and the signed-root ledger.
 
-Latest 38D: **652,076** (+4). The [octad-switch verification](verifications/improved/dim38-qr-octad-switches/) checks the ten replacements and all final support pairs, and independently regenerates the signed stars and root deletions. The 31 dense fibres are unchanged and replayed.
+**Earlier 38D certificate** · **652,076** (+4). The [octad-switch verification](verifications/improved/dim38-qr-octad-switches/) checks the ten replacements and all final support pairs, and independently regenerates the signed stars and root deletions. The 31 dense fibres are unchanged and replayed.
 
 The latest 36D construction gives **502,902** (+81) by switching individual Coxeter–Todd triangles and refilling the three-block layer. The two replays check the quotient geometry and 792,834,848 explicit pairs involving changed points. [36D triangle switch proof](verifications/improved/dim36-ct-triangle-refill/).
 
@@ -319,15 +321,15 @@ The earlier 33D witness has **370,528** points, up 112. The complete signed geom
 
 The preceding 33D witness has **370,416** (+8). Two [exact replays](verifications/improved/dim33-octad-switches/) check the octad switches, all exceptional interactions and the signed-root ledger.
 
-Latest 34D: **391,004** (+12). The [octad-switch proof](verifications/improved/dim34-octad-switches/) checks the support and root ledgers, integer angles and all 391,004 distinct coordinates of exact rank 34.
+**Earlier 34D certificate** · **391,004** (+12). The [octad-switch proof](verifications/improved/dim34-octad-switches/) checks the support and root ledgers, integer angles and all 391,004 distinct coordinates of exact rank 34.
 
-Latest 35D: **415,360** (+2). The [exact replay](verifications/improved/dim35-joint-star-root/) checks all five layers and the chosen star/root replacement in exact integer arithmetic.
+**Earlier 35D certificate** · **415,360** (+2). The [exact replay](verifications/improved/dim35-joint-star-root/) checks all five layers and the chosen star/root replacement in exact integer arithmetic.
 
 Preceding 35D: **415,358** (+22). The [octad-switch proof](verifications/improved/dim35-octad-switches/) has two independent integer replays of the changed supports, all sparse layer interactions and the dense code.
 
 Preceding 35D: **415,336**, two above its predecessor. The [shared-root proof](verifications/improved/dim35-shared-root-heads/) checks the complete code and support layers and a separate expansion verifies all 67,258,188 changed/anchor pairs.
 
-Latest 28D: **223,528**, 32 above Takhanov’s pinned construction. The [E8 root exchange](verifications/improved/dim28-takhanov-root-exchange/) checks all **24,982,271,628** unordered final pairs and separately verifies the 320-for-288 exchange in signed int64.
+**Earlier 28D certificate** · **223,528**, 32 above Takhanov’s pinned construction. The [E8 root exchange](verifications/improved/dim28-takhanov-root-exchange/) checks all **24,982,271,628** unordered final pairs and separately verifies the 320-for-288 exchange in signed int64.
 
 Earlier 29D: **232,244**. The [four-body restoration](verifications/improved/dim29-four-body-restore/) inherits 232,234 rows from the 232,242 witness. Signed integer comparisons validate all ten changes at squared norm 128 with dot maxima 64.
 
@@ -345,7 +347,7 @@ The preceding 30D witness has **248,351** points, a gain of 62 over 248,289. The
 
 The joint midpoint package verifies **251,524** in 31D and the preceding 30D witness of **248,289**. [Joint midpoint proofs](verifications/improved/dim30-31-midpoint-exchanges/).
 
-Latest 39D: **783,484** (+16). The [body-permutation and octad-parity certificate](verifications/improved/dim39-qr-body-parity-783484/) proves the exact QR-fibre distances, recalculates all sparse sign choices, and verifies root and star compatibility.
+**Earlier 39D certificate** · **783,484** (+16). The [body-permutation and octad-parity certificate](verifications/improved/dim39-qr-body-parity-783484/) proves the exact QR-fibre distances, recalculates all sparse sign choices, and verifies root and star compatibility.
 
 Earlier body embedding: [783,468](verifications/improved/dim39-qr-three-coordinate-heads/).
 
@@ -363,7 +365,7 @@ The \(P_{48n}\) construction gave **1,126,327** with an alternate affine centre 
 
 The preceding 40D result gave **1,126,322** with eight minimum-shell points. Exact verification checks all 9,010,512 new–old products and all 28 new–new products. [40D affine shell proof](verifications/improved/dim40-affine-shells/).
 
-Latest 26D: **201,214** (two above Takhanov v0.2). The [ambient guard rebuild](verifications/improved/dim26-ambient-guard-rebuild/) certifies the 111-for-113 exchange in integer arithmetic and checks every retained pair with `--full`.
+**Earlier 26D certificate** · **201,214** (two above Takhanov v0.2). The [ambient guard rebuild](verifications/improved/dim26-ambient-guard-rebuild/) certifies the 111-for-113 exchange in integer arithmetic and checks every retained pair with `--full`.
 
 Retained 26D and 27D certificates give **201,188** and **209,884**, respectively **8 and 22 above** pinned PackingStar. Takhanov’s later release gives **201,192** and **210,108**. The [radical-orbit and E8 head-frame proofs](verifications/improved/dim26-27-radical-orbits/) reconstruct the 160-for-152 and 238-for-216 exchanges and check all **20,238,205,078** and **22,025,541,786** final unordered pairs exactly. Run `python verifications/improved/dim26-27-radical-orbits/verify.py` and `python verifications/improved/dim26-27-radical-orbits/negative_controls.py`. [Takhanov’s release](https://github.com/k-nic/KissingNumbers/tree/dadcb2940f7c3c3bd478b0543931d3eef9f4bd65/version1)
 
@@ -371,7 +373,7 @@ The alternate **201,192**-point 26D witness passes complete integer and rational
 
 Retained 30D: **248,212**, +32 over the retained native design and +220 over pinned PackingStar. The [exact certificate-union proof](verifications/improved/dim30-certificate-unions/) reconstructs 52 additions and 20 removals and checks all **30,804,474,366** final unordered pairs. Run `python verifications/improved/dim30-certificate-unions/verify.py` and `python verifications/improved/dim30-certificate-unions/negative_controls.py`. The [native-design package](verifications/improved/dim29-30-native-partial-design/) retains the 231,814-point 29D repository certificate and the 248,180-point 30D certificate.
 
-Latest 61–66D: [61/62/66 affine subcodes](verifications/improved/dim61-62-66-affine-reconstruction/) and [63–65 affine subcodes and explicit section](verifications/improved/dim63-65-affine-reconstruction/) extend the retained parent proof. The SOTA runner executes both new proofs and the unchanged parent geometry.
+**Earlier 61–66D certificate** · [61/62/66 affine subcodes](verifications/improved/dim61-62-66-affine-reconstruction/) and [63–65 affine subcodes and explicit section](verifications/improved/dim63-65-affine-reconstruction/) extend the retained parent proof. The SOTA runner executes both new proofs and the unchanged parent geometry.
 
 Retained 31D: **251,420**, with [annealed-design proof](verifications/improved/dim31-annealed-design/). Run `python verifications/improved/dim31-annealed-design/verify.py`. The historical checkpoints below remain valid.
 

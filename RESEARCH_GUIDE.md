@@ -17,18 +17,7 @@ entry, as recorded there.
 **Gain over recorded comparison** measures the increase over the historical
 baseline in the same row: `(this work / recorded comparison - 1) * 100%`,
 or the ratio `this work / recorded comparison` when it is at least 2.
-That baseline can precede an intervening record by another author. For example,
-the 25D row compares 197,585 with Ma et al.'s historical 197,056, a gain of
-529 points (+0.268%). The advance over Takhanov-Yun's subsequent 197,583-point
-construction is **two points**, and the gain over this repository's preceding
-197,584-point certificate is **one point**. In 31D the current 251,395-point construction gains
-**13,045 points** over the historical 238,350-point comparison. Its advance
-over PackingStar's November 11 release of 251,254 is **141 points**, and its
-increase over the preceding published repository value 251,200 is **195 points**. The
-[25D](verifications/improved/dim25-critical-cluster/),
-[historical 31D](verifications/improved/dim31-dual-centres/) and
-[retained 26–31D residual completions](verifications/improved/dim26-31-residual-completions/) packages
-name these comparisons and the associated constructions.
+The 35D result gains 74 points over the historical 415,308, nine over the preceding repository certificate and eight over Kremer’s 415,374. Only the first difference enters this column.
 
 **Later gain** compares a superseding SOTA with our retained result, using the
 same percentage/ratio convention. Small percentages retain enough digits to
@@ -45,16 +34,13 @@ construction results are listed below in increasing dimension order, including s
 improvements. See
 [record status](HISTORY.md#record-status-and-retained-results) for the later values and sources.
 
-The status notes use [Cohn's leaderboard](https://cohn.mit.edu/kissing-numbers/),
-retrieved live on **17 November 2026**, with all 48 rows and explicit source credits captured in
-[the dated comparison](common/cohn_20261117.json). It credits this repository in 18D and 25–46D;
-all 23 listed values matched the repository at that checkpoint. The [25 October snapshot](common/cohn_20261025.json)
-and [26 October source review](common/source_review_20261026.json) remain historical records.
-All 70 constructions exceed their recorded historical comparisons. [Takhanov’s 17 November release](https://github.com/k-nic/KissingNumbers/tree/dadcb2940f7c3c3bd478b0543931d3eef9f4bd65/version1) supersedes the retained 26D and 27D values. The November 14 review records complete certificates
-exceeding PackingStar's November 11 release in every dimension from 26D through 31D. See the [current comparison](common/source_review_20261114_26_31.json)
-and the retained [October 29 review](common/source_review_20261029_27_31.json).
-Higher-dimensional status uses the separate sources below.
-The phase continuation separately records its [comparison scope](common/source_review_20261028_coxeter_todd.json).
+The [12 December 2026 snapshot](common/cohn_20261212.json) records all 48 rows of
+[Cohn’s table](https://cohn.mit.edu/kissing-numbers/). The repository matches
+the 15 rows credited to it and improves the listed 35D, 43D and 45D lower bounds.
+Of the other registered dimensions through 48D, Takhanov leads in 25–27D and
+29–30D. See [dated sources and previous records](HISTORY.md#record-status-and-retained-results).
+Run `python common/check_cohn.py` to compare the snapshot, README and results offline.
+The historical baselines used by `floor_for` and the comparisons above 48D are separate.
 
 ## Construction notes by dimension
 
@@ -75,13 +61,12 @@ The start dates follow the
 [28-31D update, 16 September](https://github.com/alexlegeartis/KissingNumbers/commit/457c4d3),
 [18D release, 17 September](https://github.com/alexlegeartis/KissingNumbers/commit/32c4e2a),
 and [41-46D integration, 23 October](https://github.com/alexlegeartis/KissingNumbers/commit/5bed851).
-The end dates are [Yang et al., v1, 28 September](https://arxiv.org/abs/2609.35051v1)
+Earlier record periods ended with [Yang et al., v1, 28 September](https://arxiv.org/abs/2609.35051v1)
 for 25D, 27D, 38D, 39D and 49–55D;
 [Takhanov–Yun, 5 October](https://github.com/k-nic/kissing_d25-31/commit/b3768310ba566da5c8947546266c103fbcdce181)
 for 26D, 29D and 31D; and
 [K. Li, 10 October](https://github.com/Felpix-Studios/kissing-number/commit/365a76854e70eecc07dfefce7fb17df1617f2b9a)
-for 28D and 30D. The later-result table below gives the latest retrieved values,
-which can be larger than the first result that superseded ours.
+for 28D and 30D. The [comparison history](HISTORY.md#record-status-and-retained-results) dates subsequent changes.
 
 The table above includes all 70 registered constructions. The October update adds
 36D, 37D, 64D, 65D, 66D and 67D, raises 28D, 43D and 45D, installs the stronger P48 class family,
@@ -199,7 +184,7 @@ and SHA-256 inventory, before being removed here. The unrestricted bound remains
 `40 <= tau(5) <= 44`.
 
 
-### `verifications/improved/` — 283 packages, 70 dimensions
+### `verifications/improved/` — 289 packages, 70 dimensions
 
 Every current claim is in this tier. The historical 96D ERS evaluation remains
 in `closed/dim96-ers-takeover/`; the new doubled-support construction is larger.
@@ -404,16 +389,27 @@ exact replay scope and inherited inputs.
 
 ## Reproducing everything
 
+For the December gains, run these commands from the repository root with Python 3.10+, NumPy, SymPy and a C++17 compiler.
+
+```bash
+python common/check_cohn.py
+python verifications/improved/dim35-dense-pair-splits/verify.py
+python verifications/improved/dim41-43-affine-sections/verify.py 43 --workers 8
+python verifications/improved/dim45-p48m-partial-section/verify.py --workers 8
+```
+
+The 43D command recounts the affine shells. For a faster incremental replay use `43 --inherit-shells`. The wider SOTA suite also uses Node.js for the JavaScript certificates. Those jobs run again under `--changed` because the Python audit hook cannot track Node.js file reads.
+
 For this repository update, use `python run_all.py --skip-paper` or
 `python update.py --skip-paper --repository-only`. The manuscript checks
 remain tied to its earlier registry scope until the deferred paper update.
 `python run_all.py --sota` verifies the current repository constructions.
 
 ```bash
-python run_all.py          # 269 scripts, including exact certificate replays
+python run_all.py          # 271 scripts, including exact certificate replays
 python run_all.py --changed   # skip jobs whose inputs have not moved since they passed
 python run_all.py --only dim31 # just the jobs whose label or command matches
-python run_all.py --full   # 360 scripts: adds the all-pairs sweep, the
+python run_all.py --full   # 378 scripts: adds the all-pairs sweep, the
                            # negative controls, the class regeneration and the LP brackets
 python run_all.py --list   # what would run, and roughly how long each takes
 python run_all.py --only p48-heads  # October constructions: exact consistency replay

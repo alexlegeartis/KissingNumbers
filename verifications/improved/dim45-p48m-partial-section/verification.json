@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "dimension": 45,
+  "points": 7655897,
+  "complete_families": 56,
+  "individual_points": 1,
+  "pure_heads": 1,
+  "parent_minimum": 6,
+  "calibration_counts": [
+    0,
+    20,
+    20,
+    148
+  ],
+  "shell_pairs": 1596,
+  "empty_class_pairs": 15,
+  "direct_products": 905,
+  "maximum_twice_body_product": 16
+}

@@ -1,15 +1,13 @@
 # `common/` — shared modules
 
-Six modules, two validation suites and one proof document, used by more than one
-package. Each is runnable on its
-own and self-validating: running it exercises the code on cases whose answers are known
-independently, and exits non-zero if any of them fails.
+The shared modules support the constructions, their proofs and the dated comparisons. Run the following checks from this directory.
 
 ```bash
 python theta.py         # E_7 = 126, Lambda_23 = 93150, dim 47, dim 71   (seconds)
 python kpoint_lp.py     # the LP, TIGHT on the Leech through k = 4, and on P_48  (13 s)
 python m24.py           # automorphisms of the Golay code                (seconds)
-python published.py     # prints the published table with its provenance
+python published.py     # historical baselines and their provenance
+python check_cohn.py    # current table, credits and gaps against registered bounds
 
 python validate_lp.py   # ADVERSARIAL: 15 known truths inside their LP brackets  (~4 min)
 python capalgebra.py    # the cap construction's algebra and count, exactly      (seconds)
@@ -84,29 +82,20 @@ re-derives both of its certificates by a second, independent arithmetic path.
 > equations at k = 3 instead of 161 — and gave 6 462 480 and 5 194 969 for those two. The bug
 > was visible in the output and went unnoticed for a day. The check is cheap and decisive.
 
-### [`published.py`](published.py) — the published state of the art, with provenance
+### [`published.py`](published.py) and [the Cohn comparison](cohn_20261212.json)
 
-`COHN` is the lower-bound column of Cohn's *Table of kissing number bounds*, re-fetched and
-re-read 2026-08-20, with `COHN_SOURCE` naming who holds each entry this repository touches.
-`floor_for(d)` returns the best previously published value in dimension *d* **together with
-an explanation of where it comes from**, which is what every "previously" figure in the
-repository is generated from — none is typed by hand.
+`COHN_CURRENT` and `COHN_UPPER` read the [12 December snapshot](cohn_20261212.json)
+for dimensions 1–48. `upper_for` also retains the historical 72D upper bound
+for dimensions 49–72. [`check_cohn.py`](check_cohn.py) checks the source
+credits, README status and RESULTS registry offline. With a saved copy of the
+dated response, `python check_cohn.py --html FILE` checks its SHA-256 digest
+and compares each bound and reference number. The snapshot pins the hashes
+of the six input certificates used for the 26D, 29D, 30D, 35D, 43D and 45D searches.
 
-The point of this module is the range above 48, where getting it wrong is easy: **Cohn's
-table covers dimensions 1–48 plus 72 and nothing else**, and the Nebe–Sloane table it
-replaced lists 1–40, 42, 44, 48, 64, 72, 80, 128. The four regimes above 48 — direct sums
-over P₄₈, monotone inheritance from dimension 64, direct sums over Γ₇₂, and
-Edel–Rains–Sloane itself from dimension 96 — are documented in the module docstring, with
-the reverse-engineering of the Edel–Rains–Sloane count in each.
-
-**It does not rule ERS out everywhere, and the docstring now says where it fails.** At
-n₀ = 96 the code [96,33,24] makes ERS the record outright, and at n₀ = 62 and 63 the codes
-[62,26,16] and [63,27,16] beat this repository's own claims. See
-[`../verifications/closed/dim96-ers-takeover/ers_sweep.py`](../verifications/closed/dim96-ers-takeover/ers_sweep.py),
-which asks the question in every claimed dimension instead of arguing it in prose.
-
-**Cohn's table moves.** Two entries (dimensions 12 and 19) changed while this work was in
-progress. Re-fetch before claiming anything.
+`COHN`, `OCTOBER_2026`, `TAU` and `floor_for(d)` keep the historical inputs
+used by the constructions and gain calculations. The original August table
+included 72D. The module documents direct sums, inherited bounds and code
+comparisons for dimensions beyond the current table.
 
 ### [`validate_lp.py`](validate_lp.py) — adversarial validation of the k-point LP
 

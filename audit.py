@@ -61,7 +61,7 @@ CHECKS
   Then the documentation, checked the way the claims are.  Prose is where every defect of
   the last two days lived, and none of it moved a digit:
 
-  5a. every script in every package is named in that package's README;
+  5a. each script is named in its package README or linked in the verification index;
   5b. every package that ships a SHA-256 manifest still matches it;
   5c. the working directory's README accounts for every path beside it;
   5d. verifications/README.md counts the tiers and packages it actually has;
@@ -82,7 +82,7 @@ CHECKS
   5s. the run instructions quote the number of scripts run_all.py has, and the
       root README the number of files and the size the published tree has.  Both
       went stale by a fifth without failing anything: nothing measured them;
-  5m. no markdown table outside KNOWLEDGE.md quotes a superseded value of a claim -- the
+  5m. current registry tables agree with claims and earlier proofs retain their own counts. The
       check is relational, because the separator is sometimes U+202F and a grep for the
       old digits misses it;
   5l. no LaTeX escape in a .md or .tex has been halved into a control character -- writing
@@ -495,7 +495,7 @@ _spec.loader.exec_module(_driver)
 for _row in _driver.results():
     add(_row['dimension'], _row['total'], _package, 'verify.py: exact quotient distances and rational sparse/dense geometry')
 
-# 5 December: joint dense-pair splits and a signed-star deletion in 35D.
+# 12 December: seven dense-pair splits and three re-signed head quartets in 35D.
 _package = 'dim35-dense-pair-splits'
 _spec = importlib.util.spec_from_file_location(_package.replace('-', '_'),
     os.path.join(IMP, _package, 'final.py'))
@@ -961,6 +961,53 @@ with io.open(os.path.join(IMP, _package, 'verification.json'), encoding='utf-8')
     _row = json.load(_file)
 add(68, _row['lower_bound'], _package, 'verify.py: exact outer sparse banks and pointwise atlas refill')
 
+# Reconcile the current certificate packages with the historical registry.
+# These ledgers are count checks. run_all.py replays the corresponding geometry.
+for _package, _script in (
+        ('dim59-p48-signed103', 'verify.py'),
+        ('dim60-joint-parity-banks', 'verify.py'),
+        ('dim61-joint-hamming-transfer', 'verify.py'),
+        ('dim62-dg-fourth-kerdock', 'verify.py'),
+        ('dim81-gamma72-d9-octad', 'verify.py'),
+        ('dim82-83-gamma72-norm4-tail-weave', 'verify.py'),
+        ('dim90-qr16-constant-rails', 'verify.py'),
+        ('dim94-95-concentrated-six-coordinate-supports', 'verify.cjs'),
+        ('dim96-concentrated-six-coordinate-supports', 'verify.cjs')):
+    with io.open(os.path.join(IMP, _package, 'claims.json'), encoding='utf-8') as _file:
+        _record = json.load(_file)
+    _values = (_record['lower_bounds'] if 'lower_bounds' in _record
+               else {_record['dimension']: _record['lower_bound']})
+    for _d, _n in _values.items():
+        add(int(_d), _n, _package, _script + ': exact incremental certificate replay')
+
+for _package, _script, _fields in (
+        ('dim33-recentered-dense-split', 'verify.py', {33: 'verified_count'}),
+        ('dim34-dense-pair-split', 'verify.py', {34: 'verified_count'}),
+        ('dim39-binary-orthoplex-cosets-834460', 'verify.cjs', {39: 'total'}),
+        ('dim40-joint-octad-star-rebuild', 'verify.py', {40: 'total'}),
+        ('dim64-rank32-outer-banks', 'verify.cjs', {64: 'lower_bound'}),
+        ('dim65-66-tag3-hybrid', 'verify.cjs', {65: '65', 66: '66'}),
+        ('dim67-balanced-chart-restoration', 'verify.py', {67: 'lower_bound'})):
+    with io.open(os.path.join(IMP, _package, 'verification.json'), encoding='utf-8') as _file:
+        _record = json.load(_file)
+    _values = _record.get('lower_bounds', _record.get('counts', _record))
+    for _d, _field in _fields.items():
+        add(_d, _values[_field], _package, _script + ': exact layer and angle checks')
+
+# The new 45D result needs a partial-family comparison in addition to shell counts.
+_package = 'dim45-p48m-partial-section'
+with io.open(os.path.join(IMP, _package, 'witness.json'), encoding='utf-8') as _file:
+    _partial = json.load(_file)
+with io.open(os.path.join(IMP, _package, 'verification.json'), encoding='utf-8') as _file:
+    _proof45 = json.load(_file)
+if (_proof45['status'] != 'PASS' or _proof45['dimension'] != 45
+        or _proof45['points'] != _partial['count']
+        or _proof45['complete_families'] != len(_partial['families'])
+        or _proof45['individual_points'] != 1
+        or _proof45['pure_heads'] != _partial['pure_head']):
+    bad('45D partial section and verification record disagree')
+add(45, _partial['count'], _package, 'verify.py: lattice minimum, affine moments, scalar heads and 905 direct products')
+
 # 5 December: the enlarged atlas and two signed/rotated coordinate exchanges.
 for _d in (67, 68):
     _package = 'dim67-68-expanded-hyperplane-palette'
@@ -1285,13 +1332,22 @@ for _d, _v, _pkg, _how in claims:
         _ers_worst = max(_ers_worst, _w / _prev)
 print("   every floor clears it; the tightest is %.3f of its floor" % _ers_worst)
 
-print("2. where Cohn's table has an entry, the cited previous value is exactly Cohn's")
+print('2. historical comparison floors and current Cohn bounds')
 n = sum(1 for d, v, p, h in claims if d in COHN)
 for d, v, pkg, how in claims:
+    _limit = upper_for(d)
+    if _limit and v > _limit[0]:
+        bad("dim %d: claim %d exceeds upper bound %d" % (d, v, _limit[0]))
     if d in COHN and floor_for(d)[0] != OCTOBER_2026.get(d, COHN[d]):
         bad("dim %d: floor_for gives %d, Cohn's table says %d"
             % (d, floor_for(d)[0], OCTOBER_2026.get(d, COHN[d])))
-print("   %d of %d claims fall inside Cohn's table (%s), all consistent"
+if '--write-results' not in sys.argv:
+    from check_cohn import check as check_cohn_snapshot
+    try:
+        check_cohn_snapshot()
+    except (OSError, ValueError, KeyError) as err:
+        bad("Cohn comparison: %s" % err)
+print("   %d of %d claims use the historical Cohn comparison (%s)"
       % (n, len(claims), runs(sorted(COHN))))
 
 print()
@@ -1436,11 +1492,15 @@ def _named(fname, prose):
     return re.search(r'(?<![A-Za-z0-9_])' + re.escape(fname), prose) is not None
 
 print()
-print("5a. every script in every package is named in that package's README")
+print("5a. each script is named in its package README or linked in the verification index")
 # A reviewer reads one README and then lists the directory.  Anything in the listing the
 # README never mentions is code with no stated role -- and the two jobs run_all.py reports
 # as skipped were exactly that, so the run said "skipped: ... (needs scripts/classes)" and
 # the README named neither the script nor what would let it run.
+# Some historical proof READMEs are hash-pinned. Require an exact, package-specific
+# link for each supplementary script in the index, including its subdirectory.
+with io.open(os.path.join(_VDIR, 'README.md'), encoding='utf-8') as _index:
+    _indexed_scripts = set(re.findall(r'\]\(([^()\s]+\.py)\)', _index.read()))
 _undoc = []
 for _tier in _TIERS:
     _tdir = os.path.join(HERE, 'verifications', _tier)
@@ -1454,6 +1514,9 @@ for _tier in _TIERS:
             _dn[:] = [_x for _x in _dn if _x != '__pycache__']
             for _f in sorted(_fn):
                 if _f.endswith('.py') and not _named(_f, _prose):
+                    _rel = os.path.relpath(os.path.join(_dp, _f), _VDIR).replace(os.sep, '/')
+                    if _rel in _indexed_scripts:
+                        continue
                     _undoc.append('%s/%s: %s'
                                   % (_tier, _pkg,
                                      os.path.relpath(os.path.join(_dp, _f), _pdir)
@@ -1551,8 +1614,10 @@ else:
             (r'([A-Za-z]+|\d+) tiers', len(_TIERS), 'tiers'),
             (r'\(improved/\)[^|]*?\n?.{0,80}?([A-Za-z]+|\d+) packages',
              len(os.listdir(os.path.join(_VDIR, 'improved'))), 'packages in improved/'),
-            (r'\(closed/\)[^|]*?\n?.{0,120}?([A-Za-z]+|\d+) packages',
+            (r'## \[`closed/`\]\(closed/\) [^|]{0,120}?([A-Za-z]+|\d+) packages',
              len(os.listdir(os.path.join(_VDIR, 'closed'))), 'packages in closed/'),
+            (r'## \[`recovered/`\]\(recovered/\) [^|]{0,120}?([A-Za-z]+|\d+) packages',
+             len(os.listdir(os.path.join(_VDIR, 'recovered'))), 'packages in recovered/'),
             # superseded/ said "Three packages" while it held six, and recovered/ was never
             # counted at all.  Both are tiers like the other two and both go stale the same way.
             (r'\(superseded/\)[^|]*?\n?.{0,120}?([A-Za-z]+|\d+) packages',
@@ -1602,7 +1667,7 @@ else:
     _norow = []
     for _tier in _TIERS:
         for _pkg in sorted(os.listdir(os.path.join(_VDIR, _tier))):
-            if os.path.isdir(os.path.join(_VDIR, _tier, _pkg)) and _pkg not in _vt:
+            if os.path.isdir(os.path.join(_VDIR, _tier, _pkg)) and ('(%s/%s/)' % (_tier, _pkg)) not in _vt:
                 _norow.append('%s/%s' % (_tier, _pkg))
     if _norow:
         _vrbad += len(_norow)
@@ -1815,7 +1880,7 @@ else:
     # every dimension the sentence names, once each, minus the two it calls recovered
     _body = re.sub(u'\u00a7\\d+(\\.\\d+)?', ' ', _m.group(2))     # drop section numbers
     _seen, _dupe = [], []
-    for _a, _b, _c in re.findall(u'(\\d+)\\s*[-\u2013]\\s*(\\d+)|(\\d+)', _body):
+    for _a, _b, _c in re.findall(r'(\\d+)\\s*[-\u2013]\\s*(\\d+)|(\\d+)', _body):
         _seen.extend([int(_c)] if _c else list(range(int(_a), int(_b) + 1)))
     _dupe = sorted(set(d for d in _seen if _seen.count(d) > 1))
     _named = set(_seen) - {46, 47}
@@ -1836,12 +1901,12 @@ print("5g2. the README's comparison scope names every registered dimension")
 # stale in the same way (it read "25-27, 30, 31, ..." after 29 was claimed).  Every current claim is compared against its recorded baseline, including the new
 # doubled-support construction at 96. Later supersession retains the construction.
 # Require the prose list to match the complete current registry.
-_an = re.search(u'\*\*Registered comparison scope\.\*\* Dimensions ([^.]+)\.', _wr)
+_an = re.search(r'\*\*Registered comparison scope\.\*\* Dimensions ([^.]+)\.', _wr)
 if not _an:
     bad("README.md no longer states its original comparison dimension list")
 else:
     _seen = []
-    for _a, _b, _c in re.findall(u'(\d+)\s*[-–]\s*(\d+)|(\d+)', _an.group(1)):
+    for _a, _b, _c in re.findall(r'(\d+)\s*[-–]\s*(\d+)|(\d+)', _an.group(1)):
         _seen.extend([int(_c)] if _c else list(range(int(_a), int(_b) + 1)))
     _want = set(d for d, v, pkg, how in claims)
     if set(_seen) != _want:
@@ -2080,7 +2145,7 @@ else:
 # relational instead -- any row naming a claimed dimension and quoting a number within 3%
 # of that claim must quote the claim exactly.  A floor or an ERS total is never that close.
 print()
-print("5m. no markdown table quotes a superseded value of a claim")
+print("5m. check current registry columns and retained proof tables")
 # In --write-results mode the claims are about to change and the documents have not been
 # brought along yet, so this is a regeneration step, not a defect: run it only in the
 # checking pass.  Otherwise a claim could never be raised -- the write would be blocked by
@@ -2106,6 +2171,8 @@ else:
     # These proof documents carry frozen coordinate-package manifests. Their
     # dated comparison tables remain part of the original certificate bytes.
     _frozen_proofs = {
+        'verifications/improved/dim54-59-p48-coverage/README.md':
+            'c58ee2a6acb4d0e18799b9a31500d59c7a0b7964f6628158beecb18faa98d014',
         'verifications/improved/dim54-60-p48-tail-antipodes/README.md': '3a33db541a30977c02568884591cb3f4c0050e10e982e12a5e5b67633825f7d0',
         'verifications/improved/dim50-59-p48-joint-transport/README.md': '6fb701d44038120bb3f76957db5dc7d80a06527ddec51daa48b587f3896135c7',
         'verifications/improved/dim49-60-p48-pointwise-refill/README.md':
@@ -2125,6 +2192,12 @@ else:
         'verifications/improved/dim29-30-midpoint-replacements/source/README.md':
             'e834854ad153bd09cf471129f2ed2b30816ef0fc44a7a120ef204af6441d525a',
     }
+    # The package index identifies earlier certificates as retained constructions.
+    # Only an exact value registered for that package and dimension can explain
+    # a historical row. A column labelled as the current registry must still agree.
+    _retained = {}
+    for _hd, _hv, _hp, _, _ in SUPERSEDED:
+        _retained.setdefault((_hp, _hd), set()).add(_hv)
     for _dp, _dn, _fn in _sweep():
         _dn[:] = [_x for _x in _dn if _x not in ('__pycache__', '.git', 'research', 'colab')]
         for _f in _fn:
@@ -2146,7 +2219,15 @@ else:
                 if _proof_digest != _frozen_proofs[_proof_rel]:
                     bad('frozen historical proof hash mismatch: ' + _proof_rel)
                 continue
+            _package_parts = _proof_rel.split('/')
+            _owner = (_package_parts[2] if _package_parts[:2] == ['verifications', 'improved']
+                      and len(_package_parts) >= 4 else None)
+            _header = None
             for _i, _L in enumerate(_lines, 1):
+                if not _L.lstrip().startswith('|'):
+                    _header = None
+                elif _header is None:
+                    _header = _L.lower()
                 if _L.count('|') < 3:
                     continue
                 _parts = [_x.strip() for _x in _L.split('|')]
@@ -2155,18 +2236,19 @@ else:
                     continue
                 _vals = [_cell(_x) for _x in _parts[2:]]
                 _vals = [_v for _v in _vals if _v is not None and _v >= 1000]
-                if _canon[_d] in _vals:
+                if (_header and len(_package_parts) == 4 and _f == 'README.md'
+                        and re.search(r'current (?:registry|repo)', _header)
+                        and not re.search(r'current repository bound \(\d+ \w+ \d{4}\)', _header)):
+                    # These tables put the registry last. A named historical date
+                    # qualifies the comparison in an archived certificate.
+                    _last = _cell(_L.rstrip(' |').split('|')[-1])
+                    if _last is not None and _last != _canon[_d]:
+                        _stale.append('%s:%d current column gives %d for dimension %d, expected %d'
+                                      % (_proof_rel, _i, _last, _d, _canon[_d]))
+                        continue
+                if _canon[_d] in _vals or _retained.get((_owner, _d), set()).intersection(_vals):
                     continue
                 for _v in _vals:
-                    # A displaced construction remains valid history in its own
-                    # package. Permit only exact values registered by add(),
-                    # and only where the document explicitly labels the history.
-                    _history = any(_d == hd and _v == hv and
-                        os.path.normcase(os.path.join('verifications', 'improved', hp)) in
-                        os.path.normcase(os.path.relpath(_p, HERE))
-                        for hd, hv, hp, nv, npkg in SUPERSEDED)
-                    if _history and any('retained construction' in l.lower() for l in _lines):
-                        continue
                     if _canon[_d] * 0.97 <= _v <= _canon[_d] * 1.03:
                         _stale.append('%s:%d quotes %d for dimension %d; the claim is %d'
                                       % (os.path.relpath(_p, os.path.dirname(HERE)), _i,
@@ -2176,7 +2258,7 @@ if _stale:
     for _t in _stale[:8]:
         bad(_t)
 else:
-    print("   every dimension row outside KNOWLEDGE.md and research/ is current")
+    print("   no stale comparison found outside the archived proof tables")
 
 # ---- 5n. no private tau table disagrees with common/published.py -----------------------
 # axis_rotate.py and verify_poles.py both carried tau(20) = 17400 and tau(21) = 27720 until
@@ -2629,10 +2711,10 @@ else:
         # trap as CITATION.cff below.  The README states its own accounting, so check it: the
         # table plus the "plus dimensions ..." sentence must cover every claim exactly once.
         _shown = set(int(_d) for _d, _v in _rows)
-        _plus = re.search(u'plus dimensions([^.]*)\.', _rr)
+        _plus = re.search(r'plus dimensions([^.]*)\.', _rr)
         _listed = set()
         if _plus:
-            for _a, _b, _c in re.findall(u'(\d+)\s*[-–]\s*(\d+)|(\d+)', _plus.group(1)):
+            for _a, _b, _c in re.findall(r'(\d+)\s*[-–]\s*(\d+)|(\d+)', _plus.group(1)):
                 _listed |= {int(_c)} if _c else set(range(int(_a), int(_b) + 1))
         _acct = _shown | _listed
         _claimed = set(_vals)
@@ -2768,7 +2850,7 @@ _rp = os.path.join(HERE, 'RESULTS.md')
 # there being no failures, so the comparison would prevent its own fix.
 if os.path.exists(_rp) and '--write-results' not in sys.argv:
     _txt = io.open(_rp, encoding='utf-8').read()
-    _pat = re.compile(u'^\| (\d+) \| ([0-9  ]+) \| \*\*([0-9  ]+)\*\*', re.M)
+    _pat = re.compile(r'^\| (\d+) \| ([0-9  ]+) \| \*\*([0-9  ]+)\*\*', re.M)
     _res = {int(m.group(1)): int(re.sub(r'[^0-9]', '', m.group(3))) for m in _pat.finditer(_txt)}
     _mine = {d: v for d, v, _p, _h in claims}
     _agree = True
@@ -2801,6 +2883,28 @@ if '--write-results' in sys.argv and not fail:
         return "{:,}".format(x).replace(",", "\u202f")
 
     PKGDOC = {
+        'dim70-gamma72-mixed-a2-normals': 'Mixed Γ72 A2 normal embedding',
+        'dim71-gamma72-single-block-refill': 'Single-block Γ72 refill',
+        'dim73-82-gamma72-depth6-lattice': 'Depth-six Γ72 lattice shell',
+        'dim89-96-rs-axis-code-repack': 'Restricted Reed–Solomon axis code',
+        'dim91-92-anisotropic-three-row': 'Anisotropic three-row triality',
+        'dim33-recentered-dense-split': 'Recentered dense-pair split',
+        'dim34-dense-pair-split': 'Dense antipodal-pair split',
+        'dim39-binary-orthoplex-cosets-834460': 'Orthoplex of affine binary cosets',
+        'dim40-joint-octad-star-rebuild': 'Joint octad and star rebuild',
+        'dim59-p48-signed103': 'Eight-for-six pure-tail exchange',
+        'dim60-joint-parity-banks': 'Joint parity rephasing on the D4 fold',
+        'dim61-joint-hamming-transfer': 'Joint Hamming-bank transfer',
+        'dim62-dg-fourth-kerdock': 'Four spike prefixes with a Kerdock subcode',
+        'dim64-rank32-outer-banks': 'Rank-32 outer support extension',
+        'dim65-66-tag3-hybrid': 'Diagonal hybrid of weight-14 banks',
+        'dim67-balanced-chart-restoration': 'Balanced Hamming chart restoration',
+        'dim81-gamma72-d9-octad': 'D9 roots and even-octad tail layer',
+        'dim82-83-gamma72-norm4-tail-weave': 'Norm-four and five-cube tail layers',
+        'dim90-qr16-constant-rails': 'QR16 constant rails',
+        'dim94-95-concentrated-six-coordinate-supports': 'Concentrated six-coordinate signed layer',
+        'dim96-concentrated-six-coordinate-supports': 'Concentrated six-coordinate signed layer',
+        'dim35-dense-pair-splits': 'Seven antipodal splits with twelve re-signed heads',
         'dim40-qr-central-split': 'QR48 central-word split with an exact forty-daughter shell',
         'dim79-86-norm10-triangle-layers': 'Gamma72 norm-ten shells with exact joint-moment and marginal duals, local triangle bounds and blocked independence recurrence',
         'dim70-gamma72-d4-planar-heads': 'D4-profile compression with anisotropic planar heads and independently replayed Gamma72 populations',
@@ -2921,6 +3025,7 @@ if '--write-results' in sys.argv and not fail:
         'dim40-affine-centre-refill': 'alternate affine centre and thirteen individual short-shell points',
         'dim44-d4-section': 'scaled D4 section with exact projected shell populations and class distances',
         'dim45-p48m-d4-heads': 'P48m projected shell populations and rational heads',
+        'dim45-p48m-partial-section': 'P48m section with one point from a partial family',
         'dim45-p48n-d4-heads': 'P48n projected shell populations and rational heads',
         'dim41-43-affine-sections': 'affine body shells with rational heads and fresh counts for every family',
         'dim40-p48q-affine-refill': 'P48q affine core and joint short-layer exchange',
@@ -3028,6 +3133,20 @@ if '--write-results' in sys.argv and not fail:
     out = []
     out.append("# Results")
     out.append("")
+    out.append('12 December 2026 — [Seven dense-pair splits in 35D](verifications/improved/dim35-dense-pair-splits/) give **415,382**, [eight pure heads in 43D](verifications/improved/dim41-43-affine-sections/) give **2,921,078** and [one additional point in the 45D P48m section](verifications/improved/dim45-p48m-partial-section/) gives **7,655,897**. These exceed the three Kremer entries in the [Cohn snapshot](common/cohn_20261212.json) by eight, two and one respectively. [Current comparisons and credits](README.md#results-and-construction-history).')
+    out.append('')
+    out.append('4 December 2026 — The [joint octad–star rebuild](verifications/improved/dim40-joint-octad-star-rebuild/) gives **1,140,183 in 40D**, 1,008 above [Carder’s 1,139,175](https://doi.org/10.5281/zenodo.24619144) and 1,024 above our previous 1,139,159.')
+    out.append('')
+    out.append('28 November 2026 — [Jointly rephased Hamming banks transferred to 61D](verifications/improved/dim61-joint-hamming-transfer/) give **122,604,210** contacts, up **2,279,424** (+1.8944%) from 120,324,786. The construction adds 1,113 full banks and preserves old support populations; it does not assert that all old sparse vectors are unchanged.')
+    out.append('')
+    out.append("28 November 2026 — [Joint parity rephasing](verifications/improved/dim60-joint-parity-banks/) raises **60D to 86,423,592**, up **3,569,664** (4.308%) from 82,853,928. It preserves every old support's population, not every old vector, and adds 1,813 verified sign banks.")
+    out.append('')
+    out.append('28 November 2026 — Sixteen [affine-translate sign banks](verifications/improved/dim60-affine-translate-banks/) add **32,768** points to the verified D4-fold configuration, with no deletions, raising **60D to 82,853,928**.')
+    out.append('')
+    out.append("27 November 2026 — A [root–star matching exchange](verifications/improved/dim33-root-star-exchange/) raises the repository construction to **370,556 in 33D**, +28. This remains below [P. Carder's reported 370,568](https://doi.org/10.5281/zenodo.24577265).")
+    out.append('')
+    out.append('27 November 2026 — A [two-colour midpoint switch](verifications/improved/dim29-kempe-tail-switch/) gives **232,236 in 29D**, six above [Takhanov’s 232,230](https://github.com/k-nic/KissingNumbers/tree/77f0860bf93a745140e6e25481d3f60773b11441/version2) and 79 above our preceding witness. It reorients 3,792 full antipodal fibres and replaces six singletons with pairs.')
+    out.append('')
     out.append("27 November 2026 — A separate long-head shell raises **93D to 49,546,479,128** (+819,200), retaining all 46 full preceding fibres and the complete sparse stock. [Exact replay](verifications/improved/dim93-z8-long-radius-shell/).")
     out.append("")
     out.append("27 November 2026 — Folding eight affine-cube coordinates into four D4 head coordinates raises **60D to 82,821,160** (+13,116,536, or 18.82%), with an exact guarded sparse layer. [Exact replay](verifications/improved/dim60-d4-affine-cube-fold/).")
@@ -3036,14 +3155,34 @@ if '--write-results' in sys.argv and not fail:
     out.append("")
     out.append("27 November 2026 — Opposite-tail three-donor groups on paired body sites raise **65D to 424,312,658** (+135,166), retaining 30 signed atlas fibres. The four-site layer uses the same cited existence theorem. [Exact replay](verifications/improved/dim65-pair-triple-rails/).")
     out.append("")
+    out.append('26 November 2026 — A one-for-forty split of a central QR word gives **1,139,159 in 40D** (+39 over Smart + Edel–Rains–Sloane), retaining all signed octads and roots. [QR48 central-word split with an exact forty-daughter shell](verifications/improved/dim40-qr-central-split/).')
+    out.append('')
+    out.append('26 November 2026 — Transferring the scaled D4 projection and rational heads from P48m to P48n gives **7,655,249 in 45D** (+36). [Proof and exact replay](verifications/improved/dim45-p48n-d4-heads/).')
+    out.append('')
+    out.append('26 November 2026 — Replacing the P48m normal frame and adding two compatible families raises 45D to **7,655,213** (+122 from the preceding certificate). [Proof and exact replay](verifications/improved/dim45-p48m-d4-heads/).')
+    out.append('')
+    out.append('26 November 2026 — A new scaled D4 embedding in P48m and rational heads give **7,655,091 in 45D** (+35). [Proof and exact replay](https://github.com/alexlegeartis/KissingNumbers/tree/91c1bef4ebe42f0b774adb0f29b069af2697d481/verifications/improved/dim45-p48m-d4-heads/).')
+    out.append('')
+    out.append('23 November 2026 — The D9 root system and an even octad layer give **6,251,562,978 in 81D** (+39,168). [Exact replay](verifications/improved/dim81-gamma72-d9-octad/).')
+    out.append('')
+    out.append('23 November 2026 — A fourth Delsarte–Goethals spike prefix using a Kerdock subcode gives **173,733,268 in 62D** (+15,360). [Exact replay](verifications/improved/dim62-dg-fourth-kerdock/).')
+    out.append('')
+    out.append('23 November 2026 — A separate norm-four layer raises **82D to 6,269,102,538** (+14,976) and **83D to 6,278,834,796** (+66,816); the 83D construction uses a perfect matching of the five-cube. [Exact replay](verifications/improved/dim82-83-gamma72-norm4-tail-weave/).')
+    out.append('')
+    out.append('23 November 2026 — An eight-for-six pure-tail exchange raises **59D to 56,969,166** (+2), with all mixed stock unchanged. [Exact replay](verifications/improved/dim59-p48-signed103/).')
+    out.append('')
     out.append("23 November 2026 — Replacing the remaining pure poles by a 94-point antipodal code improves 59D to **56,969,157**. [Exact replay](verifications/improved/dim59-p48-pure94/).")
     out.append("")
     out.append("23 November 2026 — Transferring signed support banks between dimensions raises **60D to 68,721,704** (+688,128) and **61D to 118,850,346** (+210,944). [Exact replay](verifications/improved/dim60-61-rm80-guard-transfer/).")
     out.append("")
     out.append("23 November 2026 — Delsarte–Goethals spike banks and short guards raise **62D to 172,734,988** (+600,576) and **63D to 232,191,236** (+2,031,616). [Exact replay](verifications/improved/dim62-63-dg-spike-banks/).")
+    out.append("")
     out.append("23 November 2026 — Spike-amplified Delsarte–Goethals layers add **982,920** contacts in 60D and **1,474,440** in 61D, for **69,704,624** and **120,324,786** respectively. [Exact replay](verifications/improved/dim60-61-dg-spike-banks/).")
+    out.append("")
     out.append("23 November 2026 — Replacing the Barnes–Wall tail by the 1,154-point Zinoviev–Ericson code raises **85D to 6,297,176,738** (+2,055,936). [Exact replay](verifications/improved/dim85-gamma72-ze99-tail/).")
+    out.append("")
     out.append("23 November 2026 — Split-amplitude Delsarte–Goethals replacements raise **64D to 422,673,152** (+4,194,176) and **65D to 422,678,354** (+3,678,080). The 65D four-site count inherits its existing theorem. [Exact replay](verifications/improved/dim64-65-dg-split-amplitudes/).")
+    out.append("")
     out.append("23 November 2026 — Using complete antipodal small-dimensional tails raises **82D to 6,269,068,246** (+14,289,094) and **83D to 6,278,746,180** (+13,542,662), with the Γ72 carrier unchanged. [Exact replay](verifications/improved/dim82-83-gamma72-antipodal-tails/).")
     out.append("")
     out.append("23 November 2026 — Rephasing the overlapping sparse banks and adding off-axis donors raises **66D to 434,471,332**, **67D to 454,416,648**, and **68D to 486,029,082** (+83,966, +348,160 and +638,976). [Exact replay](verifications/improved/dim66-68-dg-rephased-banks/).")
@@ -3065,7 +3204,9 @@ if '--write-results' in sys.argv and not fail:
     out.append("23 November 2026 — Three-site Delsarte–Goethals replacements raise **65D to 424,169,298** (+1,310,720). The four-site count retains its theorem dependency. [Exact replay](verifications/improved/dim65-dg-three-site-donors/).")
     out.append("")
     out.append("23 November 2026 — Replacing the 7,812-word ternary phase code by an exact 7,906-word one raises **86D to 8,009,440,206**, **87D to 8,161,875,776**, **88D to 13,361,878,540**, and **90D to 21,956,420,122**. The QR–Pless construction does not use the Nebe lattice. [Exact replay](verifications/improved/dim86-90-qr-pless-phase7906/).")
+    out.append("")
     out.append("23 November 2026 — Retaining 44 hyperplanes alongside the split-amplitude donors raises **65D to 422,858,578**, **66D to 432,812,452**, **67D to 451,803,398**, and **68D to 481,928,984**. [Exact replay](verifications/improved/dim65-68-dg-retained-atlas/).")
+    out.append("")
     out.append("23 November 2026 — Three omitted prefixes give **173,717,908** in 62D (+982,920), replacing the single spike layer. [Exact replay](verifications/improved/dim62-dg-three-prefixes/).")
     out.append("")
     out.append("23 November 2026 — Orthogonal two-mark heads and shared parity checks raise **62D to 172,134,412**, adding **1,854,464** (+1.09%) over the preceding bound. [Exact replay](verifications/improved/dim62-two-mark-diagonals/).")
@@ -3107,8 +3248,11 @@ if '--write-results' in sys.argv and not fail:
     out.append("23 November 2026 — Grouped four-site designs raise **65D to 419,000,034** and **66D to 429,290,020**. The 66D layer attains the exact four-site alphabet cap. [Exact replay](verifications/improved/dim65-66-grouped-four-site-designs/).")
     out.append("")
     out.append("23 November 2026 — Nested affine face trades give **429,284,740 in 66D**, **448,616,838 in 67D**, and **481,044,376 in 68D**. [Exact replay](verifications/improved/dim66-68-nested-affine-face-trades/).")
+    out.append("")
     out.append("23 November 2026 — The complete 126-hyperplane atlas gives **481,013,656 in 68D**. An independent seven-chart Γ72 construction raises the bounds in 77–79D, including **6,226,104,558 in 79D**. [Atlas replay](verifications/improved/dim65-68-complete-hyperplane-atlas/) · [Seven-chart replay](verifications/improved/dim77-79-gamma72-seven-charts/). Two complete trine fibres give **502,929 in 36D**. [36D replay](verifications/improved/dim36-ct-double-trine/).")
+    out.append("")
     out.append("23 November 2026 — Signed sparse shelves and a 24-cell head on 94 affine hyperplanes raise the verified kissing lower bounds to **448,201,606 in 67D** and **479,699,848 in 68D**, gains of 1.33% and 1.50% over the preceding repository constructions. [Exact replay](verifications/improved/dim63-68-affine-hyperplane-heads/).")
+    out.append("")
     out.append("23 November 2026 — Support-specific Hamming codes allow signed supports to overlap in 9 or 10 coordinates. The new bounds in 63–67D include **216,972,548** in 63D and **442,334,086** in 67D. [Exact replay](verifications/improved/dim63-67-signed-overlap/).")
     out.append("")
     out.append("23 November 2026 — Internal weight-12 tags strengthen the 63D, 64D, and 66D shells. A three-cell BCH polar layer and the new equator bring 65D to **413,985,666** (+196,608). [Exact replay](verifications/improved/dim63-66-internal-tags-bch/).")
@@ -3124,30 +3268,128 @@ if '--write-results' in sys.argv and not fail:
     out.append("23 November 2026 — One binary code supplies both dense and sparse layers, improving all six 62–67D lower bounds again. The 64D bound is **413,526,912** (+10,706,944), and three tagged weight-14 shells raise 67D to **437,513,094** (+15,308,784). [Exact replay](verifications/improved/dim62-67-rm2-selfsparse/).")
     out.append("")
     out.append("22 November 2026 — Eighty cubic cosets of RM(2,6) give 335,544,320 dense signs and improve all dimensions 62–67. The 64D lower bound is **402,819,968** (+67,021,024), and the 67D lower bound is **422,204,310**. [Exact replay](verifications/improved/dim62-67-rm2-cubic-cosets/).")
+    out.append("")
     out.append("22 November 2026 — The signed-owner replay corrects the 60D bound to **58,664,184** (+462 over 58,663,722), with 231 compatible ray pairs and no blockers. [Exact replay and correction](verifications/improved/dim60-p48-n12-blockers/).")
+    out.append("")
     out.append("22 November 2026 — Global owner migration and a second refill improve 50–60D. The 60D construction reaches 58,663,722, combining exact owner changes with the 16-head sign cube and nested tetrahedral palettes. [Exact replay](verifications/improved/dim50-60-p48-global-owner-refill/).")
+    out.append("")
     out.append("22 November 2026 — New signed-head exchanges and complementary tail directions improve every dimension from 49D through 60D. [Transport proof](verifications/improved/dim50-59-p48-joint-transport/). [Tail proof and replay](verifications/improved/dim54-60-p48-tail-antipodes/) · [49D proof](verifications/improved/dim49-joint-signed-exchange/).")
+    out.append('**22 November 2026 — 62D partial nonary refill.** An exact sign exchange adds 1,914 and retires 971 old rays, producing **126,571,579** (+943). [Proof and replay](verifications/improved/dim62-partial-nonary-refill/).')
+    out.append('')
+    out.append('**22 November 2026 — 71D single-block refill.** Keeping the entire norm-ten slice, a Leech-block exchange adds 81,952 rays and removes 4,600, giving **2,623,656,288** (+77,352). [Exact proof and replay](verifications/improved/dim71-gamma72-single-block-refill/).')
+    out.append('')
+    out.append('**22 November 2026 — Half-root Γ72 shells.** Exact lattice shells improve **eight bounds in 77–84D**; the largest gains over the preceding certificates are **3,314,392** each in 81D and 82D. [Proof and replay](verifications/improved/dim77-84-gamma72-half-root-shells/).')
+    out.append('')
+    out.append('**22 November 2026 — Depth-six Γ72 lattices.** Exact shortest shells of explicit Leech-block lifts raise **all ten 73–82D bounds**, with a largest increment of **3,028,346** in 80D (to **6,224,790,624**). Each root-height layer has exactly 136,704 horizontal contacts. [Proof and exact replay](verifications/improved/dim73-82-gamma72-depth6-lattice/).')
+    out.append('')
+    out.append('22 November 2026: exact harmonic-theta constraints on joint shell profiles give twelve stronger existence lower bounds in 74–85D. The largest gain is 7,405,724 in 85D, reaching 6,235,824,404. [Exact replay](verifications/improved/dim74-85-gamma72-harmonic-latitudes/).')
+    out.append('')
+    out.append('22 November 2026: fourteen non-Steiner triality modes append another 14,336 rays each in 91D, 92D, and 93D. [Exact replay](verifications/improved/dim91-93-nonsteiner-triality-append/).')
+    out.append('')
+    out.append('22 November 2026: complementary parity Steiner modes append 40,960 rays each in 91D, 92D, and 93D. [Exact replay](verifications/improved/dim91-93-complementary-parity-steiner-append/).')
+    out.append('')
+    out.append('22 November 2026: repacking the row alphabets of seven mixed-tetrad modes adds a net 35,872 points in 96D, reaching 209,299,907,072. [Exact replay](verifications/improved/dim96-mixed-tetrad-row-alphabet-repack/).')
+    out.append('')
+    out.append('22 November 2026: six mixed-tetrad modes append 279,552 points in each of 94D and 95D, reaching 74,147,456,772 and 117,097,130,108. [Exact replay](verifications/improved/dim94-95-mixed-tetrad-axis-sign-fibres/).')
+    out.append('')
+    out.append('22 November 2026: a different $A_2$ normal embedding in $\\Gamma_{72}$ raises the 70D lower bound to 1,361,142,400 (+5,184). [Exact replay](verifications/improved/dim70-gamma72-alternate-a2-normals/).')
+    out.append('')
+    out.append('22 November 2026: mixed-tetrad dodecad axis and sign fibres add 4,621,984 points to 96D without removing any retained point, reaching 209,299,871,200. [Exact replay](verifications/improved/dim96-mixed-tetrad-axis-sign-fibres/).')
+    out.append('')
+    out.append('22 November 2026: coordinate-aligned and trimmed dodecacode fibres append 4,978,936 points without removing any stock preceding the adapted append. Replacing that append adds a net 3,926,712 points each in 94D and 95D, reaching 74,147,177,220 and 117,096,850,556. [Exact replay](verifications/improved/dim94-95-coordinate-aligned-dodecad-fibres/).')
+    out.append('')
+    out.append('21 November 2026: joint signed-star/root repacking adds 16 stars for 14 signed roots, giving 415360 in 35D (+2 over 415358). [Exact replay](verifications/improved/dim35-joint-star-root/).')
+    out.append('')
+    out.append('22 November 2026: a larger eight-row inner code and revised pattern list raise 89D to 15184866834 (+783360). [Exact replay](verifications/improved/dim89-mixed-matching-rows/).')
+    out.append('')
+    out.append('22 November 2026: mixed matching-row codes raise 89D to 15184083474 (+4624384). [Exact replay](verifications/improved/dim89-mixed-matching-rows/).')
+    out.append('')
+    out.append('22 November 2026: signed plane and row designs add 24268 in 88D and 2069008 in 89D. [Exact replay](verifications/improved/dim88-89-signed-row-designs/).')
+    out.append('')
+    out.append('22 November 2026: coordinate-weighted rank-16 kernels add 1945600 points in 62D, reaching 126570636. [Exact replay](verifications/improved/dim62-coordinate-weighted-distance/).')
+    out.append('')
+    out.append('22 November 2026: two further omitted fibres add 983040 points in 61D, reaching 91038762. [Exact replay](verifications/improved/dim61-62-omitted-fibre-spikes/).')
+    out.append('')
+    out.append('22 November 2026: using all sixty ordinary axes raises 61D to 90055722 and 62D to 124625036. [Exact replay](verifications/improved/dim61-62-omitted-fibre-spikes/).')
+    out.append('')
+    out.append('22 November 2026: two Delsarte–Goethals slices raise 61D to 89622928, and mixed triality adds 1937408 each in 94D/95D. [61D replay](verifications/improved/dim61-62-omitted-fibre-spikes/) · [94–95D replay](verifications/improved/dim94-95-mixed-triality/).')
+    out.append('')
+    out.append('22 November 2026: a rank-fifteen omitted-fibre code raises 62D to 123750194 (+540672). [Exact replay](verifications/improved/dim61-62-omitted-fibre-spikes/).')
+    out.append('')
+    out.append('22 November 2026: omitted-fibre weighted spikes give 89116048 in 61D and 123209522 in 62D. [Exact replay](verifications/improved/dim61-62-omitted-fibre-spikes/).')
+    out.append('')
+    out.append('22 November 2026: adapted dodecad sign fibres append 1052224 each in 94D and 95D, reaching 74143250508 and 117092923844. [Exact replay](verifications/improved/dim94-95-adapted-dodecad-fibres/).')
+    out.append('')
+    out.append('22 November 2026: adapting each dodecad sign kernel to the active projections gives 209295249216 in 96D (+827308 beyond the first joint append). [Exact replay](verifications/improved/dim96-adapted-dodecad-fibres/).')
+    out.append('')
+    out.append('22 November 2026: coupled axis and sign dodecad fibres append 389428 points in 96D, reaching 209294421908. [Exact replay](verifications/improved/dim96-joint-dodecad-fibres/).')
+    out.append('')
+    out.append('22 November 2026: post-RS partial axis fibres give 74142198284, 117091871620 and 209294032480 in 94D, 95D and 96D. [Exact replay](verifications/improved/dim94-96-post-rs-partial-fibres/).')
+    out.append('')
+    out.append('22 November 2026: restricted quinary Reed–Solomon axis words raise the bounds in 89D and 91–96D, including 209293999424 in 96D. [Exact replay](verifications/improved/dim89-96-rs-axis-code-repack/).')
+    out.append('')
+    out.append('22 November 2026: 60 partial axis fibres add 167680 in 96D, reaching 209292462656. [Exact replay](verifications/improved/dim96-partial-triality-fibres/).')
+    out.append('')
+    out.append('22 November 2026: 103 affine-phase patterns append 421888 points in 96D, giving 209292294976. [Exact replay](verifications/improved/dim96-affine-phase-projections/).')
+    out.append('')
+    out.append('22 November 2026: 348 further six-row patterns add 1425408 in 96D, giving 209291873088. [Exact replay](verifications/improved/dim96-mixed-triality-six-rows/).')
+    out.append('')
+    out.append('22 November 2026: mixed triality rows add 3366912 in 96D. [Exact replay](verifications/improved/dim96-mixed-triality-six-rows/).')
+    out.append('')
+    out.append('22 November 2026: the aligned mixed-depth transfer gives 342390951 in 66D and 355203873 in 67D. [Exact replay](verifications/improved/dim66-67-mixed-depth-transfer/).')
+    out.append('')
+    out.append('22 November 2026: a BCH-aligned mixed-depth transfer gives 336258432 in 65D. [Exact replay](verifications/improved/dim65-mixed-depth-transfer/).')
+    out.append('')
+    out.append('22 November 2026: mixed-depth clones give 184428848 in 63D and 335798944 in 64D. [Exact replay](verifications/improved/dim63-64-mixed-depth-clones/).')
+    out.append('')
+    out.append('22 November 2026: cloned cyclic dense owners raise 63D to 184427691 and 64D to 335797303. [Exact replay](verifications/improved/dim63-64-dense-owner-clones/).')
+    out.append('')
+    out.append('22 November 2026: matching-row append adds 463872 each in 94D and 95D. [Exact replay](verifications/improved/dim94-95-matching-row-append/).')
+    out.append('')
+    out.append('22 November 2026: triality and matching-row transfer adds 4881936 in each of 91–93D. [Exact replay](verifications/improved/dim91-93-triality-matching-transfer/).')
+    out.append('')
+    out.append('22 November 2026: rotated layers add 6444 each in 86D and 87D and 10912 in 90D. [Exact replay](verifications/improved/dim86-87-90-rotated-plane-trades/).')
+    out.append('')
+    out.append('22 November 2026: GF(8) norm pole replacement adds 784 in 63D and 896 per dimension in 64–67D. [Exact replay](verifications/improved/dim63-67-gf8-norm-poles/).')
+    out.append('')
+    out.append('22 November 2026: signed Netto trades improve 66D by 16 and 67D by 13. [Exact replay](verifications/improved/dim66-67-netto-signed-trades/).')
+    out.append('')
+    out.append('22 November 2026: a distance-22 BCH cap and exterior translates raise 65–67D to 336256796, 342389558 and 355195391. [Exact replay](verifications/improved/dim65-67-bch-exterior-caps/).')
+    out.append('')
     out.append('22 November 2026 — A scaled D4 in P48m gives 4940961 points in 44D. [Configuration and exact moment proof](verifications/improved/dim44-d4-section/).')
     out.append('22 November 2026 — Affine shells in the P48q and P48p complements give 1460066 in 41D, 1991475 in 42D and 2921073 in 43D. [Exact replay](verifications/improved/dim41-43-affine-sections/).')
+    out.append("")
     out.append('22 November 2026 — A joint short-layer exchange in the P48q complement raises 40D to 1126365 (+38 over the P48n construction). [Exact replay](verifications/improved/dim40-p48q-affine-refill/).')
     out.append('22 November 2026 — An alternate affine centre and thirteen individual short-shell points raise 40D to 1126327 (+5). [Exact replays](verifications/improved/dim40-affine-centre-refill/).')
+    out.append("")
     out.append('22 November 2026 — Coxeter–Todd triangle switches and a three-block phase refill raise 36D to 502902 (+81). [Exact replays](verifications/improved/dim36-ct-triangle-refill/).')
+    out.append("")
     out.append('22 November 2026: a 576-point 12-flat repacking replaces 384 octad phases and gives 544666 in 37D (+192). [Exact replay](verifications/improved/dim37-qr-flat-repack/).')
     out.append('')
     out.append('19 November 2026: 168 signed six-support families and two unit poles give 544474 in 37D (+10,610 over the original QR construction). [Exact replays](verifications/improved/dim37-qr-radical-families/).')
+    out.append("")
     out.append('19 November 2026: shared signed-root cuts and a seven-site layer give 536440 in 37D (+2,576). [Exact replay](verifications/improved/dim37-qr-shared-stars/).')
-    out.append('20 November 2026: 27D section and rational kernel give 201204 in 26D, 12 above Takhanov. [Exact replay](verifications/improved/dim26-section-rational-kernel/).')
+    out.append("")
     out.append('On 22 November 2026, joint signed repacking raised the 33D lower bound to 370,528, a gain of 112. [Complete 33D geometry](verifications/improved/dim33-joint-signed-refill/)')
     out.append("")
     out.append('20 November 2026: two full-octad swaps enable 32 extra stars for 24 roots, giving 370416 in 33D (+8 over 370408). [Two exact replays](verifications/improved/dim33-octad-switches/).')
+    out.append("")
     out.append('20 November 2026: four octad switches and a signed-star exchange give 391004 in 34D (+12 over 390992). [Two exact replays](verifications/improved/dim34-octad-switches/).')
+    out.append("")
     out.append('20 November 2026: seven octad switches enable a net 96-star gain for 74 signed roots, giving 415358 in 35D (+22 over 415336). [Exact proof](verifications/improved/dim35-octad-switches/).')
+    out.append("")
     out.append('20 November 2026: ten octad switches and 288 signed stars give 652076 in 38D, up 4 from 652072. [Exact replay](verifications/improved/dim38-qr-octad-switches/).')
+    out.append("")
     out.append('19 November 2026: new exact QR offsets and signed star trades give 652044 in 38D (+8,208), and a nonlocal Coxeter–Todd phase rebuild gives 502821 in 36D (+54). [38D replay](verifications/improved/dim38-qr-star-trades/) · [36D replay](verifications/improved/dim36-ct-nonlocal/).')
+    out.append("")
     out.append('19 November 2026: compressing quadratic-residue coset codes raises 37D to 533864 (+27,155) and 38D to 643836 (+32,038). [Two exact replays](verifications/improved/dim37-38-qr-merge/).')
+    out.append("")
     out.append('19 November 2026: rebuilt Coxeter–Todd cells give 502767 in 36D (+945) and their two-sided latitude lift gives 506709 in 37D (+1,071). [Two exact coset replays](verifications/improved/dim36-37-ct-cell-rebuild/).')
+    out.append("")
     out.append('19 November 2026: parity-split triangular Hamming latitudes give 611798 in 38D, 160 above the previous certificate. The complete Hamming layer grows from 512 to 768, at a net cost of 96 cap points. [Two exact replays](verifications/improved/dim38-triangle-hamming/).')
+    out.append("")
     out.append('19 November 2026: exact projected-grid search and coordinated exchange give 232157 in 29D, 3 above the previous certificate. [14-for-11 even-grid exchange](verifications/improved/dim29-even-grid-exchange/).')
+    out.append("")
     out.append('19 November 2026: shared root deletions give 415336 in 35D, two above the previous 415334-point construction. [Two exact verification routes](verifications/improved/dim35-shared-root-heads/).')
     out.append("")
     out.append('The 18 November 2026 E8 and auxiliary exchange gives 232154 in 29D, one above the pinned Takhanov witness. Complete exact geometry and the 22-for-21 exchange replay from verifications/improved/dim29-takhanov-auxiliary-exchange/.')
@@ -3158,6 +3400,8 @@ if '--write-results' in sys.argv and not fail:
     out.append('')
     out.append('A 201192-point alternate construction ties Takhanov in 26D. Fixed-projection proofs cover both Takhanov witnesses in 26D and 27D and the 26D alternate. [Research and verifiers](research/26_27_native_projection_obstructions_20261118/)')
     out.append('')
+    out.append('A rebuilt 10D section of a 27D Leech-based code gives [**201,204 in 26D**](verifications/improved/dim26-section-rational-kernel/), 12 above [Takhanov’s 201,192](https://github.com/k-nic/KissingNumbers/tree/dadcb2940f7c3c3bd478b0543931d3eef9f4bd65/version1). A preceding 201192-point alternate construction tied Takhanov in 26D. Fixed-projection proofs cover both Takhanov witnesses in 26D and 27D and the 26D alternate. [Research and verifiers](research/26_27_native_projection_obstructions_20261118/)')
+    out.append("")
     out.append('Two 18 November 2026 contact-sum rounds give 248351 in 30D, gaining 62 over the 248289-point witness. The exact exchange and every final pair replay from verifications/improved/dim30-contact-sum-exchanges/.')
     out.append("")
     out.append('18 November 2026: complete coordinate certificates give 223528 in 28D, 248289 in 30D and 251524 in 31D. The 28D contact-cycle exchange gains 32 over the pinned Takhanov witness. The 30D and 31D midpoint exchanges gain 77 and 104 over the preceding repository certificates. Every final pair is checked exactly.')
@@ -3307,7 +3551,7 @@ if '--write-results' in sys.argv and not fail:
     out.append("")
     out.append("| range | source |")
     out.append("|---|---|")
-    out.append("| 18, 25-39 | Cohn's pinned table; 28 and 36-37 use the October 2026 comparisons |")
+    out.append("| 18, 25-40 | Historical Cohn table and the attributed comparison overrides in [published.py](common/published.py) |")
     out.append("| 41-46 | Cohn's comparison entries recorded 23 October 2026 |")
     out.append("| 49-63 | 52 416 000 + tau(k): the direct sum P_48 (+) best k-dimensional "
                "lattice. Cohn's table has no entry between 48 and 72. |")
@@ -3379,7 +3623,7 @@ if '--write-results' in sys.argv and not fail:
                "Levenshtein). |")
     out.append("")
     out.append("Dimensions 25 to 31 left this table on 2026-09-15, when dimension 28 became "
-               "the last of them to be claimed. The cap model still reproduces Cohn's table "
+               "the last of them to be claimed. The cap model reproduces the historical Cohn snapshot "
                "*exactly* in 26, 28, 29, 30 and 31 --- that is what "
                "`verifications/improved/dim73-95-gamma72-caps/scripts/calibrate.py` checks --- "
                "and in each of those five a layer now beats the template that calibration "

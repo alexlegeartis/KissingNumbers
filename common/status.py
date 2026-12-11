@@ -674,3 +674,16 @@ STATUS[33] = ('codes', 'joint signed refill gives 370528 by selecting octad sign
 STATUS[29] = ('heads', 'antipodal recombination verifies 232272 points (dim29-31-antipodal-recombination/verify.py)')
 STATUS[30] = ('heads', 'antipodal recombination verifies 248508 points (dim29-31-antipodal-recombination/verify.py)')
 STATUS[31] = ('heads', 'antipodal recombination verifies 251536 points (dim29-31-antipodal-recombination/verify.py)')
+
+# Methods used by the current certificates in the December comparison.
+STATUS[28] = ('heads', 'E8 root and auxiliary exchange (dim28-takhanov-root-exchange/verify.py)')
+STATUS[33] = ('heads', 'recentered dense antipodal pair split (dim33-recentered-dense-split/verify.py)')
+STATUS[34] = ('heads', 'one dense antipodal pair split and 220 parity flips (dim34-dense-pair-split/verify.py)')
+STATUS[35] = ('heads', 'seven joint dense pair splits with twelve re-signed heads and all stars and roots (dim35-dense-pair-splits/verify.py)')
+STATUS[36] = ('cosets', 'block rotation and exact coordinate exchange (dim36-ct-rotation-exchange/verify.py)')
+STATUS[37] = ('codes', 'QR phase repacking on a 12-flat (dim37-qr-flat-repack/verify.py)')
+STATUS[38] = ('codes', 'four coupled octad exchanges with a signed star bank (dim38-joint-sparse-continuation/verify.py)')
+STATUS[39] = ('codes', 'binary coset orthoplex lift (dim39-binary-orthoplex-cosets-834460/verify.cjs)')
+STATUS[40] = ('codes', 'joint octad and star rebuild (dim40-joint-octad-star-rebuild/verify.py)')
+STATUS[43] = ('heads', '119 complete families and 3,165 individual body points admit eight pure heads (dim41-43-affine-sections/verify.py)')
+STATUS[45] = ('heads', 'P48m section with 56 full families and one exceptional body (dim45-p48m-partial-section/verify.py)')

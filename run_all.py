@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Run every verification in this repository and report a single verdict.
 
-    python run_all.py              # 269 scripts, including large exact certificate replays
-    python run_all.py --full       # 360 scripts
+    python run_all.py              # 271 scripts, including large exact certificate replays
+    python run_all.py --full       # 378 scripts
     python run_all.py --list       # just list what would run
     python run_all.py --changed    # do not re-run a job whose inputs have not moved
     python run_all.py --only dim31 # just the jobs whose label or command matches
@@ -651,6 +651,29 @@ JOBS = [
 JOBS.append(('49-60D pointwise P48 refill: two exact proofs and complete tails',
              os.path.join(V, 'improved', 'dim49-60-p48-pointwise-refill'), ['verify.py'], 12.0, True))
 
+# Current additions share a single definition for scheduling and coverage.
+_CERTIFICATE_REPLAYS = [
+    ('dim33-recentered-dense-split', [33], ('verify.py',), 'Recentered dense-pair split'),
+    ('dim34-dense-pair-split', [34], ('verify.py',), 'Dense antipodal-pair split'),
+    ('dim39-binary-orthoplex-cosets-834460', [39], ('verify.cjs',), 'Orthoplex of affine binary cosets'),
+    ('dim40-joint-octad-star-rebuild', [40], ('verify.py',), 'Joint octad and star rebuild'),
+    ('dim45-p48m-partial-section', [45], ('verify.py',), 'P48m section with a partial family'),
+    ('dim59-p48-signed103', [59], ('verify.py',), 'Eight-for-six pure-tail exchange'),
+    ('dim62-dg-fourth-kerdock', [62], ('verify.py',), 'Four spike prefixes with a Kerdock subcode'),
+    ('dim63-doubled-spike-quotient', [63], ('verify.mjs',), 'Doubled spike quotient'),
+    ('dim64-rank32-outer-banks', [64], ('verify.cjs', '../../..', 'witness.bin'), 'Rank-32 outer support extension'),
+    ('dim65-66-tag3-hybrid', [65, 66], ('verify.cjs', '../../..'), 'Diagonal hybrid of weight-14 banks'),
+    ('dim67-balanced-chart-restoration', [67], ('verify.py',), 'Balanced Hamming chart restoration'),
+    ('dim81-gamma72-d9-octad', [81], ('verify.py',), 'D9 roots and even-octad tail layer'),
+    ('dim82-83-gamma72-norm4-tail-weave', [82, 83], ('verify.py',), 'Norm-four and five-cube tail layers'),
+    ('dim90-qr16-constant-rails', [90], ('verify.py',), 'QR16 constant rails'),
+    ('dim94-95-concentrated-six-coordinate-supports', [94, 95], ('verify.cjs', '../../..'), 'Concentrated six-coordinate signed layer'),
+    ('dim96-concentrated-six-coordinate-supports', [96], ('verify.cjs', '../../..'), 'Concentrated six-coordinate signed layer'),
+]
+for _pkg, _dims, _argv, _label in _CERTIFICATE_REPLAYS:
+    JOBS.append((_pkg + ': ' + _label, os.path.join(V, 'improved', _pkg),
+                 list(_argv), 15.0, False))
+
 # Jobs needed for the current README records, without rediscovering constructions or
 # replaying their superseded versions. Do not infer geometric verification from a count
 # driver, a manifest, or the GPU run's receipt.
@@ -938,6 +961,7 @@ def _sota_jobs(quick=False):
         wanted.remove(('dim61-68-95-96-code-layers', ('verify.py',)))
         wanted.add(('dim61-68-95-96-code-layers', ('verify.py', '--full-codes')))
         wanted.add(('dim73-88-gamma72-cosets', ('verify.py',)))
+    wanted.update((pkg, argv) for pkg, _, argv, _ in _CERTIFICATE_REPLAYS)
     current_packages = {package for _, package in _sota_records().values()}
     wanted = {job for job in wanted if job[0] == 'common' or job[0] in current_packages}
     jobs = []
@@ -1258,6 +1282,7 @@ def _sota_coverage(jobs, results=None):
          [('scripts/verify_symmetry.py', '--complete')],
          'all retained class geometry and disjointness, directions, partitions, poles and counts; CPU replay'),
     ]
+    groups.extend((pkg, dims, [argv], label) for pkg, dims, argv, label in _CERTIFICATE_REPLAYS)
     records = _sota_records()
     # Retained historical routes may share dimensions with newer packages.
     # Coverage follows the current README package, and excludes surpassed rows.
@@ -1566,7 +1591,8 @@ def main():
             results.append(("SKIP", lab, "directory not present: %s" % d))
             continue
         k = _key(d, argv)
-        if changed_only:
+        # Node subprocesses do not install the Python open-file tracing hook.
+        if changed_only and not argv[0].endswith(('.cjs', '.mjs')):
             ok, note = _unchanged(cache.get(k), d, envfp, gdig, selfcache)
             if ok:
                 print("%-5s %5s" % ("SAME", "-"))
@@ -1579,7 +1605,8 @@ def main():
         except OSError:
             pass
         try:
-            p = subprocess.run([sys.executable] + argv, cwd=d, stdout=subprocess.PIPE,
+            executable = 'node' if argv[0].endswith(('.cjs', '.mjs')) else sys.executable
+            p = subprocess.run([executable] + argv, cwd=d, stdout=subprocess.PIPE,
                                stderr=subprocess.STDOUT, env=_traced_env(hookdir, logfile))
             out = p.stdout.decode('utf-8', 'replace')
             rc = p.returncode
