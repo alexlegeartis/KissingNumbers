@@ -8,6 +8,8 @@
 | 30 | [248,506](../dim30-row-midpoint-packing/) | 16 | 14 | **2** | **248,508** |
 | 31 | [251,524](../dim30-31-midpoint-exchanges/) | 1,926 | 1,914 | **12** | **251,536** |
 
+The [29D and 30D frame exchanges](../dim29-30-frame-exchanges/) start from Takhanov’s later constructions and reach **232,515** and **249,336**.
+
 The [31D mixed-head exchange](../dim31-mixed-heads/) extends this 31D certificate to **251,600**.
 
 ## Construction

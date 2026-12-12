@@ -1,0 +1,55 @@
+[
+  {
+    "status": "PASS",
+    "dimension": 29,
+    "points": 232515,
+    "squared_norm": 128,
+    "inner_product_limit": 64,
+    "antipodal_pairs": 115495,
+    "unpaired_points": 1525,
+    "distinct_line_pairs_checked": 6669489765,
+    "paired_to_unpaired_checks": 176129875,
+    "unpaired_pairs_checked": 1162050,
+    "unordered_point_pairs_covered": 27031496355,
+    "maximum_checked_product": 64,
+    "canonical_point_sha256": "393aa0bc6009b1f86f138f54a3b1602ec1ffd929edef157964ed25be803db64b",
+    "file_sha256": "6ee1f9e763a5bd44a49e2da60d4ab2bacb38c219d1e2141057b7f9c9e53194b6",
+    "arithmetic": "Exact bounded integer products in binary32; no tolerance",
+    "seconds": 17.485855292528868,
+    "parent_count": 232392,
+    "gain": 123,
+    "inserted": 1950,
+    "removed": 1827,
+    "direct_integer_pairs_by_step": [
+      416857500,
+      16272795,
+      18597960
+    ]
+  },
+  {
+    "status": "PASS",
+    "dimension": 30,
+    "points": 249336,
+    "squared_norm": 128,
+    "inner_product_limit": 64,
+    "antipodal_pairs": 123628,
+    "unpaired_points": 2080,
+    "distinct_line_pairs_checked": 7641879378,
+    "paired_to_unpaired_checks": 257146240,
+    "unpaired_pairs_checked": 2162160,
+    "unordered_point_pairs_covered": 31084095780,
+    "maximum_checked_product": 64,
+    "canonical_point_sha256": "5062d8420cf2a2a74677ad610bc2863e7770b9dbd80361567fad3cdc2ba896f6",
+    "file_sha256": "9dbc81bff3429601a5f67b7920ef3cef72406a80e820d4421f8f5cb37b60b20f",
+    "arithmetic": "Exact bounded integer products in binary32; no tolerance",
+    "seconds": 21.507976533845067,
+    "parent_count": 249300,
+    "gain": 36,
+    "inserted": 4172,
+    "removed": 4136,
+    "direct_integer_pairs_by_step": [
+      1012840448,
+      18946610
+    ]
+  }
+]

@@ -2,6 +2,8 @@
 
 The strict improvement is [251,600 in 31D](../../verifications/improved/dim31-mixed-heads/), up 64 from the repository entry in the [12 December Cohn snapshot](../../common/cohn_20261212.json). The 28D repository result already exceeds [Takhanov’s 223,496](../../verifications/improved/dim28-takhanov-root-exchange/) by 32. The searches below did not beat his 25D, 26D, 27D, 29D or 30D counts.
 
+A subsequent [frame exchange search](../../verifications/improved/dim29-30-frame-exchanges/) beats Takhanov in 29D and 30D by 123 and 36. It changes the underlying frames before the local search.
+
 ## One family in six dimensions
 
 For each configuration we tested the same 240 octad projections and 4,320 complementary projections with every signed tail of the specified form. The last column counts individual insertions compatible with every original row, including the 26D rays.

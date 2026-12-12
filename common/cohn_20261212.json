@@ -2,10 +2,10 @@
   "source": "https://cohn.mit.edu/kissing-numbers/",
   "retrieved_date": "2026-12-12",
   "retrieved_date_timezone": "Europe/Moscow",
-  "retrieved_at_utc": "2026-12-11T21:11:51Z",
-  "retrieval_method": "HTTPS GET, HTTP 200. Timestamp from the HTTP Date header. All 48 table rows parsed, with equal bounds for the six merged cells.",
-  "retrieved_html_sha256": "122f4c749dbfefd6f12d0d9495b60e8179f1ddd81914b3c5e200cc31e9bc32e6",
-  "scope": "Table entries and references at retrieval. Repository comparisons use the README at the pinned commit, before the new 35D, 43D and 45D searches.",
+  "retrieved_at_utc": "2026-12-12T09:31:23Z",
+  "retrieval_method": "HTTPS GET, HTTP 200. Timestamp from the local download completion time. All 48 table rows parsed, with equal bounds for the six merged cells.",
+  "retrieved_html_sha256": "2891e7bdb837ccffb09b7ff869d40f6f6cb01c9d0318f315ea7924678cb7275a",
+  "scope": "Table entries and references at 12:31 Moscow time. The 18 lower bounds credited to this repository match the README at the pinned commit. The repository has since improved four of those bounds. The earlier comparison and Kremer input hashes are in cohn_20261212_0011.json.",
   "repository_reference": {
     "number": 10,
     "text": "A. Kravatskiy, 2026",
@@ -18,6 +18,7 @@
     32,
     33,
     34,
+    35,
     36,
     37,
     38,
@@ -25,14 +26,16 @@
     40,
     41,
     42,
+    43,
     44,
+    45,
     46
   ],
   "all_credited_values_match_current_repository": true,
-  "repository_commit": "f0399e5dcf6b1312f34c24b8c839ecc51d0dfe1b",
+  "repository_commit": "324f0fa54fc22ce3cbe33b174ead09bfb4634bbd",
   "other_lower_bound_sources": [
     {
-      "number": 26,
+      "number": 25,
       "author": "R. Takhanov",
       "dimensions": [
         25,
@@ -60,39 +63,12 @@
       ]
     },
     {
-      "number": 26,
+      "number": 25,
       "author": "R. Takhanov",
       "dimensions": [
         27
       ],
       "url": "https://github.com/k-nic/KissingNumbers/tree/dadcb2940f7c3c3bd478b0543931d3eef9f4bd65/version1"
-    },
-    {
-      "number": 11,
-      "author": "C. Kremer",
-      "dimensions": [
-        35,
-        43,
-        45
-      ],
-      "url": "https://github.com/calistra-labs/calistra-math-proofs/tree/244f0fa84ec6b13c999a5c31607353a96c8a4d41/kissing-lower-bounds",
-      "search_inputs": [
-        {
-          "dimension": 35,
-          "file": "klb_d35_415374.cklb1.txt",
-          "sha256": "d2da2233f23f3e6fd035c6efc0e80f358e8a0b77791e4309be12be8f0917ac0e"
-        },
-        {
-          "dimension": 43,
-          "file": "klb_d43_2921076.cklb1.txt",
-          "sha256": "bbb2a23c1c9b66ee2b61acf7c62aa4695afd05d2294f5516536a5088ba204df1"
-        },
-        {
-          "dimension": 45,
-          "file": "klb_d45_7655896.cklb1.txt",
-          "sha256": "e3948f2e37893eb3fc62df3f999bf8ba8a206b14b16b0773abaf53978180fca5"
-        }
-      ]
     }
   ],
   "bounds": [
@@ -113,7 +89,7 @@
       "lower_bound": 12,
       "upper_bound": 12,
       "reference_numbers": [
-        25
+        24
       ]
     },
     {
@@ -121,8 +97,8 @@
       "lower_bound": 24,
       "upper_bound": 24,
       "reference_numbers": [
-        24,
-        20
+        23,
+        19
       ]
     },
     {
@@ -131,7 +107,7 @@
       "upper_bound": 43,
       "reference_numbers": [
         9,
-        28
+        27
       ]
     },
     {
@@ -140,7 +116,7 @@
       "upper_bound": 76,
       "reference_numbers": [
         9,
-        28
+        27
       ]
     },
     {
@@ -149,7 +125,7 @@
       "upper_bound": 132,
       "reference_numbers": [
         9,
-        28
+        27
       ]
     },
     {
@@ -158,8 +134,8 @@
       "upper_bound": 240,
       "reference_numbers": [
         9,
-        17,
-        23
+        16,
+        22
       ]
     },
     {
@@ -167,8 +143,8 @@
       "lower_bound": 306,
       "upper_bound": 363,
       "reference_numbers": [
-        15,
-        19
+        14,
+        18
       ]
     },
     {
@@ -177,7 +153,7 @@
       "upper_bound": 552,
       "reference_numbers": [
         7,
-        22
+        21
       ]
     },
     {
@@ -186,7 +162,7 @@
       "upper_bound": 867,
       "reference_numbers": [
         2,
-        21
+        20
       ]
     },
     {
@@ -194,7 +170,7 @@
       "lower_bound": 841,
       "upper_bound": 1354,
       "reference_numbers": [
-        27,
+        26,
         4
       ]
     },
@@ -203,7 +179,7 @@
       "lower_bound": 1154,
       "upper_bound": 2063,
       "reference_numbers": [
-        29,
+        28,
         8
       ]
     },
@@ -213,7 +189,7 @@
       "upper_bound": 3172,
       "reference_numbers": [
         7,
-        13
+        12
       ]
     },
     {
@@ -221,8 +197,8 @@
       "lower_bound": 2564,
       "upper_bound": 4851,
       "reference_numbers": [
-        15,
-        12
+        14,
+        11
       ]
     },
     {
@@ -257,7 +233,7 @@
       "lower_bound": 12460,
       "upper_bound": 24372,
       "reference_numbers": [
-        18,
+        17,
         4
       ]
     },
@@ -267,7 +243,7 @@
       "upper_bound": 36128,
       "reference_numbers": [
         5,
-        13
+        12
       ]
     },
     {
@@ -275,8 +251,8 @@
       "lower_bound": 31560,
       "upper_bound": 53423,
       "reference_numbers": [
-        18,
-        13
+        17,
+        12
       ]
     },
     {
@@ -284,8 +260,8 @@
       "lower_bound": 49896,
       "upper_bound": 80638,
       "reference_numbers": [
-        14,
-        13
+        13,
+        12
       ]
     },
     {
@@ -293,8 +269,8 @@
       "lower_bound": 93150,
       "upper_bound": 122092,
       "reference_numbers": [
-        14,
-        13
+        13,
+        12
       ]
     },
     {
@@ -302,9 +278,9 @@
       "lower_bound": 196560,
       "upper_bound": 196560,
       "reference_numbers": [
-        14,
-        17,
-        23
+        13,
+        16,
+        22
       ]
     },
     {
@@ -312,8 +288,8 @@
       "lower_bound": 197595,
       "upper_bound": 264296,
       "reference_numbers": [
-        26,
-        13
+        25,
+        12
       ]
     },
     {
@@ -321,8 +297,8 @@
       "lower_bound": 201236,
       "upper_bound": 366121,
       "reference_numbers": [
-        26,
-        13
+        25,
+        12
       ]
     },
     {
@@ -330,8 +306,8 @@
       "lower_bound": 210108,
       "upper_bound": 519809,
       "reference_numbers": [
-        26,
-        12
+        25,
+        11
       ]
     },
     {
@@ -340,7 +316,7 @@
       "upper_bound": 749409,
       "reference_numbers": [
         10,
-        12
+        11
       ]
     },
     {
@@ -348,8 +324,8 @@
       "lower_bound": 232392,
       "upper_bound": 1073065,
       "reference_numbers": [
-        26,
-        12
+        25,
+        11
       ]
     },
     {
@@ -357,8 +333,8 @@
       "lower_bound": 249300,
       "upper_bound": 1535145,
       "reference_numbers": [
-        26,
-        12
+        25,
+        11
       ]
     },
     {
@@ -367,7 +343,7 @@
       "upper_bound": 2211182,
       "reference_numbers": [
         10,
-        12
+        11
       ]
     },
     {
@@ -376,7 +352,7 @@
       "upper_bound": 3157062,
       "reference_numbers": [
         10,
-        12
+        11
       ]
     },
     {
@@ -385,7 +361,7 @@
       "upper_bound": 4488275,
       "reference_numbers": [
         10,
-        12
+        11
       ]
     },
     {
@@ -394,16 +370,16 @@
       "upper_bound": 6415039,
       "reference_numbers": [
         10,
-        12
+        11
       ]
     },
     {
       "dimension": 35,
-      "lower_bound": 415374,
+      "lower_bound": 415382,
       "upper_bound": 9129495,
       "reference_numbers": [
-        11,
-        12
+        10,
+        11
       ]
     },
     {
@@ -412,7 +388,7 @@
       "upper_bound": 12987549,
       "reference_numbers": [
         10,
-        12
+        11
       ]
     },
     {
@@ -421,7 +397,7 @@
       "upper_bound": 18498316,
       "reference_numbers": [
         10,
-        16
+        15
       ]
     },
     {
@@ -430,7 +406,7 @@
       "upper_bound": 26346940,
       "reference_numbers": [
         10,
-        12
+        11
       ]
     },
     {
@@ -439,7 +415,7 @@
       "upper_bound": 37826766,
       "reference_numbers": [
         10,
-        16
+        15
       ]
     },
     {
@@ -448,7 +424,7 @@
       "upper_bound": 53589200,
       "reference_numbers": [
         10,
-        16
+        15
       ]
     },
     {
@@ -457,7 +433,7 @@
       "upper_bound": 76287040,
       "reference_numbers": [
         10,
-        16
+        15
       ]
     },
     {
@@ -466,16 +442,16 @@
       "upper_bound": 108404055,
       "reference_numbers": [
         10,
-        16
+        15
       ]
     },
     {
       "dimension": 43,
-      "lower_bound": 2921076,
+      "lower_bound": 2921078,
       "upper_bound": 153813582,
       "reference_numbers": [
-        11,
-        16
+        10,
+        15
       ]
     },
     {
@@ -484,16 +460,16 @@
       "upper_bound": 220788272,
       "reference_numbers": [
         10,
-        16
+        15
       ]
     },
     {
       "dimension": 45,
-      "lower_bound": 7655896,
+      "lower_bound": 7655897,
       "upper_bound": 316735249,
       "reference_numbers": [
-        11,
-        16
+        10,
+        15
       ]
     },
     {
@@ -502,7 +478,7 @@
       "upper_bound": 441900184,
       "reference_numbers": [
         10,
-        16
+        15
       ]
     },
     {
@@ -511,7 +487,7 @@
       "upper_bound": 621658419,
       "reference_numbers": [
         3,
-        16
+        15
       ]
     },
     {
@@ -519,8 +495,8 @@
       "lower_bound": 52416000,
       "upper_bound": 867897072,
       "reference_numbers": [
-        15,
-        16
+        14,
+        15
       ]
     }
   ]

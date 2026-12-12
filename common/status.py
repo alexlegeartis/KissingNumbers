@@ -671,8 +671,8 @@ STATUS[30] = ('heads', 'lifted Leech contact midpoints give 248506 by a 340-for-
 STATUS[33] = ('codes', 'joint signed refill gives 370528 by selecting octad signs, stars and roots together (dim33-joint-signed-refill/verify.py)')
 
 # 4 December: verified opposite-code matching and neutral tail recombination.
-STATUS[29] = ('heads', 'antipodal recombination verifies 232272 points (dim29-31-antipodal-recombination/verify.py)')
-STATUS[30] = ('heads', 'antipodal recombination verifies 248508 points (dim29-31-antipodal-recombination/verify.py)')
+STATUS[29] = ('heads', 'frame exchanges verify 232515 points (dim29-30-frame-exchanges/verify.py)')
+STATUS[30] = ('heads', 'frame exchanges verify 249336 points (dim29-30-frame-exchanges/verify.py)')
 STATUS[31] = ('heads', 'mixed heads and joint exchanges verify 251600 points (dim31-mixed-heads/verify.py)')
 
 # Methods used by the current certificates in the December comparison.

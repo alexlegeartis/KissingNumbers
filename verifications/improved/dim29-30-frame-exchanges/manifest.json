@@ -1,0 +1,55 @@
+[
+  {
+    "dimension": 29,
+    "count": 232515,
+    "parent_count": 232392,
+    "gain": 123,
+    "removed": 1827,
+    "inserted": 1950,
+    "steps": [
+      {
+        "removed": 1704,
+        "inserted": 1800,
+        "count": 232488
+      },
+      {
+        "removed": 54,
+        "inserted": 70,
+        "count": 232504
+      },
+      {
+        "removed": 69,
+        "inserted": 80,
+        "count": 232515
+      }
+    ],
+    "coordinates_sha256": "6ee1f9e763a5bd44a49e2da60d4ab2bacb38c219d1e2141057b7f9c9e53194b6",
+    "exchange_sha256": "d3f3bb376c669d48bec83b1477068e43f40767b6f8fa089b9f194bfbc5d949f5",
+    "parent_archive_sha256": "049bbaa3435ab6693b4eb38d905475921771ab9754ce50afa59fe56c9cdec783",
+    "parent_matrix_sha256": "6abf7fe5657e822d9a768a7273765f2215dc4416a5efc1b7f2cafb14f4b11631"
+  },
+  {
+    "dimension": 30,
+    "count": 249336,
+    "parent_count": 249300,
+    "gain": 36,
+    "removed": 4136,
+    "inserted": 4172,
+    "steps": [
+      {
+        "removed": 4072,
+        "inserted": 4096,
+        "count": 249324
+      },
+      {
+        "removed": 64,
+        "inserted": 76,
+        "count": 249336
+      }
+    ],
+    "coordinates_sha256": "9dbc81bff3429601a5f67b7920ef3cef72406a80e820d4421f8f5cb37b60b20f",
+    "exchange_sha256": "755849af44c381772efbfc5c1dd97981869da650a8d25c0fa1d8572adeeaa52f",
+    "parent_archive_sha256": "1630c4a966a0cdaa75a7daf11eaf36c49feb7c3f11090b941b5ce4909139ed1e",
+    "parent_matrix_sha256": "680808b2802c686e43b67994cca5b2378839f1730d3a88456a6f31d58dc5c15a"
+  }
+]

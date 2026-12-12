@@ -89,8 +89,9 @@ for dimensions 1–48. `upper_for` also retains the historical 72D upper bound
 for dimensions 49–72. [`check_cohn.py`](check_cohn.py) checks the source
 credits, README status and RESULTS registry offline. With a saved copy of the
 dated response, `python check_cohn.py --html FILE` checks its SHA-256 digest
-and compares each bound and reference number. The snapshot pins the hashes
-of the six input certificates used for the 26D, 29D, 30D, 35D, 43D and 45D searches.
+and compares each bound and reference number. The 12:31 Moscow snapshot pins the Takhanov input hashes for 26D, 29D and 30D.
+The [00:11 snapshot](cohn_20261212_0011.json) also pins the Kremer inputs for
+35D, 43D and 45D, before the table credited this repository in those dimensions.
 
 `COHN`, `OCTOBER_2026`, `TAU` and `floor_for(d)` keep the historical inputs
 used by the constructions and gain calculations. The original August table
