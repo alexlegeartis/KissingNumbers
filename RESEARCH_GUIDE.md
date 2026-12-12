@@ -92,6 +92,7 @@ In 40D the distance-ten binary search covers all 7 497 quadratic-residue shorten
 <details>
 <summary>Detailed construction notes</summary>
 
+- [Splitting Leech points in 25D-27D](research/25-27-split-tests-20261212/) gives a third 25D equator with **197,595** points in the full configuration and a deformation with 1,837,545 independent parameters. The proofs exclude radial splits against the 971 triples and bound the mean projections of mixed replacements in 132 frames in 26D and 27D.
 - [Frame limits across 25D–48D](research/25-48-frame-limits-20261212/) gives exact whole-frame maxima in 25D–27D, a noncongruent 32D tie and two exchange exclusions. Keeping the 16-coordinate Leech projections limits 40D to exactly **531,120** points.
 - The [28D and 31D quaternary frames](verifications/improved/dim28-31-quaternary-frames/) rebuild the Leech shell and assign pairs of roots to eight frames at once. The full coordinate checks cover **224,656** and **251,942** points, including the radical block in 31D.
 - The [29D and 30D frame exchanges](verifications/improved/dim29-30-frame-exchanges/) use 135 orthogonal frames to move groups of Leech projections together. The verifier recovers both of Takhanov’s original coordinate matrices and checks all final pairs for **232,515** and **249,336** points.

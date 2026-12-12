@@ -1,0 +1,160 @@
+{
+  "exchange25": {
+    "points": 197595,
+    "sha256": "ca6261dc45767a6d664b7401031b444586ca0c3bac4be01ce286959624eebef8",
+    "replacing": [
+      0,
+      2,
+      0,
+      0,
+      2,
+      -2,
+      0,
+      2,
+      0,
+      0,
+      -2,
+      -2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      0,
+      -2,
+      0,
+      0
+    ],
+    "replacement": [
+      -2,
+      2,
+      0,
+      0,
+      2,
+      0,
+      0,
+      2,
+      0,
+      -2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      -2,
+      -2,
+      2,
+      0
+    ],
+    "shell_signatures": [
+      [
+        95664,
+        1144,
+        3
+      ],
+      [
+        95696,
+        1144,
+        3
+      ],
+      [
+        95664,
+        1144,
+        2
+      ]
+    ],
+    "fixed_equator": 118239,
+    "released": 76320,
+    "colors": 526,
+    "levels": 263,
+    "unit_height_min_power": 558,
+    "parameters": 1837545
+  },
+  "radial25": {
+    "sites": 194618,
+    "cases": [
+      118239,
+      71186,
+      3246,
+      957,
+      990
+    ],
+    "cells": 224,
+    "gap": 68,
+    "intervals": [
+      {
+        "lambda_millionths": [
+          200000,
+          600000
+        ],
+        "triples": [
+          0,
+          0
+        ],
+        "compatible_pairs": 0
+      },
+      {
+        "lambda_millionths": [
+          600000,
+          810000
+        ],
+        "triples": [
+          12,
+          0
+        ],
+        "compatible_pairs": 0
+      },
+      {
+        "lambda_millionths": [
+          810000,
+          866026
+        ],
+        "triples": [
+          572,
+          836
+        ],
+        "compatible_pairs": 89524
+      }
+    ]
+  },
+  "mixed": {
+    "26": {
+      "common_lifts": 8192,
+      "common_mixed": 64678,
+      "protected_sites": 67584,
+      "source_retained": 64874,
+      "source_exceptional": [
+        472,
+        448,
+        466
+      ],
+      "source_covered": 63488,
+      "min_row_pairs": 5,
+      "min_opposites": 896,
+      "further_deletions": 176
+    },
+    "27": {
+      "common_lifts": 24576,
+      "common_mixed": 56008,
+      "protected_sites": 67584,
+      "source_retained": 56512,
+      "source_exceptional": [
+        384,
+        320,
+        512
+      ],
+      "source_covered": 55296,
+      "min_row_pairs": 4,
+      "min_opposites": 744,
+      "further_deletions": 24
+    }
+  }
+}
