@@ -1,0 +1,136 @@
+{
+  "full": [
+    {
+      "dimension": 26,
+      "points": 201236,
+      "switches": 44,
+      "anchors": 26,
+      "mandatory": 0,
+      "optional": 316,
+      "all_on_contact_delta": 106474,
+      "separate_changes": 172,
+      "separate_contact_delta": -116,
+      "source_contacts": 441154669,
+      "separate_contacts": 441154553
+    },
+    {
+      "dimension": 27,
+      "points": 210108,
+      "switches": 35,
+      "anchors": 350,
+      "mandatory": 222,
+      "optional": 936,
+      "all_on_contact_delta": -1228,
+      "separate_changes": 773,
+      "separate_contact_delta": -4026,
+      "source_contacts": 424420110,
+      "separate_contacts": 424416084
+    },
+    {
+      "dimension": 29,
+      "points": 232392,
+      "switches": 182,
+      "anchors": 304,
+      "mandatory": 0,
+      "optional": 618,
+      "all_on_contact_delta": -20551,
+      "separate_changes": 413,
+      "separate_contact_delta": -285684,
+      "source_contacts": 395955053,
+      "separate_contacts": 395669369
+    },
+    {
+      "dimension": 30,
+      "points": 249300,
+      "switches": 241,
+      "anchors": 150,
+      "mandatory": 0,
+      "optional": 652,
+      "all_on_contact_delta": -171250,
+      "separate_changes": 528,
+      "separate_contact_delta": -212848,
+      "source_contacts": 381132356,
+      "separate_contacts": 380919508
+    }
+  ],
+  "segments": [
+    {
+      "dimension": 26,
+      "switches": 44,
+      "deletions": 4618,
+      "conditional_halves_and_endpoints": 47708,
+      "pairs": 391055,
+      "opposite": 315148,
+      "rank": 73856,
+      "common_boxes": 1284,
+      "conditional": 767,
+      "boxes": 2295
+    },
+    {
+      "dimension": 27,
+      "switches": 35,
+      "deletions": 13496,
+      "conditional_halves_and_endpoints": 204080,
+      "pairs": 3060530,
+      "opposite": 2865448,
+      "rank": 171248,
+      "common_boxes": 21994,
+      "conditional": 1840,
+      "boxes": 13072
+    },
+    {
+      "dimension": 29,
+      "switches": 182,
+      "deletions": 32320,
+      "conditional_halves_and_endpoints": 200170,
+      "pairs": 16964837,
+      "opposite": 16490954,
+      "rank": 411728,
+      "common_boxes": 61619,
+      "conditional": 536,
+      "boxes": 293876
+    },
+    {
+      "dimension": 30,
+      "switches": 241,
+      "deletions": 47236,
+      "conditional_halves_and_endpoints": 124744,
+      "pairs": 35670282,
+      "opposite": 34983054,
+      "rank": 639322,
+      "common_boxes": 47053,
+      "conditional": 853,
+      "boxes": 1699775
+    }
+  ],
+  "noncontacts": [
+    {
+      "dimension": 26,
+      "switches": 44,
+      "endpoints": 4618,
+      "local_guard_tests": 150
+    },
+    {
+      "dimension": 27,
+      "switches": 35,
+      "endpoints": 13496,
+      "local_guard_tests": 0
+    }
+  ],
+  "midpoints80": [
+    {
+      "dimension": 29,
+      "switches": 182,
+      "pairs": 127874361,
+      "detail": 331851,
+      "final_checks": 2646
+    },
+    {
+      "dimension": 30,
+      "switches": 241,
+      "pairs": 275355048,
+      "detail": 488195,
+      "final_checks": 7047
+    }
+  ]
+}

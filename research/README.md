@@ -1,5 +1,9 @@
 # Research campaigns
 
+## 12 December updates to the Takhanov searches
+
+[Independent exchanges and segment exclusions](26-30-switch-families-20261212/) give at least 2⁴⁴, 2³⁵, 2¹⁸² and 2²⁴¹ inequivalent configurations at the published counts in 26D, 27D, 29D and 30D, respectively. A separate set of exchanges reduces contacts in all four dimensions. The package includes an exporter and exact checks. The [earlier midpoint proof](26-30-midpoint-obstruction-20261212/) concerns the four unmodified sources.
+
 ## 4–5 December campaigns in 26D and 27D
 
 - [Head retiling](26-27-head-retiling-20261204/) and [multiscale rebuilds](26-27-multiscale-rebuild-20261204/) archive distinct benchmark-size witnesses, exact finite-pool exclusions, and tests of coordinated changes to the exterior.

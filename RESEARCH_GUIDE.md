@@ -326,7 +326,7 @@ Barnes–Wall value, and the record) exactly.
 
 ## Experimental discovery workbench
 
-The [Takhanov midpoint replay](research/26-30-midpoint-obstruction-20261212/) rules out a single new contact midpoint with any real tail against the fixed 26D, 27D, 29D and 30D inputs. For further searches, vary the projected body or allow existing points to move or leave.
+The [Takhanov midpoint replay](research/26-30-midpoint-obstruction-20261212/) rules out a single new contact midpoint with any real tail against the fixed 26D, 27D, 29D and 30D inputs. The [switch families](research/26-30-switch-families-20261212/) give many inequivalent starts and separate examples with fewer contacts. With a switch setting fixed, even an asymmetric lift anywhere along a Leech contact segment is blocked. In 26D and 27D this extends to segments between arbitrary pairs of minimal vectors. Further searches can use projections outside these sets or exchange additional points.
 
 The additive [discovery package](discovery/README.md) runs composable construction
 programs for group representations, finite-ring codes and certified coset unions.

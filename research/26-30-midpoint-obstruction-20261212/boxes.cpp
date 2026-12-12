@@ -6,7 +6,12 @@
 
 namespace {
 constexpr int scale = 256;
-constexpr int target = 32 * scale * scale;
+#ifndef TAIL_SQUARED
+#define TAIL_SQUARED 32
+#endif
+static_assert(TAIL_SQUARED == 32 || TAIL_SQUARED == 48);
+constexpr int target = TAIL_SQUARED * scale * scale;
+constexpr int extent = TAIL_SQUARED == 32 ? 6 : 7;
 using Vec = std::array<int, 6>;
 
 struct Box {
@@ -94,11 +99,11 @@ extern "C" int exclude(int k, int n, int rows, const int16_t *tails, const int16
         }
         Test check{k};
         for (int i = 0; i < n; i++)
-            if (h[i] < 0 || h[i]*h[i] < 32*norm[i])
+            if (h[i] < 0 || h[i]*h[i] < TAIL_SQUARED*norm[i])
                 check.planes.push_back({u[i], h[i]*scale});
         Box box;
-        box.lo.fill(-6*scale);
-        box.hi.fill(6*scale);
+        box.lo.fill(-extent*scale);
+        box.hi.fill(extent*scale);
         types[m] = check.empty(box) ? 3 : 0;
         visits[m] = check.visits;
         if (!types[m]) open++;
