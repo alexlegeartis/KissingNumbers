@@ -1,0 +1,91 @@
+{
+  "centres": {
+    "points": 197595,
+    "sha256": "b24f680a44d6f515d8314563b02c3e2dd23ac5c05414db15242f66854867efa9",
+    "retained": 194559,
+    "circles": 971,
+    "rational_points": 123,
+    "squared_sum_before": 95664,
+    "squared_sum_after": 95696,
+    "independent_chord_radius": "1/32768",
+    "free_parameters": 5865,
+    "shell_points_without_circle_contacts": 76320
+  },
+  "families": [
+    {
+      "dimension": 26,
+      "points": 201236,
+      "common": 200776,
+      "groups": 44,
+      "options_by_size": {
+        "2": 28,
+        "7": 1,
+        "8": 2,
+        "10": 1,
+        "11": 1,
+        "12": 3,
+        "15": 6,
+        "18": 2
+      },
+      "configurations": 84362002577290690560000000,
+      "symmetry_factors": [],
+      "fixed_markers": 26,
+      "isometry_classes_at_least": 84362002577290690560000000,
+      "exponent_floor": 86
+    },
+    {
+      "dimension": 27,
+      "points": 210108,
+      "common": 208956,
+      "groups": 96,
+      "options_by_size": {
+        "2": 32,
+        "3": 4,
+        "4": 20,
+        "8": 8,
+        "12": 32
+      },
+      "configurations": 219363555241148949355555883464415852669723119847642221459166724096,
+      "symmetry_factors": [
+        2,
+        4,
+        2,
+        2,
+        16,
+        2,
+        2,
+        2,
+        2
+      ],
+      "fixed_markers": 1452,
+      "isometry_classes_at_least": 26777777739398065106879380305714825765347060528276638361714688,
+      "exponent_floor": 204
+    }
+  ],
+  "chords": [
+    {
+      "dimension": 26,
+      "potential_endpoints": 4762,
+      "multiway_covered": 260,
+      "guard_tests": 150,
+      "directed_halves": 823960,
+      "dependent_tests": 71270,
+      "contact_midpoints": 411980,
+      "common_integer_exclusions": 410629,
+      "common_ray_exclusions": 443,
+      "choice_exclusions": 908
+    },
+    {
+      "dimension": 27,
+      "potential_endpoints": 13632,
+      "multiway_covered": 528,
+      "guard_tests": 0,
+      "directed_halves": 6215424,
+      "dependent_tests": 332544,
+      "contact_midpoints": 3107712,
+      "common_integer_exclusions": 3103232,
+      "common_ray_exclusions": 0,
+      "choice_exclusions": 4480
+    }
+  ]
+}
