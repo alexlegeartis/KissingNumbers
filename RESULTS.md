@@ -1,5 +1,7 @@
 # Results
 
+12 December 2026 — [Quaternary frames](verifications/improved/dim28-31-quaternary-frames/) give **224,656 in 28D** and **251,942 in 31D**. The gains over the previous repository bounds are **1,128** and **342**.
+
 12 December 2026 — [Frame exchanges in 29D and 30D](verifications/improved/dim29-30-frame-exchanges/) give **232,515** and **249,336**, respectively. These improve Takhanov’s [dated bounds](common/cohn_20261212.json) by **123** and **36**.
 
 12 December 2026 — [Mixed heads in 31D](verifications/improved/dim31-mixed-heads/) give **251,600**, up 64 from the 251,536-point parent. The exchange replaces 472 rows with 536.
@@ -363,10 +365,10 @@ The 28 October fill/correct continuation gives 13290553536 in 96D (+294912 over 
 | 25 | 197 056 | **197 586** | 1.00 | `heads` | [critical-cluster replacement with 926 Leech circles and 247 rational points; rational conic contact preservation and complete independent exact proof](verifications/improved/dim25-critical-cluster/) |
 | 26 | 199 868 | **201 214** | 1.01 | `heads` | [111-for-113 ambient chamber and Leech-guard replacement; full exact geometry](verifications/improved/dim26-ambient-guard-rebuild/) |
 | 27 | 201 589 | **209 884** | 1.04 | `heads` | [26D radical-orbit and 27D E8 head-frame exchanges over PackingStar; complete exact final geometry and independent integer exchanges](verifications/improved/dim26-27-radical-orbits/) |
-| 28 | 205 172 | **223 528** | 1.09 | `heads` | [E8 contact cycles and auxiliary-frame exchange over the pinned Takhanov witness; complete exact geometry](verifications/improved/dim28-takhanov-root-exchange/) |
+| 28 | 205 172 | **224 656** | 1.09 | `heads` | [quaternary frames with reconstruction and exact all-pairs geometry](verifications/improved/dim28-31-quaternary-frames/) |
 | 29 | 209 496 | **232 515** | 1.11 | `heads` | [frame exchanges with complete exact pair geometry and reversible integer steps](verifications/improved/dim29-30-frame-exchanges/) |
 | 30 | 220 440 | **249 336** | 1.13 | `heads` | [frame exchanges with complete exact pair geometry and reversible integer steps](verifications/improved/dim29-30-frame-exchanges/) |
-| 31 | 238 350 | **251 600** | 1.06 | `heads` | [mixed heads and joint exchanges with full exact pair geometry](verifications/improved/dim31-mixed-heads/) |
+| 31 | 238 350 | **251 942** | 1.06 | `heads` | [quaternary frames with reconstruction and exact all-pairs geometry](verifications/improved/dim28-31-quaternary-frames/) |
 | 32 | 352 320 | **352 992** | 1.00 | `codes` | [signed octad layers, rational 34D heavy-head rotation and shared root-star deletions; two independent exact proofs](verifications/improved/dim32-35-signed-layers/) |
 | 33 | 370 240 | **370 590** | 1.00 | `heads` | [Recentered dense-pair split](verifications/improved/dim33-recentered-dense-split/) |
 | 34 | 390 980 | **391 010** | 1.00 | `heads` | [Dense antipodal-pair split](verifications/improved/dim34-dense-pair-split/) |
@@ -463,10 +465,10 @@ bound is known in any dimension here, so no value below is known to be optimal -
 | `heads` | 25 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | critical-cluster replacement with 926 Leech circles and 247 rational points; complete independent exact proof; larger compatible families remain open (dim25-critical-cluster/verify.py) |
 | `heads` | 26 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | ambient chamber and exterior Leech-guard exchange; exact ray geometry (dim26-ambient-guard-rebuild/verify.py) |
 | `heads` | 27 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | E8 head-frame replacement: 238 additions and 216 removals from PackingStar 209862; complete exact geometry of all 209884 points (dim26-27-radical-orbits/verify.py) |
-| `heads` | 28 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | E8 root and auxiliary exchange (dim28-takhanov-root-exchange/verify.py) |
+| `heads` | 28 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | quaternary frames give 224656 points with exact pair verification (dim28-31-quaternary-frames/verify.py) |
 | `heads` | 29 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | frame exchanges verify 232515 points (dim29-30-frame-exchanges/verify.py) |
 | `heads` | 30 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | frame exchanges verify 249336 points (dim29-30-frame-exchanges/verify.py) |
-| `heads` | 31 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | mixed heads and joint exchanges verify 251600 points (dim31-mixed-heads/verify.py) |
+| `heads` | 31 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | quaternary frames give 251942 points with exact pair verification (dim28-31-quaternary-frames/verify.py) |
 | `heads` | 33 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | recentered dense antipodal pair split (dim33-recentered-dense-split/verify.py) |
 | `heads` | 34 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | one dense antipodal pair split and 220 parity flips (dim34-dense-pair-split/verify.py) |
 | `heads` | 35 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | eight joint dense pair splits on permuted coordinates with twelve re-signed heads and all stars and roots (dim35-dense-pair-splits/verify.py) |
@@ -492,9 +494,8 @@ refreshed table, not more search.
 | 25 | `dim25-critical-cluster` | verify.py: isolated replay of supplied codes, integer geometry and exact certificate checks |
 | 26 | `dim26-ambient-guard-rebuild` | verify.py: exact ray exchange with optional complete source-pair replay |
 | 27 | `dim26-27-radical-orbits` | verify.py: complete exact coordinates and independent direct-integer module exchange |
-| 28 | `dim28-takhanov-root-exchange` | verify.py: complete exact coordinates and independent direct-integer module exchange |
+| 28, 31 | `dim28-31-quaternary-frames` | verify.py rebuilds the coordinates and verifies all pairs in the quadratic field |
 | 29-30 | `dim29-30-frame-exchanges` | verify.py: complete exact coordinates and independent direct-integer module exchange |
-| 31 | `dim31-mixed-heads` | verify.py: complete exact coordinates and independent direct-integer module exchange |
 | 32 | `dim32-35-signed-layers` | verify.py: isolated replay of supplied codes, integer geometry and exact certificate checks |
 | 33 | `dim33-recentered-dense-split` | verify.py: exact layer and angle checks |
 | 34 | `dim34-dense-pair-split` | verify.py: exact layer and angle checks |

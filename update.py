@@ -83,6 +83,7 @@ DRIVERS.append(('36-37D Coxeter-Todd orbit exchange', os.path.join(V, 'dim36-37-
 DRIVERS.append(('61-67D compatible sign families', os.path.join(V, 'dim61-67-compatible-sign-families'), 'final.py'))
 DRIVERS.append(('68-69D extended Gamma72 moments', os.path.join(V, 'dim68-69-gamma72-extended-moments'), 'final.py'))
 DRIVERS.append(('26D radical-orbit continuation', os.path.join(V, 'dim26-27-radical-orbits'), 'final.py'))
+DRIVERS.append(('28D and 31D quaternary frames', os.path.join(V, 'dim28-31-quaternary-frames'), 'final.py'))
 DRIVERS.append(('28D Takhanov root exchange', os.path.join(V, 'dim28-takhanov-root-exchange'), 'final.py'))
 DRIVERS.append(('36D nonlocal Coxeter-Todd phase rebuild', os.path.join(V, 'dim36-ct-nonlocal'), 'final.py'))
 DRIVERS.append(('37D QR radical support packing', os.path.join(V, 'dim37-qr-radical-families'), 'final.py'))

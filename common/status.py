@@ -673,10 +673,10 @@ STATUS[33] = ('codes', 'joint signed refill gives 370528 by selecting octad sign
 # 4 December: verified opposite-code matching and neutral tail recombination.
 STATUS[29] = ('heads', 'frame exchanges verify 232515 points (dim29-30-frame-exchanges/verify.py)')
 STATUS[30] = ('heads', 'frame exchanges verify 249336 points (dim29-30-frame-exchanges/verify.py)')
-STATUS[31] = ('heads', 'mixed heads and joint exchanges verify 251600 points (dim31-mixed-heads/verify.py)')
+STATUS[31] = ('heads', 'quaternary frames give 251942 points with exact pair verification (dim28-31-quaternary-frames/verify.py)')
 
 # Methods used by the current certificates in the December comparison.
-STATUS[28] = ('heads', 'E8 root and auxiliary exchange (dim28-takhanov-root-exchange/verify.py)')
+STATUS[28] = ('heads', 'quaternary frames give 224656 points with exact pair verification (dim28-31-quaternary-frames/verify.py)')
 STATUS[33] = ('heads', 'recentered dense antipodal pair split (dim33-recentered-dense-split/verify.py)')
 STATUS[34] = ('heads', 'one dense antipodal pair split and 220 parity flips (dim34-dense-pair-split/verify.py)')
 STATUS[35] = ('heads', 'eight joint dense pair splits on permuted coordinates with twelve re-signed heads and all stars and roots (dim35-dense-pair-splits/verify.py)')

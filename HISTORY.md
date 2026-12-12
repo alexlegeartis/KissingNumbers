@@ -4,6 +4,8 @@ Dated milestones and comparison history retained from the main README. [Current 
 
 ## Recent updates
 
+12 December 2026 — [Quaternary frames](verifications/improved/dim28-31-quaternary-frames/) give **224,656 in 28D** and **251,942 in 31D**. The gains over the previous repository bounds are **1,128** and **342**.
+
 12 December 2026 — [Frame exchanges in 29D and 30D](verifications/improved/dim29-30-frame-exchanges/) give **232,515** and **249,336**, respectively. These improve Takhanov’s [dated bounds](common/cohn_20261212.json) by **123** and **36**.
 
 12 December 2026 — [Mixed heads in 31D](verifications/improved/dim31-mixed-heads/) give **251,600**, up 64 from the 251,536-point parent. The exchange replaces 472 rows with 536.
@@ -699,9 +701,10 @@ The gap below is the registered construction minus the entry at retrieval. The [
 | 25 | 197,595 | 197,586 | −9 | Takhanov |
 | 26 | 201,236 | 201,214 | −22 | Takhanov |
 | 27 | 210,108 | 209,884 | −224 | Takhanov |
+| 28 | 223,528 | 224,656 | +1,128 | This repository |
 | 29 | 232,392 | 232,515 | +123 | Takhanov |
 | 30 | 249,300 | 249,336 | +36 | Takhanov |
-| 31 | 251,536 | 251,600 | +64 | This repository |
+| 31 | 251,536 | 251,942 | +406 | This repository |
 | 35 | 415,382 | 415,384 | +2 | This repository |
 | 43 | 2,921,078 | 2,921,383 | +305 | This repository |
 | 45 | 7,655,897 | 7,655,929 | +32 | This repository |
@@ -767,7 +770,7 @@ comparison is given separately by its source.
 | 25 | 197 579 | 197 583 | [Takhanov–Yun](https://github.com/k-nic/kissing_d25-31) | 197 586 |
 | 29 | 209 968 | 210 495 | [K. Li](https://github.com/Felpix-Studios/kissing-number/tree/main/preprints/leech-lift-d28-d31) | 232 515 |
 | 30 | 221 012 | 222 073 | [K. Li](https://github.com/Felpix-Studios/kissing-number/tree/main/preprints/leech-lift-d28-d31) | 249 336 |
-| 31 | 238 662 | 241 079 | [K. Li](https://github.com/Felpix-Studios/kissing-number/tree/main/preprints/leech-lift-d28-d31) | 251 600 |
+| 31 | 238 662 | 241 079 | [K. Li](https://github.com/Felpix-Studios/kissing-number/tree/main/preprints/leech-lift-d28-d31) | 251 942 |
 | 38 | 591 612 | 605 322 | [Q. Lin](https://github.com/QH-Lin/kissing-numbers-33-39) | 662 556 |
 | 39 | 756 116 | 768 916 | [Q. Lin](https://github.com/QH-Lin/kissing-numbers-33-39) | 834 460 |
 

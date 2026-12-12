@@ -1,5 +1,7 @@
 # Verification of repository constructions
 
+12 December 2026 — [Quaternary frames](verifications/improved/dim28-31-quaternary-frames/) give **224,656 in 28D** and **251,942 in 31D**. The gains over the previous repository bounds are **1,128** and **342**. Rebuilding both witnesses from the Golay code and checking their integer and quadratic-field coordinates covers all 25,235,046,840 and 31,737,259,711 unordered pairs.
+
 12 December 2026 — [Frame exchanges in 29D and 30D](verifications/improved/dim29-30-frame-exchanges/) give **232,515** and **249,336**, respectively. These improve Takhanov’s [dated bounds](common/cohn_20261212.json) by **123** and **36**. The complete geometry checks cover 27,031,496,355 and 31,084,095,780 unordered pairs. Independent signed integer checks cover the inserted rows at every step. Reversing the exchanges recovers both original coordinate matrices in order.
 
 12 December 2026 — [Mixed heads in 31D](verifications/improved/dim31-mixed-heads/) give **251,600**, up 64 from the 251,536-point parent. The exchange replaces 472 rows with 536. All 31,651,154,200 unordered pairs pass the exact geometry check. A separate signed-integer calculation covers all 134,713,684 pairs involving at least one insertion.

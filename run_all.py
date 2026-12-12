@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Run every verification in this repository and report a single verdict.
 
-    python run_all.py              # 273 scripts, including large exact certificate replays
-    python run_all.py --full       # 380 scripts
+    python run_all.py              # 274 scripts, including large exact certificate replays
+    python run_all.py --full       # 381 scripts
     python run_all.py --list       # just list what would run
     python run_all.py --changed    # do not re-run a job whose inputs have not moved
     python run_all.py --only dim31 # just the jobs whose label or command matches
@@ -213,6 +213,7 @@ JOBS = [
     ('dim35-shared-root-heads: exact signed-root trade', os.path.join(V, 'improved', 'dim35-shared-root-heads'), ['verify.py'], 1.0, True),
     ('dim35-dense-pair-splits: exact joint dense and signed-sparse exchange', os.path.join(V, 'improved', 'dim35-dense-pair-splits'), ['verify.py'], 1.0, True),
     ('29D Takhanov auxiliary exchange and complete geometry', os.path.join(V, 'improved', 'dim29-takhanov-auxiliary-exchange'), ['verify.py'], 1.0, True),
+    ('dim28-31-quaternary-frames: exact Golay reconstruction and all pairs', os.path.join(V, 'improved', 'dim28-31-quaternary-frames'), ['verify.py'], 0.6, True),
     ('dim29-30-frame-exchanges: complete exact geometry and integer steps', os.path.join(V, 'improved', 'dim29-30-frame-exchanges'), ['verify.py'], 1.8, True),
     ('dim31-mixed-heads: full pair verification', os.path.join(V, 'improved', 'dim31-mixed-heads'), ['verify.py'], 1.0, True),
     ('29D–31D antipodal recombinations: complete exact geometry', os.path.join(V, 'improved', 'dim29-31-antipodal-recombination'), ['verify.py'], 15.0, True),
@@ -781,6 +782,7 @@ def _sota_jobs(quick=False):
         ('dim35-octad-switches', ('audit.py',)),
         ('dim35-shared-root-heads', ('verify.py',)),
         ('dim35-dense-pair-splits', ('verify.py',)),
+        ('dim28-31-quaternary-frames', ('verify.py',)),
         ('dim29-30-frame-exchanges', ('verify.py',)),
         ('dim31-mixed-heads', ('verify.py',)),
         ('dim29-31-antipodal-recombination', ('verify.py',)),
@@ -1115,6 +1117,7 @@ def _sota_coverage(jobs, results=None):
         ('dim29-even-grid-exchange', [29], [('verify.py',)], 'exact integer exchange replay for 232157 points; --full independently checks all final pairs'),
         ('dim29-takhanov-auxiliary-exchange', [29], [('verify.py',)],
          'complete exact geometry for 232154 points and the pinned 22-for-21 exchange'),
+        ('dim28-31-quaternary-frames', [28, 31], [('verify.py',)], 'quaternary frames and complete exact pair geometry for 224656 and 251942 points'),
         ('dim29-30-frame-exchanges', [29, 30], [('verify.py',)], 'exact geometry and signed integer exchanges for 232515 and 249336 points'),
         ('dim31-mixed-heads', [31], [('verify.py',)], 'exact geometry and signed integer exchange for 251600 points'),
         ('dim29-31-antipodal-recombination', [29, 30, 31], [('verify.py',)],

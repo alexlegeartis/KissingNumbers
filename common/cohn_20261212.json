@@ -5,7 +5,7 @@
   "retrieved_at_utc": "2026-12-12T09:31:23Z",
   "retrieval_method": "HTTPS GET, HTTP 200. Timestamp from the local download completion time. All 48 table rows parsed, with equal bounds for the six merged cells.",
   "retrieved_html_sha256": "2891e7bdb837ccffb09b7ff869d40f6f6cb01c9d0318f315ea7924678cb7275a",
-  "scope": "Table entries and references at 12:31 Moscow time. The 18 lower bounds credited to this repository match the README at the pinned commit. The repository has since improved four of those bounds. The earlier comparison and Kremer input hashes are in cohn_20261212_0011.json.",
+  "scope": "Table entries and references at 12:31 Moscow time. The 18 lower bounds credited to this repository match the README at the pinned commit. The repository has since improved five of those bounds. The earlier comparison and Kremer input hashes are in cohn_20261212_0011.json.",
   "repository_reference": {
     "number": 10,
     "text": "A. Kravatskiy, 2026",

@@ -466,6 +466,16 @@ for _package in ('dim26-27-radical-orbits', 'dim30-bw14-module', 'dim30-leech-sl
         add(_row['dimension'], _row['total'], _package,
             'verify.py: complete exact coordinates and independent direct-integer module exchange')
 
+# Quaternary frames reconstructed directly from the Golay code.
+_package = 'dim28-31-quaternary-frames'
+_spec = importlib.util.spec_from_file_location(_package.replace('-', '_'),
+    os.path.join(IMP, _package, 'final.py'))
+_driver = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(_driver)
+for _row in _driver.results():
+    add(_row['dimension'], _row['total'], _package,
+        'verify.py rebuilds the coordinates and verifies all pairs in the quadratic field')
+
 # 4 December: neutral signed-tail recombination and opposite-code matching.
 _package = 'dim29-31-antipodal-recombination'
 _spec = importlib.util.spec_from_file_location(_package.replace('-', '_'),
@@ -2980,6 +2990,7 @@ if '--write-results' in sys.argv and not fail:
         'dim30-row-midpoint-packing': 'packing of lifted Leech contact midpoints with complete exact geometry',
         'dim30-reflected-certificate-unions': 'four reflected certificate unions and four auxiliary points with complete exact geometry',
         'dim30-contact-sum-exchanges': 'contact-sum continuation with shared deletion pricing and complete exact geometry',
+        'dim28-31-quaternary-frames': 'quaternary frames with reconstruction and exact all-pairs geometry',
         'dim29-30-frame-exchanges': 'frame exchanges with complete exact pair geometry and reversible integer steps',
         'dim31-mixed-heads': 'mixed heads and joint exchanges with full exact pair geometry',
         'dim29-31-antipodal-recombination': 'signed tail recombinations and antipodal matching; full exact pair geometry',
@@ -3135,6 +3146,8 @@ if '--write-results' in sys.argv and not fail:
     out = []
     out.append("# Results")
     out.append("")
+    out.append('12 December 2026 — [Quaternary frames](verifications/improved/dim28-31-quaternary-frames/) give **224,656 in 28D** and **251,942 in 31D**. The gains over the previous repository bounds are **1,128** and **342**.')
+    out.append('')
     out.append('12 December 2026 — [Frame exchanges in 29D and 30D](verifications/improved/dim29-30-frame-exchanges/) give **232,515** and **249,336**, respectively. These improve Takhanov’s [dated bounds](common/cohn_20261212.json) by **123** and **36**.')
     out.append('')
     out.append('12 December 2026 — [Mixed heads in 31D](verifications/improved/dim31-mixed-heads/) give **251,600**, up 64 from the 251,536-point parent. The exchange replaces 472 rows with 536.')

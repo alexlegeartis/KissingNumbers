@@ -92,6 +92,7 @@ In 40D the distance-ten binary search covers all 7 497 quadratic-residue shorten
 <details>
 <summary>Detailed construction notes</summary>
 
+- The [28D and 31D quaternary frames](verifications/improved/dim28-31-quaternary-frames/) rebuild the Leech shell and assign pairs of roots to eight frames at once. The full coordinate checks cover **224,656** and **251,942** points, including the radical block in 31D.
 - The [29D and 30D frame exchanges](verifications/improved/dim29-30-frame-exchanges/) use 135 orthogonal frames to move groups of Leech projections together. The verifier recovers both of Takhanov’s original coordinate matrices and checks all final pairs for **232,515** and **249,336** points.
 - The [31D mixed-head exchange](verifications/improved/dim31-mixed-heads/) gives **251,600** by combining two squared-norm-32 projections with a squared-norm-64 tail and changing the surrounding layers. The [cross-dimensional scan](research/25-31-mixed-search-20261212/) checks the same family in 26D–31D.
 - **26–31D (13 November checkpoint):** **201 188, 209 884, 222 120, 231 814, 248 212 and 251 420**. The [26D/27D radical-orbit and head-frame exchanges](verifications/improved/dim26-27-radical-orbits/), [28D sextet unions](verifications/improved/dim28-29-november-sextets/), [29D native design](verifications/improved/dim29-30-native-partial-design/), [30D exact certificate unions](verifications/improved/dim30-certificate-unions/) and [31D annealed design](verifications/improved/dim31-annealed-design/) supply complete exact proofs. Earlier construction packages remain available.
@@ -185,7 +186,7 @@ and SHA-256 inventory, before being removed here. The unrestricted bound remains
 `40 <= tau(5) <= 44`.
 
 
-### `verifications/improved/` — 291 packages, 70 dimensions
+### `verifications/improved/` — 292 packages, 70 dimensions
 
 Every current claim is in this tier. The historical 96D ERS evaluation remains
 in `closed/dim96-ers-takeover/`; the new doubled-support construction is larger.
@@ -196,6 +197,7 @@ in `improved/` may now be superseded by a later publication; its package is reta
 
 | package                                                                                      | dims   | the idea                                                                                                                                                                                     |
 | -------------------------------------------------------------------------------------------- | ------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`dim28-31-quaternary-frames`](verifications/improved/dim28-31-quaternary-frames/) | 28, 31 | Quaternary frames with 224,656 and 251,942 points and complete pair checks |
 | [`dim29-30-frame-exchanges`](verifications/improved/dim29-30-frame-exchanges/) | 29–30 | Frame exchanges giving 232,515 and 249,336 points with complete exact geometry |
 | [`dim31-mixed-heads`](verifications/improved/dim31-mixed-heads/) | 31 | 251,600 points from a mixed-head exchange with complete exact geometry |
 | [`dim62-partial-nonary-refill`](verifications/improved/dim62-partial-nonary-refill/) | 62 | Checked partial sign fibres and exact enumeration of the individual old blockers |
@@ -411,10 +413,10 @@ remain tied to its earlier registry scope until the deferred paper update.
 `python run_all.py --sota` verifies the current repository constructions.
 
 ```bash
-python run_all.py          # 273 scripts, including exact certificate replays
+python run_all.py          # 274 scripts, including exact certificate replays
 python run_all.py --changed   # skip jobs whose inputs have not moved since they passed
 python run_all.py --only dim31 # just the jobs whose label or command matches
-python run_all.py --full   # 380 scripts: adds the all-pairs sweep, the
+python run_all.py --full   # 381 scripts: adds the all-pairs sweep, the
                            # negative controls, the class regeneration and the LP brackets
 python run_all.py --list   # what would run, and roughly how long each takes
 python run_all.py --only p48-heads  # October constructions: exact consistency replay

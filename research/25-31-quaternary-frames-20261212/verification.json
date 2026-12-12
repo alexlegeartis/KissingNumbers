@@ -1,0 +1,67 @@
+[
+  {
+    "dimension": 25,
+    "points": 197202,
+    "extra": 1282,
+    "antipodal_pairs": 98601,
+    "squared_norm": 128,
+    "product_limit": 64,
+    "unordered_pairs_covered": 19444215801,
+    "mixed_line_pairs": 62792360,
+    "status": "PASS",
+    "design_sha256": "2f61293f804059dc68a099a203b1fea5c2fb2b9bd99253119d6af7f23f178115",
+    "coefficient_sha256": "489e039c1b2eb70e99d1bbbbf67706fafab2270b6835356b5499370465c427b2"
+  },
+  {
+    "dimension": 26,
+    "points": 201172,
+    "extra": 0,
+    "antipodal_pairs": 100586,
+    "squared_norm": 128,
+    "product_limit": 64,
+    "unordered_pairs_covered": 20234986206,
+    "mixed_line_pairs": 0,
+    "status": "PASS",
+    "design_sha256": "357e36070114278acaea13da4d7865222ce22071869e6653d2e945c8f81e4871",
+    "coefficient_sha256": "43e85724d73e8fca9a236e77672ebd74515b3e5d2c3c1aee970a170944f1a27c"
+  },
+  {
+    "dimension": 27,
+    "points": 209758,
+    "extra": 0,
+    "antipodal_pairs": 104879,
+    "squared_norm": 128,
+    "product_limit": 64,
+    "unordered_pairs_covered": 21999104403,
+    "mixed_line_pairs": 0,
+    "status": "PASS",
+    "design_sha256": "d04472a07f9ce5593b5cc556e8a5b31c726e85c1f0f107a1721f1b76d7c830a7",
+    "coefficient_sha256": "8d479237a8254aab5c797db4c6cc5a227b25bc2eb9739d0bcad016d168f68d3b"
+  },
+  {
+    "dimension": 29,
+    "points": 231640,
+    "extra": 0,
+    "antipodal_pairs": 115820,
+    "squared_norm": 128,
+    "product_limit": 64,
+    "unordered_pairs_covered": 26828428980,
+    "mixed_line_pairs": 0,
+    "status": "PASS",
+    "design_sha256": "789108af36422c070702e265566bf17bd3aba4602a296683f68dfb55d7ff28cd",
+    "coefficient_sha256": "12cc23dae056d8169ac00c8683ab25ddd0196778c0d204205ccd4655fd302cea"
+  },
+  {
+    "dimension": 30,
+    "points": 243292,
+    "extra": 0,
+    "antipodal_pairs": 121646,
+    "squared_norm": 128,
+    "product_limit": 64,
+    "unordered_pairs_covered": 29595376986,
+    "mixed_line_pairs": 0,
+    "status": "PASS",
+    "design_sha256": "0f4980659eb4b75e8d92dbe2b0685832c51ca17df33a44b39e2312efcc98d21a",
+    "coefficient_sha256": "54ab8605e69909547cea7f8879ff27c9e5bc6ec18c3e6af3c7e794c5f2d99d31"
+  }
+]

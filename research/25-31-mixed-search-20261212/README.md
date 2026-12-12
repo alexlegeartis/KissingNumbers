@@ -4,6 +4,8 @@ The strict improvement is [251,600 in 31D](../../verifications/improved/dim31-mi
 
 A subsequent [frame exchange search](../../verifications/improved/dim29-30-frame-exchanges/) beats Takhanov in 29D and 30D by 123 and 36. It changes the underlying frames before the local search.
 
+The later [quaternary construction](../../verifications/improved/dim28-31-quaternary-frames/) raises 28D to **224,656** and 31D to **251,942**. The table below describes the earlier search inputs.
+
 ## One family in six dimensions
 
 For each configuration we tested the same 240 octad projections and 4,320 complementary projections with every signed tail of the specified form. The last column counts individual insertions compatible with every original row, including the 26D rays.
