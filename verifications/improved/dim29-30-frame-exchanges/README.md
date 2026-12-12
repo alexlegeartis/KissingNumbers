@@ -2,10 +2,10 @@
 
 These lower bounds start from [Takhanov’s version 0.3 certificates](https://github.com/k-nic/KissingNumbers/tree/fde032ddd235aa146bfc1ad37e8f46ba8250c08c/version3/certificates). The [12 December 2026 snapshot of Cohn’s table](../../../common/cohn_20261212.json) gives the same starting counts.
 
-| Dimension | Takhanov | Removed | Inserted | Gain | Final coordinates | Exchange |
+| Dimension | Takhanov | Removed | Inserted | Gain | Final bound | Data |
 |---:|---:|---:|---:|---:|---:|---|
-| 29 | 232,392 | 1,827 | 1,950 | **123** | [232,515](data/coordinates29.npz) | [29D steps](data/exchange29.npz) |
-| 30 | 249,300 | 4,136 | 4,172 | **36** | [249,336](data/coordinates30.npz) | [30D steps](data/exchange30.npz) |
+| 29 | 232,392 | 1,827 | 1,950 | **123** | 232,515 | [Coordinates](data/coordinates29.npz) · [Steps](data/exchange29.npz) |
+| 30 | 249,300 | 4,136 | 4,172 | **36** | 249,336 | [Coordinates](data/coordinates30.npz) · [Steps](data/exchange30.npz) |
 
 The two middle counts compare the initial and final sets directly. Some intermediate changes cancel. Each archive contains integer rows of squared norm 128 with off-diagonal products at most 64. Divide the rows by √128 for unit vectors.
 
@@ -67,12 +67,12 @@ OPENBLAS_NUM_THREADS=1 python "$dir/verify.py"
 
 The registry uses [final.py](final.py) to compare the archive sizes with the manifest. The first command rebuilds the frame partition and checks the first move. The second verifies [the manifest](manifest.json), reconstructs both parents in their original order, and checks their little-endian signed 16-bit matrix hashes. Each step records the sorted zero-based positions of the removed rows, the rows themselves, and the rows appended after keeping the others in order. To compare directly with the published archives, put `coordinates29_232392.npz` and `coordinates30_249300.npz` together and pass `--inputs /path/to/archives` to `verify.py`. The two archive hashes are pinned in the manifest.
 
-| Dimension | Step | Removed | Inserted | Result |
-|---:|---|---:|---:|---:|
-| 29 | Frame exchange | 1,704 | 1,800 | 232,488 |
-| 29 | Frame 72 refinement | 54 | 70 | 232,504 |
-| 29 | Local exchanges | 69 | 80 | 232,515 |
-| 30 | Frame exchange | 4,072 | 4,096 | 249,324 |
-| 30 | Local exchanges | 64 | 76 | 249,336 |
+| Dimension | Step | Removed | Inserted | After step | Final bound |
+|---:|---|---:|---:|---:|---:|
+| 29 | Frame exchange | 1,704 | 1,800 | 232,488 | 232,515 |
+| 29 | Frame 72 refinement | 54 | 70 | 232,504 | 232,515 |
+| 29 | Local exchanges | 69 | 80 | 232,515 | 232,515 |
+| 30 | Frame exchange | 4,072 | 4,096 | 249,324 | 249,336 |
+| 30 | Local exchanges | 64 | 76 | 249,336 | 249,336 |
 
 The verifier checks every insertion against the entire configuration at its step in signed 64-bit integer arithmetic. Separately, the [full geometry checker](../dim27-31-joint-refills/verify_geometry.py) checks norms, uniqueness and **all 27,031,496,355 and 31,084,095,780 unordered pairs** directly from the final archives. It groups opposite pairs only where both signs occur. All products and partial sums are integers of magnitude at most 30 × 16², exactly representable in binary32. The maximum off-diagonal product in both cases is 64. See the [verification report](data/verification.json). The final bounds require no assumption about the validity of the parent configurations or optimality of the searches.
