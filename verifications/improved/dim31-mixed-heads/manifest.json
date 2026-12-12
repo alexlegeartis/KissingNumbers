@@ -1,0 +1,10 @@
+{
+  "dimension": 31,
+  "count": 251600,
+  "parent_count": 251536,
+  "gain": 64,
+  "inserted": 536,
+  "removed": 472,
+  "coordinates_sha256": "e6274d116386fe040368eb256bf7f872cef9ebf0456d161b78c7feb5b2824883",
+  "exchange_sha256": "926323eb66b97b718e173d4e22104dac65e52f73f6db838f2da8e138e57afd64"
+}

@@ -8,6 +8,8 @@
 | 30 | [248,506](../dim30-row-midpoint-packing/) | 16 | 14 | **2** | **248,508** |
 | 31 | [251,524](../dim30-31-midpoint-exchanges/) | 1,926 | 1,914 | **12** | **251,536** |
 
+The [31D mixed-head exchange](../dim31-mixed-heads/) extends this 31D certificate to **251,600**.
+
 ## Construction
 
 For two valid codes, their common points can be kept and all remaining conflicts are between the two exclusive sets. A maximum bipartite matching gives a maximum-cardinality compatible union. Alternating closures of optional matched rows let us take different unions of that same cardinality. A move of this kind can change which points lack their antipodes, even when it adds nothing to the point count.

@@ -1,5 +1,7 @@
 # Verification of repository constructions
 
+12 December 2026 — [Mixed heads in 31D](verifications/improved/dim31-mixed-heads/) give **251,600**, up 64 from the 251,536-point parent. The exchange replaces 472 rows with 536. All 31,651,154,200 unordered pairs pass the exact geometry check. A separate signed-integer calculation covers all 134,713,684 pairs involving at least one insertion.
+
 12 December 2026 — The [35D witness](verifications/improved/dim35-dense-pair-splits/) checks **415,384** directions from Carder’s pinned archive. The [43D witness](verifications/improved/dim41-43-affine-sections/) checks **2,921,383** points by recounting 119 families and testing 3,470 individual body points and eight pure directions. The [45D witness](verifications/improved/dim45-p48m-partial-section/) checks **7,655,929** points by counting 56 full families and checking 33 tilted directions and one pole. All three exceed [Cohn’s dated entries](common/cohn_20261212.json). The external values in 25–27D and 29–30D are comparisons. The retained certificates in those dimensions prove the numbers in the “this work” column.
 
 5 December 2026 — [Balanced Hamming chart restoration](verifications/improved/dim67-balanced-chart-restoration/) completes six previously partial banks and raises **67D to 454,699,272** (6,656 added, 5,376 removed; net +1,280).

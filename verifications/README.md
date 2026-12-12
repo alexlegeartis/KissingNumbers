@@ -7,13 +7,14 @@ shows where the doors are shut.
 
 ## [`improved/`](improved/) — all 70 claims, including retained historical records
 
-289 packages, one per **construction idea** rather than one per dimension, because several
+290 packages, one per **construction idea** rather than one per dimension, because several
 ideas each cover a range. Each package reports its own construction. Earlier results are retained constructions.
 For the strongest registered bound in each dimension see [RESULTS.md](../RESULTS.md). The index also links
 to replay scripts and helpers omitted from those documents, including frozen proofs.
 
 | package | dims | status |
 |---|---|---|
+| [`dim31-mixed-heads`](improved/dim31-mixed-heads/) | 31 | 251,600 points from a mixed-head exchange with complete exact geometry |
 | [`dim29-31-antipodal-recombination`](improved/dim29-31-antipodal-recombination/) | 29–31 | Antipodal recombination in dimensions 29–31 |
 | [`dim29-even-grid-exchange`](improved/dim29-even-grid-exchange/) | 29 | A 232,157-point kissing configuration in dimension 29 · [driver `final.py`](improved/dim29-even-grid-exchange/final.py) |
 | [`dim29-four-body-restore`](improved/dim29-four-body-restore/) | 29 | 232,244 kissing points in dimension 29 |

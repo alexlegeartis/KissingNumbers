@@ -1,5 +1,7 @@
 # Results
 
+12 December 2026 — [Mixed heads in 31D](verifications/improved/dim31-mixed-heads/) give **251,600**, up 64 from the 251,536-point parent. The exchange replaces 472 rows with 536.
+
 12 December 2026 — [Eight dense-pair splits in 35D](verifications/improved/dim35-dense-pair-splits/) give **415,384**, [305 additional short vectors in 43D](verifications/improved/dim41-43-affine-sections/) give **2,921,383** and [33 tilted directions in the 45D P48m section](verifications/improved/dim45-p48m-partial-section/) give **7,655,929**. These exceed the three Kremer entries in the [Cohn snapshot](common/cohn_20261212.json) by 10, 307 and 33 respectively. [Current comparisons and credits](README.md#results-and-construction-history).
 
 4 December 2026 — The [joint octad–star rebuild](verifications/improved/dim40-joint-octad-star-rebuild/) gives **1,140,183 in 40D**, 1,008 above [Carder’s 1,139,175](https://doi.org/10.5281/zenodo.24619144) and 1,024 above our previous 1,139,159.
@@ -362,7 +364,7 @@ The 28 October fill/correct continuation gives 13290553536 in 96D (+294912 over 
 | 28 | 205 172 | **223 528** | 1.09 | `heads` | [E8 contact cycles and auxiliary-frame exchange over the pinned Takhanov witness; complete exact geometry](verifications/improved/dim28-takhanov-root-exchange/) |
 | 29 | 209 496 | **232 272** | 1.11 | `heads` | [signed tail recombinations and antipodal matching; full exact pair geometry](verifications/improved/dim29-31-antipodal-recombination/) |
 | 30 | 220 440 | **248 508** | 1.13 | `heads` | [signed tail recombinations and antipodal matching; full exact pair geometry](verifications/improved/dim29-31-antipodal-recombination/) |
-| 31 | 238 350 | **251 536** | 1.06 | `heads` | [signed tail recombinations and antipodal matching; full exact pair geometry](verifications/improved/dim29-31-antipodal-recombination/) |
+| 31 | 238 350 | **251 600** | 1.06 | `heads` | [mixed heads and joint exchanges with full exact pair geometry](verifications/improved/dim31-mixed-heads/) |
 | 32 | 352 320 | **352 992** | 1.00 | `codes` | [signed octad layers, rational 34D heavy-head rotation and shared root-star deletions; two independent exact proofs](verifications/improved/dim32-35-signed-layers/) |
 | 33 | 370 240 | **370 590** | 1.00 | `heads` | [Recentered dense-pair split](verifications/improved/dim33-recentered-dense-split/) |
 | 34 | 390 980 | **391 010** | 1.00 | `heads` | [Dense antipodal-pair split](verifications/improved/dim34-dense-pair-split/) |
@@ -462,7 +464,7 @@ bound is known in any dimension here, so no value below is known to be optimal -
 | `heads` | 28 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | E8 root and auxiliary exchange (dim28-takhanov-root-exchange/verify.py) |
 | `heads` | 29 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | antipodal recombination verifies 232272 points (dim29-31-antipodal-recombination/verify.py) |
 | `heads` | 30 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | antipodal recombination verifies 248508 points (dim29-31-antipodal-recombination/verify.py) |
-| `heads` | 31 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | antipodal recombination verifies 251536 points (dim29-31-antipodal-recombination/verify.py) |
+| `heads` | 31 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | mixed heads and joint exchanges verify 251600 points (dim31-mixed-heads/verify.py) |
 | `heads` | 33 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | recentered dense antipodal pair split (dim33-recentered-dense-split/verify.py) |
 | `heads` | 34 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | one dense antipodal pair split and 220 parity flips (dim34-dense-pair-split/verify.py) |
 | `heads` | 35 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | eight joint dense pair splits on permuted coordinates with twelve re-signed heads and all stars and roots (dim35-dense-pair-splits/verify.py) |
@@ -489,7 +491,8 @@ refreshed table, not more search.
 | 26 | `dim26-ambient-guard-rebuild` | verify.py: exact ray exchange with optional complete source-pair replay |
 | 27 | `dim26-27-radical-orbits` | verify.py: complete exact coordinates and independent direct-integer module exchange |
 | 28 | `dim28-takhanov-root-exchange` | verify.py: complete exact coordinates and independent direct-integer module exchange |
-| 29-31 | `dim29-31-antipodal-recombination` | verify.py: full exact pair geometry and direct signed-integer exchange checks |
+| 29-30 | `dim29-31-antipodal-recombination` | verify.py: full exact pair geometry and direct signed-integer exchange checks |
+| 31 | `dim31-mixed-heads` | verify.py: complete exact coordinates and independent direct-integer module exchange |
 | 32 | `dim32-35-signed-layers` | verify.py: isolated replay of supplied codes, integer geometry and exact certificate checks |
 | 33 | `dim33-recentered-dense-split` | verify.py: exact layer and angle checks |
 | 34 | `dim34-dense-pair-split` | verify.py: exact layer and angle checks |

@@ -4,6 +4,8 @@ Dated milestones and comparison history retained from the main README. [Current 
 
 ## Recent updates
 
+12 December 2026 — [Mixed heads in 31D](verifications/improved/dim31-mixed-heads/) give **251,600**, up 64 from the 251,536-point parent. The exchange replaces 472 rows with 536.
+
 12 December 2026 — [Eight dense-pair splits in 35D](verifications/improved/dim35-dense-pair-splits/) give **415,384**, [305 additional short vectors in 43D](verifications/improved/dim41-43-affine-sections/) give **2,921,383** and [33 tilted directions in the 45D P48m section](verifications/improved/dim45-p48m-partial-section/) give **7,655,929**. These exceed the three Kremer entries in the [Cohn snapshot](common/cohn_20261212.json) by 10, 307 and 33 respectively.
 
 The [preceding commit](https://github.com/alexlegeartis/KissingNumbers/tree/324f0fa54fc22ce3cbe33b174ead09bfb4634bbd) reached 415,382 in 35D, 2,921,078 in 43D and 7,655,897 in 45D. The new witnesses add 2, 305 and 32 points respectively.
@@ -762,7 +764,7 @@ comparison is given separately by its source.
 | 25 | 197 579 | 197 583 | [Takhanov–Yun](https://github.com/k-nic/kissing_d25-31) | 197 586 |
 | 29 | 209 968 | 210 495 | [K. Li](https://github.com/Felpix-Studios/kissing-number/tree/main/preprints/leech-lift-d28-d31) | 232 272 |
 | 30 | 221 012 | 222 073 | [K. Li](https://github.com/Felpix-Studios/kissing-number/tree/main/preprints/leech-lift-d28-d31) | 248 508 |
-| 31 | 238 662 | 241 079 | [K. Li](https://github.com/Felpix-Studios/kissing-number/tree/main/preprints/leech-lift-d28-d31) | 251 536 |
+| 31 | 238 662 | 241 079 | [K. Li](https://github.com/Felpix-Studios/kissing-number/tree/main/preprints/leech-lift-d28-d31) | 251 600 |
 | 38 | 591 612 | 605 322 | [Q. Lin](https://github.com/QH-Lin/kissing-numbers-33-39) | 662 556 |
 | 39 | 756 116 | 768 916 | [Q. Lin](https://github.com/QH-Lin/kissing-numbers-33-39) | 834 460 |
 

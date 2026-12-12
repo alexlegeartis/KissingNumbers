@@ -93,6 +93,7 @@ In 40D the distance-ten binary search covers all 7 497 quadratic-residue shorten
 <details>
 <summary>Detailed construction notes</summary>
 
+- The [31D mixed-head exchange](verifications/improved/dim31-mixed-heads/) gives **251,600** by combining two squared-norm-32 projections with a squared-norm-64 tail and changing the surrounding layers. The [cross-dimensional scan](research/25-31-mixed-search-20261212/) checks the same family in 26D–31D.
 - **26–31D (13 November checkpoint):** **201 188, 209 884, 222 120, 231 814, 248 212 and 251 420**. The [26D/27D radical-orbit and head-frame exchanges](verifications/improved/dim26-27-radical-orbits/), [28D sextet unions](verifications/improved/dim28-29-november-sextets/), [29D native design](verifications/improved/dim29-30-native-partial-design/), [30D exact certificate unions](verifications/improved/dim30-certificate-unions/) and [31D annealed design](verifications/improved/dim31-annealed-design/) supply complete exact proofs. Earlier construction packages remain available.
 
 - **29D** gains one point over Takhanov’s bound of 232,153 by replacing two E8 roots with four midpoints and repacking 19 auxiliary points into 18. [Complete exact proof](verifications/improved/dim29-takhanov-auxiliary-exchange/).
@@ -184,7 +185,7 @@ and SHA-256 inventory, before being removed here. The unrestricted bound remains
 `40 <= tau(5) <= 44`.
 
 
-### `verifications/improved/` — 289 packages, 70 dimensions
+### `verifications/improved/` — 290 packages, 70 dimensions
 
 Every current claim is in this tier. The historical 96D ERS evaluation remains
 in `closed/dim96-ers-takeover/`; the new doubled-support construction is larger.
@@ -195,6 +196,7 @@ in `improved/` may now be superseded by a later publication; its package is reta
 
 | package                                                                                      | dims   | the idea                                                                                                                                                                                     |
 | -------------------------------------------------------------------------------------------- | ------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`dim31-mixed-heads`](verifications/improved/dim31-mixed-heads/) | 31 | 251,600 points from a mixed-head exchange with complete exact geometry |
 | [`dim62-partial-nonary-refill`](verifications/improved/dim62-partial-nonary-refill/) | 62 | Checked partial sign fibres and exact enumeration of the individual old blockers |
 | [`dim71-gamma72-single-block-refill`](verifications/improved/dim71-gamma72-single-block-refill/) | 71 | An exact Leech-block refill of the four projected Γ72 slices |
 | [`dim77-84-gamma72-half-root-shells`](verifications/improved/dim77-84-gamma72-half-root-shells/) | 77–84 | Tilted roots and orthogonal D4 extensions of Γ72; exact parity-resolved shortest-shell enumeration |
@@ -408,10 +410,10 @@ remain tied to its earlier registry scope until the deferred paper update.
 `python run_all.py --sota` verifies the current repository constructions.
 
 ```bash
-python run_all.py          # 271 scripts, including exact certificate replays
+python run_all.py          # 272 scripts, including exact certificate replays
 python run_all.py --changed   # skip jobs whose inputs have not moved since they passed
 python run_all.py --only dim31 # just the jobs whose label or command matches
-python run_all.py --full   # 378 scripts: adds the all-pairs sweep, the
+python run_all.py --full   # 379 scripts: adds the all-pairs sweep, the
                            # negative controls, the class regeneration and the LP brackets
 python run_all.py --list   # what would run, and roughly how long each takes
 python run_all.py --only p48-heads  # October constructions: exact consistency replay

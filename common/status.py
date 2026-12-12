@@ -673,7 +673,7 @@ STATUS[33] = ('codes', 'joint signed refill gives 370528 by selecting octad sign
 # 4 December: verified opposite-code matching and neutral tail recombination.
 STATUS[29] = ('heads', 'antipodal recombination verifies 232272 points (dim29-31-antipodal-recombination/verify.py)')
 STATUS[30] = ('heads', 'antipodal recombination verifies 248508 points (dim29-31-antipodal-recombination/verify.py)')
-STATUS[31] = ('heads', 'antipodal recombination verifies 251536 points (dim29-31-antipodal-recombination/verify.py)')
+STATUS[31] = ('heads', 'mixed heads and joint exchanges verify 251600 points (dim31-mixed-heads/verify.py)')
 
 # Methods used by the current certificates in the December comparison.
 STATUS[28] = ('heads', 'E8 root and auxiliary exchange (dim28-takhanov-root-exchange/verify.py)')
