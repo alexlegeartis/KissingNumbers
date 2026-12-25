@@ -1,0 +1,7 @@
+32D  m=19..32  max squared norm <= 4864/169  target 32
+35D  m=20..32  max squared norm <= 1536/49  target 32
+36D  m=20..32  max squared norm <= 1536/49  target 32
+37D  m=20..32  max squared norm <= 1536/49  target 32
+39D  m=27..36  max squared norm <= 455057261/11560000  target 40
+40D  m=25..40  max squared norm <= 30  target 32
+Every tested direction has a normalized dot product above 201/400.
