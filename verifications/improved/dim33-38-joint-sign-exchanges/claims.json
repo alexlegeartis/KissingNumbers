@@ -27,9 +27,9 @@
     "full_supports": 2770,
     "partial_points": 512,
     "star_banks": 28,
-    "root_edges": 610,
+    "root_edges": 611,
     "comparison": 685512,
-    "lower_bound": 685640,
-    "gain": 128
+    "lower_bound": 685644,
+    "gain": 132
   }
 ]

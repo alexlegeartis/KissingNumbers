@@ -439,7 +439,7 @@ The 27 October [26–31D residual completion package](verifications/improved/dim
 
 ## Current verification scope
 
-25 December 2026 — [Joint changes to supports, signs and stars](verifications/improved/dim33-38-joint-sign-exchanges/) improve [S. Ma’s witnesses](https://github.com/seanmamasde/llmcosolver/tree/2d4f6188f254d92d7dce4a47151230ec098d0829/examples/gemma4_kissing#dimensions-covered-by-cohn) by **68 points in 33D, 64 in 34D and 128 in 38D**.
+25 December 2026 — [Joint changes to supports, signs and stars](verifications/improved/dim33-38-joint-sign-exchanges/) improve [S. Ma’s witnesses](https://github.com/seanmamasde/llmcosolver/tree/2d4f6188f254d92d7dce4a47151230ec098d0829/examples/gemma4_kissing#dimensions-covered-by-cohn) by **68 points in 33D, 64 in 34D and 132 in 38D**.
 
 25 December 2026 — [Local exchanges and a relative rotation](verifications/improved/dim41-45-tilted-exchanges/) improve the [December 17 bounds](https://github.com/calistra-labs/calistra-math-proofs/tree/ed6b6ad2b93a44d1bd4b8960de01589a9558e0ce/kissing-lower-bounds/december-17) by **4 in 41D, 15 in 43D, 1 in 44D and 5 in 45D**.
 

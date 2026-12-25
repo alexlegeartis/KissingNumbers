@@ -7,7 +7,7 @@ The comparison is with [S. Ma's published point sets](https://github.com/seanmam
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | 33 | 139,264 | 232,832 | 1,536 | 336 | 1,836 | **375,804** | 375,736 | **68** |
 | 34 | 147,456 | 253,568 | 832 | 592 | 1,832 | **404,280** | 404,216 | **64** |
-| 38 | 327,680 | 354,560 | 512 | 448 | 2,440 | **685,640** | 685,512 | **128** |
+| 38 | 327,680 | 354,560 | 512 | 448 | 2,444 | **685,644** | 685,512 | **132** |
 
 ## What changed
 
@@ -19,7 +19,8 @@ there. This allows both supports to contribute points.
 
 * **33D.** Exchange 19 full supports for 19 others. Replace 1,072 exceptional signings by 1,136, subject to the cancellation on axes 0 and 32. One extra star bank supplies 16 points at the cost of 12 roots.
 * **34D.** Replace 50 full supports by 49. Reconfigure the ten half families into thirteen. The extra 192 signed points cover the loss of 128, leaving 64.
-* **38D.** Replace 54 full supports by 55. The 512 exceptional points stay in place. Two extra star banks balance the loss of 32 roots.
+* **38D.** The [first exchange](https://github.com/alexlegeartis/KissingNumbers/tree/295d9206cd0ca8d458bb214c1b117545cafac173/verifications/improved/dim33-38-joint-sign-exchanges/) replaced 54 full supports by 55. Two extra star banks balanced the loss of 32 roots. It gave 685,640, also the value in [Cohn’s live table](https://cohn.mit.edu/kissing-numbers/) when rechecked on 25 December 2026.
+* **38D continuation.** Swap nine of those 2,770 full supports and reselect the 28 star banks. All 512 exceptional points stay fixed. There are 112 directed centre-to-leaf incidences. The number of reciprocal pairs rises from 19 to 20, so only 92 of the 703 unordered edges are lost. The 611 surviving edges give 2,444 roots. This adds four points to 685,640.
 
 The search first enumerated candidate eight-subsets and the full supports
 blocking each. Walks through equal-size replacements exposed combinations of
