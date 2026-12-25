@@ -4,6 +4,8 @@ Dated milestones and comparison history retained from the main README. [Current 
 
 ## Recent updates
 
+25 December 2026 — [Comparison update](#record-status-and-retained-results). Larger configurations now appear in 25–41D, 43–45D and 49–59D. All 70 registered constructions and their verification packages are unchanged.
+
 12 December 2026 — [Quaternary frames](verifications/improved/dim28-31-quaternary-frames/) give **224,656 in 28D** and **251,942 in 31D**. The gains over the previous repository bounds are **1,128** and **342**.
 
 12 December 2026 — [Frame exchanges in 29D and 30D](verifications/improved/dim29-30-frame-exchanges/) give **232,515** and **249,336**, respectively. These improve Takhanov’s [dated bounds](common/cohn_20261212.json) by **123** and **36**.
@@ -691,6 +693,16 @@ its [documented earlier snapshot](common/manuscript_scope.json).
 
 
 ## Record status and retained results
+
+**25 December 2026.** In the [48-row snapshot](common/cohn_20261225.json), reference 10 credits this repository in 18D, 42D and 46D. Twenty of our 23 registered results through 48D now have larger published counterparts. The [separate comparison for 49–59D](common/llmcosolver_20261225.json) adds eleven more. Of these 31 dimensions, 25–27D already had larger bounds in the previous review. The [25–27D research archive](research/25-27-centres-and-frames-20261212/) matches Takhanov’s December counts, including the former 25D bound of 197,595. Our registered independent constructions keep their original counts.
+
+The dates below explain when the larger bounds first appeared in the sources reviewed here. The [results table](README.md#results-and-construction-history) gives the best counts found by 25 December.
+
+* **12–23 December.** Takhanov’s [v0.4](https://github.com/k-nic/KissingNumbers/tree/4d5d41f36788a476bc7b8314aab6ef46b98d24c1/version4) reached 225,072 in 28D on 12 December. In 29D, [v0.5](https://github.com/k-nic/KissingNumbers/tree/699e05ffbe5a970b60a76a57f5474399e777ffa7/version5) reached 232,924 on 19 December and [v0.7](https://github.com/k-nic/KissingNumbers/tree/c532a4d478076fa2c3eabc0fdc120cc8911d8343/version7) reached 232,932 on 23 December. In 30D and 31D, [Kremer’s 17 December release](https://github.com/calistra-labs/calistra-math-proofs/tree/ed6b6ad2b93a44d1bd4b8960de01589a9558e0ce/kissing-lower-bounds/december-17) reached 249,516 and 252,010 before [Takhanov’s v0.6](https://github.com/k-nic/KissingNumbers/tree/9478341e6dc8777b125f2e775f434b6d917e3d46/version6) raised them to 249,856 and 255,152 on 22 December.
+* **13 December.** Carder improved [33–37D, 43D and 45D](https://doi.org/10.5281/zenodo.25144660) and [39D](https://doi.org/10.5281/zenodo.25144720). The first gains in 35D and 39D were four points each.
+* **14 December.** [Ma’s LLMCoSolver](https://github.com/seanmamasde/llmcosolver/tree/05901cca2741d6b331ed2afb92e746f9876ef4e5/examples/gemma4_kissing) reported 353,024 in 32D and 1,460,070 in 41D. Cohn credits Kremer for the same counts. [Ma’s P48p constructions](https://github.com/seanmamasde/llmcosolver/tree/05901cca2741d6b331ed2afb92e746f9876ef4e5/examples/gemma4_kissing#dimensions-49-59) also improved every registered result from 49D to 59D. The gains range from 686 to 158,404 points (0.0013% to 0.2781%).
+* **16–20 December.** [Park](https://doi.org/10.5281/zenodo.25262139) reached 1,205,680 in 40D and improved 33–37D. [Kremer](https://github.com/calistra-labs/calistra-math-proofs/tree/ed6b6ad2b93a44d1bd4b8960de01589a9558e0ce/kissing-lower-bounds/december-17) improved 33–38D, 43D, 44D and 45D on 17 December. [Shan](https://doi.org/10.5281/zenodo.25465709) then reached 593,512 in 37D.
+* **24 December.** [Ma](https://github.com/seanmamasde/llmcosolver/tree/2d4f6188f254d92d7dce4a47151230ec098d0829/examples/gemma4_kissing#dimensions-covered-by-cohn) raised 25D from 197,595 to 197,600 and improved 33–40D. The gains in the README use our registered counts. For example, 456,344 in 35D is 108 above Kremer’s 456,236 and 40,960 above our 415,384.
 
 **12 December 2026.** The [12:31 Moscow snapshot](common/cohn_20261212.json) records the bounds and reference numbers for all 48 dimensions. Reference 10 credits this repository for 18D, 28D and 31–46D. Those 18 entries match [revision 324f0fa](https://github.com/alexlegeartis/KissingNumbers/tree/324f0fa54fc22ce3cbe33b174ead09bfb4634bbd). The [00:11 snapshot](common/cohn_20261212_0011.json) still credited Kremer in 35D, 43D and 45D. Only those three lower bounds changed between downloads. Reference numbers follow each snapshot.
 

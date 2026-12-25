@@ -1,0 +1,516 @@
+{
+  "source": "https://cohn.mit.edu/kissing-numbers/",
+  "retrieved_date": "2026-12-25",
+  "retrieved_date_timezone": "Europe/Moscow",
+  "retrieved_at_utc": "2026-12-25T09:46:34Z",
+  "retrieval_method": "HTTPS GET, HTTP 200. Timestamp from the local download completion time. All 48 table rows parsed, with equal bounds for the six merged cells.",
+  "retrieved_html_sha256": "21424e60675d60b8b32ca8759fa38b654ba9b052aa89cd10caa28ba8f37f532a",
+  "scope": "All 48 rows and reference numbers from the MIT table. The other lower-bound sources below cover the remaining registered dimensions through 48. The separate LLMCoSolver comparison for 49–59 is outside this table.",
+  "repository_reference": {
+    "number": 10,
+    "text": "A. Kravatskiy, 2026",
+    "url": "https://github.com/alexlegeartis/KissingNumbers"
+  },
+  "repository_credited_dimensions": [
+    18,
+    42,
+    46
+  ],
+  "all_credited_values_match_current_repository": true,
+  "repository_commit": "503be7909b8fbc948c4c4d1db8b5f3afd015ee9c",
+  "other_lower_bound_sources": [
+    {
+      "number": 16,
+      "author": "S. Ma",
+      "dimensions": [
+        25,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40
+      ],
+      "url": "https://github.com/seanmamasde/llmcosolver/tree/2d4f6188f254d92d7dce4a47151230ec098d0829/examples/gemma4_kissing#dimensions-covered-by-cohn"
+    },
+    {
+      "number": 24,
+      "author": "R. Takhanov",
+      "dimensions": [
+        26
+      ],
+      "url": "https://github.com/k-nic/KissingNumbers/tree/fde032ddd235aa146bfc1ad37e8f46ba8250c08c/version3"
+    },
+    {
+      "number": 24,
+      "author": "R. Takhanov",
+      "dimensions": [
+        27
+      ],
+      "url": "https://github.com/k-nic/KissingNumbers/tree/dadcb2940f7c3c3bd478b0543931d3eef9f4bd65/version1"
+    },
+    {
+      "number": 24,
+      "author": "R. Takhanov",
+      "dimensions": [
+        28
+      ],
+      "url": "https://github.com/k-nic/KissingNumbers/tree/4d5d41f36788a476bc7b8314aab6ef46b98d24c1/version4"
+    },
+    {
+      "number": 24,
+      "author": "R. Takhanov",
+      "dimensions": [
+        29
+      ],
+      "url": "https://github.com/k-nic/KissingNumbers/tree/c532a4d478076fa2c3eabc0fdc120cc8911d8343/version7"
+    },
+    {
+      "number": 24,
+      "author": "R. Takhanov",
+      "dimensions": [
+        30,
+        31
+      ],
+      "url": "https://github.com/k-nic/KissingNumbers/tree/9478341e6dc8777b125f2e775f434b6d917e3d46/version6"
+    },
+    {
+      "number": 11,
+      "author": "C. Kremer",
+      "dimensions": [
+        32,
+        41,
+        43,
+        44,
+        45
+      ],
+      "url": "https://github.com/calistra-labs/calistra-math-proofs/tree/ed6b6ad2b93a44d1bd4b8960de01589a9558e0ce/kissing-lower-bounds/december-17"
+    }
+  ],
+  "bounds": [
+    {
+      "dimension": 1,
+      "lower_bound": 2,
+      "upper_bound": 2,
+      "reference_numbers": []
+    },
+    {
+      "dimension": 2,
+      "lower_bound": 6,
+      "upper_bound": 6,
+      "reference_numbers": []
+    },
+    {
+      "dimension": 3,
+      "lower_bound": 12,
+      "upper_bound": 12,
+      "reference_numbers": [
+        23
+      ]
+    },
+    {
+      "dimension": 4,
+      "lower_bound": 24,
+      "upper_bound": 24,
+      "reference_numbers": [
+        22,
+        18
+      ]
+    },
+    {
+      "dimension": 5,
+      "lower_bound": 40,
+      "upper_bound": 43,
+      "reference_numbers": [
+        9,
+        26
+      ]
+    },
+    {
+      "dimension": 6,
+      "lower_bound": 72,
+      "upper_bound": 76,
+      "reference_numbers": [
+        9,
+        26
+      ]
+    },
+    {
+      "dimension": 7,
+      "lower_bound": 126,
+      "upper_bound": 132,
+      "reference_numbers": [
+        9,
+        26
+      ]
+    },
+    {
+      "dimension": 8,
+      "lower_bound": 240,
+      "upper_bound": 240,
+      "reference_numbers": [
+        9,
+        14,
+        21
+      ]
+    },
+    {
+      "dimension": 9,
+      "lower_bound": 306,
+      "upper_bound": 363,
+      "reference_numbers": [
+        13,
+        17
+      ]
+    },
+    {
+      "dimension": 10,
+      "lower_bound": 510,
+      "upper_bound": 552,
+      "reference_numbers": [
+        7,
+        20
+      ]
+    },
+    {
+      "dimension": 11,
+      "lower_bound": 604,
+      "upper_bound": 867,
+      "reference_numbers": [
+        2,
+        19
+      ]
+    },
+    {
+      "dimension": 12,
+      "lower_bound": 841,
+      "upper_bound": 1354,
+      "reference_numbers": [
+        25,
+        4
+      ]
+    },
+    {
+      "dimension": 13,
+      "lower_bound": 1154,
+      "upper_bound": 2062,
+      "reference_numbers": [
+        27,
+        11
+      ]
+    },
+    {
+      "dimension": 14,
+      "lower_bound": 1932,
+      "upper_bound": 3172,
+      "reference_numbers": [
+        7,
+        11
+      ]
+    },
+    {
+      "dimension": 15,
+      "lower_bound": 2564,
+      "upper_bound": 4851,
+      "reference_numbers": [
+        13,
+        11
+      ]
+    },
+    {
+      "dimension": 16,
+      "lower_bound": 4320,
+      "upper_bound": 7312,
+      "reference_numbers": [
+        1,
+        11
+      ]
+    },
+    {
+      "dimension": 17,
+      "lower_bound": 5730,
+      "upper_bound": 10951,
+      "reference_numbers": [
+        5,
+        11
+      ]
+    },
+    {
+      "dimension": 18,
+      "lower_bound": 8358,
+      "upper_bound": 16368,
+      "reference_numbers": [
+        10,
+        8
+      ]
+    },
+    {
+      "dimension": 19,
+      "lower_bound": 12460,
+      "upper_bound": 24366,
+      "reference_numbers": [
+        15,
+        8
+      ]
+    },
+    {
+      "dimension": 20,
+      "lower_bound": 19448,
+      "upper_bound": 36128,
+      "reference_numbers": [
+        5,
+        11
+      ]
+    },
+    {
+      "dimension": 21,
+      "lower_bound": 31560,
+      "upper_bound": 53422,
+      "reference_numbers": [
+        15,
+        11
+      ]
+    },
+    {
+      "dimension": 22,
+      "lower_bound": 49896,
+      "upper_bound": 80634,
+      "reference_numbers": [
+        12,
+        11
+      ]
+    },
+    {
+      "dimension": 23,
+      "lower_bound": 93150,
+      "upper_bound": 122084,
+      "reference_numbers": [
+        12,
+        8
+      ]
+    },
+    {
+      "dimension": 24,
+      "lower_bound": 196560,
+      "upper_bound": 196560,
+      "reference_numbers": [
+        12,
+        14,
+        21
+      ]
+    },
+    {
+      "dimension": 25,
+      "lower_bound": 197600,
+      "upper_bound": 264281,
+      "reference_numbers": [
+        16,
+        11
+      ]
+    },
+    {
+      "dimension": 26,
+      "lower_bound": 201236,
+      "upper_bound": 366102,
+      "reference_numbers": [
+        24,
+        11
+      ]
+    },
+    {
+      "dimension": 27,
+      "lower_bound": 210108,
+      "upper_bound": 519758,
+      "reference_numbers": [
+        24,
+        11
+      ]
+    },
+    {
+      "dimension": 28,
+      "lower_bound": 225072,
+      "upper_bound": 749121,
+      "reference_numbers": [
+        24,
+        11
+      ]
+    },
+    {
+      "dimension": 29,
+      "lower_bound": 232932,
+      "upper_bound": 1072949,
+      "reference_numbers": [
+        24,
+        11
+      ]
+    },
+    {
+      "dimension": 30,
+      "lower_bound": 249856,
+      "upper_bound": 1534672,
+      "reference_numbers": [
+        24,
+        11
+      ]
+    },
+    {
+      "dimension": 31,
+      "lower_bound": 255152,
+      "upper_bound": 2209208,
+      "reference_numbers": [
+        24,
+        11
+      ]
+    },
+    {
+      "dimension": 32,
+      "lower_bound": 353024,
+      "upper_bound": 3156581,
+      "reference_numbers": [
+        11
+      ]
+    },
+    {
+      "dimension": 33,
+      "lower_bound": 375736,
+      "upper_bound": 4486401,
+      "reference_numbers": [
+        16,
+        11
+      ]
+    },
+    {
+      "dimension": 34,
+      "lower_bound": 404216,
+      "upper_bound": 6408358,
+      "reference_numbers": [
+        16,
+        11
+      ]
+    },
+    {
+      "dimension": 35,
+      "lower_bound": 456344,
+      "upper_bound": 9110559,
+      "reference_numbers": [
+        16,
+        11
+      ]
+    },
+    {
+      "dimension": 36,
+      "lower_bound": 537496,
+      "upper_bound": 12914734,
+      "reference_numbers": [
+        16,
+        11
+      ]
+    },
+    {
+      "dimension": 37,
+      "lower_bound": 594440,
+      "upper_bound": 18332877,
+      "reference_numbers": [
+        16,
+        11
+      ]
+    },
+    {
+      "dimension": 38,
+      "lower_bound": 685512,
+      "upper_bound": 26061649,
+      "reference_numbers": [
+        16,
+        11
+      ]
+    },
+    {
+      "dimension": 39,
+      "lower_bound": 840980,
+      "upper_bound": 37262308,
+      "reference_numbers": [
+        16,
+        11
+      ]
+    },
+    {
+      "dimension": 40,
+      "lower_bound": 1212400,
+      "upper_bound": 53163832,
+      "reference_numbers": [
+        16,
+        11
+      ]
+    },
+    {
+      "dimension": 41,
+      "lower_bound": 1460070,
+      "upper_bound": 75693698,
+      "reference_numbers": [
+        11
+      ]
+    },
+    {
+      "dimension": 42,
+      "lower_bound": 1991475,
+      "upper_bound": 106456831,
+      "reference_numbers": [
+        10,
+        11
+      ]
+    },
+    {
+      "dimension": 43,
+      "lower_bound": 2921612,
+      "upper_bound": 152809387,
+      "reference_numbers": [
+        11
+      ]
+    },
+    {
+      "dimension": 44,
+      "lower_bound": 4940964,
+      "upper_bound": 213523086,
+      "reference_numbers": [
+        11
+      ]
+    },
+    {
+      "dimension": 45,
+      "lower_bound": 7656005,
+      "upper_bound": 305760626,
+      "reference_numbers": [
+        11
+      ]
+    },
+    {
+      "dimension": 46,
+      "lower_bound": 13387797,
+      "upper_bound": 431453713,
+      "reference_numbers": [
+        10,
+        11
+      ]
+    },
+    {
+      "dimension": 47,
+      "lower_bound": 23766960,
+      "upper_bound": 600268411,
+      "reference_numbers": [
+        3,
+        11
+      ]
+    },
+    {
+      "dimension": 48,
+      "lower_bound": 52416000,
+      "upper_bound": 846960383,
+      "reference_numbers": [
+        13,
+        11
+      ]
+    }
+  ]
+}

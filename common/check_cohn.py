@@ -1,6 +1,7 @@
-"""Check the registered lower bounds and dated Cohn comparison without network access."""
+"""Check the registry against dated Cohn and LLMCoSolver comparisons offline."""
 import argparse
 from hashlib import sha256
+import json
 from pathlib import Path
 import re
 
@@ -71,16 +72,27 @@ def check():
     registry = table("RESULTS.md", 6)
     if set(readme) != set(registry) or set(readme) & COHN_CURRENT.keys() != set(credited) | sources.keys():
         raise ValueError("Inconsistent README, RESULTS or comparison dimension sets")
+    # Keep the separate P48p comparison out of Cohn's 1–48 table and credits.
+    path = Path(__file__).with_name("llmcosolver_20261225.json")
+    ma = json.loads(path.read_text(encoding="utf-8"))
+    if [r["dimension"] for r in ma["bounds"]] != list(range(49, 60)):
+        raise ValueError("Expected LLMCoSolver rows 49 through 59 in order")
+    extra = {r["dimension"]: r["lower_bound"] for r in ma["bounds"]}
+    if not extra.keys() <= readme.keys() or min(extra.values()) <= 0:
+        raise ValueError("Invalid or unregistered LLMCoSolver comparison")
+    targets = {**COHN_CURRENT, **extra}
     ahead, behind = {}, {}
     for d, row in readme.items():
         ours = number(row[3])
         if ours != number(registry[d][2]):
             raise ValueError(f"{d}D repository values disagree")
-        if d not in COHN_CURRENT:
+        if d not in targets:
             continue
-        target = COHN_CURRENT[d]
-        if max(ours, target) > COHN_UPPER[d]:
+        target = targets[d]
+        if d in COHN_CURRENT and max(ours, target) > COHN_UPPER[d]:
             raise ValueError(f"{d}D lower bound exceeds the recorded upper bound")
+        if d in extra and ma["source"] not in row[9]:
+            raise ValueError(f"{d}D source differs from the LLMCoSolver comparison")
         if d in sources:
             source = sources[d]
             if source["number"] != rows[d-1]["reference_numbers"][0] or source["url"] not in row[9]:
@@ -94,9 +106,10 @@ def check():
                 raise ValueError(f"{d}D status is stale")
             if ours > target:
                 ahead[d] = ours - target
-    print(f"{len(rows)} Cohn rows, {len(credited)} repository credits, {len(registry)} registry rows")
-    print("Ahead of the snapshot by", ahead)
-    print("Behind the snapshot by", behind)
+    print(f"{len(rows)} Cohn rows, {len(credited)} repository credits, "
+          f"{len(extra)} LLMCoSolver rows, {len(registry)} registry rows")
+    print("Ahead of the dated comparisons by", ahead)
+    print("Behind the dated comparisons by", behind)
 
 
 if __name__ == "__main__":

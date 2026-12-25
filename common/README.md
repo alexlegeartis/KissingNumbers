@@ -82,14 +82,17 @@ re-derives both of its certificates by a second, independent arithmetic path.
 > equations at k = 3 instead of 161 — and gave 6 462 480 and 5 194 969 for those two. The bug
 > was visible in the output and went unnoticed for a day. The check is cheap and decisive.
 
-### [`published.py`](published.py) and [the Cohn comparison](cohn_20261212.json)
+### [`published.py`](published.py) and [the Cohn comparison](cohn_20261225.json)
 
-`COHN_CURRENT` and `COHN_UPPER` read the [12 December snapshot](cohn_20261212.json)
+`COHN_CURRENT` and `COHN_UPPER` read the [25 December snapshot](cohn_20261225.json)
 for dimensions 1–48. `upper_for` also retains the historical 72D upper bound
 for dimensions 49–72. [`check_cohn.py`](check_cohn.py) checks the source
 credits, README status and RESULTS registry offline. With a saved copy of the
 dated response, `python check_cohn.py --html FILE` checks its SHA-256 digest
-and compares each bound and reference number. The 12:31 Moscow snapshot pins the Takhanov input hashes for 26D, 29D and 30D.
+and compares each bound and reference number. The offline checks also compare
+49–59D with [Ma’s LLMCoSolver results](llmcosolver_20261225.json) separately.
+
+The [12 December 12:31 Moscow snapshot](cohn_20261212.json) pins the Takhanov input hashes for 26D, 29D and 30D.
 The [00:11 snapshot](cohn_20261212_0011.json) also pins the Kremer inputs for
 35D, 43D and 45D, before the table credited this repository in those dimensions.
 

@@ -17,7 +17,7 @@ entry, as recorded there.
 **Gain over recorded comparison** measures the increase over the historical
 baseline in the same row: `(this work / recorded comparison - 1) * 100%`,
 or the ratio `this work / recorded comparison` when it is at least 2.
-The 35D result gains 76 points over the historical 415,308, two over the 415,382 entry in Cohn’s table and ten over Kremer’s 415,374. Only the first difference enters this column.
+The 35D result gains 76 points over the historical 415,308, two over the 415,382 entry in [Cohn’s 12 December table](common/cohn_20261212.json) and ten over Kremer’s 415,374. Only the first difference enters this column.
 
 **Later gain** compares a superseding SOTA with our retained result, using the
 same percentage/ratio convention. Small percentages retain enough digits to
@@ -34,12 +34,14 @@ construction results are listed below in increasing dimension order, including s
 improvements. See
 [record status](HISTORY.md#record-status-and-retained-results) for the later values and sources.
 
-The [12 December 2026 snapshot](common/cohn_20261212.json) records all 48 rows of
-[Cohn’s table](https://cohn.mit.edu/kissing-numbers/). Of the 18 entries credited to this repository,
-14 match our current bounds and four have improved in 31D, 35D, 43D and 45D.
-We also improve Takhanov’s 29D and 30D bounds. He leads in 25–27D. See [dated sources and previous records](HISTORY.md#record-status-and-retained-results).
-Run `python common/check_cohn.py` to compare the snapshot, README and results offline.
-The historical baselines used by `floor_for` and the comparisons above 48D are separate.
+The [25 December 2026 snapshot](common/cohn_20261225.json) covers all 48 rows of
+[Cohn’s table](https://cohn.mit.edu/kissing-numbers/). The three entries credited
+to this repository (18D, 42D and 46D) match our registered results. The other
+20 registered results in this range have been surpassed. For 49–59D we use
+[Ma’s LLMCoSolver witnesses](common/llmcosolver_20261225.json). See the
+[chronology and sources](HISTORY.md#record-status-and-retained-results).
+Run `python common/check_cohn.py` to compare both snapshots with the README and
+registry offline. The historical baselines used by `floor_for` remain unchanged.
 
 ## Construction notes by dimension
 
@@ -51,7 +53,8 @@ The new rows use the corrected baselines and the explicit section/layer proofs.
 The historical SOTA period covers this project's run of published records in each
 dimension, including our successive improvements before the displayed value. A
 “since” date marks a current record in the reviewed sources; superseded records also
-have an end date, taken from the first dated larger construction identified below.
+give the first date we found a larger construction in the cited sources.
+The best count shown today may come from a later release.
 Dates use Moscow time. The 24 October entries mark this integration; the earlier
 dates describe repository publication history rather than private discovery dates.
 The start dates follow the
@@ -412,7 +415,7 @@ The 43D command recounts the affine shells. For a faster incremental replay use 
 For this repository update, use `python run_all.py --skip-paper` or
 `python update.py --skip-paper --repository-only`. The manuscript checks
 remain tied to its earlier registry scope until the deferred paper update.
-`python run_all.py --sota` verifies the current repository constructions.
+`python run_all.py --sota` selects the constructions marked **SOTA** in the README.
 
 ```bash
 python run_all.py          # 274 scripts, including exact certificate replays

@@ -10,7 +10,7 @@ Historical discussion below is subject to this correction.
     from published import COHN, COHN_CURRENT, floor_for, REFERENCES
 
 COHN_CURRENT
-    Current lower bounds for 1–48 from cohn_20261212.json. Use these for the
+    Current lower bounds for 1–48 from cohn_20261225.json. Use these for the
     December comparison. COHN and floor_for retain the historical baselines.
 
 COHN
@@ -232,7 +232,7 @@ assert OTHER[64] == ERS_PUBLISHED[64], (OTHER[64], ERS_PUBLISHED[64])
 # Current comparisons are distinct from the historical construction floors.
 # The recent table ends at dimension 48. Retain the older 72D upper bound
 # for upper_for() and monotonicity above that range.
-COHN_SNAPSHOT = json.loads(Path(__file__).with_name('cohn_20261212.json').read_text(encoding='utf-8'))
+COHN_SNAPSHOT = json.loads(Path(__file__).with_name('cohn_20261225.json').read_text(encoding='utf-8'))
 COHN_CURRENT = {r['dimension']: r['lower_bound'] for r in COHN_SNAPSHOT['bounds']}
 COHN_UPPER = {r['dimension']: r['upper_bound'] for r in COHN_SNAPSHOT['bounds']}
 COHN_UPPER[72] = 2545617287927

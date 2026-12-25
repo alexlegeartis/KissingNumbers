@@ -1,0 +1,53 @@
+{
+  "source": "https://github.com/seanmamasde/llmcosolver/tree/2d4f6188f254d92d7dce4a47151230ec098d0829/examples/gemma4_kissing#dimensions-49-59",
+  "author": "S. Ma",
+  "retrieved_date": "2026-12-25",
+  "first_release": "https://github.com/seanmamasde/llmcosolver/tree/05901cca2741d6b331ed2afb92e746f9876ef4e5/examples/gemma4_kissing#dimensions-49-59",
+  "scope": "LLMCoSolver P48p witnesses. Compare the points column with the registered results, using the Kravatskiy column for the latter. These dimensions lie beyond the MIT table.",
+  "bounds": [
+    {
+      "dimension": 49,
+      "lower_bound": 52432344
+    },
+    {
+      "dimension": 50,
+      "lower_bound": 52464245
+    },
+    {
+      "dimension": 51,
+      "lower_bound": 52512473
+    },
+    {
+      "dimension": 52,
+      "lower_bound": 52608839
+    },
+    {
+      "dimension": 53,
+      "lower_bound": 52737088
+    },
+    {
+      "dimension": 54,
+      "lower_bound": 53001789
+    },
+    {
+      "dimension": 55,
+      "lower_bound": 53436866
+    },
+    {
+      "dimension": 56,
+      "lower_bound": 54342652
+    },
+    {
+      "dimension": 57,
+      "lower_bound": 54860051
+    },
+    {
+      "dimension": 58,
+      "lower_bound": 56422636
+    },
+    {
+      "dimension": 59,
+      "lower_bound": 57127570
+    }
+  ]
+}

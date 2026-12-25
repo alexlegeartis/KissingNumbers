@@ -1,5 +1,7 @@
 # Verification of repository constructions
 
+[Current verification scope and commands](#current-verification-scope) · [Results and sources](README.md#results-and-construction-history)
+
 12 December 2026 — [Quaternary frames](verifications/improved/dim28-31-quaternary-frames/) give **224,656 in 28D** and **251,942 in 31D**. The gains over the previous repository bounds are **1,128** and **342**. Rebuilding both witnesses from the Golay code and checking their integer and quadratic-field coordinates covers all 25,235,046,840 and 31,737,259,711 unordered pairs.
 
 12 December 2026 — [Frame exchanges in 29D and 30D](verifications/improved/dim29-30-frame-exchanges/) give **232,515** and **249,336**, respectively. These improve Takhanov’s [dated bounds](common/cohn_20261212.json) by **123** and **36**. The complete geometry checks cover 27,031,496,355 and 31,084,095,780 unordered pairs. Independent signed integer checks cover the inserted rows at every step. Reversing the exchanges recovers both original coordinate matrices in order.
@@ -435,10 +437,14 @@ The 28 October P48 refilling certificate improves 49–60D. `verify_october.py` 
 
 The 27 October [26–31D residual completion package](verifications/improved/dim26-31-residual-completions/) supersedes the earlier 26–31D packages. Its default replay checks all supplied coordinates independently, including a self-contained shell lemma, and uses exact quadratic-field arithmetic for the final 30D/31D pure tails. Historical packages remain reproducible. No new worldwide record survey is asserted.
 
-The repository registers 70 constructions. The README labels all 70 as best in its
-dated reviewed sources; the November 14 certificates exceed pinned PackingStar in 26D and 27D. Every construction has a verification route, but a short run does
-not freshly establish all of them.
-The commands below check constructions; they do not perform a literature search.
+## Current verification scope
+
+As of 25 December 2026, `--sota` selects the **39** constructions marked **SOTA**
+in the [results table](README.md#results-and-construction-history) (18D, 42D,
+46D, 60–71D and 73–96D). The verification notes also cover earlier results.
+All 70 registered counts remain in [RESULTS.md](RESULTS.md). The external
+bounds in 25–41D, 43–45D and 49–59D are comparisons. Their witnesses are
+outside this replay suite.
 
 From this repository's root:
 
