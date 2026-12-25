@@ -4,7 +4,9 @@ Dated milestones and comparison history retained from the main README. [Current 
 
 ## Recent updates
 
-25 December 2026 — [Comparison update](#record-status-and-retained-results). Larger configurations now appear in 25–41D, 43–45D and 49–59D. All 70 registered constructions and their verification packages are unchanged.
+25 December 2026 — [A class of 16,462 signed P48p heads](verifications/improved/dim49-59-p48-reassignment/) improves all eleven of [Ma’s 49–59D bounds](common/llmcosolver_20261225.json) by 120 to 48,548 points. [Three layer changes in 89–96D](verifications/improved/dim89-96-heads-and-rows/PROOF.md) improve eight earlier repository bounds.
+
+25 December 2026, before the new constructions — [Comparison update](#record-status-and-retained-results). Larger configurations now appear in 25–41D, 43–45D and 49–59D. All 70 registered constructions and their verification packages are unchanged.
 
 12 December 2026 — [Quaternary frames](verifications/improved/dim28-31-quaternary-frames/) give **224,656 in 28D** and **251,942 in 31D**. The gains over the previous repository bounds are **1,128** and **342**.
 
@@ -694,7 +696,7 @@ its [documented earlier snapshot](common/manuscript_scope.json).
 
 ## Record status and retained results
 
-**25 December 2026.** In the [48-row snapshot](common/cohn_20261225.json), reference 10 credits this repository in 18D, 42D and 46D. Twenty of our 23 registered results through 48D now have larger published counterparts. The [separate comparison for 49–59D](common/llmcosolver_20261225.json) adds eleven more. Of these 31 dimensions, 25–27D already had larger bounds in the previous review. The [25–27D research archive](research/25-27-centres-and-frames-20261212/) matches Takhanov’s December counts, including the former 25D bound of 197,595. Our registered independent constructions keep their original counts.
+**25 December 2026, before the P48p update.** In the [48-row snapshot](common/cohn_20261225.json), reference 10 credits this repository in 18D, 42D and 46D. Twenty of our 23 registered results through 48D now have larger published counterparts. The [separate comparison for 49–59D](common/llmcosolver_20261225.json) adds eleven more. Of these 31 dimensions, 25–27D already had larger bounds in the previous review. The [25–27D research archive](research/25-27-centres-and-frames-20261212/) matches Takhanov’s December counts, including the former 25D bound of 197,595. Our registered independent constructions keep their original counts.
 
 The dates below explain when the larger bounds first appeared in the sources reviewed here. The [results table](README.md#results-and-construction-history) gives the best counts found by 25 December.
 

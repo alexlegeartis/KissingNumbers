@@ -2,7 +2,7 @@
 
 ## Constructions in dimensions 89–96
 
-[Signed heads, multiple ternary phases and six-row replacements](heads-and-rows/PROOF.md) give eight lower bounds above the 25 December comparison. The [witness package](heads-and-rows/) checks the changed layers with Python and C++17 and retains the parent geometry as an explicit premise.
+[Signed heads, multiple ternary phases and six-row replacements](../verifications/improved/dim89-96-heads-and-rows/PROOF.md) give eight lower bounds above the 25 December comparison. The [witness package](../verifications/improved/dim89-96-heads-and-rows/) checks the changed layers with Python and C++17 and retains the parent geometry as an explicit premise.
 
 ## 12 December updates to the Takhanov searches
 

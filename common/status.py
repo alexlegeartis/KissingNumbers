@@ -687,3 +687,11 @@ STATUS[39] = ('codes', 'binary coset orthoplex lift (dim39-binary-orthoplex-cose
 STATUS[40] = ('codes', 'joint octad and star rebuild (dim40-joint-octad-star-rebuild/verify.py)')
 STATUS[43] = ('heads', '119 complete families and 3,470 individual body points admit eight pure heads (dim41-43-affine-sections/verify.py)')
 STATUS[45] = ('heads', 'P48m section with 56 full families, 33 tilted directions and a pole (dim45-p48m-partial-section/verify.py)')
+
+for _d in range(49, 60):
+    STATUS[_d] = ('classes', 'signed P48p class, isometry choices and collision-dependent insertions (dim49-59-p48-reassignment/verify.py)')
+for _d in (89, 91, 92, 93):
+    STATUS[_d] = ('heads', 'signed roots coupled to ordered triples of triality frames (dim89-96-heads-and-rows/verify.py)')
+STATUS[90] = ('codes', 'simultaneous phase choices on marked QR words (dim89-96-heads-and-rows/verify.py)')
+for _d in range(94, 97):
+    STATUS[_d] = ('codes', 'mixed row selection followed by a six-site packing (dim89-96-heads-and-rows/verify.py)')

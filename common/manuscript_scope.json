@@ -381,57 +381,57 @@
     {
       "dimension": 49,
       "manuscript_total": 52430776,
-      "repository_total": 52431658
+      "repository_total": 52432464
     },
     {
       "dimension": 50,
       "manuscript_total": 52460322,
-      "repository_total": 52462983
+      "repository_total": 52465392
     },
     {
       "dimension": 51,
       "manuscript_total": 52504618,
-      "repository_total": 52509956
+      "repository_total": 52514771
     },
     {
       "dimension": 52,
       "manuscript_total": 52593106,
-      "repository_total": 52603839
+      "repository_total": 52613424
     },
     {
       "dimension": 53,
       "manuscript_total": 52710864,
-      "repository_total": 52728778
+      "repository_total": 52744707
     },
     {
       "dimension": 54,
       "manuscript_total": 52945570,
-      "repository_total": 52978100
+      "repository_total": 53006555
     },
     {
       "dimension": 55,
       "manuscript_total": 53339086,
-      "repository_total": 53396038
+      "repository_total": 53445426
     },
     {
       "dimension": 56,
       "manuscript_total": 54159098,
-      "repository_total": 54267873
+      "repository_total": 54359819
     },
     {
       "dimension": 57,
       "manuscript_total": 54627038,
-      "repository_total": 54766981
+      "repository_total": 54882208
     },
     {
       "dimension": 58,
       "manuscript_total": 56043152,
-      "repository_total": 56281695
+      "repository_total": 56462761
     },
     {
       "dimension": 59,
       "manuscript_total": 56680448,
-      "repository_total": 56969166
+      "repository_total": 57176118
     },
     {
       "dimension": 60,
@@ -576,42 +576,42 @@
     {
       "dimension": 89,
       "manuscript_total": 6235525036,
-      "repository_total": 15185856402
+      "repository_total": 15185911314
     },
     {
       "dimension": 90,
       "manuscript_total": 6242027140,
-      "repository_total": 21956424500
+      "repository_total": 21956429442
     },
     {
       "dimension": 91,
       "manuscript_total": 6252202550,
-      "repository_total": 25923339088
+      "repository_total": 25923534172
     },
     {
       "dimension": 92,
       "manuscript_total": 6272431575,
-      "repository_total": 34513273680
+      "repository_total": 34513590376
     },
     {
       "dimension": 93,
       "manuscript_total": 6301636084,
-      "repository_total": 49546480216
+      "repository_total": 49546830840
     },
     {
       "dimension": 94,
       "manuscript_total": 6357657396,
-      "repository_total": 74147571308
+      "repository_total": 74152918264
     },
     {
       "dimension": 95,
       "manuscript_total": 7091452684,
-      "repository_total": 117097244644
+      "repository_total": 117102591600
     },
     {
       "dimension": 96,
       "manuscript_total": 13289406656,
-      "repository_total": 209300845920
+      "repository_total": 209304070176
     }
   ]
 }

@@ -439,11 +439,13 @@ The 27 October [26–31D residual completion package](verifications/improved/dim
 
 ## Current verification scope
 
-As of 25 December 2026, `--sota` selects the **39** constructions marked **SOTA**
+25 December 2026 — [A class of 16,462 signed P48p heads](verifications/improved/dim49-59-p48-reassignment/) improves all eleven of [Ma’s 49–59D bounds](common/llmcosolver_20261225.json) by 120 to 48,548 points. [Three layer changes in 89–96D](verifications/improved/dim89-96-heads-and-rows/PROOF.md) improve eight earlier repository bounds. The P48p verifier rechecks the full common class, the signed images and every tail family. The 89–96D verifier checks the changes and inherits old pair bounds. It requires a C++17 compiler.
+
+As of 25 December 2026, `--sota` selects the **50** constructions marked **SOTA**
 in the [results table](README.md#results-and-construction-history) (18D, 42D,
-46D, 60–71D and 73–96D). The verification notes also cover earlier results.
+46D, 49–71D and 73–96D). The verification notes also cover earlier results.
 All 70 registered counts remain in [RESULTS.md](RESULTS.md). The external
-bounds in 25–41D, 43–45D and 49–59D are comparisons. Their witnesses are
+bounds in 25–41D and 43–45D are comparisons. Their witnesses are
 outside this replay suite.
 
 From this repository's root:

@@ -1004,6 +1004,24 @@ for _package, _script, _fields in (
     for _d, _field in _fields.items():
         add(_d, _values[_field], _package, _script + ': exact layer and angle checks')
 
+# The two new packages record both the construction ledger and its comparator.
+for _package, _dimensions in (
+        ('dim49-59-p48-reassignment', range(49, 60)),
+        ('dim89-96-heads-and-rows', range(89, 97))):
+    with io.open(os.path.join(IMP, _package, 'claims.json'), encoding='utf-8') as _file:
+        _records = json.load(_file)
+    if [r['dimension'] for r in _records] != list(_dimensions):
+        bad(_package + ': missing or repeated dimensions')
+    for _r in _records:
+        _d = _r['dimension']
+        if _d <= 59:
+            _size = 52416000 + _r['retained'] + _r['refill'] + _r['pure'] + _r['exceptional'] - _r['retired']
+        else:
+            _size = _r['base'] + _r['added'] - _r['removed']
+        if _size != _r['lower_bound'] or _size - _r['comparison'] != _r['gain'] or _r['gain'] <= 0:
+            bad(_package + ': inconsistent ledger for %dD' % _d)
+        add(_d, _size, _package, 'verify.py: changed layers and exact population ledger')
+
 # The new 45D result needs a partial-family comparison in addition to shell counts.
 _package = 'dim45-p48m-partial-section'
 with io.open(os.path.join(IMP, _package, 'witness.json'), encoding='utf-8') as _file:
@@ -2902,6 +2920,8 @@ if '--write-results' in sys.argv and not fail:
         'dim34-dense-pair-split': 'Dense antipodal-pair split',
         'dim39-binary-orthoplex-cosets-834460': 'Orthoplex of affine binary cosets',
         'dim40-joint-octad-star-rebuild': 'Joint octad and star rebuild',
+        'dim49-59-p48-reassignment': 'Signed class of 16,462 P48p heads and disjoint ownership',
+        'dim89-96-heads-and-rows': 'Signed heads, multiple ternary phases and six-row replacements',
         'dim59-p48-signed103': 'Eight-for-six pure-tail exchange',
         'dim60-joint-parity-banks': 'Joint parity rephasing on the D4 fold',
         'dim61-joint-hamming-transfer': 'Joint Hamming-bank transfer',
@@ -3145,6 +3165,8 @@ if '--write-results' in sys.argv and not fail:
     PKGTREE = {'dim96-ers-takeover': 'closed'}
     out = []
     out.append("# Results")
+    out.append("")
+    out.append('25 December 2026 — [A class of 16,462 signed P48p heads](verifications/improved/dim49-59-p48-reassignment/) improves all eleven of [Ma’s 49–59D bounds](common/llmcosolver_20261225.json) by 120 to 48,548 points. [Three layer changes in 89–96D](verifications/improved/dim89-96-heads-and-rows/PROOF.md) improve eight earlier repository bounds.')
     out.append("")
     out.append('12 December 2026 — [Quaternary frames](verifications/improved/dim28-31-quaternary-frames/) give **224,656 in 28D** and **251,942 in 31D**. The gains over the previous repository bounds are **1,128** and **342**.')
     out.append('')

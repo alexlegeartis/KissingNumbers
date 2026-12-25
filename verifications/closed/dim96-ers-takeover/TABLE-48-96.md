@@ -3,17 +3,17 @@
 | n | Historical tau(n) >= | Historical source | Current registry |
 |---|---|---|---:|
 | 48 | 52 416 000 | Cohn's table: Leech-Sloane 1971 (P_48) | — |
-| 49 | 52 431 600 | **this work** -- pointwise P48 refill with ownership rerouting; two exact head proofs, exact tails and poles, complete-coordinate disjointness | 52 431 658 |
-| 50 | 52 462 800 | **this work** -- pointwise P48 refill with ownership rerouting; two exact head proofs, exact tails and poles, complete-coordinate disjointness | 52 462 983 |
-| 51 | 52 509 596 | **this work** -- pointwise P48 refill with ownership rerouting; two exact head proofs, exact tails and poles, complete-coordinate disjointness | 52 509 956 |
-| 52 | 52 603 116 | **this work** -- pointwise P48 refill with ownership rerouting; two exact head proofs, exact tails and poles, complete-coordinate disjointness | 52 603 839 |
-| 53 | 52 727 584 | **this work** -- pointwise P48 refill with ownership rerouting; two exact head proofs, exact tails and poles, complete-coordinate disjointness | 52 728 778 |
-| 54 | 52 975 804 | **this work** -- pointwise P48 refill with ownership rerouting; two exact head proofs, exact tails and poles, complete-coordinate disjointness | 52 978 100 |
-| 55 | 53 392 162 | **this work** -- pointwise P48 refill with ownership rerouting; two exact head proofs, exact tails and poles, complete-coordinate disjointness | 53 396 038 |
-| 56 | 54 260 992 | **this work** -- pointwise P48 refill with ownership rerouting; two exact head proofs, exact tails and poles, complete-coordinate disjointness | 54 267 873 |
-| 57 | 54 757 822 | **this work** -- pointwise P48 refill with ownership rerouting; two exact head proofs, exact tails and poles, complete-coordinate disjointness | 54 766 981 |
-| 58 | 56 266 316 | **this work** -- pointwise P48 refill with ownership rerouting; two exact head proofs, exact tails and poles, complete-coordinate disjointness | 56 281 695 |
-| 59 | 56 948 468 | **this work** -- pointwise P48 refill with ownership rerouting; two exact head proofs, exact tails and poles, complete-coordinate disjointness | 56 969 166 |
+| 49 | 52 431 600 | **this work** -- pointwise P48 refill with ownership rerouting; two exact head proofs, exact tails and poles, complete-coordinate disjointness | 52 432 464 |
+| 50 | 52 462 800 | **this work** -- pointwise P48 refill with ownership rerouting; two exact head proofs, exact tails and poles, complete-coordinate disjointness | 52 465 392 |
+| 51 | 52 509 596 | **this work** -- pointwise P48 refill with ownership rerouting; two exact head proofs, exact tails and poles, complete-coordinate disjointness | 52 514 771 |
+| 52 | 52 603 116 | **this work** -- pointwise P48 refill with ownership rerouting; two exact head proofs, exact tails and poles, complete-coordinate disjointness | 52 613 424 |
+| 53 | 52 727 584 | **this work** -- pointwise P48 refill with ownership rerouting; two exact head proofs, exact tails and poles, complete-coordinate disjointness | 52 744 707 |
+| 54 | 52 975 804 | **this work** -- pointwise P48 refill with ownership rerouting; two exact head proofs, exact tails and poles, complete-coordinate disjointness | 53 006 555 |
+| 55 | 53 392 162 | **this work** -- pointwise P48 refill with ownership rerouting; two exact head proofs, exact tails and poles, complete-coordinate disjointness | 53 445 426 |
+| 56 | 54 260 992 | **this work** -- pointwise P48 refill with ownership rerouting; two exact head proofs, exact tails and poles, complete-coordinate disjointness | 54 359 819 |
+| 57 | 54 757 822 | **this work** -- pointwise P48 refill with ownership rerouting; two exact head proofs, exact tails and poles, complete-coordinate disjointness | 54 882 208 |
+| 58 | 56 266 316 | **this work** -- pointwise P48 refill with ownership rerouting; two exact head proofs, exact tails and poles, complete-coordinate disjointness | 56 462 761 |
+| 59 | 56 948 468 | **this work** -- pointwise P48 refill with ownership rerouting; two exact head proofs, exact tails and poles, complete-coordinate disjointness | 57 176 118 |
 | 60 | 58 627 711 | **this work** -- pointwise P48 refill with ownership rerouting; two exact head proofs, exact tails and poles, complete-coordinate disjointness | 86 423 592 |
 | 61 | 88 260 394 | **this work** -- shared parity-compatible Hamming layers, binary compression and central sections; exact code and geometry replay | 122 604 210 |
 | 62 | 121 824 268 | **this work** -- shared parity-compatible Hamming layers, binary compression and central sections; exact code and geometry replay | 173 733 268 |
@@ -43,14 +43,14 @@
 | 86 | 6 228 511 388 | **this work** -- Gamma72 norm-ten shells, exact moments and marginals, local triangle bounds and blocked independence recurrence | 8 009 440 206 |
 | 87 | 6 226 194 610 | **this work** -- Gamma72 nearest cosets, explicit norm-ten 73D additions and exact mixed/signed-tail weighted-priority existence bounds in 77-87D | 8 161 875 776 |
 | 88 | 6 921 251 584 | **this work** -- published nonlinear Z8 Golay parent, exact central sections and compatible sparse layers; two independent arithmetic replays | 13 361 878 540 |
-| 89 | 9 229 354 136 | **this work** -- published nonlinear Z8 Golay parent, exact central sections and compatible sparse layers; two independent arithmetic replays | 15 185 856 402 |
-| 90 | 12 306 670 328 | **this work** -- published nonlinear Z8 Golay parent, exact central sections and compatible sparse layers; two independent arithmetic replays | 21 956 424 500 |
-| 91 | 16 409 599 116 | **this work** -- published nonlinear Z8 Golay parent, exact central sections and compatible sparse layers; two independent arithmetic replays | 25 923 339 088 |
+| 89 | 9 229 354 136 | **this work** -- published nonlinear Z8 Golay parent, exact central sections and compatible sparse layers; two independent arithmetic replays | 15 185 911 314 |
+| 90 | 12 306 670 328 | **this work** -- published nonlinear Z8 Golay parent, exact central sections and compatible sparse layers; two independent arithmetic replays | 21 956 429 442 |
+| 91 | 16 409 599 116 | **this work** -- published nonlinear Z8 Golay parent, exact central sections and compatible sparse layers; two independent arithmetic replays | 25 923 534 172 |
 | 92 | 21 880 490 288 (retained) | **this work** -- published nonlinear Z8 Golay parent, exact central sections and compatible sparse layers; two independent arithmetic replays | 21 896 439 920 (retained) |
-| 93 | 31 040 958 640 | **this work** -- published nonlinear Z8 Golay parent, exact central sections and compatible sparse layers; two independent arithmetic replays | 49 546 480 216 |
-| 94 | 47 697 508 076 | **this work** -- published nonlinear Z8 Golay parent, exact central sections and compatible sparse layers; two independent arithmetic replays | 74 147 571 308 |
-| 95 | 77 565 848 332 | **this work** -- published nonlinear Z8 Golay parent, exact central sections and compatible sparse layers; two independent arithmetic replays | 117 097 244 644 |
-| 96 | 142 162 362 560 | **this work** -- published nonlinear Z8 Golay parent, exact central sections and compatible sparse layers; two independent arithmetic replays | 209 300 845 920 |
+| 93 | 31 040 958 640 | **this work** -- published nonlinear Z8 Golay parent, exact central sections and compatible sparse layers; two independent arithmetic replays | 49 546 830 840 |
+| 94 | 47 697 508 076 | **this work** -- published nonlinear Z8 Golay parent, exact central sections and compatible sparse layers; two independent arithmetic replays | 74 152 918 264 |
+| 95 | 77 565 848 332 | **this work** -- published nonlinear Z8 Golay parent, exact central sections and compatible sparse layers; two independent arithmetic replays | 117 102 591 600 |
+| 96 | 142 162 362 560 | **this work** -- published nonlinear Z8 Golay parent, exact central sections and compatible sparse layers; two independent arithmetic replays | 209 304 070 176 |
 
 ## Retained dimension-96 comparisons
 

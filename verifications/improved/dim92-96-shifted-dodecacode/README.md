@@ -4,11 +4,11 @@
 
 | Dimension | Latest published bound checked | Replacement bound | Gain | Current registry |
 |---:|---:|---:|---:|---:|
-| 92 | 30,141,844,072 | 30,151,281,256 | 9,437,184 | 34,513,273,680 |
-| 93 | 43,988,421,272 | 44,038,752,920 | 50,331,648 | 49,546,480,216 |
-| 94 | 74,053,323,468 | 74,103,655,116 | 50,331,648 | 74,147,571,308 |
-| 95 | 110,560,545,860 | 110,610,877,508 | 50,331,648 | 117,097,244,644 |
-| 96 | 208,869,002,048 | 209,198,254,912 | 329,252,864 | 209,300,845,920 |
+| 92 | 30,141,844,072 | 30,151,281,256 | 9,437,184 | 34,513,590,376 |
+| 93 | 43,988,421,272 | 44,038,752,920 | 50,331,648 | 49,546,830,840 |
+| 94 | 74,053,323,468 | 74,103,655,116 | 50,331,648 | 74,152,918,264 |
+| 95 | 110,560,545,860 | 110,610,877,508 | 50,331,648 | 117,102,591,600 |
+| 96 | 208,869,002,048 | 209,198,254,912 | 329,252,864 | 209,304,070,176 |
 
 Replace the entire prior Golay–dodecacode augmentation in each rank. The earlier dense, six-support and root layers are retained. The new construction and the previous Golay–dodecacode layer are not asserted to be mutually compatible. Geometry from the earlier witness still applies to the earlier dense, six-support and root layers. The new phase choices leave the block support, tag weights, norm and coordinate magnitudes unchanged. This is an exact lower-bound construction over inherited published proofs. [Earlier construction](https://github.com/alexlegeartis/KissingNumbers/tree/dd7b8d2124086954e557a90ea218a2a70577e580/verifications/improved/dim92-96-golay-dodecacode).
 
