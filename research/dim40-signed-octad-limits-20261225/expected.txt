@@ -1,0 +1,18 @@
+Permutations 168
+Control 864 words, 2688 internal triples
+Sparse control 553600 octad points, 640 stars, 2800 roots
+Cover 15, scanned 76904685, admissible 11745, weight 53880/24, octad bound 553600
+Cover 29, scanned 76904685, admissible 11605, weight 53880/24, octad bound 553600
+Cover 30, scanned 76904685, admissible 10825, weight 53880/24, octad bound 553600
+Cover 43, scanned 76904685, admissible 12085, weight 53880/24, octad bound 553600
+Cover 57, scanned 76904685, admissible 13905, weight 53880/24, octad bound 553600
+Cover 58, scanned 76904685, admissible 13885, weight 53880/24, octad bound 553600
+Cover 11, scanned 76904685, admissible 14385, weight 54840/24, octad bound 553600
+Cover 26, scanned 76904685, admissible 15625, weight 54840/24, octad bound 553600
+Improving count vectors 5790, orbits 55
+c=0 boundary states 1
+c=1 boundary states 256
+c=2 boundary states 2176
+c=3 boundary states 30720
+Excluded 55 orbits in 4458 nodes
+Maximum under internal saturation = 864, lift = 13824
