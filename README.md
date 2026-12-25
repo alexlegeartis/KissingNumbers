@@ -1,6 +1,6 @@
-# Kissing numbers: constructions and verification in dimensions 18–96
+# Kissing numbers in dimensions 16–96
 
-A kissing configuration is a set of unit vectors with every pairwise inner product at most 1/2. This repository gives verified lower bounds in **70 dimensions** and improved upper bounds in **all 24 dimensions from 25 through 48**.
+A kissing configuration is a set of unit vectors with every pairwise inner product at most 1/2. This repository gives verified lower bounds in **70 dimensions** and improved upper bounds in **dimensions 16, 23 and 25–48**.
 
 [Lower bounds](#results-and-construction-history) · [Upper bounds](#unrestricted-records) · [Recent highlights](#recent-updates) · [History](HISTORY.md) · [Verification guide](RESEARCH_GUIDE.md) · [Verification coverage](SOTA_VERIFY.md) · [Sphere-packing companion](https://github.com/alexlegeartis/SpherePackings)
 
@@ -91,18 +91,20 @@ A kissing configuration is a set of unit vectors with every pairwise inner produ
 
 ## Unrestricted records
 
-**25 December 2026.** We improved the upper bound in **all 24 dimensions from 25 through 48**. The largest percentage decrease is **1.170620% in 43D**. The largest absolute decrease is **6,365,852 in 48D**.
+**25 December 2026.** We improved the upper bound in **26 dimensions**. In **16D** it fell from **7,312 to 7,311** and in **23D** from **122,084 to 122,083**. The other 24 improvements cover every dimension from **25 through 48**. The largest percentage decrease is **1.170620% in 43D**. The largest absolute decrease is **6,365,852 in 48D**.
 
-The bounds apply to every kissing configuration, with no symmetry assumptions. The prior upper bounds $U$ come from [Chance Kremer’s 17 December 2026 certificates](https://github.com/calistra-labs/calistra-math-proofs/tree/ed6b6ad2b93a44d1bd4b8960de01589a9558e0ce/kissing-upper-bounds). They agree with [Henry Cohn’s table](https://cohn.mit.edu/kissing-numbers/) in all 24 dimensions.
+The bounds apply to every kissing configuration, with no symmetry assumptions. The prior upper bounds $U$ are listed in [Chance Kremer’s 17 December 2026 certificates](https://github.com/calistra-labs/calistra-math-proofs/tree/ed6b6ad2b93a44d1bd4b8960de01589a9558e0ce/kissing-upper-bounds). They agree with [Henry Cohn’s table](https://cohn.mit.edu/kissing-numbers/) in all 26 dimensions.
 
 For the lower bound $L$ we use the stronger of the [25 December snapshot](common/cohn_20261225.json) and the [constructions above](#results-and-construction-history). For our upper bound $B$, **gain** is $(U-B)/U$ and **gap closed** is $(U-B)/(U-L)$.
 
-All rows use signed harmonic corrections. **Rank-one** adds projected kernels. **Rank-one + caps** also bounds the number of points in spherical caps. Each method links to its certificate.
+All rows use signed harmonic corrections. The **Full blocks** certificates include all 29 matrices of the three-point bound. **Rank-one** adds projected kernels. **Rank-one + caps** also bounds the number of points in spherical caps. Each method links to its certificate.
 
-[Proof](upper_bounds/README.md#a-fixed-cardinality-inequality) · [Reproduce the 24 bounds](upper_bounds/README.md#replay) · [Earlier certificates](upper_bounds/README.md#sources)
+[Proof](upper_bounds/README.md#a-fixed-cardinality-inequality) · [Reproduce the 26 bounds](upper_bounds/README.md#replay) · [Earlier certificates](upper_bounds/README.md#sources)
 
 | n | Lower | Prior / source | Our upper | Decrease | Gain | Gap closed | Method |
 |---:|---:|---:|---:|---:|---:|---:|---|
+| 16 | [4,320](common/cohn_20261225.json#L223-L225) | 7,312<br>[Chance Kremer](https://github.com/calistra-labs/calistra-math-proofs/blob/ed6b6ad2b93a44d1bd4b8960de01589a9558e0ce/kissing-upper-bounds/README.md?plain=1#L43) | **7,311** | 1 | 0.013676% | 0.033422% | [Full blocks](upper_bounds/certificates.json#L218-L222) |
+| 23 | [93,150](common/cohn_20261225.json#L286-L288) | 122,084<br>[Chance Kremer](https://github.com/calistra-labs/calistra-math-proofs/blob/ed6b6ad2b93a44d1bd4b8960de01589a9558e0ce/kissing-upper-bounds/README.md?plain=1#L50) · [Qiyuan Gu](https://doi.org/10.5281/zenodo.25225801) | **122,083** | 1 | 0.000819% | 0.003456% | [Full blocks](upper_bounds/certificates.json#L223-L227) |
 | 25 | [197,600](common/cohn_20261225.json#L305-L307) | 264,281<br>[Chance Kremer](https://github.com/calistra-labs/calistra-math-proofs/blob/ed6b6ad2b93a44d1bd4b8960de01589a9558e0ce/kissing-upper-bounds/README.md?plain=1#L51) | **264,266** | 15 | 0.005676% | 0.022495% | [Harmonics](upper_bounds/certificates.json#L2-L10) |
 | 26 | [201,236](common/cohn_20261225.json#L314-L316) | 366,102<br>[Chance Kremer](https://github.com/calistra-labs/calistra-math-proofs/blob/ed6b6ad2b93a44d1bd4b8960de01589a9558e0ce/kissing-upper-bounds/README.md?plain=1#L52) | **366,088** | 14 | 0.003824% | 0.008492% | [Harmonics](upper_bounds/certificates.json#L11-L19) |
 | 27 | [210,108](common/cohn_20261225.json#L323-L325) | 519,758<br>[Chance Kremer](https://github.com/calistra-labs/calistra-math-proofs/blob/ed6b6ad2b93a44d1bd4b8960de01589a9558e0ce/kissing-upper-bounds/README.md?plain=1#L53) | **519,757** | 1 | 0.000192% | 0.000323% | [Harmonics](upper_bounds/certificates.json#L20-L28) |
@@ -159,8 +161,8 @@ All rows use signed harmonic corrections. **Rank-one** adds projected kernels. *
 For the [unrestricted upper bounds](#unrestricted-records), run these commands from the repository root with Python 3.10+ and a C++17 compiler supporting `__int128`. All [proof inputs](upper_bounds/README.md#sources) are included.
 
 ```sh
-python -B -S -m upper_bounds              # all 24 upper bounds
-python -B -S -m upper_bounds 43 48        # two examples
+python -B -S -m upper_bounds              # all 26 upper bounds
+python -B -S -m upper_bounds 16 23        # two examples
 python -B -S -m upper_bounds --reference  # previous bounds
 ```
 

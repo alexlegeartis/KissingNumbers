@@ -1,6 +1,6 @@
-# Unrestricted kissing bounds in dimensions 25–48
+# Unrestricted kissing bounds in dimensions 16, 23 and 25–48
 
-The [comparison table](../README.md#unrestricted-records) gives 24 strict decreases from the December 17
+The [comparison table](../README.md#unrestricted-records) gives 26 strict decreases from the December 17
 bounds. For example, $\tau(43)\le151{,}020{,}570$ and
 $\tau(48)\le840{,}594{,}531$. The only constraints on the points are unit norm
 and inner products at most $1/2$ for distinct points.
@@ -9,10 +9,10 @@ and inner products at most $1/2$ for distinct points.
 
 Use Python 3.10+ and a C++17 compiler supporting `__int128` (GCC or Clang).
 From the repository root, the following commands check two examples, the full
-new table, the 24 comparison certificates and small positive and negative controls.
+new table, the 26 comparison certificates and small positive and negative controls.
 
 ```sh
-python -B -S -m upper_bounds 43 48
+python -B -S -m upper_bounds 16 23
 python -B -S -m upper_bounds
 python -B -S -m upper_bounds --reference
 python -B -S -m unittest upper_bounds.test_certificates
@@ -21,8 +21,9 @@ python -B -S -m unittest upper_bounds.test_certificates
 The [reader](__main__.py) uses the Python standard library and compiles
 one temporary executable with `CXX` (default `c++`).
 All proof inputs are [local](#sources).
-Only the displayed margin is rounded to a decimal. A positive margin is the
-difference between a lower bound on the left side of (3) and its right side.
+The checker compares the two sides exactly. The printed margin rounds the
+difference between the proved lower and upper bounds on the same sum.
+A positive margin rules out the tested cardinality.
 
 ## A fixed-cardinality inequality
 
@@ -102,6 +103,31 @@ left side below by $y^TKy+\sum_{i=1}^d b_i y_i$, since $z_i\ge0$ and
 $z_0=y_0$. Every new row strictly exceeds the right side. This excludes
 $N$ points and any larger code by taking subsets.
 
+## Full blocks in dimensions 16 and 23
+
+The [16D certificate](blocks_16.json.xz) excludes $N=7{,}312$.
+The [23D certificate](blocks_23.json.xz) excludes $N=122{,}084$.
+In both cases $d=28$. Replace $C_k(u)$ in the definition of $S$ by the monomial
+column $(1,u,\ldots,u^{d-k})^T$ and use the supplied symmetric matrices
+$Y_k$ in place of $G_k$. Their positive pivots give the same kernel
+positivity. In particular $\sum_{x,y,w} S(u,v,t)\ge0$.
+
+Write $B=\sum_{i=1}^{2d} b_iP_i$ with $b_i\ge0$. Use the supplied
+polynomial $H$ in ascending powers **including its constant term** and
+set $A=B-(N-2)H$. Apply (1) without caps and apply (2) as written.
+In the sum over distinct triples every ordered pair occurs $N-2$ times,
+so the entire $H$ contribution cancels, including the constant. Thus
+
+$$
+0\le \frac1N\sum_{x,y,w} S(u,v,t)+\sum_i b_i z_i
+\le S(1,1,1)+mU+\sum_i b_i-m(m-1)\beta.
+$$
+
+The sign of $\beta$ is unrestricted. In both cases the right side is
+strictly negative (about $-10^{-4}$).
+Taking a subset of size $N$ excludes larger codes too. This argument
+uses neither the old matrices nor a lower bound construction.
+
 ## Cap counts used in 45, 47 and 48 dimensions
 
 At height at least $s>1/2$ above $-x$, a pole excludes all other cap
@@ -129,7 +155,11 @@ terms are nonpositive. All cap bounds apply simultaneously at every root.
   are sums of pairs of exact binary64 values. The reference mode uses its
   original $A$, the two `tilt` entries at degrees 1 and 3 in units of
   $2^{-60}$ and $\beta=b_{11}+2^{-60}\,\mathrm{floor}$.
-* [New rows](certificates.json) give the excluded `N`,
+* Each **full blocks** file stores the upper triangle of each $Y_k$ in
+  row order, starting at its diagonal. The 29 block sizes decrease from
+  29 to 1. Divide the matrix entries, `H`, `b` and `beta` by $2^{90}$.
+  The index gives the SHA-256 of the decompressed JSON.
+* [Rows 25–48](certificates.json) give the excluded `N`,
   coefficients `a` in units of $2^{-48}$, `H` starting at degree 1,
   total `beta`, `free`, `extras` as $(k,l,r,c)$ and `caps` as
   $(s,\lambda)$. The matrices alone are reused from the seeds.
@@ -149,7 +179,15 @@ terms are nonpositive. All cap bounds apply simultaneously at every root.
 
 ## Discovery
 
-Starting from [Kremer’s December matrices and retained slack](#sources),
+In 16D and 23D we factored Kremer’s initial kernels in the Chebyshev basis
+on $[-1,1/2]$. We varied the factors in blocks 0 through 8 in 16D and
+0 through 9 in 23D, padding the latter to degree 28. We used
+successive quadratic programs to fit them together with the pair and
+triple corrections. We added points from unresolved Bernstein boxes,
+then fixed the matrices and adjusted the polynomials by linear programming.
+The final dyadic matrices and inequalities are checked from scratch.
+
+For 25–48D, starting from [Kremer’s December matrices and retained slack](#sources),
 we varied the pair coefficients, the full signed correction through up to
 degree 17, nonnegative cap prices and sparse rank-one projected kernels.
 The infimum of the left side of (3) over nonnegative moments is concave
@@ -165,11 +203,12 @@ certificates with [Chance Kremer’s 17 December 2026 bounds](https://github.com
 The [earlier derivation](https://github.com/calistra-labs/calistra-math-proofs/blob/ed6b6ad2b93a44d1bd4b8960de01589a9558e0ce/kissing-upper-bounds/december-17/derivation.md)
 builds on [Qiyuan Gu’s retained contributions](https://doi.org/10.5281/zenodo.25225801).
 The [25 December snapshot](../common/cohn_20261225.json) agrees on all
-24 prior upper bounds. The lower bounds are used only to calculate the
+26 prior upper bounds. In 23D [Qiyuan Gu](https://doi.org/10.5281/zenodo.25225801)
+also obtained 122,084. The lower bounds are used only to calculate the
 fraction of the gap closed.
 
-The compressed [input archive](calistra_25_48.json.xz) contains the original
-24 three-point certificate texts from Calistra Labs, distributed under
+The compressed [input archive](calistra.json.xz) contains the original
+26 three-point certificate texts from Calistra Labs, distributed under
 [their MIT license](calistra-MIT-LICENSE.txt).
 [Reference rows](reference.json) pin the SHA-256 digest and path of each
 JSON file in the linked revision. The comparison bound, floor and tilts
@@ -196,5 +235,5 @@ for n, row in refs.items():
     assert hashlib.sha256(data).hexdigest() == row["sha256"]
     raw[n] = data.decode("utf-8")
 payload = json.dumps(raw, separators=(",", ":")).encode()
-Path("calistra_25_48.json.xz").write_bytes(lzma.compress(payload))
+Path("calistra.json.xz").write_bytes(lzma.compress(payload))
 ```

@@ -10,11 +10,12 @@ import subprocess
 import tempfile
 from fractions import Fraction as Q
 
-from .kernel import build, cube, dy, extra, increment
-from .bounds import capacity, combine, pair_poly, pairbound, root
+from .kernel import build, cube, direct, dy, extra, increment
+from .bounds import capacity, combine, pair_poly, pairbound, root, root_power
 
 HERE = Path(__file__).resolve().parent
-ARCHIVE = HERE / "calistra_25_48.json.xz"
+RUN = HERE
+ARCHIVE = HERE / "calistra.json.xz"
 
 
 def compile_checker(exe):
@@ -88,6 +89,47 @@ def check(n, seed, reference, cert, exe):
     return N - 1, gap, status
 
 
+def check_direct(n, reference, cert, exe):
+    """Independent dyadic certificate. The comparison matrices are unnecessary here."""
+    N = cert["N"]
+    if type(N) is not int or not 3 <= N <= reference["upper"] or not 4 <= n <= 48:
+        raise ValueError("bad dimension or cardinality")
+    path = RUN / f"blocks_{n}.json.xz"
+    raw = lzma.decompress(path.read_bytes())
+    if cert["blocks"] != path.name or hashlib.sha256(raw).hexdigest() != cert["sha256"]:
+        raise ValueError("block certificate hash mismatch")
+    data = json.loads(raw)
+    d = len(data["Y"]) - 1
+    if (data["n"], data["N"], data["bits"]) != (n, N, 90) or not 2 <= d <= 28:
+        raise ValueError("block certificate parameters")
+    b, H, beta = data["b"], data["H"], data["beta"]
+    if (
+        len(b) != 2 * d
+        or len(H) > d + 1
+        or any(type(t) is not int for t in b + H + [beta])
+        or min(b) < 0
+    ):
+        raise ValueError("invalid direct coefficients")
+    den = 1 << 90
+    S, D = direct(n, data["Y"], den)
+    b = [Q(t, den) for t in b]
+    H = [Q(t, den) for t in H]
+    beta = Q(beta, den)
+    # A = sum_i b_i P_i - (N-2)H, so each signed correction cancels
+    # exactly once for each choice of a third distinct point.
+    p = pair_poly(n, S, D, b)
+    for i, h in enumerate(H):
+        p[i] -= (N - 2) * h
+    U = pairbound(p, [])
+    m = N - 1
+    gap = m * (m - 1) * beta - Q(sum(S), D) - m * U - sum(b)
+    if gap <= 0:
+        raise ValueError("cardinality comparison failed at N=" + str(N))
+    T, R = cube(S, D, d)
+    status = triple(exe, d, root_power(T, R, d, H, beta))
+    return N - 1, gap, status
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -101,14 +143,14 @@ def main():
     args = parser.parse_args()
     refs = json.loads((HERE / "reference.json").read_text())
     certs = json.loads((HERE / "certificates.json").read_text())
-    archive = json.loads(lzma.decompress(ARCHIVE.read_bytes()))
+    archive = None
     table = refs if args.reference else certs
     dims = args.dimension or sorted(map(int, table))
-    if (
-        set(archive) != set(refs)
-        or set(refs) != set(certs)
-        or set(certs) != {str(n) for n in range(25, 49)}
-    ):
+    if set(refs) != set(certs) or set(certs) != {
+        "16",
+        "23",
+        *(str(n) for n in range(25, 49)),
+    }:
         raise ValueError("inconsistent dimension lists")
     with tempfile.TemporaryDirectory() as tmp:
         exe = Path(tmp) / "check"
@@ -118,11 +160,18 @@ def main():
             if key not in table:
                 parser.error(f"no certificate for dimension {n} in this run")
             ref = refs[key]
-            raw = archive[key]
-            if hashlib.sha256(raw.encode()).hexdigest() != ref["sha256"]:
-                raise ValueError("seed hash mismatch")
             data = None if args.reference else certs[key]
-            upper, gap, status = check(n, json.loads(raw), ref, data, exe)
+            if data is not None and "blocks" in data:
+                upper, gap, status = check_direct(n, ref, data, exe)
+            else:
+                if archive is None:
+                    archive = json.loads(lzma.decompress(ARCHIVE.read_bytes()))
+                    if set(archive) != set(refs):
+                        raise ValueError("inconsistent comparison archive")
+                raw = archive[key]
+                if hashlib.sha256(raw.encode()).hexdigest() != ref["sha256"]:
+                    raise ValueError("seed hash mismatch")
+                upper, gap, status = check(n, json.loads(raw), ref, data, exe)
             # The displayed decimal only describes the exact positive margin.
             print(f"{status} tau({n}) <= {upper} margin={float(gap):.8g}", flush=True)
     print(f"PASS {len(dims)} unrestricted bounds")

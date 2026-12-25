@@ -73,6 +73,30 @@ def build(n, blocks):
                 for i, r in enumerate(g)
             ]
         ys.append((gd * cd * cd, y))
+    S, D = expand(n, ys)
+    if Q(sum(S), D) != sum(map(sum, K)):
+        raise ArithmeticError("S(1,1,1)")
+    return S, D, K
+
+
+def direct(n, blocks, denominator):
+    """Read the upper triangles in ascending monomial order, with row i starting at column i."""
+    ys = []
+    for k, block in enumerate(blocks):
+        m = len(blocks) - k
+        if len(block) != m or any(len(row) != m - i for i, row in enumerate(block)):
+            raise ValueError("invalid upper triangle")
+        y = [[block[min(i, j)][abs(i - j)] for j in range(m)] for i in range(m)]
+        if any(type(x) is not int for row in y for x in row):
+            raise ValueError("noninteger matrix entry")
+        pd(y)
+        ys.append((denominator, y))
+    return expand(n, ys)
+
+
+def expand(n, ys):
+    """Symmetrize the polynomial built from bivariate power coefficients."""
+    d = len(ys) - 1
     L = lcm(*(v for v, _ in ys))
     # Clenshaw expansion of sum_k Y_k H_k. H_0=1, H_1=t-uv.
     # H_{k+1}=((n-3+2k)(t-uv) H_k-k (1-u^2)(1-v^2) H_{k-1})/(n-3+k).
@@ -108,9 +132,7 @@ def build(n, blocks):
         for j in range(h)
         for k in range(h)
     ]
-    if Q(sum(S), 3 * L * div) != sum(map(sum, K)):
-        raise ArithmeticError("S(1,1,1)")
-    return S, 3 * L * div, K
+    return S, 3 * L * div
 
 
 def trans(S, h, M):

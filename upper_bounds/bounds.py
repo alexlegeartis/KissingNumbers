@@ -144,6 +144,13 @@ def root(T, R, n, d, H, beta):
     if len(T) != (d + 1) ** 3 or len(H) > d:
         raise ValueError("triple shape")
     V = unipoly(n, H + [0] * (d - len(H)))
+    return root_power(T, R, d, V, beta)
+
+
+def root_power(T, R, d, V, beta):
+    """As root, with H already in ascending powers, including the constant."""
+    if len(T) != (d + 1) ** 3 or len(V) > d + 1:
+        raise ValueError("triple shape")
     L, M = bern_map(d)
     B = [sum(x * y for x, y in zip(row, V)) / (3 * L) for row in M]
     mul, V = scale([B, [beta]])

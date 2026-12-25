@@ -11,8 +11,8 @@ from math import comb, factorial
 from pathlib import Path
 
 from .__main__ import HERE, compile_checker, triple
-from .bounds import capacity, lower, pairbound, root
-from .kernel import build, cube, extra, increment, pd
+from .bounds import capacity, lower, pairbound, root, root_power
+from .kernel import build, cube, direct, extra, increment, pd
 
 
 def evaluate(S, D, d, X):
@@ -30,7 +30,7 @@ class HarmonicTests(unittest.TestCase):
         refs = json.loads((HERE / "reference.json").read_text())
         data = (HERE / "certificates.json").read_text()
         certs = json.loads(data)
-        self.assertEqual(set(refs), {str(i) for i in range(25, 49)})
+        self.assertEqual(set(refs), {"16", "23", *(str(i) for i in range(25, 49))})
         self.assertEqual(set(certs), set(refs))
         readme = (HERE.parent / "README.md").read_text(encoding="utf-8")
         snapshot = json.loads((HERE.parent / "common/cohn_20261225.json").read_text())
@@ -43,8 +43,8 @@ class HarmonicTests(unittest.TestCase):
 
         section = readme.split("## Unrestricted records\n", 1)[1].split("\n## ", 1)[0]
         rows = [s for s in section.splitlines() if s.startswith("| ")][1:]
-        self.assertEqual(len(rows), 24)
-        for n, line in enumerate(rows, 25):
+        self.assertEqual(len(rows), 26)
+        for n, line in zip(sorted(map(int, certs)), rows):
             dim, low, old, new, delta, gain, gap, method = (
                 c.strip() for c in line.strip("|").split("|")
             )
@@ -58,6 +58,10 @@ class HarmonicTests(unittest.TestCase):
             self.assertEqual(U, cohn[n]["upper_bound"])
             self.assertTrue(low.startswith(f"[{L:,}]("))
             self.assertTrue(old.startswith(f"{U:,}<br>[Chance Kremer]("))
+            if n == 23:
+                self.assertIn(
+                    "[Qiyuan Gu](https://doi.org/10.5281/zenodo.25225801)", old
+                )
             self.assertEqual(new, f"**{B:,}**")
             self.assertEqual(delta, f"{U-B:,}")
             self.assertEqual(gain, f"{Decimal(100)*(U-B)/U:.6f}%")
@@ -68,10 +72,45 @@ class HarmonicTests(unittest.TestCase):
             )
             self.assertIsNotNone(link)
             label, start, end = link.groups()
-            self.assertEqual("Rank-one" in label, bool(row["extras"]))
-            self.assertEqual("caps" in label, bool(row["caps"]))
+            if "blocks" in row:
+                self.assertEqual(label, "Full blocks")
+                self.assertTrue((HERE / row["blocks"]).is_file())
+            else:
+                self.assertEqual("Rank-one" in label, bool(row["extras"]))
+                self.assertEqual("caps" in label, bool(row["caps"]))
             excerpt = "".join(data.splitlines()[int(start) - 1 : int(end)]).rstrip(",")
             self.assertEqual(json.loads("{" + excerpt + "}"), {dim: row})
+
+    def test_power_blocks(self):
+        # Direct expansion for d=2. Check both orientations of each mixed term.
+        blocks = [[[4, 1, -2], [6, 2], [3]], [[5, 1], [4]], [[2]]]
+        S, D = direct(16, blocks, 8)
+
+        def value(u, v, t):
+            z = t - u * v
+            q2 = (15 * z * z - (1 - u * u) * (1 - v * v)) / 14
+            return (
+                4
+                + u
+                + v
+                - 2 * (u * u + v * v)
+                + 6 * u * v
+                + 2 * u * v * (u + v)
+                + 3 * u * u * v * v
+                + z * (5 + u + v + 4 * u * v)
+                + 2 * q2
+            ) / 8
+
+        X = [Q(-1, 4), Q(1, 7), Q(1, 2)]
+        self.assertEqual(
+            evaluate(S, D, 2, X), sum(value(*p) for p in permutations(X)) / 6
+        )
+        with self.assertRaises(ValueError):
+            direct(16, [[[1, 2], [1]], [[1]]], 8)
+        with self.assertRaises(ValueError):
+            direct(16, [[[1], [1]], [[1]]], 8)
+        zeros = [0] * 27
+        self.assertEqual(root_power(zeros, 1, 2, [Q(3, 8)], Q(-3, 8)), zeros)
 
     def test_recurrence(self):
         # Independent forward recurrence at one triple. All G matrices
