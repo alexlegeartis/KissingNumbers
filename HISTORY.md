@@ -4,6 +4,8 @@ Dated milestones and comparison history retained from the main README. [Current 
 
 ## Recent updates
 
+25 December 2026 — [Local exchanges and a relative rotation](verifications/improved/dim41-45-tilted-exchanges/) improve the [December 17 bounds](https://github.com/calistra-labs/calistra-math-proofs/tree/ed6b6ad2b93a44d1bd4b8960de01589a9558e0ce/kissing-lower-bounds/december-17) by **4 in 41D, 15 in 43D, 1 in 44D and 5 in 45D**.
+
 25 December 2026 — [A class of 16,462 signed P48p heads](verifications/improved/dim49-59-p48-reassignment/) improves all eleven of [Ma’s 49–59D bounds](common/llmcosolver_20261225.json) by 120 to 48,548 points. [Three layer changes in 89–96D](verifications/improved/dim89-96-heads-and-rows/PROOF.md) improve eight earlier repository bounds.
 
 25 December 2026, before the new constructions — [Comparison update](#record-status-and-retained-results). Larger configurations now appear in 25–41D, 43–45D and 49–59D. All 70 registered constructions and their verification packages are unchanged.
@@ -710,18 +712,18 @@ The dates below explain when the larger bounds first appeared in the sources rev
 
 The gap below is the registered construction minus the entry at retrieval. The [27D research matches](research/takhanov_26_27_20261203/families/) reproduce the published construction and are listed separately from our independent bound.
 
-| Dimension | Cohn | Registered | Gap | Source in Cohn |
-|---:|---:|---:|---:|---|
-| 25 | 197,595 | 197,586 | −9 | Takhanov |
-| 26 | 201,236 | 201,214 | −22 | Takhanov |
-| 27 | 210,108 | 209,884 | −224 | Takhanov |
-| 28 | 223,528 | 224,656 | +1,128 | This repository |
-| 29 | 232,392 | 232,515 | +123 | Takhanov |
-| 30 | 249,300 | 249,336 | +36 | Takhanov |
-| 31 | 251,536 | 251,942 | +406 | This repository |
-| 35 | 415,382 | 415,384 | +2 | This repository |
-| 43 | 2,921,078 | 2,921,383 | +305 | This repository |
-| 45 | 7,655,897 | 7,655,929 | +32 | This repository |
+| Dimension | Cohn | Registered on 12 December | Gap | Source in Cohn | Registered on 25 December |
+|---:|---:|---:|---:|---|---:|
+| 25 | 197,595 | 197,586 | −9 | Takhanov | 197,586 |
+| 26 | 201,236 | 201,214 | −22 | Takhanov | 201,214 |
+| 27 | 210,108 | 209,884 | −224 | Takhanov | 209,884 |
+| 28 | 223,528 | 224,656 | +1,128 | This repository | 224,656 |
+| 29 | 232,392 | 232,515 | +123 | Takhanov | 232,515 |
+| 30 | 249,300 | 249,336 | +36 | Takhanov | 249,336 |
+| 31 | 251,536 | 251,942 | +406 | This repository | 251,942 |
+| 35 | 415,382 | 415,384 | +2 | This repository | 415,384 |
+| 43 | 2,921,078 | 2,921,383 | +305 | This repository | 2,921,627 |
+| 45 | 7,655,897 | 7,655,929 | +32 | This repository | 7,656,010 |
 
 The [contact-midpoint replay](research/26-30-midpoint-obstruction-20261212/) covers all 55,796,797 eligible Leech contact edges across the four Takhanov inputs in 26D, 27D, 29D and 30D. Keeping the input fixed, no single midpoint can be added even when its tail can point in any real direction. The [frame exchanges](verifications/improved/dim29-30-frame-exchanges/) improve 29D and 30D by moving multiple layers together.
 

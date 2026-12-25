@@ -36,14 +36,16 @@ improvements. See
 
 The [25 December 2026 snapshot](common/cohn_20261225.json) covers all 48 rows of
 [Cohn’s table](https://cohn.mit.edu/kissing-numbers/). The three entries credited
-to this repository (18D, 42D and 46D) match our registered results. The other
-20 registered results in this range have been surpassed. For 49–59D we use
+to this repository (18D, 42D and 46D) match our registered results. Our latest bounds in 41D and 43–45D exceed the dated entries. The other
+16 registered results in this range have been surpassed. For 49–59D we use
 [Ma’s LLMCoSolver witnesses](common/llmcosolver_20261225.json). The [new P48p class](verifications/improved/dim49-59-p48-reassignment/) exceeds each of those eleven counts. The last column also retains the source of this comparison. See the
 [chronology and sources](HISTORY.md#record-status-and-retained-results).
 Run `python common/check_cohn.py` to compare both snapshots with the README and
 registry offline. The historical baselines used by `floor_for` remain unchanged.
 
 ## Construction notes by dimension
+
+25 December 2026 — [Local exchanges and a relative rotation](verifications/improved/dim41-45-tilted-exchanges/) improve the [December 17 bounds](https://github.com/calistra-labs/calistra-math-proofs/tree/ed6b6ad2b93a44d1bd4b8960de01589a9558e0ce/kissing-lower-bounds/december-17) by **4 in 41D, 15 in 43D, 1 in 44D and 5 in 45D**.
 
 25 December 2026 — [A class of 16,462 signed P48p heads](verifications/improved/dim49-59-p48-reassignment/) improves all eleven of [Ma’s 49–59D bounds](common/llmcosolver_20261225.json) by 120 to 48,548 points. [Three layer changes in 89–96D](verifications/improved/dim89-96-heads-and-rows/PROOF.md) improve eight earlier repository bounds.
 
@@ -193,7 +195,7 @@ and SHA-256 inventory, before being removed here. The unrestricted bound remains
 `40 <= tau(5) <= 44`.
 
 
-### `verifications/improved/` — 294 packages, 70 dimensions
+### `verifications/improved/` — 295 packages, 70 dimensions
 
 Every current claim is in this tier. The historical 96D ERS evaluation remains
 in `closed/dim96-ers-takeover/`; the new doubled-support construction is larger.
@@ -423,7 +425,7 @@ remain tied to its earlier registry scope until the deferred paper update.
 python run_all.py          # 274 scripts, including exact certificate replays
 python run_all.py --changed   # skip jobs whose inputs have not moved since they passed
 python run_all.py --only dim31 # just the jobs whose label or command matches
-python run_all.py --full   # 383 scripts: adds the all-pairs sweep, the
+python run_all.py --full   # 384 scripts: adds the all-pairs sweep, the
                            # negative controls, the class regeneration and the LP brackets
 python run_all.py --list   # what would run, and roughly how long each takes
 python run_all.py --only p48-heads  # October constructions: exact consistency replay

@@ -1022,7 +1022,21 @@ for _package, _dimensions in (
             bad(_package + ': inconsistent ledger for %dD' % _d)
         add(_d, _size, _package, 'verify.py: changed layers and exact population ledger')
 
-# The new 45D result needs a partial-family comparison in addition to shell counts.
+# Check the changes against the published December 17 witnesses.
+_package = 'dim41-45-tilted-exchanges'
+with io.open(os.path.join(IMP, _package, 'claims.json'), encoding='utf-8') as _file:
+    _changes = json.load(_file)
+if [r['dimension'] for r in _changes] != [41, 43, 44, 45]:
+    bad(_package + ': missing or repeated dimensions')
+for _r, _base, _deleted in zip(_changes, [1460070, 2921612, 4940964, 7656005], [58, 0, 0, 30]):
+    _d = _r['dimension']
+    _size = _r['retained'] + _r['added']
+    if (_r['comparison'] != _base or _r['retained'] != _base - _deleted
+            or _r['lower_bound'] != _size or _size - _base != _r['gain'] or _r['gain'] <= 0):
+        bad(_package + ': inconsistent ledger for %dD' % _d)
+    add(_d, _size, _package, 'verify.py: exact exchanges and relative rotation with inherited section data')
+
+# The earlier 45D result needs a partial-family comparison in addition to shell counts.
 _package = 'dim45-p48m-partial-section'
 with io.open(os.path.join(IMP, _package, 'witness.json'), encoding='utf-8') as _file:
     _partial = json.load(_file)
@@ -3056,6 +3070,7 @@ if '--write-results' in sys.argv and not fail:
         'dim39-qr-pentapolar': 'QR quotient fibres at five rational heads with exact sparse pruning',
         'dim40-affine-shells': 'affine lattice shells and eight minimum-shell vectors, verified by exact integer products',
         'dim40-affine-centre-refill': 'alternate affine centre and thirteen individual short-shell points',
+        'dim41-45-tilted-exchanges': 'Local exchanges and a relative rotation of projected families',
         'dim44-d4-section': 'scaled D4 section with exact projected shell populations and class distances',
         'dim45-p48m-d4-heads': 'P48m projected shell populations and rational heads',
         'dim45-p48m-partial-section': 'P48m section with 33 individually tilted directions',
@@ -3165,6 +3180,8 @@ if '--write-results' in sys.argv and not fail:
     PKGTREE = {'dim96-ers-takeover': 'closed'}
     out = []
     out.append("# Results")
+    out.append("")
+    out.append('25 December 2026 — [Local exchanges and a relative rotation](verifications/improved/dim41-45-tilted-exchanges/) improve the [December 17 bounds](https://github.com/calistra-labs/calistra-math-proofs/tree/ed6b6ad2b93a44d1bd4b8960de01589a9558e0ce/kissing-lower-bounds/december-17) by **4 in 41D, 15 in 43D, 1 in 44D and 5 in 45D**.')
     out.append("")
     out.append('25 December 2026 — [A class of 16,462 signed P48p heads](verifications/improved/dim49-59-p48-reassignment/) improves all eleven of [Ma’s 49–59D bounds](common/llmcosolver_20261225.json) by 120 to 48,548 points. [Three layer changes in 89–96D](verifications/improved/dim89-96-heads-and-rows/PROOF.md) improve eight earlier repository bounds.')
     out.append("")

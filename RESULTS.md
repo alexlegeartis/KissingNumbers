@@ -1,5 +1,7 @@
 # Results
 
+25 December 2026 — [Local exchanges and a relative rotation](verifications/improved/dim41-45-tilted-exchanges/) improve the [December 17 bounds](https://github.com/calistra-labs/calistra-math-proofs/tree/ed6b6ad2b93a44d1bd4b8960de01589a9558e0ce/kissing-lower-bounds/december-17) by **4 in 41D, 15 in 43D, 1 in 44D and 5 in 45D**.
+
 25 December 2026 — [A class of 16,462 signed P48p heads](verifications/improved/dim49-59-p48-reassignment/) improves all eleven of [Ma’s 49–59D bounds](common/llmcosolver_20261225.json) by 120 to 48,548 points. [Three layer changes in 89–96D](verifications/improved/dim89-96-heads-and-rows/PROOF.md) improve eight earlier repository bounds.
 
 12 December 2026 — [Quaternary frames](verifications/improved/dim28-31-quaternary-frames/) give **224,656 in 28D** and **251,942 in 31D**. The gains over the previous repository bounds are **1,128** and **342**.
@@ -380,11 +382,11 @@ The 28 October fill/correct continuation gives 13290553536 in 96D (+294912 over 
 | 38 | 566 652 | **662 556** | 1.17 | `codes` | [Coupled octad–star continuation](verifications/improved/dim38-joint-sparse-continuation/) |
 | 39 | 755 988 | **834 460** | 1.10 | `codes` | [Orthoplex of affine binary cosets](verifications/improved/dim39-binary-orthoplex-cosets-834460/) |
 | 40 | 1 092 000 | **1 140 183** | 1.04 | `codes` | [Joint octad and star rebuild](verifications/improved/dim40-joint-octad-star-rebuild/) |
-| 41 | 1 324 472 | **1 460 066** | 1.10 | `heads` | [affine body shells with rational heads and fresh counts for every family](verifications/improved/dim41-43-affine-sections/) |
+| 41 | 1 324 472 | **1 460 074** | 1.10 | `heads` | [Local exchanges and a relative rotation of projected families](verifications/improved/dim41-45-tilted-exchanges/) |
 | 42 | 1 792 386 | **1 991 475** | 1.11 | `heads` | [affine body shells with rational heads and fresh counts for every family](verifications/improved/dim41-43-affine-sections/) |
-| 43 | 2 553 792 | **2 921 383** | 1.14 | `heads` | [affine body shells with rational heads and fresh counts for every family](verifications/improved/dim41-43-affine-sections/) |
-| 44 | 4 153 600 | **4 940 961** | 1.19 | `heads` | [scaled D4 section with exact projected shell populations and class distances](verifications/improved/dim44-d4-section/) |
-| 45 | 7 380 090 | **7 655 929** | 1.04 | `heads` | [P48m section with 33 individually tilted directions](verifications/improved/dim45-p48m-partial-section/) |
+| 43 | 2 553 792 | **2 921 627** | 1.14 | `heads` | [Local exchanges and a relative rotation of projected families](verifications/improved/dim41-45-tilted-exchanges/) |
+| 44 | 4 153 600 | **4 940 965** | 1.19 | `heads` | [Local exchanges and a relative rotation of projected families](verifications/improved/dim41-45-tilted-exchanges/) |
+| 45 | 7 380 090 | **7 656 010** | 1.04 | `heads` | [Local exchanges and a relative rotation of projected families](verifications/improved/dim41-45-tilted-exchanges/) |
 | 46 | 12 309 600 | **13 387 797** | 1.09 | `heads` | [independently normalized P48n body families with rational heads, partial-family 43D points and coordinated 45D motion; angles and exact ranks replay using inherited body populations](verifications/improved/dim41-46-p48-heads/) |
 | 49 | 52 416 002 | **52 432 464** | 1.00 | `classes` | [Signed class of 16,462 P48p heads and disjoint ownership](verifications/improved/dim49-59-p48-reassignment/) |
 | 50 | 52 416 006 | **52 465 392** | 1.00 | `classes` | [Signed class of 16,462 P48p heads and disjoint ownership](verifications/improved/dim49-59-p48-reassignment/) |
@@ -470,10 +472,11 @@ bound is known in any dimension here, so no value below is known to be optimal -
 | `heads` | 33 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | recentered dense antipodal pair split (dim33-recentered-dense-split/verify.py) |
 | `heads` | 34 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | one dense antipodal pair split and 220 parity flips (dim34-dense-pair-split/verify.py) |
 | `heads` | 35 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | eight joint dense pair splits on permuted coordinates with twelve re-signed heads and all stars and roots (dim35-dense-pair-splits/verify.py) |
-| `heads` | 41-42 (2) | joint body-family and head searches remain open; no construction ceiling is claimed | all selected affine shells are freshly enumerated and all angles checked by short differences or direct products (dim41-43-affine-sections/verify.py) |
-| `heads` | 43 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | 119 complete families and 3,470 individual body points admit eight pure heads (dim41-43-affine-sections/verify.py) |
-| `heads` | 44 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | scaled D4 section; the parent minimum, projected populations and class distances have exact replays (dim44-d4-section/verify.py) |
-| `heads` | 45 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | P48m section with 56 full families, 33 tilted directions and a pole (dim45-p48m-partial-section/verify.py) |
+| `heads` | 41 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | Polar simplices and 52 moved points (dim41-45-tilted-exchanges/verify.py) |
+| `heads` | 42 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | all selected affine shells are freshly enumerated and all angles checked by short differences or direct products (dim41-43-affine-sections/verify.py) |
+| `heads` | 43 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | Fifteen tilted bodies (dim41-45-tilted-exchanges/verify.py) |
+| `heads` | 44 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | Relative rotation fixing three rays (dim41-45-tilted-exchanges/verify.py) |
+| `heads` | 45 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | Five new rays and 30 moved blockers (dim41-45-tilted-exchanges/verify.py) |
 | `heads` | 46 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | independently normalized P48n body families with rational heads and pure head points; the latest angles and exact ranks replay, while populations inherit the supplied tables and modular-form derivation. Larger coupled family changes, partial families and new body models remain open; finite search optima are not global ceilings. The partial-family 43D and coordinated-motion 45D certificates are installed (dim41-46-p48-heads/README.md, verify.py, POPULATIONS.txt) |
 | `heads` | 68-69 (2) | joint body-family and head searches remain open; no construction ceiling is claimed | actual D7 normals strengthen D4 slice populations by nested orientation averaging and exact moment duals; two independent profile and geometry proofs, with published Gamma72 premises; other normal systems and geometries remain open (dim68-69-gamma72-extended-moments/verify.py) |
 | `heads` | 70 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | D4-profile compression with anisotropic planar heads and independently replayed Gamma72 populations; other profiles and heads remain open; no global-optimality claim (dim70-gamma72-d4-planar-heads/verify.py) |
@@ -504,9 +507,8 @@ refreshed table, not more search.
 | 38 | `dim38-joint-sparse-continuation` | verify.py: exact changed-layer geometry and population |
 | 39 | `dim39-binary-orthoplex-cosets-834460` | verify.cjs: exact layer and angle checks |
 | 40 | `dim40-joint-octad-star-rebuild` | verify.py: exact layer and angle checks |
-| 41-43 | `dim41-43-affine-sections` | verify.py (fresh affine shell counts, exact ranks and integer angle checks) |
-| 44 | `dim44-d4-section` | verify.py (exact parent minimum, spherical moments and projected class distances) |
-| 45 | `dim45-p48m-partial-section` | verify.py: lattice minimum, affine moments, tilted directions and exact comparison shells |
+| 41, 43-45 | `dim41-45-tilted-exchanges` | verify.py: exact exchanges and relative rotation with inherited section data |
+| 42 | `dim41-43-affine-sections` | verify.py (fresh affine shell counts, exact ranks and integer angle checks) |
 | 46 | `dim41-46-p48-heads` | verify.py (integer angles and exact ranks; inherited population tables, not a fresh body enumeration) |
 | 49-59 | `dim49-59-p48-reassignment` | verify.py: changed layers and exact population ledger |
 | 60 | `dim60-joint-parity-banks` | verify.py: exact incremental certificate replay |

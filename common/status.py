@@ -695,3 +695,8 @@ for _d in (89, 91, 92, 93):
 STATUS[90] = ('codes', 'simultaneous phase choices on marked QR words (dim89-96-heads-and-rows/verify.py)')
 for _d in range(94, 97):
     STATUS[_d] = ('codes', 'mixed row selection followed by a six-site packing (dim89-96-heads-and-rows/verify.py)')
+
+STATUS[41] = ('heads', 'Polar simplices and 52 moved points (dim41-45-tilted-exchanges/verify.py)')
+STATUS[43] = ('heads', 'Fifteen tilted bodies (dim41-45-tilted-exchanges/verify.py)')
+STATUS[44] = ('heads', 'Relative rotation fixing three rays (dim41-45-tilted-exchanges/verify.py)')
+STATUS[45] = ('heads', 'Five new rays and 30 moved blockers (dim41-45-tilted-exchanges/verify.py)')

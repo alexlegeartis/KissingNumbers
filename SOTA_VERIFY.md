@@ -439,13 +439,15 @@ The 27 October [26–31D residual completion package](verifications/improved/dim
 
 ## Current verification scope
 
+25 December 2026 — [Local exchanges and a relative rotation](verifications/improved/dim41-45-tilted-exchanges/) improve the [December 17 bounds](https://github.com/calistra-labs/calistra-math-proofs/tree/ed6b6ad2b93a44d1bd4b8960de01589a9558e0ce/kissing-lower-bounds/december-17) by **4 in 41D, 15 in 43D, 1 in 44D and 5 in 45D**.
+
 25 December 2026 — [A class of 16,462 signed P48p heads](verifications/improved/dim49-59-p48-reassignment/) improves all eleven of [Ma’s 49–59D bounds](common/llmcosolver_20261225.json) by 120 to 48,548 points. [Three layer changes in 89–96D](verifications/improved/dim89-96-heads-and-rows/PROOF.md) improve eight earlier repository bounds. The P48p verifier rechecks the full common class, the signed images and every tail family. The 89–96D verifier checks the changes and inherits old pair bounds. It requires a C++17 compiler.
 
-As of 25 December 2026, `--sota` selects the **50** constructions marked **SOTA**
-in the [results table](README.md#results-and-construction-history) (18D, 42D,
-46D, 49–71D and 73–96D). The verification notes also cover earlier results.
+As of 25 December 2026, `--sota` selects the **54** constructions marked **SOTA**
+in the [results table](README.md#results-and-construction-history) (18D, 41–46D,
+49–71D and 73–96D). The verification notes also cover earlier results.
 All 70 registered counts remain in [RESULTS.md](RESULTS.md). The external
-bounds in 25–41D and 43–45D are comparisons. Their witnesses are
+bounds in 25–40D are comparisons. Their witnesses are
 outside this replay suite.
 
 From this repository's root:
@@ -480,9 +482,11 @@ not a new mathematical verification. All commands require assertions enabled.
 | 39 | Replay sparse supports and root replacements; check every relative pair of 1,281 dense sign orbits | Bounded integer arithmetic and complete Walsh enumeration |
 | 32–35 | Current 32D 352992 and 33D 370408 configurations reconstructed with independent exact proofs; the 33D audit checks all 2129016 exceptional pairs in two arithmetic representations, every star category, exact source/deltas, rank 33, 500 missing antipodes and 16 controls for each of its final and unpublished intermediate witnesses; retained 32D controls, all historical proofs and exact 34–35D head/root replays, including the 415336-point 35D construction | Python 3.10+ and NumPy; no search or unverified population input |
 | 36–37 | Fresh exact source replay and independent reconstruction of all retained base switches; every added/retained phase and latitude interaction, plus malformed-proof controls | Python 3.9+, NumPy and SymPy; no unverified parent population |
-| 41–43 | Fresh counts, head ranks and integer angle checks | Gram matrices and explicit head coordinates supplied |
-| 44 | Exact parent minimum, class distances and shell counts by spherical moments | Gram matrix, normals and a complete pair section supplied |
-| 45–46 | Exact head ranks and angles, including the added 45D medium classes | Complete-family population identities and tables are inherited; the latest large shells have not all been freshly enumerated |
+| 41, 43 | All changed pairs against enumerated affine sections and individual points | Original 41D families and the cited 43D parent geometry |
+| 42 | Fresh counts, head ranks and integer angle checks | Gram matrix and explicit head coordinates supplied |
+| 44 | Exact reflections, displacement bound and extra rays against every family | Parent minimum, moment counts and family angles |
+| 45 | Exact moment ledger, family angles, tilted rays, removed blockers and short differences | Parent minimum and moment identities |
+| 46 | Exact head ranks and angles | Complete-family population identities and tables are inherited; the latest large shells have not all been freshly enumerated |
 | 49–60 | All 7,387 base lines, 577 integral isometries, 3,901,694 distinct lines and cap directions | Published parent lattice minimum/shell size; the 12D Coxeter–Todd direction count is a literature input |
 | 61–67 | Fresh exact compatible-support, sign-family and code replays; direct retained parent-support pairs, exact section/compression geometry and controls | NumPy and C++17 g++; the unchanged auxiliary layer constructions are replayed locally |
 | 68–69 | Two independent exact D7 population and D4 geometry proofs; complete 162,969-profile domain, rational duals, integer ceiling and two 69D poles | Published Gamma72 minimum, shell population and spherical 11-design; no ambient shell enumeration |
