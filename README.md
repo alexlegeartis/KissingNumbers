@@ -1,14 +1,14 @@
 # Kissing numbers: constructions and verification in dimensions 18–96
 
-This repository gives verified lower bounds for the kissing number in **70 dimensions**. A kissing configuration is a set of unit vectors with every pairwise inner product at most 1/2.
+A kissing configuration is a set of unit vectors with every pairwise inner product at most 1/2. This repository gives verified lower bounds in **70 dimensions** and improved upper bounds in **all 24 dimensions from 25 through 48**.
 
-[Current bounds](#results-and-construction-history) · [Recent highlights](#recent-updates) · [History](HISTORY.md) · [Verification guide](RESEARCH_GUIDE.md) · [Verification coverage](SOTA_VERIFY.md) · [Sphere-packing companion](https://github.com/alexlegeartis/SpherePackings)
+[Lower bounds](#results-and-construction-history) · [Upper bounds](#unrestricted-records) · [Recent highlights](#recent-updates) · [History](HISTORY.md) · [Verification guide](RESEARCH_GUIDE.md) · [Verification coverage](SOTA_VERIFY.md) · [Sphere-packing companion](https://github.com/alexlegeartis/SpherePackings)
 
 **25 December 2026.** This repository reaches or exceeds the best lower bounds in the reviewed sources in **57 of 70 dimensions**. [Cohn’s table](https://cohn.mit.edu/kissing-numbers/) credits this repository in **18D** (8,358), **42D** (1,991,475) and **46D** (13,387,797). We improve seven more entries in that snapshot in [33D, 34D and 38D](verifications/improved/dim33-38-joint-sign-exchanges/) and [41D and 43–45D](verifications/improved/dim41-45-tilted-exchanges/). A further 47 dimensions (49–71D and 73–96D) lie beyond the [48-row table](common/cohn_20261225.json).
 
-[Signed P48p classes](verifications/improved/dim49-59-p48-reassignment/) improve all eleven [49–59D results of S. Ma](https://github.com/seanmamasde/llmcosolver/tree/2d4f6188f254d92d7dce4a47151230ec098d0829/examples/gemma4_kissing#dimensions-49-59). The largest gain is **48,548 in 59D**. [New layers in 89–96D](verifications/improved/dim89-96-heads-and-rows/PROOF.md) improve eight previous repository counts. The table retains links to the larger external results in 25–32D, 35–37D and 39–40D.
+[Signed P48p classes](verifications/improved/dim49-59-p48-reassignment/) improve all eleven [49–59D results of S. Ma](https://github.com/seanmamasde/llmcosolver/tree/2d4f6188f254d92d7dce4a47151230ec098d0829/examples/gemma4_kissing#dimensions-49-59). The largest gain is **48,548 in 59D**. [New layers in 89–96D](verifications/improved/dim89-96-heads-and-rows/PROOF.md) improve eight previous repository counts. The construction table retains links to the larger external results in 25–32D, 35–37D and 39–40D.
 
-> These are **lower bounds**, not claims of optimality. Each certificate distinguishes exact checks, inherited inputs, and existence results. “SOTA” refers to the sources reviewed, not a worldwide-priority guarantee.
+> The construction table gives **lower bounds**. Each certificate distinguishes exact checks, inherited inputs, and existence results. Record comparisons refer to the sources reviewed on the dates shown.
 
 ## Results and construction history
 
@@ -89,6 +89,45 @@ This repository gives verified lower bounds for the kissing number in **70 dimen
 | 95 | 68 719 476 736 | [Duursma–Greferath–Litsyn–Schmidt nonlinear Golay code (2001)](https://doi.org/10.1109/18.923742) *(shortened)* | **117 102 591 600** | **SOTA** | +70.406699% | — | updated 2026-12-25 | [Mixed rows and six-site supports](verifications/improved/dim89-96-heads-and-rows/PROOF.md) | — |
 | 96 | 137 438 953 472 | [Duursma–Greferath–Litsyn–Schmidt nonlinear Golay code (2001)](https://doi.org/10.1109/18.923742) *(derived by sign embedding)* | **209 304 070 176** | **SOTA** | +52.288754% | — | updated 2026-12-25 | [Mixed rows and six-site supports](verifications/improved/dim89-96-heads-and-rows/PROOF.md) | — |
 
+## Unrestricted records
+
+**25 December 2026.** We improved the upper bound in **all 24 dimensions from 25 through 48**. The largest percentage decrease is **1.170620% in 43D**. The largest absolute decrease is **6,365,852 in 48D**.
+
+The bounds apply to every kissing configuration, with no symmetry assumptions. The prior upper bounds $U$ come from [Chance Kremer’s 17 December 2026 certificates](https://github.com/calistra-labs/calistra-math-proofs/tree/ed6b6ad2b93a44d1bd4b8960de01589a9558e0ce/kissing-upper-bounds). They agree with [Henry Cohn’s table](https://cohn.mit.edu/kissing-numbers/) in all 24 dimensions.
+
+For the lower bound $L$ we use the stronger of the [25 December snapshot](common/cohn_20261225.json) and the [constructions above](#results-and-construction-history). For our upper bound $B$, **gain** is $(U-B)/U$ and **gap closed** is $(U-B)/(U-L)$.
+
+All rows use signed harmonic corrections. **Rank-one** adds projected kernels. **Rank-one + caps** also bounds the number of points in spherical caps. Each method links to its certificate.
+
+[Proof](upper_bounds/README.md#a-fixed-cardinality-inequality) · [Reproduce the 24 bounds](upper_bounds/README.md#replay) · [Earlier certificates](upper_bounds/README.md#sources)
+
+| n | Lower | Prior / source | Our upper | Decrease | Gain | Gap closed | Method |
+|---:|---:|---:|---:|---:|---:|---:|---|
+| 25 | [197,600](common/cohn_20261225.json#L305-L307) | 264,281<br>[Chance Kremer](https://github.com/calistra-labs/calistra-math-proofs/blob/ed6b6ad2b93a44d1bd4b8960de01589a9558e0ce/kissing-upper-bounds/README.md?plain=1#L51) | **264,266** | 15 | 0.005676% | 0.022495% | [Harmonics](upper_bounds/certificates.json#L2-L10) |
+| 26 | [201,236](common/cohn_20261225.json#L314-L316) | 366,102<br>[Chance Kremer](https://github.com/calistra-labs/calistra-math-proofs/blob/ed6b6ad2b93a44d1bd4b8960de01589a9558e0ce/kissing-upper-bounds/README.md?plain=1#L52) | **366,088** | 14 | 0.003824% | 0.008492% | [Harmonics](upper_bounds/certificates.json#L11-L19) |
+| 27 | [210,108](common/cohn_20261225.json#L323-L325) | 519,758<br>[Chance Kremer](https://github.com/calistra-labs/calistra-math-proofs/blob/ed6b6ad2b93a44d1bd4b8960de01589a9558e0ce/kissing-upper-bounds/README.md?plain=1#L53) | **519,757** | 1 | 0.000192% | 0.000323% | [Harmonics](upper_bounds/certificates.json#L20-L28) |
+| 28 | [225,072](common/cohn_20261225.json#L332-L334) | 749,121<br>[Chance Kremer](https://github.com/calistra-labs/calistra-math-proofs/blob/ed6b6ad2b93a44d1bd4b8960de01589a9558e0ce/kissing-upper-bounds/README.md?plain=1#L54) | **749,119** | 2 | 0.000267% | 0.000382% | [Harmonics](upper_bounds/certificates.json#L29-L37) |
+| 29 | [232,932](common/cohn_20261225.json#L341-L343) | 1,072,949<br>[Chance Kremer](https://github.com/calistra-labs/calistra-math-proofs/blob/ed6b6ad2b93a44d1bd4b8960de01589a9558e0ce/kissing-upper-bounds/README.md?plain=1#L55) | **1,072,948** | 1 | 0.000093% | 0.000119% | [Harmonics](upper_bounds/certificates.json#L38-L46) |
+| 30 | [249,856](common/cohn_20261225.json#L350-L352) | 1,534,672<br>[Chance Kremer](https://github.com/calistra-labs/calistra-math-proofs/blob/ed6b6ad2b93a44d1bd4b8960de01589a9558e0ce/kissing-upper-bounds/README.md?plain=1#L56) | **1,534,666** | 6 | 0.000391% | 0.000467% | [Harmonics](upper_bounds/certificates.json#L47-L55) |
+| 31 | [255,152](common/cohn_20261225.json#L359-L361) | 2,209,208<br>[Chance Kremer](https://github.com/calistra-labs/calistra-math-proofs/blob/ed6b6ad2b93a44d1bd4b8960de01589a9558e0ce/kissing-upper-bounds/README.md?plain=1#L57) | **2,209,202** | 6 | 0.000272% | 0.000307% | [Harmonics](upper_bounds/certificates.json#L56-L64) |
+| 32 | [353,024](common/cohn_20261225.json#L368-L370) | 3,156,581<br>[Chance Kremer](https://github.com/calistra-labs/calistra-math-proofs/blob/ed6b6ad2b93a44d1bd4b8960de01589a9558e0ce/kissing-upper-bounds/README.md?plain=1#L58) | **3,156,565** | 16 | 0.000507% | 0.000571% | [Harmonics](upper_bounds/certificates.json#L65-L73) |
+| 33 | [375,804](verifications/improved/dim33-38-joint-sign-exchanges/) | 4,486,401<br>[Chance Kremer](https://github.com/calistra-labs/calistra-math-proofs/blob/ed6b6ad2b93a44d1bd4b8960de01589a9558e0ce/kissing-upper-bounds/README.md?plain=1#L59) | **4,486,364** | 37 | 0.000825% | 0.000900% | [Harmonics](upper_bounds/certificates.json#L74-L82) |
+| 34 | [404,280](verifications/improved/dim33-38-joint-sign-exchanges/) | 6,408,358<br>[Chance Kremer](https://github.com/calistra-labs/calistra-math-proofs/blob/ed6b6ad2b93a44d1bd4b8960de01589a9558e0ce/kissing-upper-bounds/README.md?plain=1#L60) | **6,402,491** | 5,867 | 0.091552% | 0.097717% | [Harmonics](upper_bounds/certificates.json#L83-L91) |
+| 35 | [456,344](common/cohn_20261225.json#L394-L396) | 9,110,559<br>[Chance Kremer](https://github.com/calistra-labs/calistra-math-proofs/blob/ed6b6ad2b93a44d1bd4b8960de01589a9558e0ce/kissing-upper-bounds/README.md?plain=1#L61) | **9,108,879** | 1,680 | 0.018440% | 0.019413% | [Harmonics](upper_bounds/certificates.json#L92-L100) |
+| 36 | [537,496](common/cohn_20261225.json#L403-L405) | 12,914,734<br>[Chance Kremer](https://github.com/calistra-labs/calistra-math-proofs/blob/ed6b6ad2b93a44d1bd4b8960de01589a9558e0ce/kissing-upper-bounds/README.md?plain=1#L62) | **12,913,680** | 1,054 | 0.008161% | 0.008516% | [Harmonics](upper_bounds/certificates.json#L101-L109) |
+| 37 | [594,440](common/cohn_20261225.json#L412-L414) | 18,332,877<br>[Chance Kremer](https://github.com/calistra-labs/calistra-math-proofs/blob/ed6b6ad2b93a44d1bd4b8960de01589a9558e0ce/kissing-upper-bounds/README.md?plain=1#L63) | **18,298,795** | 34,082 | 0.185906% | 0.192136% | [Harmonics](upper_bounds/certificates.json#L110-L118) |
+| 38 | [685,640](verifications/improved/dim33-38-joint-sign-exchanges/) | 26,061,649<br>[Chance Kremer](https://github.com/calistra-labs/calistra-math-proofs/blob/ed6b6ad2b93a44d1bd4b8960de01589a9558e0ce/kissing-upper-bounds/README.md?plain=1#L64) | **26,046,144** | 15,505 | 0.059494% | 0.061101% | [Rank-one](upper_bounds/certificates.json#L119-L127) |
+| 39 | [840,980](common/cohn_20261225.json#L430-L432) | 37,262,308<br>[Chance Kremer](https://github.com/calistra-labs/calistra-math-proofs/blob/ed6b6ad2b93a44d1bd4b8960de01589a9558e0ce/kissing-upper-bounds/README.md?plain=1#L65) | **37,260,066** | 2,242 | 0.006017% | 0.006156% | [Harmonics](upper_bounds/certificates.json#L128-L136) |
+| 40 | [1,212,400](common/cohn_20261225.json#L439-L441) | 53,163,832<br>[Chance Kremer](https://github.com/calistra-labs/calistra-math-proofs/blob/ed6b6ad2b93a44d1bd4b8960de01589a9558e0ce/kissing-upper-bounds/README.md?plain=1#L66) | **53,038,080** | 125,752 | 0.236537% | 0.242057% | [Rank-one](upper_bounds/certificates.json#L137-L145) |
+| 41 | [1,460,074](verifications/improved/dim41-45-tilted-exchanges/) | 75,693,698<br>[Chance Kremer](https://github.com/calistra-labs/calistra-math-proofs/blob/ed6b6ad2b93a44d1bd4b8960de01589a9558e0ce/kissing-upper-bounds/README.md?plain=1#L67) | **75,169,000** | 524,698 | 0.693186% | 0.706820% | [Rank-one](upper_bounds/certificates.json#L146-L154) |
+| 42 | [1,991,475](common/cohn_20261225.json#L456-L458) | 106,456,831<br>[Chance Kremer](https://github.com/calistra-labs/calistra-math-proofs/blob/ed6b6ad2b93a44d1bd4b8960de01589a9558e0ce/kissing-upper-bounds/README.md?plain=1#L68) | **106,390,751** | 66,080 | 0.062072% | 0.063255% | [Rank-one](upper_bounds/certificates.json#L155-L163) |
+| 43 | [2,921,627](verifications/improved/dim41-45-tilted-exchanges/) | 152,809,387<br>[Chance Kremer](https://github.com/calistra-labs/calistra-math-proofs/blob/ed6b6ad2b93a44d1bd4b8960de01589a9558e0ce/kissing-upper-bounds/README.md?plain=1#L69) | **151,020,570** | 1,788,817 | 1.170620% | 1.193438% | [Rank-one](upper_bounds/certificates.json#L164-L172) |
+| 44 | [4,940,965](verifications/improved/dim41-45-tilted-exchanges/) | 213,523,086<br>[Chance Kremer](https://github.com/calistra-labs/calistra-math-proofs/blob/ed6b6ad2b93a44d1bd4b8960de01589a9558e0ce/kissing-upper-bounds/README.md?plain=1#L70) | **213,074,125** | 448,961 | 0.210263% | 0.215244% | [Rank-one](upper_bounds/certificates.json#L173-L181) |
+| 45 | [7,656,010](verifications/improved/dim41-45-tilted-exchanges/) | 305,760,626<br>[Chance Kremer](https://github.com/calistra-labs/calistra-math-proofs/blob/ed6b6ad2b93a44d1bd4b8960de01589a9558e0ce/kissing-upper-bounds/README.md?plain=1#L71) | **305,324,303** | 436,323 | 0.142701% | 0.146366% | [Rank-one + caps](upper_bounds/certificates.json#L182-L190) |
+| 46 | [13,387,797](common/cohn_20261225.json#L489-L491) | 431,453,713<br>[Chance Kremer](https://github.com/calistra-labs/calistra-math-proofs/blob/ed6b6ad2b93a44d1bd4b8960de01589a9558e0ce/kissing-upper-bounds/README.md?plain=1#L72) | **429,932,406** | 1,521,307 | 0.352600% | 0.363892% | [Rank-one](upper_bounds/certificates.json#L191-L199) |
+| 47 | [23,766,960](common/cohn_20261225.json#L498-L500) | 600,268,411<br>[Chance Kremer](https://github.com/calistra-labs/calistra-math-proofs/blob/ed6b6ad2b93a44d1bd4b8960de01589a9558e0ce/kissing-upper-bounds/README.md?plain=1#L73) | **599,075,082** | 1,193,329 | 0.198799% | 0.206995% | [Rank-one + caps](upper_bounds/certificates.json#L200-L208) |
+| 48 | [52,416,000](common/cohn_20261225.json#L507-L509) | 846,960,383<br>[Chance Kremer](https://github.com/calistra-labs/calistra-math-proofs/blob/ed6b6ad2b93a44d1bd4b8960de01589a9558e0ce/kissing-upper-bounds/README.md?plain=1#L74) | **840,594,531** | 6,365,852 | 0.751612% | 0.801195% | [Rank-one + caps](upper_bounds/certificates.json#L209-L217) |
+
 ## Recent updates
 
 | Date | Dimensions | Verified result |
@@ -116,6 +155,16 @@ This repository gives verified lower bounds for the kissing number in **70 dimen
 [Full chronology, intermediate bounds, and provenance](HISTORY.md) · [Research campaigns and negative results](research/README.md)
 
 ## Reproducing the results
+
+For the [unrestricted upper bounds](#unrestricted-records), run these commands from the repository root with Python 3.10+ and a C++17 compiler supporting `__int128`. All [proof inputs](upper_bounds/README.md#sources) are included.
+
+```sh
+python -B -S -m upper_bounds              # all 24 upper bounds
+python -B -S -m upper_bounds 43 48        # two examples
+python -B -S -m upper_bounds --reference  # previous bounds
+```
+
+For the lower bounds and construction registry, run the following commands from the repository root.
 
 ```bash
 python common/check_cohn.py       # dated table, registry and README comparison
