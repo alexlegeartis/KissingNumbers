@@ -6,7 +6,7 @@ Checkpoint: **25 October 2026**.
 
 | Dimension | Previous benchmark | This construction | Gain | Current repo bound |
 |---|---:|---:|---:|---:|
-| 38 | 605,322 | **605,346** | 24 | 662,556 |
+| 38 | 605,322 | **605,346** | 24 | 685,640 |
 
 The previous method is Qihong Lin's [Leech caps with an equatorial extension](https://github.com/QH-Lin/kissing-numbers-33-39/tree/0c4e2bd486061b3fd55e128ac3497bfb12b73f07).
 

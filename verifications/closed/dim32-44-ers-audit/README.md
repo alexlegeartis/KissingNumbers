@@ -74,11 +74,11 @@ scratch as exact inequalities.
 | n | best chain | N(n) | August Cohn snapshot | historical reference | comparison | Current repo result |
 |---|---|---|---|---|---| --- |
 | 32 | (32,8,2) | **346 432** | 345 408 | 346 432 | at the value — **table stale** | **352 992** |
-| 33 | (32,8,2) | **362 048** | 360 640 | 362 048 | at the value — **table stale** | **370 590** |
-| 34 | (32,8,2) | **381 124** | 380 868 | 381 124 | at the value — **table stale** | **391 010** |
+| 33 | (32,8,2) | **362 048** | 360 640 | 362 048 | at the value — **table stale** | **375 804** |
+| 34 | (32,8,2) | **381 124** | 380 868 | 381 124 | at the value — **table stale** | **404 280** |
 | 35, 36, 40 | (32/40,8,2) | = table | = | = | at the value | — |
 | 37 | (32,8,2) | **496 232** | 494 312 | 496 232 | at the value — **table stale** | **544 666** |
-| 38 | (38,8,2) | 570 236 | 566 652 | **591 612** (this project) | below | **662 556** |
+| 38 | (38,8,2) | 570 236 | 566 652 | **591 612** (this project) | below | **685 640** |
 | 39 | (39,8,2) | **756 116** | 755 988 | 756 116 (this project) | at the value | **834 460** |
 | 41, 42 | **(40,8,2)** | = table | = | = | at the value | — |
 | 43 | (43,8,2) | 1 745 692 | 2 060 399 | 2 060 399 (Sun–Wang) | below | — |

@@ -439,15 +439,17 @@ The 27 October [26–31D residual completion package](verifications/improved/dim
 
 ## Current verification scope
 
+25 December 2026 — [Joint changes to supports, signs and stars](verifications/improved/dim33-38-joint-sign-exchanges/) improve [S. Ma’s witnesses](https://github.com/seanmamasde/llmcosolver/tree/2d4f6188f254d92d7dce4a47151230ec098d0829/examples/gemma4_kissing#dimensions-covered-by-cohn) by **68 points in 33D, 64 in 34D and 128 in 38D**.
+
 25 December 2026 — [Local exchanges and a relative rotation](verifications/improved/dim41-45-tilted-exchanges/) improve the [December 17 bounds](https://github.com/calistra-labs/calistra-math-proofs/tree/ed6b6ad2b93a44d1bd4b8960de01589a9558e0ce/kissing-lower-bounds/december-17) by **4 in 41D, 15 in 43D, 1 in 44D and 5 in 45D**.
 
 25 December 2026 — [A class of 16,462 signed P48p heads](verifications/improved/dim49-59-p48-reassignment/) improves all eleven of [Ma’s 49–59D bounds](common/llmcosolver_20261225.json) by 120 to 48,548 points. [Three layer changes in 89–96D](verifications/improved/dim89-96-heads-and-rows/PROOF.md) improve eight earlier repository bounds. The P48p verifier rechecks the full common class, the signed images and every tail family. The 89–96D verifier checks the changes and inherits old pair bounds. It requires a C++17 compiler.
 
-As of 25 December 2026, `--sota` selects the **54** constructions marked **SOTA**
-in the [results table](README.md#results-and-construction-history) (18D, 41–46D,
+As of 25 December 2026, `--sota` selects the **57** constructions marked **SOTA**
+in the [results table](README.md#results-and-construction-history) (18D, 33–34D, 38D, 41–46D,
 49–71D and 73–96D). The verification notes also cover earlier results.
 All 70 registered counts remain in [RESULTS.md](RESULTS.md). The external
-bounds in 25–40D are comparisons. Their witnesses are
+bounds in 25–32D, 35–37D and 39–40D are comparisons. Their witnesses are
 outside this replay suite.
 
 From this repository's root:
@@ -478,9 +480,9 @@ not a new mathematical verification. All commands require assertions enabled.
 | 27–31 | Complete integer coordinates, all unordered point pairs and direct-int64 inserted-point checks; current 30D/31D modules also have independent exact reconstruction | NumPy; no baseline validity assumption. The retained earlier 31D package additionally provides an integer-only C++ full-pair replay |
 | 40 | Self-contained exact QR enumeration, octad/support and signed-star checks, root ledger, and radical daughter angles | Python 3, NumPy 2.0+ |
 | 26 | 27D section, exact rational kernel, and every unordered exterior pair with `--full` | NumPy |
-| 38 | Two independent exact proofs rebuild all cap classes, equatorial lines and axes; check 120 cap deletions and all 6,656 expanded latitude points | Golay lattice congruences and weight enumerator prove the parent minimum |
+| 33–34, 38 | All dense sign differences, full and partial octads, stars, root edges and mixed products | Python 3.10+ and NumPy 2.0+ |
 | 39 | Replay sparse supports and root replacements; check every relative pair of 1,281 dense sign orbits | Bounded integer arithmetic and complete Walsh enumeration |
-| 32–35 | Current 32D 352992 and 33D 370408 configurations reconstructed with independent exact proofs; the 33D audit checks all 2129016 exceptional pairs in two arithmetic representations, every star category, exact source/deltas, rank 33, 500 missing antipodes and 16 controls for each of its final and unpublished intermediate witnesses; retained 32D controls, all historical proofs and exact 34–35D head/root replays, including the 415336-point 35D construction | Python 3.10+ and NumPy; no search or unverified population input |
+| 32, 35 | Historical signed support configurations and head/root replays | Python and NumPy |
 | 36–37 | Fresh exact source replay and independent reconstruction of all retained base switches; every added/retained phase and latitude interaction, plus malformed-proof controls | Python 3.9+, NumPy and SymPy; no unverified parent population |
 | 41, 43 | All changed pairs against enumerated affine sections and individual points | Original 41D families and the cited 43D parent geometry |
 | 42 | Fresh counts, head ranks and integer angle checks | Gram matrix and explicit head coordinates supplied |

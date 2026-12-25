@@ -1,5 +1,7 @@
 # Results
 
+25 December 2026 — [Joint changes to supports, signs and stars](verifications/improved/dim33-38-joint-sign-exchanges/) improve [S. Ma’s witnesses](https://github.com/seanmamasde/llmcosolver/tree/2d4f6188f254d92d7dce4a47151230ec098d0829/examples/gemma4_kissing#dimensions-covered-by-cohn) by **68 points in 33D, 64 in 34D and 128 in 38D**.
+
 25 December 2026 — [Local exchanges and a relative rotation](verifications/improved/dim41-45-tilted-exchanges/) improve the [December 17 bounds](https://github.com/calistra-labs/calistra-math-proofs/tree/ed6b6ad2b93a44d1bd4b8960de01589a9558e0ce/kissing-lower-bounds/december-17) by **4 in 41D, 15 in 43D, 1 in 44D and 5 in 45D**.
 
 25 December 2026 — [A class of 16,462 signed P48p heads](verifications/improved/dim49-59-p48-reassignment/) improves all eleven of [Ma’s 49–59D bounds](common/llmcosolver_20261225.json) by 120 to 48,548 points. [Three layer changes in 89–96D](verifications/improved/dim89-96-heads-and-rows/PROOF.md) improve eight earlier repository bounds.
@@ -374,12 +376,12 @@ The 28 October fill/correct continuation gives 13290553536 in 96D (+294912 over 
 | 30 | 220 440 | **249 336** | 1.13 | `heads` | [frame exchanges with complete exact pair geometry and reversible integer steps](verifications/improved/dim29-30-frame-exchanges/) |
 | 31 | 238 350 | **251 942** | 1.06 | `heads` | [quaternary frames with reconstruction and exact all-pairs geometry](verifications/improved/dim28-31-quaternary-frames/) |
 | 32 | 352 320 | **352 992** | 1.00 | `codes` | [signed octad layers, rational 34D heavy-head rotation and shared root-star deletions; two independent exact proofs](verifications/improved/dim32-35-signed-layers/) |
-| 33 | 370 240 | **370 590** | 1.00 | `heads` | [Recentered dense-pair split](verifications/improved/dim33-recentered-dense-split/) |
-| 34 | 390 980 | **391 010** | 1.00 | `heads` | [Dense antipodal-pair split](verifications/improved/dim34-dense-pair-split/) |
+| 33 | 370 240 | **375 804** | 1.02 | `codes` | [Joint changes to signed octads, stars and roots](verifications/improved/dim33-38-joint-sign-exchanges/) |
+| 34 | 390 980 | **404 280** | 1.03 | `codes` | [Joint changes to signed octads, stars and roots](verifications/improved/dim33-38-joint-sign-exchanges/) |
 | 35 | 415 308 | **415 384** | 1.00 | `heads` | [Eight antipodal splits with twelve re-signed heads](verifications/improved/dim35-dense-pair-splits/) |
 | 36 | 484 760 | **506 646** | 1.05 | `cosets` | [Coxeter–Todd block rotation and exact exchange](verifications/improved/dim36-ct-rotation-exchange/) |
 | 37 | 500 008 | **544 666** | 1.09 | `codes` | [QR 12-flat phase repacking](verifications/improved/dim37-qr-flat-repack/) |
-| 38 | 566 652 | **662 556** | 1.17 | `codes` | [Coupled octad–star continuation](verifications/improved/dim38-joint-sparse-continuation/) |
+| 38 | 566 652 | **685 640** | 1.21 | `codes` | [Joint changes to signed octads, stars and roots](verifications/improved/dim33-38-joint-sign-exchanges/) |
 | 39 | 755 988 | **834 460** | 1.10 | `codes` | [Orthoplex of affine binary cosets](verifications/improved/dim39-binary-orthoplex-cosets-834460/) |
 | 40 | 1 092 000 | **1 140 183** | 1.04 | `codes` | [Joint octad and star rebuild](verifications/improved/dim40-joint-octad-star-rebuild/) |
 | 41 | 1 324 472 | **1 460 074** | 1.10 | `heads` | [Local exchanges and a relative rotation of projected families](verifications/improved/dim41-45-tilted-exchanges/) |
@@ -447,8 +449,10 @@ bound is known in any dimension here, so no value below is known to be optimal -
 | `classes` | 49-59 (11) | larger class families or improved direction and pole codes can help | signed P48p class, isometry choices and collision-dependent insertions (dim49-59-p48-reassignment/verify.py) |
 | `classes` | 60 (1) | larger class families or improved direction and pole codes can help | signed P48 mother-class exchanges with individual ownership; complete finite class and tail checks, independent full seed proof, and published mother-shell inputs (dim49-60-p48-signed-refill/verify.py) |
 | `codes` | 32 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | non-antipodal explicit signed octads on 29 supports; 1824 exceptional points with 380 unpaired, with broader supports and sign selections still open (dim32-35-signed-layers/nonantipodal32/replay.py) |
+| `codes` | 33 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | Split-axis parity and a star exchange (dim33-38-joint-sign-exchanges/verify.py) |
+| `codes` | 34 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | Thirteen half-sized sign families (dim33-38-joint-sign-exchanges/verify.py) |
 | `codes` | 37 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | QR phase repacking on a 12-flat (dim37-qr-flat-repack/verify.py) |
-| `codes` | 38 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | four coupled octad exchanges with a signed star bank (dim38-joint-sparse-continuation/verify.py) |
+| `codes` | 38 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | Joint exchange of 54 supports for 55 (dim33-38-joint-sign-exchanges/verify.py) |
 | `codes` | 39 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | binary coset orthoplex lift (dim39-binary-orthoplex-cosets-834460/verify.cjs) |
 | `codes` | 40 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | joint octad and star rebuild (dim40-joint-octad-star-rebuild/verify.py) |
 | `codes` | 61-62, 66 (3) | larger input codes or different layer and section geometry can improve these explicit constructions | affine sign-subcode reconstruction with exact affected geometry and independent replay (dim61-62-66-affine-reconstruction/verify.py) |
@@ -469,8 +473,6 @@ bound is known in any dimension here, so no value below is known to be optimal -
 | `heads` | 29 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | frame exchanges verify 232515 points (dim29-30-frame-exchanges/verify.py) |
 | `heads` | 30 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | frame exchanges verify 249336 points (dim29-30-frame-exchanges/verify.py) |
 | `heads` | 31 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | quaternary frames give 251942 points with exact pair verification (dim28-31-quaternary-frames/verify.py) |
-| `heads` | 33 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | recentered dense antipodal pair split (dim33-recentered-dense-split/verify.py) |
-| `heads` | 34 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | one dense antipodal pair split and 220 parity flips (dim34-dense-pair-split/verify.py) |
 | `heads` | 35 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | eight joint dense pair splits on permuted coordinates with twelve re-signed heads and all stars and roots (dim35-dense-pair-splits/verify.py) |
 | `heads` | 41 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | Polar simplices and 52 moved points (dim41-45-tilted-exchanges/verify.py) |
 | `heads` | 42 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | all selected affine shells are freshly enumerated and all angles checked by short differences or direct products (dim41-43-affine-sections/verify.py) |
@@ -499,12 +501,10 @@ refreshed table, not more search.
 | 28, 31 | `dim28-31-quaternary-frames` | verify.py rebuilds the coordinates and verifies all pairs in the quadratic field |
 | 29-30 | `dim29-30-frame-exchanges` | verify.py: complete exact coordinates and independent direct-integer module exchange |
 | 32 | `dim32-35-signed-layers` | verify.py: isolated replay of supplied codes, integer geometry and exact certificate checks |
-| 33 | `dim33-recentered-dense-split` | verify.py: exact layer and angle checks |
-| 34 | `dim34-dense-pair-split` | verify.py: exact layer and angle checks |
+| 33-34, 38 | `dim33-38-joint-sign-exchanges` | verify.py: all dense differences, signed supports, stars and roots |
 | 35 | `dim35-dense-pair-splits` | verify.py: exact pinned Carder reconstruction and joint signed-layer exchange |
 | 36 | `dim36-ct-rotation-exchange` | verify.py: exact changed-layer geometry and population |
 | 37 | `dim37-qr-flat-repack` | verify.py: exact local signed pairs and inherited interfaces |
-| 38 | `dim38-joint-sparse-continuation` | verify.py: exact changed-layer geometry and population |
 | 39 | `dim39-binary-orthoplex-cosets-834460` | verify.cjs: exact layer and angle checks |
 | 40 | `dim40-joint-octad-star-rebuild` | verify.py: exact layer and angle checks |
 | 41, 43-45 | `dim41-45-tilted-exchanges` | verify.py: exact exchanges and relative rotation with inherited section data |
