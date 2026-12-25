@@ -30,7 +30,13 @@ independent binary checks covering all eight axes. A common check with opposite
 values separates two intersecting families. Infeasible combinations could
 then be excluded from the support search. For the star objective, a pair
 of opposite centre-to-leaf incidences costs only one set of four roots.
-In 38D this objective was optimized jointly with the full supports.
+For the 38D continuation, the walk identified 93 full supports to release,
+leaving 2,677 fixed. The integer program chose among 195 full supports and 161
+star banks with 42 possible reciprocal centre pairs. It excluded incompatible
+choices and counted an edge only when both directions were present. In units
+of four points the score was 32 per full support plus one per reciprocal pair.
+The selected configuration has 93 full supports in this pool and 20 reciprocal
+pairs. Search optimality is unnecessary for the lower bound.
 The certificates below can be verified without a solver or a search log.
 
 ## Reproduce the proof

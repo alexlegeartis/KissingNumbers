@@ -1,0 +1,45 @@
+32D  anchors 1705  surviving supports 169
+  group maxima attained in 60 360 60 90 360 90 4 4 ways
+  residual cap at occupancy >=64: 1728  total 353024
+33D  anchors 1819  surviving supports 77
+  possible stars 320  reciprocal pairs 1715
+  residual units 24  selections at cap 192
+  possible stars 168  reciprocal pairs 318
+  possible stars 165  reciprocal pairs 259
+  joint cap with 139264 dense points 375804
+34D  anchors 1981  surviving supports 52
+  possible stars 284  reciprocal pairs 2058
+  residual units 13  selections at cap 970
+  joint cap with 147456 dense points 404280
+35D  anchors 2137  surviving supports 0
+  possible stars 252  reciprocal pairs 890
+  joint cap with 180224 dense points 456344
+36D  anchors 2383  surviving supports 107
+  axes 0xf000000ff  residual cap at occupancy >=64: 576
+  possible stars 24  reciprocal pairs 1
+  axes 0xf000000ff  residual cap at occupancy >=64: 512
+  joint cap with 229376 dense points 537496
+37D  anchors 2570  surviving supports 234
+  axes 0xa9a62b  residual cap at occupancy >=64: 576
+  possible stars 228  reciprocal pairs 1193
+  joint cap with 262144 dense points 594440
+38D  anchors 2770  surviving supports 145
+  axes 0x58c3e6  residual cap at occupancy >=64: 512
+  possible stars 106  reciprocal pairs 100
+  joint cap with 327680 dense points 685644
+39D  anchors 3142  surviving supports 715
+  possible stars 1276  reciprocal pairs 900
+  five-set weight 10368  assigned pairs 896
+  core 0xd  supports 5  cap 176
+  core 0xd  supports 6  cap 192
+  core 0x6200  supports 6  cap 192
+  core 0x620000  supports 6  cap 192
+  core 0xd000000  supports 6  cap 192
+  core 0xd00000000  supports 13  cap 192
+  core 0x6200000000  supports 13  cap 192
+  sparse cap 447764  with 393216 dense points 840980
+40D  anchors 3785  surviving supports 1260
+  plane count vectors 4782969  maximum 384/8
+  possible stars 1440  reciprocal pairs 1120
+  sparse cap without three occupied placements on any boundary triple 557040  with 655360 dense points 1212400
+PASS
