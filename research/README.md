@@ -1,5 +1,9 @@
 # Research campaigns
 
+## Constructions in dimensions 89–96
+
+[Signed heads, multiple ternary phases and six-row replacements](heads-and-rows/PROOF.md) give eight lower bounds above the 25 December comparison. The [witness package](heads-and-rows/) checks the changed layers with Python and C++17 and retains the parent geometry as an explicit premise.
+
 ## 12 December updates to the Takhanov searches
 
 [Independent exchanges and segment exclusions](26-30-switch-families-20261212/) give at least 2⁴⁴, 2³⁵, 2¹⁸² and 2²⁴¹ inequivalent configurations at the published counts in 26D, 27D, 29D and 30D, respectively. A separate set of exchanges reduces contacts in all four dimensions. The package includes an exporter and exact checks. The [earlier midpoint proof](26-30-midpoint-obstruction-20261212/) concerns the four unmodified sources.

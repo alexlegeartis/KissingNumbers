@@ -1,0 +1,96 @@
+[
+  {
+    "dimension": 89,
+    "comparison": 15185856402,
+    "base": 15185856402,
+    "triples": 429,
+    "per_triple": 128,
+    "pure_added": 0,
+    "added": 54912,
+    "removed": 0,
+    "lower_bound": 15185911314,
+    "gain": 54912
+  },
+  {
+    "dimension": 90,
+    "comparison": 21956424500,
+    "base": 21956420122,
+    "donor_pairs": 4660,
+    "added": 9320,
+    "removed": 0,
+    "lower_bound": 21956429442,
+    "gain": 4942
+  },
+  {
+    "dimension": 91,
+    "comparison": 25923339088,
+    "base": 25923339088,
+    "triples": 1524,
+    "per_triple": 128,
+    "pure_added": 12,
+    "added": 195084,
+    "removed": 0,
+    "lower_bound": 25923534172,
+    "gain": 195084
+  },
+  {
+    "dimension": 92,
+    "comparison": 34513273680,
+    "base": 34513273680,
+    "triples": 2474,
+    "per_triple": 128,
+    "pure_added": 24,
+    "added": 316696,
+    "removed": 0,
+    "lower_bound": 34513590376,
+    "gain": 316696
+  },
+  {
+    "dimension": 93,
+    "comparison": 49546480216,
+    "base": 49546480216,
+    "triples": 2753,
+    "per_triple": 128,
+    "pure_added": 0,
+    "added": 352384,
+    "removed": 1760,
+    "lower_bound": 49546830840,
+    "gain": 350624
+  },
+  {
+    "dimension": 94,
+    "comparison": 74147571308,
+    "base": 74147456772,
+    "ordinary_modes": 711,
+    "extended_modes": 166,
+    "sites": 19958,
+    "added": 5464256,
+    "removed": 2764,
+    "lower_bound": 74152918264,
+    "gain": 5346956
+  },
+  {
+    "dimension": 95,
+    "comparison": 117097244644,
+    "base": 117097130108,
+    "ordinary_modes": 711,
+    "extended_modes": 166,
+    "sites": 19958,
+    "added": 5464256,
+    "removed": 2764,
+    "lower_bound": 117102591600,
+    "gain": 5346956
+  },
+  {
+    "dimension": 96,
+    "comparison": 209300845920,
+    "base": 209299907072,
+    "ordinary_modes": 750,
+    "extended_modes": 0,
+    "sites": 7187,
+    "added": 4165984,
+    "removed": 2880,
+    "lower_bound": 209304070176,
+    "gain": 3224256
+  }
+]
