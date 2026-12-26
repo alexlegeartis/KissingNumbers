@@ -1,0 +1,15 @@
+[
+  {
+    "dimension": 32,
+    "dense": 131072,
+    "full_supports": 1705,
+    "partial_points": 1728,
+    "star_banks": 0,
+    "root_edges": 496,
+    "lower_bound": 353024,
+    "comparison": 352992,
+    "gain": 32,
+    "published": 353024,
+    "antipodal_pairs": 176512
+  }
+]

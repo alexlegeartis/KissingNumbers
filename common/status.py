@@ -701,6 +701,7 @@ STATUS[43] = ('heads', 'Fifteen tilted bodies (dim41-45-tilted-exchanges/verify.
 STATUS[44] = ('heads', 'Relative rotation fixing three rays (dim41-45-tilted-exchanges/verify.py)')
 STATUS[45] = ('heads', 'Five new rays and 30 moved blockers (dim41-45-tilted-exchanges/verify.py)')
 
+STATUS[32] = ('codes', 'Antipodal octad orbits and four 48-point families (dim32-antipodal-orbits/verify.py)')
 STATUS[33] = ('codes', 'Split-axis parity and a star exchange (dim33-38-joint-sign-exchanges/verify.py)')
 STATUS[34] = ('codes', 'Thirteen half-sized sign families (dim33-38-joint-sign-exchanges/verify.py)')
 STATUS[35] = ('codes', 'Lin support exchanges and reciprocal stars (dim35-37-octad-rebuild/verify.py)')

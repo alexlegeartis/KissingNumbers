@@ -73,7 +73,7 @@ scratch as exact inequalities.
 
 | n | best chain | N(n) | August Cohn snapshot | historical reference | comparison | Current repo result |
 |---|---|---|---|---|---| --- |
-| 32 | (32,8,2) | **346 432** | 345 408 | 346 432 | at the value — **table stale** | **352 992** |
+| 32 | (32,8,2) | **346 432** | 345 408 | 346 432 | at the value — **table stale** | **353 024** |
 | 33 | (32,8,2) | **362 048** | 360 640 | 362 048 | at the value — **table stale** | **375 804** |
 | 34 | (32,8,2) | **381 124** | 380 868 | 381 124 | at the value — **table stale** | **404 280** |
 | 35, 36, 40 | (32/40,8,2) | = table | = | = | at the value | — |

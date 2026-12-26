@@ -36,14 +36,16 @@ improvements. See
 
 The [25 December 2026 snapshot](common/cohn_20261225.json) covers all 48 rows of
 [Cohn’s table](https://cohn.mit.edu/kissing-numbers/). The three entries credited
-to this repository (18D, 42D and 46D) match our registered results. Our latest bounds in 33–41D and 43–45D exceed the dated entries. The [26 December table](upper_bounds/cohn_20261226.json) includes seven of these twelve gains. Our 35–37D and 39–40D results exceed both tables. The other
-eight registered results in this range have been surpassed. For 49–59D we use
+to this repository (18D, 42D and 46D) match our registered results. We also match 353,024 in 32D with an antipodal configuration. Our latest bounds in 33–41D and 43–45D exceed the dated entries. The [26 December table](upper_bounds/cohn_20261226.json) includes seven of these twelve gains. Our 35–37D and 39–40D results exceed both tables. The other
+seven registered results in this range have been surpassed. For 49–59D we use
 [Ma’s LLMCoSolver witnesses](common/llmcosolver_20261225.json). The [new P48p class](verifications/improved/dim49-59-p48-reassignment/) exceeds each of those eleven counts. The last column also retains the source of this comparison. See the
 [chronology and sources](HISTORY.md#record-status-and-retained-results).
 Run `python common/check_cohn.py` to compare both snapshots with the README and
 registry offline. The historical baselines used by `floor_for` remain unchanged.
 
 ## Construction notes by dimension
+
+26 December 2026 — [An antipodal configuration in 32D](verifications/improved/dim32-antipodal-orbits/) gives **353,024 points** in **176,512 opposite pairs**. This adds 32 to the earlier repository count and matches [Kremer and Ma](README.md#results-and-construction-history).
 
 26 December 2026 — [Five blocks of eight coordinates](verifications/improved/dim39-40-five-block-orbits/) give **885,964 in 39D** and **1,270,640 in 40D**, gains of **44,984** and **58,240** over [Ma’s bounds in the 26 December table](upper_bounds/cohn_20261226.json). In 40D, 27 orbit representatives generate 4,765 full octads. Deleting one axis leaves 3,812 in 39D.
 
@@ -205,7 +207,7 @@ and SHA-256 inventory, before being removed here. The unrestricted bound remains
 `40 <= tau(5) <= 44`.
 
 
-### `verifications/improved/` — 299 packages, 70 dimensions
+### `verifications/improved/` — 300 packages, 70 dimensions
 
 Every current claim is in this tier. The historical 96D ERS evaluation remains
 in `closed/dim96-ers-takeover/`; the new doubled-support construction is larger.
@@ -422,6 +424,7 @@ python common/check_cohn.py
 python verifications/improved/dim35-37-octad-rebuild/verify.py
 python verifications/improved/dim39-signed-octad-exchanges/verify.py
 python verifications/improved/dim39-40-five-block-orbits/verify.py
+python verifications/improved/dim32-antipodal-orbits/verify.py
 python verifications/improved/dim41-43-affine-sections/verify.py 43 --workers 8
 python verifications/improved/dim45-p48m-partial-section/verify.py --workers 8
 ```
@@ -437,7 +440,7 @@ remain tied to its earlier registry scope until the deferred paper update.
 python run_all.py          # 274 scripts, including exact certificate replays
 python run_all.py --changed   # skip jobs whose inputs have not moved since they passed
 python run_all.py --only dim31 # just the jobs whose label or command matches
-python run_all.py --full   # 388 scripts: adds the all-pairs sweep, the
+python run_all.py --full   # 389 scripts: adds the all-pairs sweep, the
                            # negative controls, the class regeneration and the LP brackets
 python run_all.py --list   # what would run, and roughly how long each takes
 python run_all.py --only p48-heads  # October constructions: exact consistency replay

@@ -1022,8 +1022,9 @@ for _package, _dimensions in (
             bad(_package + ': inconsistent ledger for %dD' % _d)
         add(_d, _size, _package, 'verify.py: changed layers and exact population ledger')
 
-# Reconcile the complete sign-family certificates with the dated comparisons.
+# Use the preceding repository count for the 32D tie and dated external comparisons otherwise.
 for _package, _dimensions, _comparisons in (
+        ('dim32-antipodal-orbits', [32], [352992]),
         ('dim33-38-joint-sign-exchanges', [33, 34, 38], [375736, 404216, 685512]),
         ('dim35-37-octad-rebuild', [35, 36, 37], [456344, 537496, 594440]),
         ('dim39-signed-octad-exchanges', [39], [840980]),
@@ -1036,6 +1037,8 @@ for _package, _dimensions, _comparisons in (
         _d = _r['dimension']
         _size = (_r['dense'] + 128 * _r['full_supports'] + _r['partial_points']
                  + 16 * _r['star_banks'] + 4 * _r['root_edges'])
+        if _d == 32 and (_size != _r['published'] or _size != 353024 or 2 * _r['antipodal_pairs'] != _size):
+            bad(_package + ': inconsistent 32D antipodal comparison')
         if (_r['comparison'] != _base or _r['lower_bound'] != _size
                 or _size - _base != _r['gain'] or _r['gain'] <= 0):
             bad(_package + ': inconsistent ledger for %dD' % _d)
@@ -3089,6 +3092,7 @@ if '--write-results' in sys.argv and not fail:
         'dim39-qr-pentapolar': 'QR quotient fibres at five rational heads with exact sparse pruning',
         'dim40-affine-shells': 'affine lattice shells and eight minimum-shell vectors, verified by exact integer products',
         'dim40-affine-centre-refill': 'alternate affine centre and thirteen individual short-shell points',
+        'dim32-antipodal-orbits': 'Antipodal octad orbits',
         'dim39-40-five-block-orbits': 'Five-block orbits and stars',
         'dim39-signed-octad-exchanges': 'Order-three symmetry and signed octad exchanges',
         'dim35-37-octad-rebuild': 'Rebuilt octads, signed families and reciprocal stars',
@@ -3203,6 +3207,8 @@ if '--write-results' in sys.argv and not fail:
     PKGTREE = {'dim96-ers-takeover': 'closed'}
     out = []
     out.append("# Results")
+    out.append("")
+    out.append('26 December 2026 — [An antipodal configuration in 32D](verifications/improved/dim32-antipodal-orbits/) gives **353,024 points** in **176,512 opposite pairs**. This adds 32 to the earlier repository count and matches [Kremer and Ma](README.md#results-and-construction-history).')
     out.append("")
     out.append('26 December 2026 — [Five blocks of eight coordinates](verifications/improved/dim39-40-five-block-orbits/) give **885,964 in 39D** and **1,270,640 in 40D**, gains of **44,984** and **58,240** over [Ma’s bounds in the 26 December table](upper_bounds/cohn_20261226.json). In 40D, 27 orbit representatives generate 4,765 full octads. Deleting one axis leaves 3,812 in 39D.')
     out.append("")

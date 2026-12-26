@@ -1,5 +1,7 @@
 # Results
 
+26 December 2026 — [An antipodal configuration in 32D](verifications/improved/dim32-antipodal-orbits/) gives **353,024 points** in **176,512 opposite pairs**. This adds 32 to the earlier repository count and matches [Kremer and Ma](README.md#results-and-construction-history).
+
 26 December 2026 — [Five blocks of eight coordinates](verifications/improved/dim39-40-five-block-orbits/) give **885,964 in 39D** and **1,270,640 in 40D**, gains of **44,984** and **58,240** over [Ma’s bounds in the 26 December table](upper_bounds/cohn_20261226.json). In 40D, 27 orbit representatives generate 4,765 full octads. Deleting one axis leaves 3,812 in 39D.
 
 26 December 2026 — [A new 39D signed octad layer](verifications/improved/dim39-signed-octad-exchanges/) raises the lower bound to **841,748**, an increase of **768** over [Ma’s 840,980](upper_bounds/cohn_20261226.json). It exchanges 43 full supports for 22 others and increases the number of half supports from 666 to 720.
@@ -381,7 +383,7 @@ The 28 October fill/correct continuation gives 13290553536 in 96D (+294912 over 
 | 29 | 209 496 | **232 515** | 1.11 | `heads` | [frame exchanges with complete exact pair geometry and reversible integer steps](verifications/improved/dim29-30-frame-exchanges/) |
 | 30 | 220 440 | **249 336** | 1.13 | `heads` | [frame exchanges with complete exact pair geometry and reversible integer steps](verifications/improved/dim29-30-frame-exchanges/) |
 | 31 | 238 350 | **251 942** | 1.06 | `heads` | [quaternary frames with reconstruction and exact all-pairs geometry](verifications/improved/dim28-31-quaternary-frames/) |
-| 32 | 352 320 | **352 992** | 1.00 | `codes` | [signed octad layers, rational 34D heavy-head rotation and shared root-star deletions; two independent exact proofs](verifications/improved/dim32-35-signed-layers/) |
+| 32 | 352 320 | **353 024** | 1.00 | `codes` | [Antipodal octad orbits](verifications/improved/dim32-antipodal-orbits/) |
 | 33 | 370 240 | **375 804** | 1.02 | `codes` | [Joint changes to signed octads, stars and roots](verifications/improved/dim33-38-joint-sign-exchanges/) |
 | 34 | 390 980 | **404 280** | 1.03 | `codes` | [Joint changes to signed octads, stars and roots](verifications/improved/dim33-38-joint-sign-exchanges/) |
 | 35 | 415 308 | **456 460** | 1.10 | `codes` | [Rebuilt octads, signed families and reciprocal stars](verifications/improved/dim35-37-octad-rebuild/) |
@@ -454,7 +456,7 @@ bound is known in any dimension here, so no value below is known to be optimal -
 |---|---|---|---|
 | `classes` | 49-59 (11) | larger class families or improved direction and pole codes can help | signed P48p class, isometry choices and collision-dependent insertions (dim49-59-p48-reassignment/verify.py) |
 | `classes` | 60 (1) | larger class families or improved direction and pole codes can help | signed P48 mother-class exchanges with individual ownership; complete finite class and tail checks, independent full seed proof, and published mother-shell inputs (dim49-60-p48-signed-refill/verify.py) |
-| `codes` | 32 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | non-antipodal explicit signed octads on 29 supports; 1824 exceptional points with 380 unpaired, with broader supports and sign selections still open (dim32-35-signed-layers/nonantipodal32/replay.py) |
+| `codes` | 32 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | Antipodal octad orbits and four 48-point families (dim32-antipodal-orbits/verify.py) |
 | `codes` | 33 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | Split-axis parity and a star exchange (dim33-38-joint-sign-exchanges/verify.py) |
 | `codes` | 34 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | Thirteen half-sized sign families (dim33-38-joint-sign-exchanges/verify.py) |
 | `codes` | 35 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | Lin support exchanges and reciprocal stars (dim35-37-octad-rebuild/verify.py) |
@@ -505,7 +507,7 @@ refreshed table, not more search.
 | 27 | `dim26-27-radical-orbits` | verify.py: complete exact coordinates and independent direct-integer module exchange |
 | 28, 31 | `dim28-31-quaternary-frames` | verify.py rebuilds the coordinates and verifies all pairs in the quadratic field |
 | 29-30 | `dim29-30-frame-exchanges` | verify.py: complete exact coordinates and independent direct-integer module exchange |
-| 32 | `dim32-35-signed-layers` | verify.py: isolated replay of supplied codes, integer geometry and exact certificate checks |
+| 32 | `dim32-antipodal-orbits` | verify.py: all dense differences, signed supports, stars and roots |
 | 33-34, 38 | `dim33-38-joint-sign-exchanges` | verify.py: all dense differences, signed supports, stars and roots |
 | 35-37 | `dim35-37-octad-rebuild` | verify.py: all dense differences, signed supports, stars and roots |
 | 39-40 | `dim39-40-five-block-orbits` | verify.py: all dense differences, signed supports, stars and roots |

@@ -7,13 +7,14 @@ shows where the doors are shut.
 
 ## [`improved/`](improved/) — all 70 claims, including retained historical records
 
-299 packages, one per **construction idea** rather than one per dimension, because several
+300 packages, one per **construction idea** rather than one per dimension, because several
 ideas each cover a range. Each package reports its own construction. Earlier results are retained constructions.
 For the strongest registered bound in each dimension see [RESULTS.md](../RESULTS.md). The index also links
 to replay scripts and helpers omitted from those documents, including frozen proofs.
 
 | package | dims | status |
 |---|---|---|
+| [`dim32-antipodal-orbits`](improved/dim32-antipodal-orbits/) | 32 | Verify 176,512 antipodal pairs from two permutation groups and sign equations |
 | [`dim39-40-five-block-orbits`](improved/dim39-40-five-block-orbits/) | 39, 40 | Reconstruct the octads from 27 seeds and check all dense and sparse layers |
 | [`dim39-signed-octad-exchanges`](improved/dim39-signed-octad-exchanges/) | 39 | Affine sign checks on 720 half supports and an exact replay of all layers |
 | [`dim35-37-octad-rebuild`](improved/dim35-37-octad-rebuild/) | 35, 36, 37 | Rebuilt octads from Lin and projective codes, signed families and reciprocal stars |
