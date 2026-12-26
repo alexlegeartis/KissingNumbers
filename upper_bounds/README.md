@@ -2,8 +2,8 @@
 
 The [comparison table](../README.md#unrestricted-records) gives 30 strict decreases from the December 17
 bounds. For example, $\tau(43)\le150{,}960{,}000$ and
-$\tau(48)\le836{,}250{,}000$. The only constraints on the points are unit norm
-and inner products at most $1/2$ for distinct points.
+$\tau(48)\le835{,}210{,}000$. The only constraints on the points are unit norm
+and inner products at most $1/2$ for distinct points. See the [48D proof](COUPLED.md).
 
 ## Replay
 
@@ -22,12 +22,11 @@ python -B -S -m unittest upper_bounds.test_certificates
 The [reader](__main__.py) uses the Python standard library and compiles
 one temporary executable with `CXX` (default `c++`).
 All proof inputs are [local](#sources).
-The checker compares the two sides exactly. The printed margin rounds the
-difference between the proved lower and upper bounds on the same sum.
-A positive margin rules out the tested cardinality.
+The positive margin rules out the tested cardinality. The comparison is exact.
+In 48D the margin is per ordered triple of distinct points.
 
-The `--initial` option replays the first certificate for each selected dimension.
-These rows have changed since our 25 December release.
+Use `--initial` for the first certificate in each selected dimension.
+Use `--previous 48` to replay the intermediate bound of 836,250,000.
 
 | Dimension | 25 December | 26 December | Further decrease | Further gain |
 | ---: | ---: | ---: | ---: | ---: |
@@ -39,7 +38,7 @@ These rows have changed since our 25 December release.
 | 45 | 305,324,303 | **305,205,000** | 119,303 | 0.039074% |
 | 46 | 429,932,406 | **429,330,000** | 602,406 | 0.140116% |
 | 47 | 599,075,082 | **598,700,000** | 375,082 | 0.062610% |
-| 48 | 840,594,531 | **836,250,000** | 4,344,531 | 0.516840% |
+| 48 | 840,594,531 | **835,210,000** | 5,384,531 | 0.640562% |
 
 ## A fixed-cardinality inequality
 
@@ -135,9 +134,9 @@ $N$ points and any larger code by taking subsets.
 * The [45D certificate](blocks_45.json.xz) excludes $N=305{,}205{,}001$ with $d=30$.
 * The [46D certificate](blocks_46.json.xz) excludes $N=429{,}330{,}001$ with $d=30$.
 * The [47D certificate](blocks_47.json.xz) excludes $N=598{,}700{,}001$ with $d=31$.
-* The [48D certificate](blocks_48.json.xz) excludes $N=836{,}250{,}001$ with $d=32$.
+* The [48D certificate](coupled_48.json.xz) excludes $N=835{,}210{,}001$ by [coupling the edges](COUPLED.md).
 
-Replace $C_k(u)$ in the definition of $S$ by the monomial
+For the remaining rows and the previous 48D bound, replace $C_k(u)$ by the monomial
 column $(1,u,\ldots,u^{d-k})^T$ and use the supplied symmetric matrices
 $Y_k$ in place of $G_k$. Their positive pivots give the same kernel
 positivity. In particular $\sum_{x,y,w} S(u,v,t)\ge0$.
@@ -145,7 +144,7 @@ positivity. In particular $\sum_{x,y,w} S(u,v,t)\ge0$.
 Write $B=\sum_{i=1}^{2d} b_iP_i$ with $b_i\ge0$. Use the supplied
 polynomial $H$ in ascending powers **including its constant term** and
 set $A=B-(N-2)H$. For 43D, (1) includes a cap price.
-In 48D the right side of (2) is a sum of nonnegative allowances on
+For the previous 48D bound the right side of (2) is a sum of nonnegative allowances on
 specified sets of triples. The [cap argument](CAP_PAIRS.md) bounds their
 total divided by $N$ by $W$. In the other dimensions $W=0$.
 Every distinct ordered pair occurs $N-2$ times, so $H$ cancels exactly.
@@ -206,7 +205,7 @@ and checks both intervals directly.
   row order, starting at its diagonal. Block sizes decrease from $d+1$
   to 1. Divide the matrix entries, `H`, `b` and `beta` by $2^{90}$.
   Optional `caps` give exact rational thresholds and prices.
-  The 48D `wedges` field stores [triple allowances](CAP_PAIRS.md).
+  The previous 48D `wedges` field stores [triple allowances](CAP_PAIRS.md).
   The index gives the SHA-256 of the decompressed JSON. The optional
   `initial` field holds the complete superseded certificate.
 * [Rows using the reference matrices](certificates.json) give the excluded `N`,
@@ -225,7 +224,7 @@ and checks both intervals directly.
   $\rho\ge0$ makes every ordinate of the left side plus $\rho\Delta$
   nonpositive. Positive ordinates force lower bounds on $\rho$. The least
   candidate is checked by exact cross products against all upper bounds.
-  In 48D a box also passes if its maximum is covered by the allowances
+  For the previous 48D bound a box also passes if its maximum is covered by the allowances
   guaranteed throughout it. Otherwise subdivide, rounding upward.
   Any unresolved box fails the run.
 

@@ -87,10 +87,42 @@ bool covered(I top, const Box& box) {
   return false;
 }
 
-bool check(Poly& p, Box box, int depth) {
+using Edge = std::array<I, 65>;
+using Edges = std::array<Edge, 3>;
+bool coupled = false;
+
+// Upper polynomial of degree d for an edge of Bernstein degree 2d.
+// r[i+j] <= (r[2i]+r[2j]+D*(i-j)^2)/2 by discrete convexity.
+// Average over two independent Bin(d,t) indices. The extra term is
+// D*d*t*(1-t), with degree-d coefficients D*i*(d-i)/(d-1).
+Edge major(const Edge& r) {
+  I D = 0;
+  for (int i = 1; i < 2 * d; ++i)
+    D = std::max(D, 2 * r[i] - r[i - 1] - r[i + 1]);
+  Edge w{};
+  for (int i = 0; i <= d; ++i)
+    w[i] = r[2 * i] + (D * i * (d - i) + d - 2) / (d - 1);
+  return w;
+}
+
+bool check(Poly& p, Box box, int depth, const Edges& e) {
   if (++visits > 300000 || depth > 90) return false;
   I top = *std::max_element(p.begin(), p.end());
-  if (top <= 0 || covered(top, box) || separated(p, box)) return true;
+  if (coupled) {
+    I bound = top;
+    for (const auto& r : e)
+      bound += *std::max_element(r.begin(), r.begin() + 2 * d + 1);
+    if (bound <= 0 || covered(bound, box)) return true;
+    Edge a = major(e[0]), b = major(e[1]), c = major(e[2]);
+    static Poly v(p.size());  // Reused only before descending into children.
+    int l = 0;
+    for (int i = 0; i < h; ++i)
+      for (int j = 0; j < h; ++j)
+        for (int k = 0; k < h; ++k, ++l)
+          v[l] = p[l] + a[i] + b[j] + c[k];
+    top = *std::max_element(v.begin(), v.end());
+    if (top <= 0 || covered(top, box) || separated(v, box)) return true;
+  } else if (top <= 0 || covered(top, box) || separated(p, box)) return true;
   if (depth == 90) {
     std::cerr << "unresolved cube at depth 90\n";
     return false;
@@ -100,7 +132,13 @@ bool check(Poly& p, Box box, int depth) {
   Range r = box[0];
   I m = (r.a + r.b) / 2;
   if (m <= r.a || m >= r.b || m * 2 != r.a + r.b) return false;
-  Poly lo(p.size()), hi(p.size());
+  // One pair of child buffers per depth. No descendant writes its
+  // parent's buffers except for the polynomial passed down to it.
+  static std::array<Poly, 90> lower, upper;
+  Poly& lo = lower[depth];
+  Poly& hi = upper[depth];
+  lo.resize(p.size());
+  hi.resize(p.size());
   int z = h * h;
   for (int k = 0; k <= d; k++) {
     for (int j = 0; j < z; j++) {
@@ -112,18 +150,33 @@ bool check(Poly& p, Box box, int depth) {
       p[j] = (p[j] + p[j + z] + 1) >> 1;
     }
   }
-  auto child = [&](Poly& a, Range t) {
+  Edge left{}, right{};
+  if (coupled) {
+    Edge v = e[0];
+    for (int k = 2 * d; k >= 0; --k) {
+      left[2 * d - k] = v[0];
+      right[k] = v[k];
+      for (int i = 0; i < k; ++i)
+        v[i] = (v[i] + v[i + 1] + 1) >> 1;
+    }
+  }
+  auto child = [&](Poly& a, Range t, const Edge& edge) {
     Box B = {box[1], box[2], t};
     int i = (2 - depth % 3), j = (i + 1) % 3, k = (j + 1) % 3;
     if (B[i].a > B[j].b || B[j].a > B[k].b || B[i].a > B[k].b) return true;
-    return check(a, B, depth + 1);
+    return check(a, B, depth + 1, {e[1], e[2], edge});
   };
-  return child(lo, {r.a, m}) && child(hi, {m, r.b});
+  return child(lo, {r.a, m}, left) && child(hi, {m, r.b}, right);
 }
-int main() {
+int main(int argc, char** argv) {
+  if (argc == 2 && std::string(argv[1]) == "--coupled") coupled = true;
+  else if (argc != 1) return 2;
   if (!(std::cin >> d) || d < 2 || d > 32 || ((I(-3) >> 1) != -2)) return 2;
   h = d + 1;
-  Poly p(h * h * h);
+  Poly p(h * h * h + (coupled ? 2 * d + 1 : 0));
+  // Edge inputs below 2^114 leave room for 4*32^2 in major().
+  // The full adjusted polynomial still has magnitude below 2^127.
+  I limit = I(1) << (coupled ? 114 : 126);
   for (auto& x : p) {
     std::string v;
     if (!(std::cin >> v)) return 2;
@@ -131,7 +184,7 @@ int main() {
     if (v.size() <= neg) return 2;
     x = 0;
     for (size_t j = neg; j < v.size(); j++) {
-      if (v[j] < '0' || v[j] > '9' || x > ((I(1) << 126) - 10) / 10) return 2;
+      if (v[j] < '0' || v[j] > '9' || x > (limit - 10) / 10) return 2;
       x = 10 * x + (v[j] - '0');
     }
     if (neg) x = -x;
@@ -142,6 +195,11 @@ int main() {
         I x = p[(i * h + j) * h + k];
         if (x != p[(j * h + i) * h + k] || x != p[(i * h + k) * h + j]) return 2;
       }
+  Edge edge{};
+  if (coupled) {
+    std::copy(p.begin() + h * h * h, p.end(), edge.begin());
+    p.resize(h * h * h);
+  }
   int size;
   if (!(std::cin >> size) || size < 0 || size > 200) return 2;
   for (int j = 0; j < size; j++) {
@@ -151,7 +209,7 @@ int main() {
     rules.push_back({a, b, c, (I(hi) << 64) + lo});
   }
   Range r = {-unit, unit / 2};
-  bool ok = check(p, {r, r, r}, 0);
+  bool ok = check(p, {r, r, r}, 0, {edge, edge, edge});
   std::cout << (ok ? "PASS" : "FAIL") << " boxes=" << visits << " multipliers=" << multipliers
             << "\n";
   return ok ? 0 : 1;

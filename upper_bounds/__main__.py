@@ -5,14 +5,15 @@ import hashlib
 import json
 import lzma
 import os
-from pathlib import Path
 import subprocess
 import tempfile
 from fractions import Fraction as Q
+from pathlib import Path
 
-from .wedges import price
-from .kernel import build, cube, direct, dy, extra, increment
 from .bounds import capacity, combine, pair_poly, pairbound, root, root_power
+from .coupled import coupled
+from .kernel import build, cube, direct, dy, extra, increment
+from .wedges import price
 
 HERE = Path(__file__).resolve().parent
 RUN = HERE
@@ -34,16 +35,24 @@ def compile_checker(exe):
     )
 
 
-def triple(exe, d, ordinates, rules=(), bits=0):
+def triple(exe, d, ordinates, rules=(), bits=0, *, edge=None):
     if len(ordinates) != (d + 1) ** 3:
         raise ValueError("wrong number of ordinates")
     data = str(d) + "\n" + " ".join(map(str, ordinates)) + "\n"
+    command = [str(exe)]
+    if edge is not None:
+        if len(edge) != 2 * d + 1:
+            raise ValueError("wrong edge degree")
+        command.append("--coupled")
+        data += " ".join(map(str, edge)) + "\n"
     data += str(len(rules)) + "\n"
     for a, b, c, t in rules:
         # Round allowances down on the same lattice as the upper ordinates.
         value = (t * 2**bits) // 1
         data += " ".join(map(str, (a, b, c, *divmod(value, 1 << 64)))) + "\n"
-    result = subprocess.run([str(exe)], input=data, text=True, capture_output=True)
+    result = subprocess.run(
+        command, input=data, text=True, capture_output=True, check=False
+    )
     if result.returncode or not result.stdout.startswith("PASS "):
         raise ValueError("triple check failed " + result.stderr + result.stdout)
     return result.stdout.strip()
@@ -100,12 +109,19 @@ def check_direct(n, reference, cert, exe):
     N = cert["N"]
     if type(N) is not int or not 3 <= N <= reference["upper"] or not 4 <= n <= 48:
         raise ValueError("bad dimension or cardinality")
+    joint = cert["blocks"] == f"coupled_{n}.json.xz"
     path = RUN / f"blocks_{n}.json.xz"
+    if joint:
+        path = RUN / f"coupled_{n}.json.xz"
     raw = lzma.decompress(path.read_bytes())
     if cert["blocks"] != path.name or hashlib.sha256(raw).hexdigest() != cert["sha256"]:
         raise ValueError("block certificate hash mismatch")
     data = json.loads(raw)
     d = len(data["Y"]) - 1
+    if joint:
+        volume, axis, _bits, margin = coupled(n, N, data)
+        status = triple(exe, d, volume, edge=axis)
+        return N - 1, margin, status
     if (data["n"], data["N"], data["bits"]) != (n, N, 90) or not 2 <= d <= 32:
         raise ValueError("block certificate parameters")
     b, H, beta = data["b"], data["H"], data["beta"]
@@ -153,6 +169,11 @@ def main():
         help="Replay our first certificate for each requested dimension",
     )
     mode.add_argument(
+        "--previous",
+        action="store_true",
+        help="Replay the release before the coupled 48D improvement",
+    )
+    mode.add_argument(
         "--reference",
         action="store_true",
         help="Replay Kremer's comparison bounds instead",
@@ -162,6 +183,8 @@ def main():
     certs = json.loads((HERE / "certificates.json").read_text())
     if args.initial:
         certs = {key: row.get("initial", row) for key, row in certs.items()}
+    if args.previous:
+        certs = {key: row.get("previous", row) for key, row in certs.items()}
     archive = None
     table = refs if args.reference else certs
     dims = args.dimension or sorted(map(int, table))

@@ -1,5 +1,6 @@
 """Small exact controls for the continuous three-point proof reader."""
 
+import hashlib
 import json
 import lzma
 import re
@@ -11,6 +12,7 @@ from itertools import permutations, product
 from math import comb, factorial
 from pathlib import Path
 
+from .coupled import coupled, diagonal
 from .wedges import count, nonpositive, price
 from .__main__ import HERE, compile_checker, triple
 from .bounds import capacity, lower, pairbound, root, root_power
@@ -59,7 +61,10 @@ class HarmonicTests(unittest.TestCase):
             L = max(lower.get(n, 0), cohn[n]["lower_bound"])
             U = refs[dim]["upper"]
             B = row["N"] - 1
-            self.assertEqual(L, current[n]["lower"])
+            self.assertEqual(L, max(lower.get(n, 0), current[n]["lower"]))
+            if L > current[n]["lower"]:
+                self.assertIn("](verifications/improved/", low)
+                self.assertTrue((HERE.parent / low.split("](")[1][:-1]).is_dir())
             self.assertLessEqual(L, B)
             self.assertLess(B, U)
             self.assertEqual(U, cohn[n]["upper_bound"])
@@ -80,7 +85,8 @@ class HarmonicTests(unittest.TestCase):
             self.assertIsNotNone(link)
             label, start, end = link.groups()
             if "blocks" in row:
-                self.assertEqual(label, "Full blocks + caps" if n in (43, 48) else "Full blocks")
+                expected = {43: "Full blocks + caps", 48: "Coupled edges"}
+                self.assertEqual(label, expected.get(n, "Full blocks"))
                 self.assertTrue((HERE / row["blocks"]).is_file())
             else:
                 self.assertEqual("Rank-one" in label, bool(row["extras"]))
@@ -136,6 +142,32 @@ class HarmonicTests(unittest.TestCase):
         self.assertEqual(
             evaluate(S, D, 2, X), sum(value(*p) for p in permutations(X)) / 6
         )
+        # No pole contributions survive in the coupled diagonal.
+        u = diagonal(16, blocks, 8, S, D, [Q(2), Q(0), Q(0), Q(0)], 7)
+        for t in X + [Q(-1), Q(1)]:
+            self.assertEqual(
+                sum(c * t**i for i, c in enumerate(u)), 14 * t + value(t, t, 1)
+            )
+
+        # Test all factors of the normalized polynomial at a legal triangle.
+        m = 7
+        Y = [[[x << 229 for x in row] for row in block] for block in blocks]
+        data = dict(n=16, N=m + 1, Y=Y, b=[2 << 232, 0, 0, 0], bits=232)
+        volume, axis, bits, margin = coupled(16, m + 1, data)
+
+        def bern(t, d):
+            z = (t + 1) * Q(2, 3)
+            return [comb(d, i) * z**i * (1 - z) ** (d - i) for i in range(d + 1)]
+
+        weights = product(*(bern(x, 2) for x in X))
+        total = sum(v * a * b * c for v, (a, b, c) in zip(volume, weights))
+        total += sum(v * a for t in X for v, a in zip(axis, bern(t, 4)))
+        volume_term = sum(value(*p) for p in permutations(X)) * Q(m - 1, 6 * m)
+        edge_term = sum(value(t, t, 1) / m + 2 * t for t in X) / 3
+        exact = volume_term + edge_term + Q(2, m) + margin
+        self.assertTrue(0 <= total - (1 << bits) * exact < 4)
+        with self.assertRaises(ValueError):
+            coupled(16, m + 1, dict(data, b=[-1, 0, 0, 0]))
         with self.assertRaises(ValueError):
             direct(16, [[[1, 2], [1]], [[1]]], 8)
         with self.assertRaises(ValueError):
@@ -225,7 +257,14 @@ class HarmonicTests(unittest.TestCase):
 
     def test_exceptional_triple(self):
         # Direct recurrence at an admissible point, independent of cube conversion.
-        data = json.loads(lzma.decompress((HERE / "blocks_48.json.xz").read_bytes()))
+        entry = json.loads((HERE / "certificates.json").read_text())["48"]
+        previous = entry["previous"]
+        raw = lzma.decompress((HERE / previous["blocks"]).read_bytes())
+        self.assertEqual(hashlib.sha256(raw).hexdigest(), previous["sha256"])
+        data = json.loads(raw)
+        self.assertEqual(data["N"], previous["N"])
+        self.assertLess(entry["N"], previous["N"])
+        self.assertLess(previous["N"], entry["initial"]["N"])
         n, N, Y = data["n"], data["N"], data["Y"]
         den = 1 << data["bits"]
         u, v, t = Q(-19, 40), Q(-3, 40), Q(1, 2)
@@ -304,6 +343,16 @@ class HarmonicTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             exe = Path(tmp) / "check"
             compile_checker(exe)
+            # r_i = i(4-i) has degree-4 Bernstein value 12t(1-t).
+            # Its peak is 3. Endpoints alone miss the interior violation.
+            axis = [0, 3, 4, 3, 0]
+            self.assertIn("PASS", triple(exe, 2, [-1000] * 27, edge=[100*x for x in axis]))
+            with self.assertRaises(ValueError):
+                triple(exe, 2, [-800] * 27, edge=[100*x for x in axis])
+            with self.assertRaises(ValueError):
+                triple(exe, 2, [0] * 27, edge=axis[:-1])
+            with self.assertRaises(ValueError):
+                triple(exe, 2, [0] * 27, edge=[-(1 << 114)] * 5)
             # Exact multiple, avoiding any upward shift at det=0.
             self.assertIn(
                 "boxes=1 multipliers=1", triple(exe, 2, [x << 100 for x in T])

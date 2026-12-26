@@ -1,13 +1,15 @@
 # Counting exceptional triples with spherical caps
 
-The [48D certificate](blocks_48.json.xz) excludes $N=836{,}250{,}001$ points, so
+The [previous 48D certificate](blocks_48.json.xz) excludes $N=836{,}250{,}001$ points, so
 $\tau(48)\le 836{,}250{,}000$. It applies to every code of unit vectors
 with distinct-pair inner products at most $1/2$. Replay it from the
 repository root with
 
 ```sh
-python -B -S -m upper_bounds 48
+python -B -S -m upper_bounds --previous 48
 ```
+
+The [current 48D proof](COUPLED.md) improves this bound without cap estimates.
 
 ## From single caps to triples
 
