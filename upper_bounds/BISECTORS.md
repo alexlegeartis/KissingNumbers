@@ -3,11 +3,12 @@
 **26 December 2026.** A constraint on points near a pair bisector strengthens
 the [coupled three-point inequality](COUPLED.md#the-inequality). These bounds
 hold for arbitrary kissing configurations. The starting column gives the
-[previous bounds](EXTENDED.md), including [Gu’s 1,347](https://doi.org/10.5281/zenodo.25225801)
-in dimension 12 and our earlier 7,311 in dimension 16.
+[previous bounds](EXTENDED.md), including [Gu’s 865 and 1,347](https://doi.org/10.5281/zenodo.25225801)
+in dimensions 11 and 12 and our earlier 7,311 in dimension 16.
 
 | Dimension | Starting upper | Excluded size | Upper bound | Decrease | Certificate |
 |---:|---:|---:|---:|---:|---|
+| 11 | 865 | 865 | **864** | 1 | [Data](bisectors_11.json.xz) |
 | 12 | 1,347 | 1,347 | **1,346** | 1 | [Data](bisectors_12.json.xz) |
 | 13 | 2,062 | 2,053 | **2,052** | 10 | [Data](bisectors_13.json.xz) |
 | 14 | 3,172 | 3,154 | **3,153** | 19 | [Data](bisectors_14.json.xz) |
@@ -18,7 +19,7 @@ Run this from the repository root with Python 3.10+ and a C++17 compiler
 supporting `__int128`. No solver or external certificate is needed.
 
 ```sh
-python -B -S -m upper_bounds 12 13 14 15 16
+python -B -S -m upper_bounds 11 12 13 14 15 16
 ```
 
 ## A cap inequality on every ordered edge
@@ -143,7 +144,16 @@ less than $2^{68}$ in magnitude to each adjusted ordinate, within the
 
 ## Discovery and scope
 
-The search started from the [December 17 comparison matrices](https://github.com/calistra-labs/calistra-math-proofs/tree/ed6b6ad2b93a44d1bd4b8960de01589a9558e0ce/kissing-upper-bounds)
+For 11D we initialized the search from
+[Raval’s degree-17 witness](https://github.com/ruturajr-raval/kissing-number-11-certified-upper-bound/blob/88cf5b707a6c93dc1999a3af453bb54932010427/certificates/kn11-degree17-witness-v2.bin)
+(SHA-256 `bed94876a6275e7e680c682a0aeca8b8e65e6d55ba7b0b5f5833c5bd640e8229`).
+We increased the degree to 36 and varied multiple columns of the factors
+in the projected blocks. Each quadratic program supplied weights on
+candidate maxima. We used the weighted quadratic remainder to damp steps
+that overestimated the decrease and refined the resulting witness on
+boxes where the integer sign test remained inconclusive.
+
+For 12–16D the search started from the [December 17 comparison matrices](https://github.com/calistra-labs/calistra-math-proofs/tree/ed6b6ad2b93a44d1bd4b8960de01589a9558e0ce/kissing-upper-bounds)
 in dimensions 13–15, the [degree-23 three-point data for 12D](https://github.com/calistra-labs/calistra-math-proofs/blob/ed6b6ad2b93a44d1bd4b8960de01589a9558e0ce/kissing-upper-bounds/certs/kissing_d12.cert.json)
 and the earlier 16D certificate. We expanded projected
 kernels in a Chebyshev basis on $[-1,1/2]$ and varied their factors, the

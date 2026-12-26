@@ -1,17 +1,17 @@
 # Unrestricted upper bounds through 96 dimensions
 
-**26 December 2026.** The checker verifies 84 upper bounds. It assumes
+**26 December 2026.** The checker verifies 85 upper bounds. It assumes
 unit vectors and inner products at most $1/2$ between distinct vectors.
 Every number below is an integer upper bound, with no symmetry assumption.
 The [CSV file](bounds_9_96.csv) includes all 87 requested dimensions.
-It uses Gu in 12D, the 25 December bounds from 13D through
+It uses Gu in 11D and 12D, the 25 December bounds from 13D through
 48D and the pure two-point LP floor thereafter. The first table below
 also isolates the changes since the first coupled 48D release at 834,580,000.
 
-- **9–11D**. The best bounds in our [reviewed sources](https://github.com/alexlegeartis/KissingUpperBounds/blob/main/research/signed_harmonic/BOUNDS.md#sources) remain
-  361, 550 and 865, respectively. We have no new certificate in
+- **9–10D**. The best bounds in our [reviewed sources](https://github.com/alexlegeartis/KissingUpperBounds/blob/main/research/signed_harmonic/BOUNDS.md#sources) remain
+  361 and 550, respectively. We have no new certificate in
   these dimensions.
-- **12–16D**. The [bisector certificates](BISECTORS.md) improve Gu’s 12D bound, Kremer’s
+- **11–16D**. The [bisector certificates](BISECTORS.md) improve Gu’s bounds in 11–12D, Kremer’s
   bounds in 13–15D and our earlier 7,311 in 16D.
 - **17–48D**. We exclude 24D throughout. All 31 other rows improve the
   [25 December comparison](../README.md#unrestricted-records).
@@ -19,16 +19,17 @@ also isolates the changes since the first coupled 48D release at 834,580,000.
   over all degrees. The [MIT comparison table](https://dspace.mit.edu/entities/product/ad2b4535-57ab-43dc-8b6e-6a18c4001c0d)
   ends at 48. We make no claim of an exhaustive priority comparison.
 
-## Dimensions 12–48
+## Dimensions 11–48
 
 The starting column uses our [previous certificates](certificates.json)
-where available, [Gu](https://doi.org/10.5281/zenodo.25225801) in 12D and the dated comparison for 13–15D, 17D and 18D.
+where available, [Gu](https://doi.org/10.5281/zenodo.25225801) in 11–12D and the dated comparison for 13–15D, 17D and 18D.
 Each entry in the [bisector index](bisectors.json) or [coupled index](extension.json)
 gives the **excluded cardinality** $N$, the file and a SHA-256 digest of its
 decompressed bytes. Taking subsets gives $\tau(n)\le N-1$.
 
 | n | Starting upper | Current upper | Decrease |
 |---:|---:|---:|---:|
+| 11 | 865 | 864 | 1 |
 | 12 | 1,347 | 1,346 | 1 |
 | 13 | 2,062 | 2,052 | 10 |
 | 14 | 3,172 | 3,153 | 19 |
@@ -68,7 +69,7 @@ decompressed bytes. Taking subsets gives $\tau(n)\le N-1$.
 
 ### Verifying the coupled certificates
 
-For 12–16D also include the [bisector terms](BISECTORS.md).
+For 11–16D also include the [bisector terms](BISECTORS.md).
 Use the [coupled inequality](COUPLED.md#the-inequality) with the dimension
 and $N$ of the row and $d$ equal to the number of blocks minus one.
 There are $d+1$ positive definite matrices in monomial coordinates.

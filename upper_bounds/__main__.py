@@ -22,7 +22,7 @@ ARCHIVE = HERE / "calistra.json.xz"
 
 EXT = HERE
 ADDITIONAL_PRIORS = {
-    "12": 1347, "13": 2062, "14": 3172, "15": 4851, "17": 10951, "18": 16368,
+    "11": 865, "12": 1347, "13": 2062, "14": 3172, "15": 4851, "17": 10951, "18": 16368,
 }
 BANDS_SHA256 = "63f2dcd191e055e7e8b7ae75a30867d70f2d5a389cb216451d1c62f91c7bf164"
 
@@ -63,7 +63,7 @@ def read_edges(certs):
 
 def read_bisectors(certs):
     rows = json.loads((EXT / "bisectors.json").read_text())
-    if set(rows) != {"12", "13", "14", "15", "16"}:
+    if set(rows) != {"11", "12", "13", "14", "15", "16"}:
         raise ValueError("incomplete bisector certificates")
     prior = ADDITIONAL_PRIORS | {"16": certs["16"]["N"] - 1}
     for key, row in rows.items():

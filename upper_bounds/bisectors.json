@@ -23,5 +23,10 @@
     "N": 7273,
     "blocks": "bisectors_16.json.xz",
     "sha256": "d93c3ddce07785344d84ea3da2704536f4d961872b11806c057f5a2937d1209b"
+  },
+  "11": {
+    "N": 865,
+    "blocks": "bisectors_11.json.xz",
+    "sha256": "c0eb55324381b533307d771b38ba36c219efc62ec2dd6aef1a143a2ee4e4cdab"
   }
 }
