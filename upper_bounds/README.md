@@ -1,18 +1,19 @@
-# Unrestricted kissing bounds in dimensions 16, 20, 21, 22, 23 and 25–48
+# Unrestricted kissing bounds in dimensions 16, 19–23 and 25–48
 
-The [comparison table](../README.md#unrestricted-records) gives 29 strict decreases from the December 17
-bounds. For example, $\tau(43)\le151{,}020{,}570$ and
-$\tau(48)\le840{,}594{,}531$. The only constraints on the points are unit norm
+The [comparison table](../README.md#unrestricted-records) gives 30 strict decreases from the December 17
+bounds. For example, $\tau(43)\le150{,}960{,}000$ and
+$\tau(48)\le836{,}250{,}000$. The only constraints on the points are unit norm
 and inner products at most $1/2$ for distinct points.
 
 ## Replay
 
 Use Python 3.10+ and a C++17 compiler supporting `__int128` (GCC or Clang).
 From the repository root, these commands verify the full matrices, the complete
-results table, the 29 comparison certificates and small positive and negative controls.
+results table, the 30 comparison certificates and small positive and negative controls.
 
 ```sh
-python -B -S -m upper_bounds 16 20 21 22 23
+python -B -S -m upper_bounds 16 19 20 21 22 23 40 41 42 43 44 45 46 47 48
+python -B -S -m upper_bounds --initial 40 41 42 43 44 45 46 47 48
 python -B -S -m upper_bounds
 python -B -S -m upper_bounds --reference
 python -B -S -m unittest upper_bounds.test_certificates
@@ -24,6 +25,21 @@ All proof inputs are [local](#sources).
 The checker compares the two sides exactly. The printed margin rounds the
 difference between the proved lower and upper bounds on the same sum.
 A positive margin rules out the tested cardinality.
+
+The `--initial` option replays the first certificate for each selected dimension.
+These rows have changed since our 25 December release.
+
+| Dimension | 25 December | 26 December | Further decrease | Further gain |
+| ---: | ---: | ---: | ---: | ---: |
+| 40 | 53,038,080 | **53,027,000** | 11,080 | 0.020891% |
+| 41 | 75,169,000 | **75,154,500** | 14,500 | 0.019290% |
+| 42 | 106,390,751 | **106,250,000** | 140,751 | 0.132296% |
+| 43 | 151,020,570 | **150,960,000** | 60,570 | 0.040107% |
+| 44 | 213,074,125 | **212,930,000** | 144,125 | 0.067641% |
+| 45 | 305,324,303 | **305,205,000** | 119,303 | 0.039074% |
+| 46 | 429,932,406 | **429,330,000** | 602,406 | 0.140116% |
+| 47 | 599,075,082 | **598,700,000** | 375,082 | 0.062610% |
+| 48 | 840,594,531 | **836,250,000** | 4,344,531 | 0.516840% |
 
 ## A fixed-cardinality inequality
 
@@ -100,16 +116,26 @@ $b_i\ge0$ above $d$. Set $y_0=N$ and $y_i=0$ off the listed free indices
 for $1\le i\le d$. Solve $2(Ky)_i+b_i=0$ on those indices and check
 $2(Ky)_i+b_i\ge0$ on the others. The supporting plane at $y$ bounds the
 left side below by $y^TKy+\sum_{i=1}^d b_i y_i$, since $z_i\ge0$ and
-$z_0=y_0$. For 25–48D this lower bound exceeds the right side. This excludes
+$z_0=y_0$. For the rows using the reference matrices, this lower bound strictly exceeds the right side. This excludes
 $N$ points and any larger code by taking subsets.
 
-## Full blocks in dimensions 16, 20, 21, 22 and 23
+## Full blocks
 
 * The [16D certificate](blocks_16.json.xz) excludes $N=7{,}312$ with $d=28$.
+* The [19D certificate](blocks_19.json.xz) excludes $N=24{,}366$ with $d=32$.
 * The [20D certificate](blocks_20.json.xz) excludes $N=36{,}128$ with $d=32$.
 * The [21D certificate](blocks_21.json.xz) excludes $N=53{,}422$ with $d=32$.
 * The [22D certificate](blocks_22.json.xz) excludes $N=80{,}634$ with $d=32$.
 * The [23D certificate](blocks_23.json.xz) excludes $N=122{,}084$ with $d=28$.
+* The [40D certificate](blocks_40.json.xz) excludes $N=53{,}027{,}001$ with $d=30$.
+* The [41D certificate](blocks_41.json.xz) excludes $N=75{,}154{,}501$ with $d=31$.
+* The [42D certificate](blocks_42.json.xz) excludes $N=106{,}250{,}001$ with $d=30$.
+* The [43D certificate](blocks_43.json.xz) excludes $N=150{,}960{,}001$ with $d=31$.
+* The [44D certificate](blocks_44.json.xz) excludes $N=212{,}930{,}001$ with $d=30$.
+* The [45D certificate](blocks_45.json.xz) excludes $N=305{,}205{,}001$ with $d=30$.
+* The [46D certificate](blocks_46.json.xz) excludes $N=429{,}330{,}001$ with $d=30$.
+* The [47D certificate](blocks_47.json.xz) excludes $N=598{,}700{,}001$ with $d=31$.
+* The [48D certificate](blocks_48.json.xz) excludes $N=836{,}250{,}001$ with $d=32$.
 
 Replace $C_k(u)$ in the definition of $S$ by the monomial
 column $(1,u,\ldots,u^{d-k})^T$ and use the supplied symmetric matrices
@@ -118,21 +144,23 @@ positivity. In particular $\sum_{x,y,w} S(u,v,t)\ge0$.
 
 Write $B=\sum_{i=1}^{2d} b_iP_i$ with $b_i\ge0$. Use the supplied
 polynomial $H$ in ascending powers **including its constant term** and
-set $A=B-(N-2)H$. Apply (1) without caps and apply (2) as written.
-In the sum over distinct triples every ordered pair occurs $N-2$ times,
-so the entire $H$ contribution cancels, including the constant. Thus
+set $A=B-(N-2)H$. For 43D, (1) includes a cap price.
+In 48D the right side of (2) is a sum of nonnegative allowances on
+specified sets of triples. The [cap argument](CAP_PAIRS.md) bounds their
+total divided by $N$ by $W$. In the other dimensions $W=0$.
+Every distinct ordered pair occurs $N-2$ times, so $H$ cancels exactly.
 
 $$
 0\le \frac1N\sum_{x,y,w} S(u,v,t)+\sum_i b_i z_i
-\le S(1,1,1)+mU+\sum_i b_i-m(m-1)\beta.
+\le S(1,1,1)+mU+L+W+\sum_i b_i-m(m-1)\beta.
 $$
 
-The sign of $\beta$ is unrestricted. In every case the right side is
-strictly negative (about $-10^{-4}$).
+The right side is always negative, about $-10^{-4}$ below dimension 24, $-1$ in 43D
+and $-5$ for the other full blocks.
 Taking a subset of size $N$ excludes larger codes too. This argument
 uses neither the old matrices nor a lower bound construction.
 
-## Cap counts used in 45, 47 and 48 dimensions
+## Cap counts
 
 At height at least $s>1/2$ above $-x$, a pole excludes all other cap
 points. Otherwise normalize the projections. Their products are at most
@@ -153,6 +181,21 @@ The checker verifies nonnegativity and $f_0>0$. Summing $f$ over the
 projected code gives $M_n(s)=\lfloor f(1)/f_0\rfloor$ since off-diagonal
 terms are nonpositive. All cap bounds apply simultaneously at every root.
 
+In 43D the only threshold is $13/16$, with price 400. The projected
+inner product is at most $-41/87$, so a cap contains at most three
+points and $L=1200$. This term allows extra slack for nearly opposite
+pairs. To localize the correction we subtracted the following term
+from $H$ before dyadic rounding, with $T_{31}$ the Chebyshev polynomial.
+
+$$
+\frac{400}{N-2}\,
+\frac{T_{31}((32t+5)/21)}{T_{31}(-9/7)}.
+$$
+
+The ratio equals one at $-1$. Its numerator is bounded in absolute value
+by one on $[-13/16,1/2]$. The verifier uses the rounded polynomial
+and checks both intervals directly.
+
 ## Certificate format and continuous verification
 
 * [Reference](reference.json) pins each seed. Its matrices
@@ -162,8 +205,11 @@ terms are nonpositive. All cap bounds apply simultaneously at every root.
 * Each **full blocks** file stores the upper triangle of each $Y_k$ in
   row order, starting at its diagonal. Block sizes decrease from $d+1$
   to 1. Divide the matrix entries, `H`, `b` and `beta` by $2^{90}$.
-  The index gives the SHA-256 of the decompressed JSON.
-* [Rows 25–48](certificates.json) give the excluded `N`,
+  Optional `caps` give exact rational thresholds and prices.
+  The 48D `wedges` field stores [triple allowances](CAP_PAIRS.md).
+  The index gives the SHA-256 of the decompressed JSON. The optional
+  `initial` field holds the complete superseded certificate.
+* [Rows using the reference matrices](certificates.json) give the excluded `N`,
   coefficients `a` in units of $2^{-48}$, `H` starting at degree 1,
   total `beta`, `free`, `extras` as $(k,l,r,c)$ and `caps` as
   $(s,\lambda)$. The matrices alone are reused from the seeds.
@@ -179,19 +225,21 @@ terms are nonpositive. All cap bounds apply simultaneously at every root.
   $\rho\ge0$ makes every ordinate of the left side plus $\rho\Delta$
   nonpositive. Positive ordinates force lower bounds on $\rho$. The least
   candidate is checked by exact cross products against all upper bounds.
-  Otherwise subdivide, rounding upward. Any unresolved box fails the run.
+  In 48D a box also passes if its maximum is covered by the allowances
+  guaranteed throughout it. Otherwise subdivide, rounding upward.
+  Any unresolved box fails the run.
 
 ## Discovery
 
 We factored Kremer’s initial kernels in the Chebyshev basis on $[-1,1/2]$,
-padding with zeros to the degrees above. We varied the factors in blocks
-0 through 8 in 16D and 0 through 9 in the remaining cases. We used
+padding with zeros to the degrees above. We varied blocks 0–8 in 16D,
+0–9 in 19–23D and 44D, 0–13 in 48D, and 0–10 in the other full blocks. We used
 successive quadratic programs to fit them together with the pair and
 triple corrections. We added points from unresolved Bernstein boxes,
 then fixed the matrices and adjusted the polynomials by linear programming.
 The final dyadic matrices and inequalities are checked from scratch.
 
-For 25–48D, starting from [Kremer’s December matrices and retained slack](#sources),
+For the first 25–48D certificates, starting from [Kremer’s December matrices and retained slack](#sources),
 we varied the pair coefficients, the full signed correction through up to
 degree 17, nonnegative cap prices and sparse rank-one projected kernels.
 The infimum of the left side of (3) over nonnegative moments is concave
@@ -207,13 +255,13 @@ certificates with [Chance Kremer’s 17 December 2026 bounds](https://github.com
 The [earlier derivation](https://github.com/calistra-labs/calistra-math-proofs/blob/ed6b6ad2b93a44d1bd4b8960de01589a9558e0ce/kissing-upper-bounds/december-17/derivation.md)
 builds on [Qiyuan Gu’s retained contributions](https://doi.org/10.5281/zenodo.25225801).
 The [25 December snapshot](../common/cohn_20261225.json) agrees on all
-29 prior upper bounds. In 23D [Qiyuan Gu](https://doi.org/10.5281/zenodo.25225801)
-also obtained 122,084. The lower bounds are used only to calculate the
+30 prior upper bounds. [Qiyuan Gu](https://doi.org/10.5281/zenodo.25225801)
+also obtained 24,366 in 19D and 122,084 in 23D. The lower bounds are used only to calculate the
 fraction of the gap closed. The [26 December snapshot](cohn_20261226.json)
-records our first 26 bounds and the previous values for 20D, 21D and 22D.
+records our first 26 bounds and the previous values for 19D, 20D, 21D and 22D.
 
 The compressed [input archive](calistra.json.xz) contains the original
-29 three-point certificate texts from Calistra Labs, distributed under
+30 three-point certificate texts from Calistra Labs, distributed under
 [their MIT license](calistra-MIT-LICENSE.txt).
 [Reference rows](reference.json) pin the SHA-256 digest and path of each
 JSON file in the linked revision. The comparison bound, floor and tilts

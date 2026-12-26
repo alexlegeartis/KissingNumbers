@@ -147,7 +147,7 @@ def root(T, R, n, d, H, beta):
     return root_power(T, R, d, V, beta)
 
 
-def root_power(T, R, d, V, beta):
+def root_power(T, R, d, V, beta, *, with_scale=False):
     """As root, with H already in ascending powers, including the constant."""
     if len(T) != (d + 1) ** 3 or len(V) > d + 1:
         raise ValueError("triple shape")
@@ -162,4 +162,5 @@ def root_power(T, R, d, V, beta):
     ]
     den = R * mul
     bits = 124 - (max(map(abs, top)) // den).bit_length()
-    return [-((-t << bits) // den) for t in top]
+    ordinates = [-((-t << bits) // den) for t in top]
+    return (ordinates, bits) if with_scale else ordinates

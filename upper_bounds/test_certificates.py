@@ -1,6 +1,7 @@
 """Small exact controls for the continuous three-point proof reader."""
 
 import json
+import lzma
 import re
 import tempfile
 import unittest
@@ -10,6 +11,7 @@ from itertools import permutations, product
 from math import comb, factorial
 from pathlib import Path
 
+from .wedges import count, nonpositive, price
 from .__main__ import HERE, compile_checker, triple
 from .bounds import capacity, lower, pairbound, root, root_power
 from .kernel import build, cube, direct, extra, increment, pd
@@ -31,7 +33,7 @@ class HarmonicTests(unittest.TestCase):
         data = (HERE / "certificates.json").read_text()
         certs = json.loads(data)
         self.assertEqual(
-            set(refs), {"16", "20", "21", "22", "23", *(str(i) for i in range(25, 49))}
+            set(refs), {"16", "19", "20", "21", "22", "23", *(str(i) for i in range(25, 49))}
         )
         self.assertEqual(set(certs), set(refs))
         readme = (HERE.parent / "README.md").read_text(encoding="utf-8")
@@ -78,7 +80,7 @@ class HarmonicTests(unittest.TestCase):
             self.assertIsNotNone(link)
             label, start, end = link.groups()
             if "blocks" in row:
-                self.assertEqual(label, "Full blocks")
+                self.assertEqual(label, "Full blocks + caps" if n in (43, 48) else "Full blocks")
                 self.assertTrue((HERE / row["blocks"]).is_file())
             else:
                 self.assertEqual("Rank-one" in label, bool(row["extras"]))
@@ -102,7 +104,11 @@ class HarmonicTests(unittest.TestCase):
             self.assertLessEqual(row["lower"], row["upper"])
             if n in first:
                 self.assertIn(credit, row["references"])
-                self.assertEqual(row["upper"], certs[str(n)]["N"] - 1)
+                latest = certs[str(n)]
+                initial = latest.get("initial", latest)
+                self.assertEqual(row["upper"], initial["N"] - 1)
+                if "initial" in latest:
+                    self.assertLess(latest["N"], initial["N"])
             else:
                 self.assertEqual(row["upper"], prior["upper_bound"])
 
@@ -217,7 +223,63 @@ class HarmonicTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             lower([[Q(1)]], [Q(-1)], 4, [])
 
+    def test_exceptional_triple(self):
+        # Direct recurrence at an admissible point, independent of cube conversion.
+        data = json.loads(lzma.decompress((HERE / "blocks_48.json.xz").read_bytes()))
+        n, N, Y = data["n"], data["N"], data["Y"]
+        den = 1 << data["bits"]
+        u, v, t = Q(-19, 40), Q(-3, 40), Q(1, 2)
+        self.assertEqual(1 + 2*u*v*t - u*u - v*v - t*t, Q(887, 1600))
+
+        def poly(row, x):
+            s = 0
+            for c in reversed(row):
+                s = s*x + c
+            return s
+
+        def kernel(a, b, c):
+            p = c - a*b
+            r = (1 - a*a) * (1 - b*b)
+            q = [Q(1), p]
+            for k in range(1, len(Y) - 1):
+                q.append(((n-3+2*k)*p*q[-1] - k*r*q[-2]) / (n-3+k))
+            return sum(
+                q[k] * (a*b)**i * (poly(row, a) + poly(row, b) - row[0])
+                for k, block in enumerate(Y)
+                for i, row in enumerate(block)
+            )
+
+        S = (kernel(u, v, t) + kernel(v, t, u) + kernel(t, u, v)) / 3
+        H = sum(poly(data["H"], x) for x in (u, v, t)) / 3
+        m = (N-1)*(N-2)
+        scaled = (S + H + data["beta"]) * m / den
+        self.assertEqual(scaled // 1, 835051148)
+        self.assertGreater(scaled, 835051148)
+        rules = data["wedges"]["rules"]
+        allowance = next(Q(w) for h, s, r, w in rules if (h, s) == ("29/64", "255/512"))
+        self.assertEqual(m * allowance, 10**9)
+        self.assertLess(scaled, m * allowance)
+
+    def test_wedges(self):
+        # The degree-one LP 1 + 8t works at height 3/4 (projected q=-1/7).
+        a = [8 << 44]
+        self.assertEqual(count(48, Q(3, 4), a), 10)
+        nonpositive([Q(-1, 9), Q(-2, 3), Q(-1)], Q(1, 3))
+        with self.assertRaises(ValueError):
+            nonpositive([Q(1, 100), Q(0), Q(-1)], Q(1, 3))
+        with self.assertRaises(ValueError):
+            count(48, Q(3, 4), [6 << 44])
+        with self.assertRaises(ValueError):
+            count(48, Q(3, 4), [-1])
+        w = {"polynomials": {"3/4": a}, "rules": [["3/4", 0, 0, "1/8"]]}
+        self.assertEqual(price(48, 12, w)[0], Q(300, 8))
+        for bad in [["3/8", 0, 0, 1], [0, 0, 0, 1], ["3/4", 0, 0, -1]]:
+            with self.assertRaises(ValueError):
+                price(48, 12, dict(w, rules=[bad]))
+
     def test_caps(self):
+        # The 43D charge uses q = -41/87, hence at most three points.
+        self.assertEqual(capacity(43, Q(13, 16)), 3)
         self.assertEqual(capacity(45, Q(867, 1000)), 1)
         h = Q(2, 3)
         # s=1/10 in 47 dimensions, so the cubic gives
@@ -252,3 +314,19 @@ class HarmonicTests(unittest.TestCase):
                 triple(exe, 2, [0] * 26 + [1])
             with self.assertRaises(ValueError):
                 triple(exe, 2, [1 << 126] * 27)
+            # At least two large coordinates are required. The far corner
+            # and the edge with only one large coordinate remain forbidden.
+            rules = [(0, 1 << 30, 1 << 30, Q(1))]
+            # 4(u+v+t)-5 is positive only if all three coordinates exceed
+            # 1/4. The maximum is 1, exactly the allowed dyadic amount.
+            edge = [(3 * sum(ii) - 17) << 64 for ii in product(range(3), repeat=3)]
+            self.assertIn("PASS", triple(exe, 2, edge, rules, 64))
+            with self.assertRaises(ValueError):
+                triple(exe, 2, edge, [(0, 1 << 30, 1 << 30, Q(1, 2))], 64)
+            for i in (0, 2):
+                bad = [0] * 27
+                for j, indices in enumerate(product(range(3), repeat=3)):
+                    if sorted(indices) == [0, 0, i]:
+                        bad[j] = 4
+                with self.assertRaises(ValueError):
+                    triple(exe, 2, bad, rules, 2)

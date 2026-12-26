@@ -63,9 +63,34 @@ bool separated(const Poly& p, const Box& box) {
   ++multipliers;
   return true;
 }
+// A cap condition must hold on the entire box. Coordinate order changes
+// after each subdivision. All tests are invariant under permutations.
+struct Rule {
+  I far, near, second, price;
+};
+std::vector<Rule> rules;
+
+bool covered(I top, const Box& box) {
+  for (const Rule& r : rules) {
+    bool far = !r.far, near = !r.near;
+    int high = 0;
+    for (auto v : box) {
+      far |= v.b <= -r.far;
+      near |= v.a >= r.near;
+      high += v.a >= r.second;
+    }
+    if (far && near && (!r.second || high >= 2)) {
+      if (top <= r.price) return true;
+      top -= r.price;  // Positive remainder. No sum of allowances can overflow.
+    }
+  }
+  return false;
+}
+
 bool check(Poly& p, Box box, int depth) {
   if (++visits > 300000 || depth > 90) return false;
-  if (*std::max_element(p.begin(), p.end()) <= 0 || separated(p, box)) return true;
+  I top = *std::max_element(p.begin(), p.end());
+  if (top <= 0 || covered(top, box) || separated(p, box)) return true;
   if (depth == 90) {
     std::cerr << "unresolved cube at depth 90\n";
     return false;
@@ -117,6 +142,14 @@ int main() {
         I x = p[(i * h + j) * h + k];
         if (x != p[(j * h + i) * h + k] || x != p[(i * h + k) * h + j]) return 2;
       }
+  int size;
+  if (!(std::cin >> size) || size < 0 || size > 200) return 2;
+  for (int j = 0; j < size; j++) {
+    int64_t a, b, c;
+    uint64_t hi, lo;
+    if (!(std::cin >> a >> b >> c >> hi >> lo) || hi >= (uint64_t(1) << 62)) return 2;
+    rules.push_back({a, b, c, (I(hi) << 64) + lo});
+  }
   Range r = {-unit, unit / 2};
   bool ok = check(p, {r, r, r}, 0);
   std::cout << (ok ? "PASS" : "FAIL") << " boxes=" << visits << " multipliers=" << multipliers

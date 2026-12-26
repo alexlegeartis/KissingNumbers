@@ -10,6 +10,7 @@ import subprocess
 import tempfile
 from fractions import Fraction as Q
 
+from .wedges import price
 from .kernel import build, cube, direct, dy, extra, increment
 from .bounds import capacity, combine, pair_poly, pairbound, root, root_power
 
@@ -33,10 +34,15 @@ def compile_checker(exe):
     )
 
 
-def triple(exe, d, ordinates):
+def triple(exe, d, ordinates, rules=(), bits=0):
     if len(ordinates) != (d + 1) ** 3:
         raise ValueError("wrong number of ordinates")
     data = str(d) + "\n" + " ".join(map(str, ordinates)) + "\n"
+    data += str(len(rules)) + "\n"
+    for a, b, c, t in rules:
+        # Round allowances down on the same lattice as the upper ordinates.
+        value = (t * 2**bits) // 1
+        data += " ".join(map(str, (a, b, c, *divmod(value, 1 << 64)))) + "\n"
     result = subprocess.run([str(exe)], input=data, text=True, capture_output=True)
     if result.returncode or not result.stdout.startswith("PASS "):
         raise ValueError("triple check failed " + result.stderr + result.stdout)
@@ -120,13 +126,18 @@ def check_direct(n, reference, cert, exe):
     p = pair_poly(n, S, D, b)
     for i, h in enumerate(H):
         p[i] -= (N - 2) * h
-    U = pairbound(p, [])
+    caps = [(Q(h), Q(price)) for h, price in data.get("caps", [])]
+    cost = sum(price * capacity(n, h) for h, price in caps)
+    charge, rules = price(n, N, data.get("wedges"))
+    cost += charge
+    U = pairbound(p, caps)
     m = N - 1
-    gap = m * (m - 1) * beta - Q(sum(S), D) - m * U - sum(b)
+    gap = m * (m - 1) * beta - Q(sum(S), D) - m * U - sum(b) - cost
     if gap <= 0:
         raise ValueError("cardinality comparison failed at N=" + str(N))
     T, R = cube(S, D, d)
-    status = triple(exe, d, root_power(T, R, d, H, beta))
+    ordinates, bits = root_power(T, R, d, H, beta, with_scale=True)
+    status = triple(exe, d, ordinates, rules, bits)
     return N - 1, gap, status
 
 
@@ -135,7 +146,13 @@ def main():
     parser.add_argument(
         "dimension", type=int, nargs="*", help="Default is all available rows"
     )
-    parser.add_argument(
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument(
+        "--initial",
+        action="store_true",
+        help="Replay our first certificate for each requested dimension",
+    )
+    mode.add_argument(
         "--reference",
         action="store_true",
         help="Replay Kremer's comparison bounds instead",
@@ -143,11 +160,14 @@ def main():
     args = parser.parse_args()
     refs = json.loads((HERE / "reference.json").read_text())
     certs = json.loads((HERE / "certificates.json").read_text())
+    if args.initial:
+        certs = {key: row.get("initial", row) for key, row in certs.items()}
     archive = None
     table = refs if args.reference else certs
     dims = args.dimension or sorted(map(int, table))
     if set(refs) != set(certs) or set(certs) != {
         "16",
+        "19",
         "20",
         "21",
         "22",
