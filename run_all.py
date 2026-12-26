@@ -2,7 +2,7 @@
 """Run every verification in this repository and report a single verdict.
 
     python run_all.py              # 274 scripts, including large exact certificate replays
-    python run_all.py --full       # 392 scripts
+    python run_all.py --full       # 393 scripts
     python run_all.py --list       # just list what would run
     python run_all.py --changed    # do not re-run a job whose inputs have not moved
     python run_all.py --only dim31 # just the jobs whose label or command matches
@@ -657,6 +657,7 @@ JOBS.append(('49-60D pointwise P48 refill: two exact proofs and complete tails',
 # Current additions share a single definition for scheduling and coverage.
 _CERTIFICATE_REPLAYS = [
     ('dim43-45-wider-exchanges', [43, 44, 45], ('verify.py',), 'Local exchanges in 43D and 45D and exact rotation in 44D'),
+    ('dim25-31-leech-recombinations', list(range(25, 32)), ('verify.py',), 'All pairs, height intervals and antipodal components'),
     ('dim41-45-coupled-exchanges', [41, 43, 44, 45], ('verify.py',), 'Projection, coupled exchanges and exact rotation on inherited sections'),
     ('dim34-38-signed-support-extensions', [34, 35, 37, 38], ('verify.py',), 'All dense differences, projective extensions, half octads, stars and roots'),
     ('dim32-antipodal-orbits', [32], ('verify.py',), 'Antipodal orbit construction, signed octads, dense signs and roots'),

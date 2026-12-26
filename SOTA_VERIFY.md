@@ -439,6 +439,8 @@ The 27 October [26–31D residual completion package](verifications/improved/dim
 
 ## Current verification scope
 
+26 December 2026 — [Leech shell deformations and exchanges](verifications/improved/dim25-31-leech-recombinations/) match Ma’s 25D and Takhanov’s 26–31D lower bounds. The seven configurations differ from their inputs in the number of unpaired points. The 25D construction permits **77,239 independent height choices**. The 31D construction changes **62,030 directions** and raises our previous count by **3,210** to **255,152**. The verifier checks every pair and replays the bounds on the number of inequivalent configurations.
+
 26 December 2026 — [Local exchanges and a larger rotation](verifications/improved/dim43-45-wider-exchanges/) give **2,921,672 in 43D**, **4,940,978 in 44D** and **7,656,159 in 45D**. The gains over the preceding constructions are 12, 9 and 16. The gains over the [26 December table](upper_bounds/cohn_20261226.json) are 45, 13 and 149.
 
 26 December 2026 — [Coupled exchanges in four dimensions](verifications/improved/dim41-45-coupled-exchanges/) give **1,460,076 in 41D**, **2,921,660 in 43D**, **4,940,969 in 44D** and **7,656,143 in 45D**. The gains over the [26 December table](upper_bounds/cohn_20261226.json) are 2, 33, 4 and 133. The 45D construction moves 942 shared neighbors to admit 133 points.
@@ -461,12 +463,10 @@ The [previous 38D certificate](verifications/improved/dim33-38-joint-sign-exchan
 
 25 December 2026 — [A class of 16,462 signed P48p heads](verifications/improved/dim49-59-p48-reassignment/) improves all eleven of [Ma’s 49–59D bounds](common/llmcosolver_20261225.json) by 120 to 48,548 points. [Three layer changes in 89–96D](verifications/improved/dim89-96-heads-and-rows/PROOF.md) improve eight earlier repository bounds. The P48p verifier rechecks the full common class, the signed images and every tail family. The 89–96D verifier checks the changes and inherits old pair bounds. It requires a C++17 compiler.
 
-As of 26 December 2026, `--sota` selects the **63** constructions marked **SOTA**
-in the [results table](README.md#results-and-construction-history) (18D, 32–46D,
+As of 26 December 2026, `--sota` selects the **70** constructions marked **SOTA**
+in the [results table](README.md#results-and-construction-history) (18D, 25–46D,
 49–71D and 73–96D). The verification notes also cover earlier results.
-All 70 registered counts remain in [RESULTS.md](RESULTS.md). The external
-bounds in 25–31D are comparisons. Their witnesses are
-outside this replay suite.
+All 70 registered counts remain in [RESULTS.md](RESULTS.md). The 25–31D check reconstructs the new variants offline. An optional comparison reads the original public coordinate files to check how each variant differs.
 
 From this repository's root:
 

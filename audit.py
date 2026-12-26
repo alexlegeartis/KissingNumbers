@@ -1022,6 +1022,23 @@ for _package, _dimensions in (
             bad(_package + ': inconsistent ledger for %dD' % _d)
         add(_d, _size, _package, 'verify.py: changed layers and exact population ledger')
 
+# Check the seven Leech variants against both the preceding registry and the public inputs.
+_package = 'dim25-31-leech-recombinations'
+with io.open(os.path.join(IMP, _package, 'claims.json'), encoding='utf-8') as _file:
+    _changes = json.load(_file)
+if [r['dimension'] for r in _changes] != list(range(25, 32)):
+    bad(_package + ': missing or repeated dimensions')
+for _r, _base, _target in zip(_changes, [197586, 201214, 209884, 224656, 232515, 249336, 251942],
+                             [197600, 201236, 210108, 225072, 232932, 249856, 255152]):
+    _d = _r['dimension']
+    _size = 196560 - _r['omitted'] + _r['lifts'] + _r['rays']
+    if (_r['equator'] != 196560 - _r['omitted'] or _r['comparison'] != _base
+            or not (_r['lower_bound'] == _size == _r['published'] == _target)
+            or _size - _base != _r['gain'] or _r['gain'] <= 0
+            or _r['initial_unpaired'] == _r['final_unpaired']):
+        bad(_package + ': inconsistent ledger for %dD' % _d)
+    add(_d, _size, _package, 'verify.py: all pairs, height intervals and antipodal components')
+
 # Check each signed construction against its own dated or preceding repository count.
 for _package, _dimensions, _comparisons in (
         ('dim34-38-signed-support-extensions', [34, 35, 37, 38], [404280, 456460, 599636, 685644]),
@@ -3127,6 +3144,7 @@ if '--write-results' in sys.argv and not fail:
         'dim40-affine-shells': 'affine lattice shells and eight minimum-shell vectors, verified by exact integer products',
         'dim40-affine-centre-refill': 'alternate affine centre and thirteen individual short-shell points',
         'dim34-38-signed-support-extensions': 'Projective extensions, half octads and reciprocal stars',
+        'dim25-31-leech-recombinations': 'Leech shell deformations and signed exchanges',
         'dim32-antipodal-orbits': 'Antipodal octad orbits',
         'dim39-40-five-block-orbits': 'Five-block orbits and stars',
         'dim39-signed-octad-exchanges': 'Order-three symmetry and signed octad exchanges',
@@ -3244,6 +3262,8 @@ if '--write-results' in sys.argv and not fail:
     PKGTREE = {'dim96-ers-takeover': 'closed'}
     out = []
     out.append("# Results")
+    out.append("")
+    out.append('26 December 2026 — [Leech shell deformations and exchanges](verifications/improved/dim25-31-leech-recombinations/) match Ma’s 25D and Takhanov’s 26–31D lower bounds. The seven configurations differ from their inputs in the number of unpaired points. The 25D construction permits **77,239 independent height choices**. The 31D construction changes **62,030 directions** and raises our previous count by **3,210** to **255,152**.')
     out.append("")
     out.append('26 December 2026 — [Local exchanges and a larger rotation](verifications/improved/dim43-45-wider-exchanges/) give **2,921,672 in 43D**, **4,940,978 in 44D** and **7,656,159 in 45D**. The gains over the preceding constructions are 12, 9 and 16. The gains over the [26 December table](upper_bounds/cohn_20261226.json) are 45, 13 and 149.')
     out.append("")

@@ -1,5 +1,7 @@
 # Results
 
+26 December 2026 — [Leech shell deformations and exchanges](verifications/improved/dim25-31-leech-recombinations/) match Ma’s 25D and Takhanov’s 26–31D lower bounds. The seven configurations differ from their inputs in the number of unpaired points. The 25D construction permits **77,239 independent height choices**. The 31D construction changes **62,030 directions** and raises our previous count by **3,210** to **255,152**.
+
 26 December 2026 — [Local exchanges and a larger rotation](verifications/improved/dim43-45-wider-exchanges/) give **2,921,672 in 43D**, **4,940,978 in 44D** and **7,656,159 in 45D**. The gains over the preceding constructions are 12, 9 and 16. The gains over the [26 December table](upper_bounds/cohn_20261226.json) are 45, 13 and 149.
 
 26 December 2026 — [Coupled exchanges in four dimensions](verifications/improved/dim41-45-coupled-exchanges/) give **1,460,076 in 41D**, **2,921,660 in 43D**, **4,940,969 in 44D** and **7,656,143 in 45D**. The gains over the [26 December table](upper_bounds/cohn_20261226.json) are 2, 33, 4 and 133. The 45D construction moves 942 shared neighbors to admit 133 points.
@@ -382,13 +384,13 @@ The 28 October fill/correct continuation gives 13290553536 in 96D (+294912 over 
 | dim | previously published | **this work** | factor | status | construction |
 |---|---|---|---|---|---|
 | 18 | 7 654 | **8 358** | 1.09 | `exhausted` | [odd BW16 in R^16 plus a hexagon of tiers in R^2 whose three six-set families are bent cosets of RM(1,4) with pairwise-bent sums not summing to zero; tier B rises from 256 to 960](verifications/improved/dim18-bent-hexagon/) |
-| 25 | 197 056 | **197 586** | 1.00 | `heads` | [critical-cluster replacement with 926 Leech circles and 247 rational points; rational conic contact preservation and complete independent exact proof](verifications/improved/dim25-critical-cluster/) |
-| 26 | 199 868 | **201 214** | 1.01 | `heads` | [111-for-113 ambient chamber and Leech-guard replacement; full exact geometry](verifications/improved/dim26-ambient-guard-rebuild/) |
-| 27 | 201 589 | **209 884** | 1.04 | `heads` | [26D radical-orbit and 27D E8 head-frame exchanges over PackingStar; complete exact final geometry and independent integer exchanges](verifications/improved/dim26-27-radical-orbits/) |
-| 28 | 205 172 | **224 656** | 1.09 | `heads` | [quaternary frames with reconstruction and exact all-pairs geometry](verifications/improved/dim28-31-quaternary-frames/) |
-| 29 | 209 496 | **232 515** | 1.11 | `heads` | [frame exchanges with complete exact pair geometry and reversible integer steps](verifications/improved/dim29-30-frame-exchanges/) |
-| 30 | 220 440 | **249 336** | 1.13 | `heads` | [frame exchanges with complete exact pair geometry and reversible integer steps](verifications/improved/dim29-30-frame-exchanges/) |
-| 31 | 238 350 | **251 942** | 1.06 | `heads` | [quaternary frames with reconstruction and exact all-pairs geometry](verifications/improved/dim28-31-quaternary-frames/) |
+| 25 | 197 056 | **197 600** | 1.00 | `heads` | [Leech shell deformations and signed exchanges](verifications/improved/dim25-31-leech-recombinations/) |
+| 26 | 199 868 | **201 236** | 1.01 | `heads` | [Leech shell deformations and signed exchanges](verifications/improved/dim25-31-leech-recombinations/) |
+| 27 | 201 589 | **210 108** | 1.04 | `heads` | [Leech shell deformations and signed exchanges](verifications/improved/dim25-31-leech-recombinations/) |
+| 28 | 205 172 | **225 072** | 1.10 | `heads` | [Leech shell deformations and signed exchanges](verifications/improved/dim25-31-leech-recombinations/) |
+| 29 | 209 496 | **232 932** | 1.11 | `heads` | [Leech shell deformations and signed exchanges](verifications/improved/dim25-31-leech-recombinations/) |
+| 30 | 220 440 | **249 856** | 1.13 | `heads` | [Leech shell deformations and signed exchanges](verifications/improved/dim25-31-leech-recombinations/) |
+| 31 | 238 350 | **255 152** | 1.07 | `heads` | [Leech shell deformations and signed exchanges](verifications/improved/dim25-31-leech-recombinations/) |
 | 32 | 352 320 | **353 024** | 1.00 | `codes` | [Antipodal octad orbits](verifications/improved/dim32-antipodal-orbits/) |
 | 33 | 370 240 | **375 804** | 1.02 | `codes` | [Joint changes to signed octads, stars and roots](verifications/improved/dim33-38-joint-sign-exchanges/) |
 | 34 | 390 980 | **404 284** | 1.03 | `codes` | [Projective extensions, half octads and reciprocal stars](verifications/improved/dim34-38-signed-support-extensions/) |
@@ -480,13 +482,12 @@ bound is known in any dimension here, so no value below is known to be optimal -
 | `cosets` | 73-76 (4) | larger phase codes, nearest subsets or improved compatible tail assignments remain open | nearest Gamma72 subsets and repaired group images; exact geometry and the inherited nearestness certificates are replayed (dim73-88-gamma72-cosets/verify.py) |
 | `cosets` | 77-78 (2) | larger phase codes, nearest subsets or improved compatible tail assignments remain open | exact norm-ten moments, mixed tails and weighted-priority existence bounds; different tail sets and stronger independence bounds remain open (dim73-88-gamma72-cosets/verify_norm10.py) |
 | `exhausted` | 18 (1) | the mechanism cannot give more; a different construction is needed | the bent-coset hexagon over odd BW16 is exactly at its ceiling: tier B <= 6*M6 and M6 = 160 (the 512-word slot graph is isomorphic to the girth-5 graph whose independence number 160 is CP-SAT-certified), so 8358 is the scheme maximum; poles, family size and vector shapes are all pinned (verifications/improved/dim18-bent-hexagon/README.md) |
-| `heads` | 25 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | critical-cluster replacement with 926 Leech circles and 247 rational points; complete independent exact proof; larger compatible families remain open (dim25-critical-cluster/verify.py) |
-| `heads` | 26 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | ambient chamber and exterior Leech-guard exchange; exact ray geometry (dim26-ambient-guard-rebuild/verify.py) |
-| `heads` | 27 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | E8 head-frame replacement: 238 additions and 216 removals from PackingStar 209862; complete exact geometry of all 209884 points (dim26-27-radical-orbits/verify.py) |
-| `heads` | 28 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | quaternary frames give 224656 points with exact pair verification (dim28-31-quaternary-frames/verify.py) |
-| `heads` | 29 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | frame exchanges verify 232515 points (dim29-30-frame-exchanges/verify.py) |
-| `heads` | 30 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | frame exchanges verify 249336 points (dim29-30-frame-exchanges/verify.py) |
-| `heads` | 31 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | quaternary frames give 251942 points with exact pair verification (dim28-31-quaternary-frames/verify.py) |
+| `heads` | 25 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | Independent heights on the Leech shell (dim25-31-leech-recombinations/verify.py) |
+| `heads` | 26 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | Guard exchanges and independent heights (dim25-31-leech-recombinations/verify.py) |
+| `heads` | 27 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | Head exchanges and signed components (dim25-31-leech-recombinations/verify.py) |
+| `heads` | 28 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | Signed exchanges and eight movable points (dim25-31-leech-recombinations/verify.py) |
+| `heads` | 29 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | Signed exchanges on the midpoint layers (dim25-31-leech-recombinations/verify.py) |
+| `heads` | 30-31 (2) | joint body-family and head searches remain open; no construction ceiling is claimed | Signed exchanges and balanced components (dim25-31-leech-recombinations/verify.py) |
 | `heads` | 41 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | Two six-point polar simplices (dim41-45-coupled-exchanges/verify.py) |
 | `heads` | 42 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | all selected affine shells are freshly enumerated and all angles checked by short differences or direct products (dim41-43-affine-sections/verify.py) |
 | `heads` | 43 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | 12 insertions and 104 moved neighbors (dim43-45-wider-exchanges/verify.py) |
@@ -508,11 +509,7 @@ refreshed table, not more search.
 | dim(s) | package | in this audit |
 |---|---|---|
 | 18 | `dim18-bent-hexagon` | verify18.py (exact: integers on the R^16 side, a + b sqrt3 on the R^2 side, every sign decided by squaring) |
-| 25 | `dim25-critical-cluster` | verify.py: isolated replay of supplied codes, integer geometry and exact certificate checks |
-| 26 | `dim26-ambient-guard-rebuild` | verify.py: exact ray exchange with optional complete source-pair replay |
-| 27 | `dim26-27-radical-orbits` | verify.py: complete exact coordinates and independent direct-integer module exchange |
-| 28, 31 | `dim28-31-quaternary-frames` | verify.py rebuilds the coordinates and verifies all pairs in the quadratic field |
-| 29-30 | `dim29-30-frame-exchanges` | verify.py: complete exact coordinates and independent direct-integer module exchange |
+| 25-31 | `dim25-31-leech-recombinations` | verify.py: all pairs, height intervals and antipodal components |
 | 32 | `dim32-antipodal-orbits` | verify.py: all dense differences, signed supports, stars and roots |
 | 33 | `dim33-38-joint-sign-exchanges` | verify.py: all dense differences, signed supports, stars and roots |
 | 34-35, 37-38 | `dim34-38-signed-support-extensions` | verify.py: all dense differences, signed supports, stars and roots |

@@ -701,6 +701,13 @@ STATUS[43] = ('heads', '12 insertions and 104 moved neighbors (dim43-45-wider-ex
 STATUS[44] = ('heads', '17 rays and a common rotation (dim43-45-wider-exchanges/verify.py)')
 STATUS[45] = ('heads', '149 insertions and 1,897 moved neighbors (dim43-45-wider-exchanges/verify.py)')
 
+STATUS[25] = ('heads', 'Independent heights on the Leech shell (dim25-31-leech-recombinations/verify.py)')
+STATUS[26] = ('heads', 'Guard exchanges and independent heights (dim25-31-leech-recombinations/verify.py)')
+STATUS[27] = ('heads', 'Head exchanges and signed components (dim25-31-leech-recombinations/verify.py)')
+STATUS[28] = ('heads', 'Signed exchanges and eight movable points (dim25-31-leech-recombinations/verify.py)')
+STATUS[29] = ('heads', 'Signed exchanges on the midpoint layers (dim25-31-leech-recombinations/verify.py)')
+STATUS[30] = ('heads', 'Signed exchanges and balanced components (dim25-31-leech-recombinations/verify.py)')
+STATUS[31] = ('heads', 'Signed exchanges and balanced components (dim25-31-leech-recombinations/verify.py)')
 STATUS[32] = ('codes', 'Antipodal octad orbits and four 48-point families (dim32-antipodal-orbits/verify.py)')
 STATUS[33] = ('codes', 'Split-axis parity and a star exchange (dim33-38-joint-sign-exchanges/verify.py)')
 STATUS[34] = ('codes', 'Octad exchanges and 46 reciprocal star pairs (dim34-38-signed-support-extensions/verify.py)')

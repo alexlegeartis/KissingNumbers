@@ -36,14 +36,17 @@ improvements. See
 
 The [25 December 2026 snapshot](common/cohn_20261225.json) covers all 48 rows of
 [Cohn’s table](https://cohn.mit.edu/kissing-numbers/). The three entries credited
-to this repository (18D, 42D and 46D) match our registered results. We also match 353,024 in 32D with an antipodal configuration. Our latest bounds in 33–41D and 43–45D exceed the dated entries. The [26 December table](upper_bounds/cohn_20261226.json) includes five of these twelve gains. Our 34–40D results exceed both tables. The other
-seven registered results in this range have been surpassed. For 49–59D we use
+to this repository (18D, 42D and 46D) match our registered results. We also match 353,024 in 32D with an antipodal configuration. Our latest bounds in 33–41D and 43–45D exceed the dated entries. The [26 December table](upper_bounds/cohn_20261226.json) includes the gain in 33D. Our 34–41D and 43–45D results exceed both tables. [New variants in 25–31D](verifications/improved/dim25-31-leech-recombinations/) match the counts in both tables. For 49–59D we use
 [Ma’s LLMCoSolver witnesses](common/llmcosolver_20261225.json). The [new P48p class](verifications/improved/dim49-59-p48-reassignment/) exceeds each of those eleven counts. The last column also retains the source of this comparison. See the
 [chronology and sources](HISTORY.md#record-status-and-retained-results).
 Run `python common/check_cohn.py` to compare both snapshots with the README and
 registry offline. The historical baselines used by `floor_for` remain unchanged.
 
 ## Construction notes by dimension
+
+26 December 2026 — [Leech shell deformations and exchanges](verifications/improved/dim25-31-leech-recombinations/) match Ma’s 25D and Takhanov’s 26–31D lower bounds. The seven configurations differ from their inputs in the number of unpaired points. The 25D construction permits **77,239 independent height choices**. The 31D construction changes **62,030 directions** and raises our previous count by **3,210** to **255,152**.
+
+The [25D circle check](research/25d-circle-replacements-20261226/) rules out the specified splits at all 194,162 equatorial sites and all 18,849,344,041 pairs, even with small perturbations. The [26–31D pole check](research/26-31-pole-layer-20261226/) rules out a gain from replacing the pole layer alone, even with arbitrary deletions elsewhere. Both results apply only to the changes described in the linked proofs.
 
 26 December 2026 — [Local exchanges and a larger rotation](verifications/improved/dim43-45-wider-exchanges/) give **2,921,672 in 43D**, **4,940,978 in 44D** and **7,656,159 in 45D**. The gains over the preceding constructions are 12, 9 and 16. The gains over the [26 December table](upper_bounds/cohn_20261226.json) are 45, 13 and 149.
 
@@ -213,7 +216,7 @@ and SHA-256 inventory, before being removed here. The unrestricted bound remains
 `40 <= tau(5) <= 44`.
 
 
-### `verifications/improved/` — 303 packages, 70 dimensions
+### `verifications/improved/` — 304 packages, 70 dimensions
 
 Every current claim is in this tier. The historical 96D ERS evaluation remains
 in `closed/dim96-ers-takeover/`; the new doubled-support construction is larger.
@@ -427,6 +430,7 @@ For the December gains, run these commands from the repository root with Python 
 
 ```bash
 python common/check_cohn.py
+python verifications/improved/dim25-31-leech-recombinations/verify.py --workers 8
 python verifications/improved/dim41-45-coupled-exchanges/verify.py 41 --workers 8
 OPENBLAS_NUM_THREADS=1 python verifications/improved/dim43-45-wider-exchanges/verify.py --workers 8
 python verifications/improved/dim34-38-signed-support-extensions/verify.py
@@ -449,7 +453,7 @@ remain tied to its earlier registry scope until the deferred paper update.
 python run_all.py          # 274 scripts, including exact certificate replays
 python run_all.py --changed   # skip jobs whose inputs have not moved since they passed
 python run_all.py --only dim31 # just the jobs whose label or command matches
-python run_all.py --full   # 392 scripts: adds the all-pairs sweep, the
+python run_all.py --full   # 393 scripts: adds the all-pairs sweep, the
                            # negative controls, the class regeneration and the LP brackets
 python run_all.py --list   # what would run, and roughly how long each takes
 python run_all.py --only p48-heads  # October constructions: exact consistency replay
