@@ -439,6 +439,8 @@ The 27 October [26–31D residual completion package](verifications/improved/dim
 
 ## Current verification scope
 
+26 December 2026 — [Coupled exchanges in four dimensions](verifications/improved/dim41-45-coupled-exchanges/) give **1,460,076 in 41D**, **2,921,660 in 43D**, **4,940,969 in 44D** and **7,656,143 in 45D**. The gains over the [26 December table](upper_bounds/cohn_20261226.json) are 2, 33, 4 and 133. The 45D construction moves 942 shared neighbors to admit 133 points.
+
 26 December 2026 — [Signed support extensions](verifications/improved/dim34-38-signed-support-extensions/) give **404,284** in 34D, **456,464** in 35D, **600,728** in 37D and **695,552** in 38D. The gains over the preceding repository certificates are 4, 4, 1,092 and 9,908 points. Run `python run_all.py --sota --quick --only dim34-38-signed-support-extensions` for the four exact checks.
 
 26 December 2026 — [An antipodal configuration in 32D](verifications/improved/dim32-antipodal-orbits/) gives **353,024 points** in **176,512 opposite pairs**. This adds 32 to the earlier repository count and matches [Kremer and Ma](README.md#results-and-construction-history). Run `python verifications/improved/dim32-antipodal-orbits/verify.py` with Python 3.10 or later and its standard library.
@@ -496,10 +498,10 @@ not a new mathematical verification. All commands require assertions enabled.
 | 39 | Replay sparse supports and root replacements; check every relative pair of 1,281 dense sign orbits | Bounded integer arithmetic and complete Walsh enumeration |
 | 32, 35 | Historical signed support configurations and head/root replays | Python and NumPy |
 | 36–37 | Fresh exact source replay and independent reconstruction of all retained base switches; every added/retained phase and latitude interaction, plus malformed-proof controls | Python 3.9+, NumPy and SymPy; no unverified parent population |
-| 41, 43 | All changed pairs against enumerated affine sections and individual points | Original 41D families and the cited 43D parent geometry |
+| 41, 43 | Exact cutoff transfer for 150 projected families in 41D and direct checks of all changed pairs | 42D affine section and the preceding 43D witness |
 | 42 | Fresh counts, head ranks and integer angle checks | Gram matrix and explicit head coordinates supplied |
-| 44 | Exact reflections, displacement bound and extra rays against every family | Parent minimum, moment counts and family angles |
-| 45 | Exact moment ledger, family angles, tilted rays, removed blockers and short differences | Parent minimum and moment identities |
+| 44 | Exact Cayley transform, displacement bound and eight rays against every family | Parent minimum, moment counts and family angles |
+| 45 | All 56 shells, 942 deletions and 1,075 rays checked against retained points and one another | Earlier 45D geometry and calibrated shell counts |
 | 46 | Exact head ranks and angles | Complete-family population identities and tables are inherited; the latest large shells have not all been freshly enumerated |
 | 49–60 | All 7,387 base lines, 577 integral isometries, 3,901,694 distinct lines and cap directions | Published parent lattice minimum/shell size; the 12D Coxeter–Todd direction count is a literature input |
 | 61–67 | Fresh exact compatible-support, sign-family and code replays; direct retained parent-support pairs, exact section/compression geometry and controls | NumPy and C++17 g++; the unchanged auxiliary layer constructions are replayed locally |

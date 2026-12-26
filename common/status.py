@@ -696,10 +696,10 @@ STATUS[90] = ('codes', 'simultaneous phase choices on marked QR words (dim89-96-
 for _d in range(94, 97):
     STATUS[_d] = ('codes', 'mixed row selection followed by a six-site packing (dim89-96-heads-and-rows/verify.py)')
 
-STATUS[41] = ('heads', 'Polar simplices and 52 moved points (dim41-45-tilted-exchanges/verify.py)')
-STATUS[43] = ('heads', 'Fifteen tilted bodies (dim41-45-tilted-exchanges/verify.py)')
-STATUS[44] = ('heads', 'Relative rotation fixing three rays (dim41-45-tilted-exchanges/verify.py)')
-STATUS[45] = ('heads', 'Five new rays and 30 moved blockers (dim41-45-tilted-exchanges/verify.py)')
+STATUS[41] = ('heads', 'Two six-point polar simplices (dim41-45-coupled-exchanges/verify.py)')
+STATUS[43] = ('heads', '34 rays for one pure direction (dim41-45-coupled-exchanges/verify.py)')
+STATUS[44] = ('heads', 'Eight rays and a common rotation (dim41-45-coupled-exchanges/verify.py)')
+STATUS[45] = ('heads', '133 insertions and 942 moved neighbors (dim41-45-coupled-exchanges/verify.py)')
 
 STATUS[32] = ('codes', 'Antipodal octad orbits and four 48-point families (dim32-antipodal-orbits/verify.py)')
 STATUS[33] = ('codes', 'Split-axis parity and a star exchange (dim33-38-joint-sign-exchanges/verify.py)')

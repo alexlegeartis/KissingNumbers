@@ -1,0 +1,6 @@
+[
+  {"dimension":41,"retained":1460022,"added":54,"lower_bound":1460076,"comparison":1460074,"gain":2},
+  {"dimension":43,"retained":2921626,"added":34,"lower_bound":2921660,"comparison":2921627,"gain":33},
+  {"dimension":44,"retained":4940961,"added":8,"lower_bound":4940969,"comparison":4940965,"gain":4},
+  {"dimension":45,"retained":7655068,"added":1075,"lower_bound":7656143,"comparison":7656010,"gain":133}
+]

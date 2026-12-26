@@ -1045,6 +1045,22 @@ for _package, _dimensions, _comparisons in (
             bad(_package + ': inconsistent ledger for %dD' % _d)
         add(_d, _size, _package, 'verify.py: all dense differences, signed supports, stars and roots')
 
+# The new 41D section and the simultaneous changes in 43D, 44D and 45D.
+_package = 'dim41-45-coupled-exchanges'
+with io.open(os.path.join(IMP, _package, 'claims.json'), encoding='utf-8') as _file:
+    _changes = json.load(_file)
+if [r['dimension'] for r in _changes] != [41, 43, 44, 45]:
+    bad(_package + ': missing or repeated dimensions')
+for _r, _base, _keep, _extra in zip(_changes, [1460074, 2921627, 4940965, 7656010],
+                                     [1460064-42, 2921627-1, 4940961, 7656010-942],
+                                     [54, 34, 8, 1075]):
+    _d = _r['dimension']
+    _size = _keep + _extra
+    if (_r['comparison'] != _base or _r['retained'] != _keep or _r['added'] != _extra
+            or _r['lower_bound'] != _size or _size - _base != _r['gain'] or _r['gain'] <= 0):
+        bad(_package + ': inconsistent ledger for %dD' % _d)
+    add(_d, _size, _package, 'verify.py: projection, coupled exchanges and exact rotation on inherited sections')
+
 # Check the changes against the published December 17 witnesses.
 _package = 'dim41-45-tilted-exchanges'
 with io.open(os.path.join(IMP, _package, 'claims.json'), encoding='utf-8') as _file:
@@ -3099,6 +3115,7 @@ if '--write-results' in sys.argv and not fail:
         'dim39-signed-octad-exchanges': 'Order-three symmetry and signed octad exchanges',
         'dim35-37-octad-rebuild': 'Rebuilt octads, signed families and reciprocal stars',
         'dim33-38-joint-sign-exchanges': 'Joint changes to signed octads, stars and roots',
+        'dim41-45-coupled-exchanges': 'Coupled exchanges in affine and D4 sections',
         'dim41-45-tilted-exchanges': 'Local exchanges and a relative rotation of projected families',
         'dim44-d4-section': 'scaled D4 section with exact projected shell populations and class distances',
         'dim45-p48m-d4-heads': 'P48m projected shell populations and rational heads',
@@ -3209,6 +3226,8 @@ if '--write-results' in sys.argv and not fail:
     PKGTREE = {'dim96-ers-takeover': 'closed'}
     out = []
     out.append("# Results")
+    out.append("")
+    out.append('26 December 2026 — [Coupled exchanges in four dimensions](verifications/improved/dim41-45-coupled-exchanges/) give **1,460,076 in 41D**, **2,921,660 in 43D**, **4,940,969 in 44D** and **7,656,143 in 45D**. The gains over the [26 December table](upper_bounds/cohn_20261226.json) are 2, 33, 4 and 133. The 45D construction moves 942 shared neighbors to admit 133 points.')
     out.append("")
     out.append('26 December 2026 — [Signed support extensions](verifications/improved/dim34-38-signed-support-extensions/) give **404,284** in 34D, **456,464** in 35D, **600,728** in 37D and **695,552** in 38D. The gains over the preceding repository certificates are 4, 4, 1,092 and 9,908 points.')
     out.append("")

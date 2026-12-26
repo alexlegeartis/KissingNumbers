@@ -4,6 +4,8 @@ Dated milestones and comparison history retained from the main README. [Current 
 
 ## Recent updates
 
+26 December 2026 — [Coupled exchanges in four dimensions](verifications/improved/dim41-45-coupled-exchanges/) give **1,460,076 in 41D**, **2,921,660 in 43D**, **4,940,969 in 44D** and **7,656,143 in 45D**. The gains over the [26 December table](upper_bounds/cohn_20261226.json) are 2, 33, 4 and 133. The 45D construction moves 942 shared neighbors to admit 133 points.
+
 26 December 2026 — [Signed support extensions](verifications/improved/dim34-38-signed-support-extensions/) give **404,284** in 34D, **456,464** in 35D, **600,728** in 37D and **695,552** in 38D. The gains over the preceding repository certificates are 4, 4, 1,092 and 9,908 points.
 
 26 December 2026 — [An antipodal configuration in 32D](verifications/improved/dim32-antipodal-orbits/) gives **353,024 points** in **176,512 opposite pairs**. This adds 32 to the earlier repository count and matches [Kremer and Ma](README.md#results-and-construction-history).
@@ -728,18 +730,18 @@ The dates below explain when the larger bounds first appeared in the sources rev
 
 The gap below is the registered construction minus the entry at retrieval. The [27D research matches](research/takhanov_26_27_20261203/families/) reproduce the published construction and are listed separately from our independent bound.
 
-| Dimension | Cohn | Registered on 12 December | Gap | Source in Cohn | Registered on 25 December |
-|---:|---:|---:|---:|---|---:|
-| 25 | 197,595 | 197,586 | −9 | Takhanov | 197,586 |
-| 26 | 201,236 | 201,214 | −22 | Takhanov | 201,214 |
-| 27 | 210,108 | 209,884 | −224 | Takhanov | 209,884 |
-| 28 | 223,528 | 224,656 | +1,128 | This repository | 224,656 |
-| 29 | 232,392 | 232,515 | +123 | Takhanov | 232,515 |
-| 30 | 249,300 | 249,336 | +36 | Takhanov | 249,336 |
-| 31 | 251,536 | 251,942 | +406 | This repository | 251,942 |
-| 35 | 415,382 | 415,384 | +2 | This repository | 415,384 |
-| 43 | 2,921,078 | 2,921,383 | +305 | This repository | 2,921,627 |
-| 45 | 7,655,897 | 7,655,929 | +32 | This repository | 7,656,010 |
+| Dimension | Cohn | Registered on 12 December | Gap | Source in Cohn | Registered on 25 December | Registered on 26 December |
+|---:|---:|---:|---:|---|---:|---:|
+| 25 | 197,595 | 197,586 | −9 | Takhanov | 197,586 | 197,586 |
+| 26 | 201,236 | 201,214 | −22 | Takhanov | 201,214 | 201,214 |
+| 27 | 210,108 | 209,884 | −224 | Takhanov | 209,884 | 209,884 |
+| 28 | 223,528 | 224,656 | +1,128 | This repository | 224,656 | 224,656 |
+| 29 | 232,392 | 232,515 | +123 | Takhanov | 232,515 | 232,515 |
+| 30 | 249,300 | 249,336 | +36 | Takhanov | 249,336 | 249,336 |
+| 31 | 251,536 | 251,942 | +406 | This repository | 251,942 | 251,942 |
+| 35 | 415,382 | 415,384 | +2 | This repository | 415,384 | 456,464 |
+| 43 | 2,921,078 | 2,921,383 | +305 | This repository | 2,921,627 | 2,921,660 |
+| 45 | 7,655,897 | 7,655,929 | +32 | This repository | 7,656,010 | 7,656,143 |
 
 The [contact-midpoint replay](research/26-30-midpoint-obstruction-20261212/) covers all 55,796,797 eligible Leech contact edges across the four Takhanov inputs in 26D, 27D, 29D and 30D. Keeping the input fixed, no single midpoint can be added even when its tail can point in any real direction. The [frame exchanges](verifications/improved/dim29-30-frame-exchanges/) improve 29D and 30D by moving multiple layers together.
 
