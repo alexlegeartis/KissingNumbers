@@ -30,11 +30,15 @@ class HarmonicTests(unittest.TestCase):
         refs = json.loads((HERE / "reference.json").read_text())
         data = (HERE / "certificates.json").read_text()
         certs = json.loads(data)
-        self.assertEqual(set(refs), {"16", "23", *(str(i) for i in range(25, 49))})
+        self.assertEqual(
+            set(refs), {"16", "20", "22", "23", *(str(i) for i in range(25, 49))}
+        )
         self.assertEqual(set(certs), set(refs))
         readme = (HERE.parent / "README.md").read_text(encoding="utf-8")
         snapshot = json.loads((HERE.parent / "common/cohn_20261225.json").read_text())
         cohn = {x["dimension"]: x for x in snapshot["bounds"]}
+        later = json.loads((HERE / "cohn_20261226.json").read_text())
+        current = {row["dimension"]: row for row in later["bounds"]}
         lower = {}
         for line in readme.splitlines():
             fields = [c.strip() for c in line.strip("|").split("|")]
@@ -43,7 +47,7 @@ class HarmonicTests(unittest.TestCase):
 
         section = readme.split("## Unrestricted records\n", 1)[1].split("\n## ", 1)[0]
         rows = [s for s in section.splitlines() if s.startswith("| ")][1:]
-        self.assertEqual(len(rows), 26)
+        self.assertEqual(len(rows), len(certs))
         for n, line in zip(sorted(map(int, certs)), rows):
             dim, low, old, new, delta, gain, gap, method = (
                 c.strip() for c in line.strip("|").split("|")
@@ -53,12 +57,13 @@ class HarmonicTests(unittest.TestCase):
             L = max(lower.get(n, 0), cohn[n]["lower_bound"])
             U = refs[dim]["upper"]
             B = row["N"] - 1
+            self.assertEqual(L, current[n]["lower"])
             self.assertLessEqual(L, B)
             self.assertLess(B, U)
             self.assertEqual(U, cohn[n]["upper_bound"])
             self.assertTrue(low.startswith(f"[{L:,}]("))
             self.assertTrue(old.startswith(f"{U:,}<br>[Chance Kremer]("))
-            if n == 23:
+            if n in (18, 19, 23):
                 self.assertIn(
                     "[Qiyuan Gu](https://doi.org/10.5281/zenodo.25225801)", old
                 )
@@ -80,6 +85,26 @@ class HarmonicTests(unittest.TestCase):
                 self.assertEqual("caps" in label, bool(row["caps"]))
             excerpt = "".join(data.splitlines()[int(start) - 1 : int(end)]).rstrip(",")
             self.assertEqual(json.loads("{" + excerpt + "}"), {dim: row})
+
+    def test_dated_comparisons(self):
+        old = json.loads((HERE.parent / "common/cohn_20261225.json").read_text())
+        updated = json.loads((HERE / "cohn_20261226.json").read_text())
+        certs = json.loads((HERE / "certificates.json").read_text())
+        credit = updated["repository_reference"]["number"]
+        first = updated["upper_bounds_credited_to_this_repository"]
+        self.assertEqual(first, [16, 23, *range(25, 49)])
+        self.assertEqual(
+            [r["dimension"] for r in updated["bounds"]], list(range(1, 49))
+        )
+        for prior, row in zip(old["bounds"], updated["bounds"], strict=True):
+            n = row["dimension"]
+            self.assertEqual(n, prior["dimension"])
+            self.assertLessEqual(row["lower"], row["upper"])
+            if n in first:
+                self.assertIn(credit, row["references"])
+                self.assertEqual(row["upper"], certs[str(n)]["N"] - 1)
+            else:
+                self.assertEqual(row["upper"], prior["upper_bound"])
 
     def test_power_blocks(self):
         # Direct expansion for d=2. Check both orientations of each mixed term.

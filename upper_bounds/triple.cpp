@@ -26,8 +26,9 @@ int d, h;
 long visits = 0, multipliers = 0;
 bool separated(const Poly& p, const Box& box) {
   // Bernstein coefficients of Delta = 1 + 2uvw - u^2 - v^2 - w^2,
-  // multiplied by (d-1)*(unit*d)^3. All fit signed 128 bits, d<=28.
-  I L = d * unit, x[3][29], sq[3][29];
+  // multiplied by (d-1)*(unit*d)^3. All fit signed 128 bits, d<=32.
+  // With L <= 2^37, even 10*d*L^3 < 2^120.
+  I L = d * unit, x[3][33], sq[3][33];
   for (int k = 0; k < 3; k++) {
     auto [a, b] = box[k];
     for (int i = 0; i <= d; i++) {
@@ -95,7 +96,7 @@ bool check(Poly& p, Box box, int depth) {
   return child(lo, {r.a, m}) && child(hi, {m, r.b});
 }
 int main() {
-  if (!(std::cin >> d) || d < 2 || d > 28 || ((I(-3) >> 1) != -2)) return 2;
+  if (!(std::cin >> d) || d < 2 || d > 32 || ((I(-3) >> 1) != -2)) return 2;
   h = d + 1;
   Poly p(h * h * h);
   for (auto& x : p) {

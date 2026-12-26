@@ -1,10 +1,10 @@
 # Kissing numbers in dimensions 16–96
 
-A kissing configuration is a set of unit vectors with every pairwise inner product at most 1/2. This repository gives verified lower bounds in **70 dimensions** and improved upper bounds in **dimensions 16, 23 and 25–48**.
+A kissing configuration is a set of unit vectors with every pairwise inner product at most 1/2. This repository gives verified lower bounds in **70 dimensions** and improved upper bounds in **dimensions 16, 20, 22, 23 and 25–48**.
 
 [Lower bounds](#results-and-construction-history) · [Upper bounds](#unrestricted-records) · [Recent highlights](#recent-updates) · [History](HISTORY.md) · [Verification guide](RESEARCH_GUIDE.md) · [Verification coverage](SOTA_VERIFY.md) · [Sphere-packing companion](https://github.com/alexlegeartis/SpherePackings)
 
-**25 December 2026.** This repository reaches or exceeds the best lower bounds in the reviewed sources in **57 of 70 dimensions**. The [archived Cohn table](common/cohn_20261225.json) credits this repository in **18D** (8,358), **42D** (1,991,475) and **46D** (13,387,797). We improve seven more entries in that snapshot in [33D, 34D and 38D](verifications/improved/dim33-38-joint-sign-exchanges/) and [41D and 43–45D](verifications/improved/dim41-45-tilted-exchanges/). A later [live check](https://cohn.mit.edu/kissing-numbers/) on the same date gave 375,804 in 33D, 404,280 in 34D and 685,640 in 38D. The latest 38D exchange adds four points to that result. A further 47 dimensions (49–71D and 73–96D) lie beyond the [48-row table](common/cohn_20261225.json).
+**25 December 2026.** This repository reaches or exceeds the best lower bounds in the reviewed sources in **57 of 70 dimensions**. The [archived Cohn table](common/cohn_20261225.json) credits this repository in **18D** (8,358), **42D** (1,991,475) and **46D** (13,387,797). We improve seven more entries in that snapshot in [33D, 34D and 38D](verifications/improved/dim33-38-joint-sign-exchanges/) and [41D and 43–45D](verifications/improved/dim41-45-tilted-exchanges/). A later [live check](https://cohn.mit.edu/kissing-numbers/) on the same date gave 375,804 in 33D, 404,280 in 34D and 685,640 in 38D. The [26 December table](upper_bounds/cohn_20261226.json) includes all seven improvements, including the four additional points in 38D. A further 47 dimensions (49–71D and 73–96D) lie beyond the [48-row table](common/cohn_20261225.json).
 
 [Signed P48p classes](verifications/improved/dim49-59-p48-reassignment/) improve all eleven [49–59D results of S. Ma](https://github.com/seanmamasde/llmcosolver/tree/2d4f6188f254d92d7dce4a47151230ec098d0829/examples/gemma4_kissing#dimensions-49-59). The largest gain is **48,548 in 59D**. [New layers in 89–96D](verifications/improved/dim89-96-heads-and-rows/PROOF.md) improve eight previous repository counts. The construction table retains links to the larger external results in 25–32D, 35–37D and 39–40D.
 
@@ -91,19 +91,23 @@ A kissing configuration is a set of unit vectors with every pairwise inner produ
 
 ## Unrestricted records
 
-**25 December 2026.** We improved the upper bound in **26 dimensions**. In **16D** it fell from **7,312 to 7,311** and in **23D** from **122,084 to 122,083**. The other 24 improvements cover every dimension from **25 through 48**. The largest percentage decrease is **1.170620% in 43D**. The largest absolute decrease is **6,365,852 in 48D**.
+**26 December 2026.** We lowered the upper bounds in **20D** from 36,128 to **36,127** and **22D** from 80,634 to **80,633**. This brings the total to **28 improved dimensions**. The largest percentage decrease is **1.170620% in 43D**. The largest absolute decrease is **6,365,852 in 48D**.
 
-The bounds apply to every kissing configuration, with no symmetry assumptions. The prior upper bounds $U$ are listed in [Chance Kremer’s 17 December 2026 certificates](https://github.com/calistra-labs/calistra-math-proofs/tree/ed6b6ad2b93a44d1bd4b8960de01589a9558e0ce/kissing-upper-bounds). They agree with [Henry Cohn’s table](https://cohn.mit.edu/kissing-numbers/) in all 26 dimensions.
+[Henry Cohn’s table](https://cohn.mit.edu/kissing-numbers/#data) now credits A. Kravatskiy and this repository for the 26 upper bounds we published on 25 December in 16D, 23D and 25–48D. The [26 December snapshot](upper_bounds/cohn_20261226.json) predates the new rows for 20D and 22D.
 
-For the lower bound $L$ we use the stronger of the [25 December snapshot](common/cohn_20261225.json) and the [constructions above](#results-and-construction-history). For our upper bound $B$, **gain** is $(U-B)/U$ and **gap closed** is $(U-B)/(U-L)$.
+The bounds apply to every kissing configuration, with no symmetry assumptions. The prior upper bounds $U$ are listed in [Chance Kremer’s 17 December 2026 certificates](https://github.com/calistra-labs/calistra-math-proofs/tree/ed6b6ad2b93a44d1bd4b8960de01589a9558e0ce/kissing-upper-bounds). They match the [25 December snapshot](common/cohn_20261225.json) in all 28 dimensions.
 
-All rows use signed harmonic corrections. The **Full blocks** certificates include all 29 matrices of the three-point bound. **Rank-one** adds projected kernels. **Rank-one + caps** also bounds the number of points in spherical caps. Each method links to its certificate.
+The lower bounds $L$ agree with the [26 December snapshot](upper_bounds/cohn_20261226.json). For our upper bound $B$, **gain** is $(U-B)/U$ and **gap closed** is $(U-B)/(U-L)$.
 
-[Proof](upper_bounds/README.md#a-fixed-cardinality-inequality) · [Reproduce the 26 bounds](upper_bounds/README.md#replay) · [Earlier certificates](upper_bounds/README.md#sources)
+All rows use signed harmonic corrections. Each **Full blocks** certificate includes every matrix of the three-point bound. **Rank-one** adds projected kernels. **Rank-one + caps** also bounds the number of points in spherical caps. Each method links to its certificate.
+
+[Proof](upper_bounds/README.md#a-fixed-cardinality-inequality) · [Reproduce the 28 bounds](upper_bounds/README.md#replay) · [Earlier certificates](upper_bounds/README.md#sources)
 
 | n | Lower | Prior / source | Our upper | Decrease | Gain | Gap closed | Method |
 |---:|---:|---:|---:|---:|---:|---:|---|
 | 16 | [4,320](common/cohn_20261225.json#L223-L225) | 7,312<br>[Chance Kremer](https://github.com/calistra-labs/calistra-math-proofs/blob/ed6b6ad2b93a44d1bd4b8960de01589a9558e0ce/kissing-upper-bounds/README.md?plain=1#L43) | **7,311** | 1 | 0.013676% | 0.033422% | [Full blocks](upper_bounds/certificates.json#L218-L222) |
+| 20 | [19,448](common/cohn_20261225.json#L259-L261) | 36,128<br>[Chance Kremer](https://github.com/calistra-labs/calistra-math-proofs/blob/ed6b6ad2b93a44d1bd4b8960de01589a9558e0ce/kissing-upper-bounds/README.md?plain=1#L47) | **36,127** | 1 | 0.002768% | 0.005995% | [Full blocks](upper_bounds/certificates.json#L233-L237) |
+| 22 | [49,896](common/cohn_20261225.json#L277-L279) | 80,634<br>[Chance Kremer](https://github.com/calistra-labs/calistra-math-proofs/blob/ed6b6ad2b93a44d1bd4b8960de01589a9558e0ce/kissing-upper-bounds/README.md?plain=1#L49) | **80,633** | 1 | 0.001240% | 0.003253% | [Full blocks](upper_bounds/certificates.json#L228-L232) |
 | 23 | [93,150](common/cohn_20261225.json#L286-L288) | 122,084<br>[Chance Kremer](https://github.com/calistra-labs/calistra-math-proofs/blob/ed6b6ad2b93a44d1bd4b8960de01589a9558e0ce/kissing-upper-bounds/README.md?plain=1#L50) · [Qiyuan Gu](https://doi.org/10.5281/zenodo.25225801) | **122,083** | 1 | 0.000819% | 0.003456% | [Full blocks](upper_bounds/certificates.json#L223-L227) |
 | 25 | [197,600](common/cohn_20261225.json#L305-L307) | 264,281<br>[Chance Kremer](https://github.com/calistra-labs/calistra-math-proofs/blob/ed6b6ad2b93a44d1bd4b8960de01589a9558e0ce/kissing-upper-bounds/README.md?plain=1#L51) | **264,266** | 15 | 0.005676% | 0.022495% | [Harmonics](upper_bounds/certificates.json#L2-L10) |
 | 26 | [201,236](common/cohn_20261225.json#L314-L316) | 366,102<br>[Chance Kremer](https://github.com/calistra-labs/calistra-math-proofs/blob/ed6b6ad2b93a44d1bd4b8960de01589a9558e0ce/kissing-upper-bounds/README.md?plain=1#L52) | **366,088** | 14 | 0.003824% | 0.008492% | [Harmonics](upper_bounds/certificates.json#L11-L19) |

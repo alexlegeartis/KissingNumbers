@@ -100,7 +100,7 @@ def check_direct(n, reference, cert, exe):
         raise ValueError("block certificate hash mismatch")
     data = json.loads(raw)
     d = len(data["Y"]) - 1
-    if (data["n"], data["N"], data["bits"]) != (n, N, 90) or not 2 <= d <= 28:
+    if (data["n"], data["N"], data["bits"]) != (n, N, 90) or not 2 <= d <= 32:
         raise ValueError("block certificate parameters")
     b, H, beta = data["b"], data["H"], data["beta"]
     if (
@@ -148,6 +148,8 @@ def main():
     dims = args.dimension or sorted(map(int, table))
     if set(refs) != set(certs) or set(certs) != {
         "16",
+        "20",
+        "22",
         "23",
         *(str(n) for n in range(25, 49)),
     }:

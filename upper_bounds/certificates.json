@@ -224,5 +224,15 @@
     "N": 122084,
     "blocks": "blocks_23.json.xz",
     "sha256": "dc42989ed5a5c4687e8ec7339ccdb3e3e5dd8aabae0ef8a60a8a8364869d610b"
+  },
+  "22": {
+    "N": 80634,
+    "blocks": "blocks_22.json.xz",
+    "sha256": "4df3dfd6ab8772546189dbdf8f13d704e53894babdb14fb797fd46be4bc013af"
+  },
+  "20": {
+    "N": 36128,
+    "blocks": "blocks_20.json.xz",
+    "sha256": "763121b70f5a1520f3a4fb535e9b0dd182a6b55a8e49d6c0a4af3e071545b40e"
   }
 }

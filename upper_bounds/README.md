@@ -1,6 +1,6 @@
-# Unrestricted kissing bounds in dimensions 16, 23 and 25–48
+# Unrestricted kissing bounds in dimensions 16, 20, 22, 23 and 25–48
 
-The [comparison table](../README.md#unrestricted-records) gives 26 strict decreases from the December 17
+The [comparison table](../README.md#unrestricted-records) gives 28 strict decreases from the December 17
 bounds. For example, $\tau(43)\le151{,}020{,}570$ and
 $\tau(48)\le840{,}594{,}531$. The only constraints on the points are unit norm
 and inner products at most $1/2$ for distinct points.
@@ -8,11 +8,11 @@ and inner products at most $1/2$ for distinct points.
 ## Replay
 
 Use Python 3.10+ and a C++17 compiler supporting `__int128` (GCC or Clang).
-From the repository root, the following commands check two examples, the full
-new table, the 26 comparison certificates and small positive and negative controls.
+From the repository root, these commands verify the full matrices, the complete
+results table, the 28 comparison certificates and small positive and negative controls.
 
 ```sh
-python -B -S -m upper_bounds 16 23
+python -B -S -m upper_bounds 16 20 22 23
 python -B -S -m upper_bounds
 python -B -S -m upper_bounds --reference
 python -B -S -m unittest upper_bounds.test_certificates
@@ -100,14 +100,17 @@ $b_i\ge0$ above $d$. Set $y_0=N$ and $y_i=0$ off the listed free indices
 for $1\le i\le d$. Solve $2(Ky)_i+b_i=0$ on those indices and check
 $2(Ky)_i+b_i\ge0$ on the others. The supporting plane at $y$ bounds the
 left side below by $y^TKy+\sum_{i=1}^d b_i y_i$, since $z_i\ge0$ and
-$z_0=y_0$. Every new row strictly exceeds the right side. This excludes
+$z_0=y_0$. For 25–48D this lower bound exceeds the right side. This excludes
 $N$ points and any larger code by taking subsets.
 
-## Full blocks in dimensions 16 and 23
+## Full blocks in dimensions 16, 20, 22 and 23
 
-The [16D certificate](blocks_16.json.xz) excludes $N=7{,}312$.
-The [23D certificate](blocks_23.json.xz) excludes $N=122{,}084$.
-In both cases $d=28$. Replace $C_k(u)$ in the definition of $S$ by the monomial
+* The [16D certificate](blocks_16.json.xz) excludes $N=7{,}312$ with $d=28$.
+* The [20D certificate](blocks_20.json.xz) excludes $N=36{,}128$ with $d=32$.
+* The [22D certificate](blocks_22.json.xz) excludes $N=80{,}634$ with $d=32$.
+* The [23D certificate](blocks_23.json.xz) excludes $N=122{,}084$ with $d=28$.
+
+Replace $C_k(u)$ in the definition of $S$ by the monomial
 column $(1,u,\ldots,u^{d-k})^T$ and use the supplied symmetric matrices
 $Y_k$ in place of $G_k$. Their positive pivots give the same kernel
 positivity. In particular $\sum_{x,y,w} S(u,v,t)\ge0$.
@@ -123,7 +126,7 @@ $$
 \le S(1,1,1)+mU+\sum_i b_i-m(m-1)\beta.
 $$
 
-The sign of $\beta$ is unrestricted. In both cases the right side is
+The sign of $\beta$ is unrestricted. In every case the right side is
 strictly negative (about $-10^{-4}$).
 Taking a subset of size $N$ excludes larger codes too. This argument
 uses neither the old matrices nor a lower bound construction.
@@ -156,8 +159,8 @@ terms are nonpositive. All cap bounds apply simultaneously at every root.
   original $A$, the two `tilt` entries at degrees 1 and 3 in units of
   $2^{-60}$ and $\beta=b_{11}+2^{-60}\,\mathrm{floor}$.
 * Each **full blocks** file stores the upper triangle of each $Y_k$ in
-  row order, starting at its diagonal. The 29 block sizes decrease from
-  29 to 1. Divide the matrix entries, `H`, `b` and `beta` by $2^{90}$.
+  row order, starting at its diagonal. Block sizes decrease from $d+1$
+  to 1. Divide the matrix entries, `H`, `b` and `beta` by $2^{90}$.
   The index gives the SHA-256 of the decompressed JSON.
 * [Rows 25–48](certificates.json) give the excluded `N`,
   coefficients `a` in units of $2^{-48}$, `H` starting at degree 1,
@@ -179,9 +182,9 @@ terms are nonpositive. All cap bounds apply simultaneously at every root.
 
 ## Discovery
 
-In 16D and 23D we factored Kremer’s initial kernels in the Chebyshev basis
-on $[-1,1/2]$. We varied the factors in blocks 0 through 8 in 16D and
-0 through 9 in 23D, padding the latter to degree 28. We used
+We factored Kremer’s initial kernels in the Chebyshev basis on $[-1,1/2]$,
+padding with zeros to the degrees above. We varied the factors in blocks
+0 through 8 in 16D and 0 through 9 in the other three cases. We used
 successive quadratic programs to fit them together with the pair and
 triple corrections. We added points from unresolved Bernstein boxes,
 then fixed the matrices and adjusted the polynomials by linear programming.
@@ -203,12 +206,13 @@ certificates with [Chance Kremer’s 17 December 2026 bounds](https://github.com
 The [earlier derivation](https://github.com/calistra-labs/calistra-math-proofs/blob/ed6b6ad2b93a44d1bd4b8960de01589a9558e0ce/kissing-upper-bounds/december-17/derivation.md)
 builds on [Qiyuan Gu’s retained contributions](https://doi.org/10.5281/zenodo.25225801).
 The [25 December snapshot](../common/cohn_20261225.json) agrees on all
-26 prior upper bounds. In 23D [Qiyuan Gu](https://doi.org/10.5281/zenodo.25225801)
+28 prior upper bounds. In 23D [Qiyuan Gu](https://doi.org/10.5281/zenodo.25225801)
 also obtained 122,084. The lower bounds are used only to calculate the
-fraction of the gap closed.
+fraction of the gap closed. The [26 December snapshot](cohn_20261226.json)
+records our first 26 bounds and the previous values for 20D and 22D.
 
 The compressed [input archive](calistra.json.xz) contains the original
-26 three-point certificate texts from Calistra Labs, distributed under
+28 three-point certificate texts from Calistra Labs, distributed under
 [their MIT license](calistra-MIT-LICENSE.txt).
 [Reference rows](reference.json) pin the SHA-256 digest and path of each
 JSON file in the linked revision. The comparison bound, floor and tilts
