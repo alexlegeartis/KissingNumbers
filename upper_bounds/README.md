@@ -1,9 +1,9 @@
-# Unrestricted kissing bounds in dimensions 16, 19–23 and 25–48
+# Unrestricted kissing bounds in 16–96D except 24D
 
-The [comparison table](../README.md#unrestricted-records) gives 30 strict decreases from the December 17
-bounds. For example, $\tau(43)\le150{,}960{,}000$ and
-$\tau(48)\le834{,}580{,}000$. The only constraints on the points are unit norm
-and inner products at most $1/2$ for distinct points. See the [48D proof](COUPLED.md).
+The [comparison table](../README.md#unrestricted-records) gives 32 strict decreases from the December 17 bounds.
+The [extension](EXTENDED.md) lists all 80 verified bounds and covers the new
+[coupled certificates](EXTENDED.md#verifying-the-coupled-certificates) and
+[projected neighbor proof](BANDS.md) for 49–96D.
 
 ## Replay
 
@@ -12,20 +12,20 @@ From the repository root, these commands verify the full matrices, the complete
 results table, the 30 comparison certificates and small positive and negative controls.
 
 ```sh
-python -B -S -m upper_bounds 16 19 20 21 22 23 40 41 42 43 44 45 46 47 48
+python -B -S -m upper_bounds 17 18 48 72 96
 python -B -S -m upper_bounds --initial 40 41 42 43 44 45 46 47 48
 python -B -S -m upper_bounds
 python -B -S -m upper_bounds --reference
-python -B -S -m unittest upper_bounds.test_certificates
+python -B -S -m unittest upper_bounds.test_certificates upper_bounds.test_bands
 ```
 
 The [reader](__main__.py) uses the Python standard library and compiles
 one temporary executable with `CXX` (default `c++`).
 All proof inputs are [local](#sources).
-The positive margin rules out the tested cardinality. The comparison is exact.
-In 48D the margin is per ordered triple of distinct points.
+For 49–96D the checker uses Python alone and certifies the two-point LP floor too.
 
-Use `--initial` for the first certificate in each selected dimension.
+The proofs and comparison below describe the **earlier 30 bounds** (`--legacy`).
+Use `--initial` for the first certificate of that release.
 Use `--previous 48` to replay the intermediate bound of 836,250,000.
 
 | Dimension | 25 December | 26 December | Further decrease | Further gain |
@@ -254,8 +254,8 @@ certificates with [Chance Kremer’s 17 December 2026 bounds](https://github.com
 The [earlier derivation](https://github.com/calistra-labs/calistra-math-proofs/blob/ed6b6ad2b93a44d1bd4b8960de01589a9558e0ce/kissing-upper-bounds/december-17/derivation.md)
 builds on [Qiyuan Gu’s retained contributions](https://doi.org/10.5281/zenodo.25225801).
 The [25 December snapshot](../common/cohn_20261225.json) agrees on all
-30 prior upper bounds. [Qiyuan Gu](https://doi.org/10.5281/zenodo.25225801)
-also obtained 24,366 in 19D and 122,084 in 23D. The lower bounds are used only to calculate the
+32 prior upper bounds. [Qiyuan Gu](https://doi.org/10.5281/zenodo.25225801)
+also obtained 16,368 in 18D, 24,366 in 19D and 122,084 in 23D. The lower bounds are used only to calculate the
 fraction of the gap closed. The [26 December snapshot](cohn_20261226.json)
 records our first 26 bounds and the previous values for 19D, 20D, 21D and 22D.
 

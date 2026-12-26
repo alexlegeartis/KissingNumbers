@@ -1,0 +1,157 @@
+{
+  "17": {
+    "N": 10951,
+    "blocks": "edges_17.json.xz",
+    "sha256": "0c1d7813818a8f84556cbb21d67e903c88ac54478d2d2b5726bf60eae20a2275"
+  },
+  "18": {
+    "N": 16367,
+    "blocks": "edges_18.json.xz",
+    "sha256": "0db5d0b3e1c89e97ad03beb62433fd6ef0afe783893bbb08b76d337220ee8e25"
+  },
+  "19": {
+    "N": 24365,
+    "blocks": "edges_19.json.xz",
+    "sha256": "b159ab7a72b25a0cb1a31b777034a17278443c11d1d34074d9dacf03323ecc93"
+  },
+  "20": {
+    "N": 36126,
+    "blocks": "edges_20.json.xz",
+    "sha256": "c5739c88fc7e36d616e9d16092f6226c27c38324c518ac950b6510ce8530359c"
+  },
+  "21": {
+    "N": 53420,
+    "blocks": "edges_21.json.xz",
+    "sha256": "d326d9a55bb82994631c99607eac5f007bffac536114b872c09be1d45ce71321"
+  },
+  "22": {
+    "N": 80630,
+    "blocks": "edges_22.json.xz",
+    "sha256": "721b5c286174ced5f55253e477a90567af3ac430edd7d0b2cd47780aee6d51b0"
+  },
+  "23": {
+    "N": 122077,
+    "blocks": "edges_23.json.xz",
+    "sha256": "21ead8fa4c47720086e0dcba868d92493be54622140bf88bcda97db164fb0c91"
+  },
+  "25": {
+    "N": 264262,
+    "blocks": "edges_25.json.xz",
+    "sha256": "463dbf3d4a78e494218e1599624939ee80e5784e1ad892434a83c5de7d433d78"
+  },
+  "26": {
+    "N": 366077,
+    "blocks": "edges_26.json.xz",
+    "sha256": "1e8f4e492b493e928c410fb9c24f86ec59ac73176e6525a4ec90face5c717926"
+  },
+  "27": {
+    "N": 519756,
+    "blocks": "edges_27.json.xz",
+    "sha256": "a491542760ac00df701d0d4f359de98415a3b9d0a1ae245111807c1340c3cc99"
+  },
+  "28": {
+    "N": 749113,
+    "blocks": "edges_28.json.xz",
+    "sha256": "af911c497408fe51cbaf0d164c8893044f0dc37866c45660766667b8b20d15ce"
+  },
+  "29": {
+    "N": 1072948,
+    "blocks": "edges_29.json.xz",
+    "sha256": "f682bcd45f0192122732c7c4dcd8c461f60b4d99cf3c9a1288e0d8e14cd13fcd"
+  },
+  "30": {
+    "N": 1534650,
+    "blocks": "edges_30.json.xz",
+    "sha256": "3f1ae3c72d05bb9deb7a1e8271db422bf11b3916bc26a48a1b9a8572a701c082"
+  },
+  "31": {
+    "N": 2209189,
+    "blocks": "edges_31.json.xz",
+    "sha256": "1d134c4e751399f62244afbba1579c49f50a61c10a59c285ed244b9efdbad5fd"
+  },
+  "32": {
+    "N": 3156553,
+    "blocks": "edges_32.json.xz",
+    "sha256": "12c1f0bdb8d238ddc1aab0511460b81bb27ca448c1b7e328111ba0fdf1576d3c"
+  },
+  "33": {
+    "N": 4486252,
+    "blocks": "edges_33.json.xz",
+    "sha256": "463239ecd89017ea38ca4bf79173e696f5d5445f3eff49c27b27080350a4c1bb"
+  },
+  "34": {
+    "N": 6401589,
+    "blocks": "edges_34.json.xz",
+    "sha256": "3f1ae9c24d0d5ac6cd3da6a408eafd497dd481a10247bbead99766dcf7e0f97a"
+  },
+  "35": {
+    "N": 9108610,
+    "blocks": "edges_35.json.xz",
+    "sha256": "415af229793755cafe8decc7d22b84aa2468393ed2ff359244efa8e0270276a5"
+  },
+  "36": {
+    "N": 12912797,
+    "blocks": "edges_36.json.xz",
+    "sha256": "db493f2e5c6155dd06018885578e549069dc65b3b212d25ac720a7cb5c0ee096"
+  },
+  "37": {
+    "N": 18295396,
+    "blocks": "edges_37.json.xz",
+    "sha256": "066a15c2578d6432c7d656313f797eb5422a48d9fb1d54dee7122ac582389e88"
+  },
+  "38": {
+    "N": 26045032,
+    "blocks": "edges_38.json.xz",
+    "sha256": "9df146396eecf9e6b7fe01d05034917c5ffa315e17017acf0600f77543080f00"
+  },
+  "39": {
+    "N": 37256617,
+    "blocks": "edges_39.json.xz",
+    "sha256": "df58d11e2a7ffe6b02891b51e8fef07cda720dba279abfdb210da147c4ffd278"
+  },
+  "40": {
+    "N": 53015687,
+    "blocks": "edges_40.json.xz",
+    "sha256": "6268353955a7b092a1ce95d42ee7281ad4782f5f17cea4fb44e9cdbda74cd82e"
+  },
+  "41": {
+    "N": 75153374,
+    "blocks": "edges_41.json.xz",
+    "sha256": "0b12f382c3dbde0b805fcf4256c0d60321a862f81a9973aa38adcc47c10bd452"
+  },
+  "42": {
+    "N": 106242036,
+    "blocks": "edges_42.json.xz",
+    "sha256": "431119b8c94b01d09db08128d71b736ffbbe187513facb8b85f4ad1df8db9cbc"
+  },
+  "43": {
+    "N": 150947411,
+    "blocks": "edges_43.json.xz",
+    "sha256": "d85ddcfa7c1fc9a71011564cc69851005bf21ce5ad0b478984630ac67f2db3af"
+  },
+  "44": {
+    "N": 212786747,
+    "blocks": "edges_44.json.xz",
+    "sha256": "efd0674685fff98287b442e37a5940a78810dc55e83f35a11ab4e2f3ac63dc98"
+  },
+  "45": {
+    "N": 305045001,
+    "blocks": "edges_45.json.xz",
+    "sha256": "1b67e76ef4f2bc507eec54a1aeeb0cfeef3ef1a416802156a9ccdc655f04abae"
+  },
+  "46": {
+    "N": 429008108,
+    "blocks": "edges_46.json.xz",
+    "sha256": "10f95a29a5acdb0bead01916c7ed548f54660871ce2246a5a30c8e240d31a4ee"
+  },
+  "47": {
+    "N": 598589567,
+    "blocks": "edges_47.json.xz",
+    "sha256": "f8f1fb5ef2565982f3157fced350915ee80203923158936d8109e1ee35379528"
+  },
+  "48": {
+    "N": 834573814,
+    "blocks": "edges_48.json.xz",
+    "sha256": "80ef5428b45f8fc7f4f0ccc42de0cc8f4b29639d63e9f8d1666fd6f497a6b891"
+  }
+}

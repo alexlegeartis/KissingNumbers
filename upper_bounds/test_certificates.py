@@ -14,7 +14,7 @@ from pathlib import Path
 
 from .coupled import coupled, diagonal
 from .wedges import count, nonpositive, price
-from .__main__ import HERE, compile_checker, triple
+from .__main__ import HERE, compile_checker, read_edges, triple
 from .bounds import capacity, lower, pairbound, root, root_power
 from .kernel import build, cube, direct, extra, increment, pd
 
@@ -38,6 +38,10 @@ class HarmonicTests(unittest.TestCase):
             set(refs), {"16", "19", "20", "21", "22", "23", *(str(i) for i in range(25, 49))}
         )
         self.assertEqual(set(certs), set(refs))
+        updated = (HERE / "extension.json").read_text()
+        extension = read_edges(certs)
+        certs.update(extension)
+        self.assertEqual(set(certs), {str(n) for n in range(16, 49) if n != 24})
         readme = (HERE.parent / "README.md").read_text(encoding="utf-8")
         snapshot = json.loads((HERE.parent / "common/cohn_20261225.json").read_text())
         cohn = {x["dimension"]: x for x in snapshot["bounds"]}
@@ -59,7 +63,7 @@ class HarmonicTests(unittest.TestCase):
             self.assertEqual(dim, str(n))
             row = certs[dim]
             L = max(lower.get(n, 0), cohn[n]["lower_bound"])
-            U = refs[dim]["upper"]
+            U = refs[dim]["upper"] if dim in refs else current[n]["upper"]
             B = row["N"] - 1
             self.assertEqual(L, max(lower.get(n, 0), current[n]["lower"]))
             if L > current[n]["lower"]:
@@ -79,19 +83,21 @@ class HarmonicTests(unittest.TestCase):
             self.assertEqual(gain, f"{Decimal(100)*(U-B)/U:.6f}%")
             self.assertEqual(gap, f"{Decimal(100)*(U-B)/(U-L):.6f}%")
 
+            filename = "extension" if dim in extension else "certificates"
             link = re.fullmatch(
-                r"\[([^]]+)\]\(upper_bounds/certificates\.json#L(\d+)-L(\d+)\)", method
+                rf"\[([^]]+)\]\(upper_bounds/{filename}\.json#L(\d+)-L(\d+)\)", method
             )
             self.assertIsNotNone(link)
             label, start, end = link.groups()
             if "blocks" in row:
-                expected = {43: "Full blocks + caps", 48: "Coupled edges"}
-                self.assertEqual(label, expected.get(n, "Full blocks"))
+                expected = "Coupled edges" if dim in extension else "Full blocks"
+                self.assertEqual(label, expected)
                 self.assertTrue((HERE / row["blocks"]).is_file())
             else:
                 self.assertEqual("Rank-one" in label, bool(row["extras"]))
                 self.assertEqual("caps" in label, bool(row["caps"]))
-            excerpt = "".join(data.splitlines()[int(start) - 1 : int(end)]).rstrip(",")
+            source = updated if dim in extension else data
+            excerpt = "".join(source.splitlines()[int(start) - 1 : int(end)]).rstrip(",")
             self.assertEqual(json.loads("{" + excerpt + "}"), {dim: row})
 
     def test_dated_comparisons(self):

@@ -10,6 +10,7 @@ import tempfile
 from fractions import Fraction as Q
 from pathlib import Path
 
+from . import bands, two_point
 from .bounds import capacity, combine, pair_poly, pairbound, root, root_power
 from .coupled import coupled
 from .kernel import build, cube, direct, dy, extra, increment
@@ -18,6 +19,44 @@ from .wedges import price
 HERE = Path(__file__).resolve().parent
 RUN = HERE
 ARCHIVE = HERE / "calistra.json.xz"
+
+EXT = HERE
+ADDITIONAL_PRIORS = {"17": 10951, "18": 16368}
+BANDS_SHA256 = "63f2dcd191e055e7e8b7ae75a30867d70f2d5a389cb216451d1c62f91c7bf164"
+
+
+def read_bands():
+    raw = lzma.decompress((EXT / "bands_49_96.json.xz").read_bytes())
+    if hashlib.sha256(raw).hexdigest() != BANDS_SHA256:
+        raise ValueError("band archive hash mismatch")
+    rows = json.loads(raw)
+    if set(rows) != {str(n) for n in range(49, 97)}:
+        raise ValueError("incomplete band archive")
+    return rows
+
+
+def check_band(n, row):
+    lp = two_point.verify(n, row)
+    bound = bands.evaluate(n, row)
+    if type(row["upper"]) is not int or not 1 <= bound // 1 == row["upper"] < lp:
+        raise ValueError("inconsistent integer bound or comparison")
+    return row["upper"], lp
+
+
+def read_edges(certs):
+    rows = json.loads((EXT / "extension.json").read_text())
+    if set(rows) != {str(n) for n in range(17, 49) if n != 24}:
+        raise ValueError("incomplete coupled certificates")
+    prior = {key: c["N"] - 1 for key, c in certs.items()}
+    prior.update(ADDITIONAL_PRIORS)
+    for key, row in rows.items():
+        if (
+            row["blocks"] != f"edges_{key}.json.xz"
+            or type(row["N"]) is not int
+            or not 3 <= row["N"] <= prior[key]
+        ):
+            raise ValueError("no strict improvement over previous release")
+    return rows
 
 
 def compile_checker(exe):
@@ -109,10 +148,8 @@ def check_direct(n, reference, cert, exe):
     N = cert["N"]
     if type(N) is not int or not 3 <= N <= reference["upper"] or not 4 <= n <= 48:
         raise ValueError("bad dimension or cardinality")
-    joint = cert["blocks"] == f"coupled_{n}.json.xz"
-    path = RUN / f"blocks_{n}.json.xz"
-    if joint:
-        path = RUN / f"coupled_{n}.json.xz"
+    joint = cert["blocks"] in (f"coupled_{n}.json.xz", f"edges_{n}.json.xz")
+    path = EXT / cert["blocks"] if joint else RUN / f"blocks_{n}.json.xz"
     raw = lzma.decompress(path.read_bytes())
     if cert["blocks"] != path.name or hashlib.sha256(raw).hexdigest() != cert["sha256"]:
         raise ValueError("block certificate hash mismatch")
@@ -178,6 +215,11 @@ def main():
         action="store_true",
         help="Replay Kremer's comparison bounds instead",
     )
+    mode.add_argument(
+        "--legacy",
+        action="store_true",
+        help="Replay the 30 bounds before the extension to 96D",
+    )
     args = parser.parse_args()
     refs = json.loads((HERE / "reference.json").read_text())
     certs = json.loads((HERE / "certificates.json").read_text())
@@ -186,8 +228,6 @@ def main():
     if args.previous:
         certs = {key: row.get("previous", row) for key, row in certs.items()}
     archive = None
-    table = refs if args.reference else certs
-    dims = args.dimension or sorted(map(int, table))
     if set(refs) != set(certs) or set(certs) != {
         "16",
         "19",
@@ -198,15 +238,29 @@ def main():
         *(str(n) for n in range(25, 49)),
     }:
         raise ValueError("inconsistent dimension lists")
+    table = refs if args.reference else certs
+    if not (args.initial or args.previous or args.reference or args.legacy):
+        table = certs | read_edges(certs) | read_bands()
+    dims = args.dimension or sorted(map(int, table))
+    for n in dims:
+        if str(n) not in table:
+            parser.error(f"no certificate for dimension {n} in this run")
     with tempfile.TemporaryDirectory() as tmp:
         exe = Path(tmp) / "check"
-        compile_checker(exe)
+        if any(n <= 48 for n in dims):
+            compile_checker(exe)
         for n in dims:
             key = str(n)
-            if key not in table:
-                parser.error(f"no certificate for dimension {n} in this run")
-            ref = refs[key]
-            data = None if args.reference else certs[key]
+            if n >= 49:
+                upper, lp = check_band(n, table[key])
+                print(f"PASS tau({n}) <= {upper} two-point LP floor={lp}", flush=True)
+                continue
+            data = None if args.reference else table[key]
+            if key not in refs:
+                # The public release only bundles 30 older comparison seeds.
+                ref = {"upper": ADDITIONAL_PRIORS[key]}
+            else:
+                ref = refs[key]
             if data is not None and "blocks" in data:
                 upper, gap, status = check_direct(n, ref, data, exe)
             else:

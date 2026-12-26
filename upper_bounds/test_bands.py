@@ -1,0 +1,149 @@
+"""Independent exact controls for the projected bounds and the all-degree comparison."""
+
+import csv
+import json
+import lzma
+import unittest
+from fractions import Fraction as R
+from math import comb
+
+from .__main__ import (
+    EXT,
+    RUN,
+    check_band,
+    check_direct,
+    read_bands,
+    read_edges,
+)
+from .bands import SCALE, evaluate, ordinates, peak, stationary, upper
+from .cap_polynomials import basis, capacity, kernel, value
+from .two_point import U, tail, verify
+
+
+class ExtensionTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.rows = read_bands()
+
+    def test_tables(self):
+        text = (RUN / "EXTENDED.md").read_text(encoding="utf-8")
+        rows = {}
+        for line in text.splitlines():
+            if line.startswith("| ") and line.split("|")[1].strip().isdigit():
+                nums = [
+                    int(x.strip().replace(",", "")) for x in line.strip("|").split("|")
+                ]
+                self.assertNotIn(nums[0], rows)
+                rows[nums[0]] = nums[1:]
+        certs = json.loads((RUN / "certificates.json").read_text())
+        edges = read_edges(certs)
+        self.assertEqual(set(rows), set(range(16, 97)) - {24})
+        for key, row in (certs | edges).items():
+            n = int(key)
+            prior = certs[key]["N"] - 1 if key in certs else {17: 10951, 18: 16368}[n]
+            bound = row["N"] - 1
+            self.assertEqual(rows[n], [prior, bound, prior - bound])
+            if key in edges:
+                data = json.loads(lzma.decompress((EXT / row["blocks"]).read_bytes()))
+                self.assertEqual((data["n"], data["N"]), (n, bound + 1))
+        for key, row in self.rows.items():
+            n = int(key)
+            bound, lp = check_band(n, row)
+            self.assertEqual(rows[n], [lp, bound, lp - bound])
+
+    def test_csv(self):
+        with (RUN / "bounds_9_96.csv").open(newline="") as stream:
+            rows = list(csv.DictReader(stream))
+        self.assertEqual(
+            [int(row["dimension"]) for row in rows], sorted(set(range(9, 97)) - {24})
+        )
+        certs = json.loads((RUN / "certificates.json").read_text())
+        certs.update(read_edges(certs))
+        refs = json.loads((RUN / "reference.json").read_text())
+        for row in rows:
+            key = row["dimension"]
+            n = int(key)
+            bound = int(row["upper"])
+            if n < 16:
+                self.assertEqual(bound, [361, 550, 865, 1347, 2062, 3172, 4851][n - 9])
+                self.assertTrue(row["evidence"].startswith("reference_"))
+                self.assertFalse(
+                    row["decrease"] or row["comparison"] or row["previous_upper"]
+                )
+                continue
+            if n <= 48:
+                self.assertEqual(bound, certs[key]["N"] - 1)
+                self.assertEqual(row["evidence"], certs[key]["blocks"])
+                prior = refs[key]["upper"] if key in refs else {17: 10951, 18: 16368}[n]
+                self.assertEqual(row["comparison"], "Cohn_2026_12_25")
+            else:
+                self.assertEqual(bound, self.rows[key]["upper"])
+                self.assertEqual(row["evidence"], "bands_49_96.json.xz")
+                prior = self.rows[key]["lp"]
+                self.assertEqual(row["comparison"], "optimal_two_point_LP_floor")
+            self.assertEqual(int(row["previous_upper"]), prior)
+            self.assertEqual(int(row["decrease"]), prior - bound)
+
+    def test_bernstein(self):
+        p = [R(5, 6), R(1, 7), R(-3, 5), R(1, 2)]
+        a, b = R(-4, 5), R(1, 2)
+        r, den = ordinates(p, a, b, 7)
+        for t in (R(0), R(1, 17), R(2, 3), R(1)):
+            y = sum(comb(7, k) * t**k * (1 - t) ** (7 - k) * v for k, v in enumerate(r))
+            self.assertEqual(y / den, value(p, a + (b - a) * t))
+        # A critical point exactly on the first split must be retained.
+        p = [R(15, 16), R(-1, 2), R(-1)]
+        found = stationary(p)
+        self.assertTrue(
+            any(left <= R(-1, 4) <= right and v >= 1 for left, right, v in found)
+        )
+        self.assertEqual(stationary([R(1), R(1)]), [])
+        self.assertEqual(stationary([R(1)]), [])
+        # Non-dyadic maximum. An upper enclosure may never round down.
+        b = upper([R(0), R(2), R(-3)], R(0), R(1, 2), 3)
+        self.assertTrue(R(1, 3) <= peak(b) <= R(1, 3) + R(1 << 28, SCALE))
+
+    def test_caps(self):
+        self.assertEqual(capacity(49, R(9, 16)), 8)
+        self.assertEqual(capacity(49, R(1, 2)), 96)
+        self.assertEqual(capacity(96, R(7, 8)), 1)
+        for degree in (5, 6):
+            q = R(1, 5)
+            c = kernel(48, q, degree)
+            for x in (R(-1), R(-2, 3), R(0), q):
+                y = sum(k * value(z, x) for k, z in zip(c, basis(48, degree)))
+                self.assertLessEqual(y, 0)
+                if x == q or (degree == 6 and x == -1):
+                    self.assertEqual(y, 0)
+
+    def test_moments(self):
+        # E[Z^4]=3/(48*50) for n=49. Test the strict cutoff.
+        self.assertTrue(tail(49, 2, [0], [799 * U]))
+        self.assertFalse(tail(49, 2, [0], [800 * U]))
+        self.assertFalse(tail(49, 64, [-U], [U]))
+
+    def test_rejections(self):
+        row = self.rows["72"]
+        with self.assertRaises(ValueError):
+            evaluate(72, dict(row, f=[1 << 108, -1]))
+        with self.assertRaises(ValueError):
+            evaluate(72, dict(row, caps=[["3/5", "4/5", 1]]))
+        a, M, Q, ends = row["band"]
+        with self.assertRaises(ValueError):
+            evaluate(72, dict(row, band=[a, M, Q, []]))
+        with self.assertRaises(ValueError):
+            evaluate(72, dict(row, band=[a, M, [-1], ends]))
+        with self.assertRaises(ValueError):
+            check_band(72, dict(row, upper=row["upper"] - 1))
+        with self.assertRaises(ValueError):
+            verify(72, dict(row, dual=[1, row["lp"] - 1]))
+        with self.assertRaises(ValueError):
+            verify(72, dict(row, nodes=[-U], weights=[row["lp"] * U]))
+        with self.assertRaisesRegex(ValueError, "negative harmonic"):
+            verify(72, dict(row, nodes=[-U // 4], weights=[row["lp"] * U]))
+        certs = json.loads((RUN / "certificates.json").read_text())
+        edge = read_edges(certs)["48"]
+        with self.assertRaisesRegex(ValueError, "hash"):
+            check_direct(
+                48, {"upper": certs["48"]["N"] - 1}, dict(edge, sha256=""), None
+            )

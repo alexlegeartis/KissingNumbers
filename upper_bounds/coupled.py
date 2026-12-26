@@ -25,7 +25,7 @@ def coupled(n, N, data):
     b = data["b"]
     if (
         (data["n"], data["N"], data["bits"]) != (n, N, 232)
-        or not 2 <= d <= 32
+        or not 2 <= d <= 52
         or len(b) != 2 * d
         or any(type(t) is not int or t < 0 for t in b)
     ):

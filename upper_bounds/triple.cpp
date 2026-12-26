@@ -6,6 +6,7 @@
 #include <cstdint>
 #include <iostream>
 #include <string>
+#include <type_traits>
 #include <vector>
 using I = __int128_t;
 // Nonnegative operands, exact product in four big-endian words.
@@ -17,6 +18,7 @@ std::array<uint64_t, 4> mul(I x, I y) {
   return {uint64_t(r >> 64), uint64_t(r), uint64_t(s), uint64_t(z)};
 }
 using Poly = std::vector<I>;
+constexpr int max_degree = 52;
 constexpr I unit = I(1) << 32;
 struct Range {
   I a, b;
@@ -26,9 +28,9 @@ int d, h;
 long visits = 0, multipliers = 0;
 bool separated(const Poly& p, const Box& box) {
   // Bernstein coefficients of Delta = 1 + 2uvw - u^2 - v^2 - w^2,
-  // multiplied by (d-1)*(unit*d)^3. All fit signed 128 bits, d<=32.
-  // With L <= 2^37, even 10*d*L^3 < 2^120.
-  I L = d * unit, x[3][33], sq[3][33];
+  // multiplied by (d-1)*(unit*d)^3. All fit signed 128 bits, d<=52.
+  // With L < 2^38, even 10*d*L^3 < 2^124.
+  I L = d * unit, x[3][max_degree + 1], sq[3][max_degree + 1];
   for (int k = 0; k < 3; k++) {
     auto [a, b] = box[k];
     for (int i = 0; i <= d; i++) {
@@ -87,7 +89,7 @@ bool covered(I top, const Box& box) {
   return false;
 }
 
-using Edge = std::array<I, 65>;
+using Edge = std::array<I, 2 * max_degree + 1>;
 using Edges = std::array<Edge, 3>;
 bool coupled = false;
 
@@ -105,15 +107,49 @@ Edge major(const Edge& r) {
   return w;
 }
 
-bool check(Poly& p, Box box, int depth, const Edges& e) {
-  if (++visits > 300000 || depth > 90) return false;
+template <typename Word>
+bool check(std::vector<Word>& p, Box box, int depth, const Edges& e) {
+  if (depth > 90) return false;
   I top = *std::max_element(p.begin(), p.end());
+  if constexpr (std::is_same_v<Word, I>) {
+    // All subsequent tensor entries are rounded midpoints. Once they
+    // fit here, the additions in the entire subtree fit in int64_t.
+    // The edges, adjusted ordinates and Gram test retain full precision.
+    constexpr I limit = I(1) << 61;
+    if (coupled && top < limit && *std::min_element(p.begin(), p.end()) > -limit) {
+      std::vector<int64_t> small(p.begin(), p.end());
+      return check(small, box, depth, e);
+    }
+  }
+  if (++visits > 1000000) return false;
   if (coupled) {
     I bound = top;
     for (const auto& r : e)
       bound += *std::max_element(r.begin(), r.begin() + 2 * d + 1);
     if (bound <= 0 || covered(bound, box)) return true;
     Edge a = major(e[0]), b = major(e[1]), c = major(e[2]);
+    if constexpr (std::is_same_v<Word, int64_t>) {
+      // If the three corrections also fit, try the sign test with
+      // 64-bit additions before constructing the Gram comparison.
+      constexpr I limit = I(1) << 60;
+      auto fits = [](const Edge& r) {
+        for (int i = 0; i <= d; ++i)
+          if (r[i] <= -limit || r[i] >= limit) return false;
+        return true;
+      };
+      if (fits(a) && fits(b) && fits(c)) {
+        int64_t last[max_degree + 1], high = INT64_MIN;
+        for (int i = 0; i <= d; ++i) last[i] = int64_t(c[i]);
+        int pos = 0;
+        for (int i = 0; i < h; ++i)
+          for (int j = 0; j < h; ++j) {
+            int64_t offset = int64_t(a[i] + b[j]);
+            for (int k = 0; k < h; ++k)
+              high = std::max(high, p[pos++] + offset + last[k]);
+          }
+        if (high <= 0) return true;
+      }
+    }
     static Poly v(p.size());  // Reused only before descending into children.
     int l = 0;
     for (int i = 0; i < h; ++i)
@@ -122,7 +158,11 @@ bool check(Poly& p, Box box, int depth, const Edges& e) {
           v[l] = p[l] + a[i] + b[j] + c[k];
     top = *std::max_element(v.begin(), v.end());
     if (top <= 0 || covered(top, box) || separated(v, box)) return true;
-  } else if (top <= 0 || covered(top, box) || separated(p, box)) return true;
+  } else if constexpr (std::is_same_v<Word, I>) {
+    if (top <= 0 || covered(top, box) || separated(p, box)) return true;
+  } else {
+    return false;
+  }
   if (depth == 90) {
     std::cerr << "unresolved cube at depth 90\n";
     return false;
@@ -134,9 +174,9 @@ bool check(Poly& p, Box box, int depth, const Edges& e) {
   if (m <= r.a || m >= r.b || m * 2 != r.a + r.b) return false;
   // One pair of child buffers per depth. No descendant writes its
   // parent's buffers except for the polynomial passed down to it.
-  static std::array<Poly, 90> lower, upper;
-  Poly& lo = lower[depth];
-  Poly& hi = upper[depth];
+  static std::array<std::vector<Word>, 90> lower, upper;
+  auto& lo = lower[depth];
+  auto& hi = upper[depth];
   lo.resize(p.size());
   hi.resize(p.size());
   int z = h * h;
@@ -160,7 +200,7 @@ bool check(Poly& p, Box box, int depth, const Edges& e) {
         v[i] = (v[i] + v[i + 1] + 1) >> 1;
     }
   }
-  auto child = [&](Poly& a, Range t, const Edge& edge) {
+  auto child = [&](std::vector<Word>& a, Range t, const Edge& edge) {
     Box B = {box[1], box[2], t};
     int i = (2 - depth % 3), j = (i + 1) % 3, k = (j + 1) % 3;
     if (B[i].a > B[j].b || B[j].a > B[k].b || B[i].a > B[k].b) return true;
@@ -171,10 +211,10 @@ bool check(Poly& p, Box box, int depth, const Edges& e) {
 int main(int argc, char** argv) {
   if (argc == 2 && std::string(argv[1]) == "--coupled") coupled = true;
   else if (argc != 1) return 2;
-  if (!(std::cin >> d) || d < 2 || d > 32 || ((I(-3) >> 1) != -2)) return 2;
+  if (!(std::cin >> d) || d < 2 || d > max_degree || ((I(-3) >> 1) != -2)) return 2;
   h = d + 1;
   Poly p(h * h * h + (coupled ? 2 * d + 1 : 0));
-  // Edge inputs below 2^114 leave room for 4*32^2 in major().
+  // Edge inputs below 2^114 leave room for 4*26^2 in major().
   // The full adjusted polynomial still has magnitude below 2^127.
   I limit = I(1) << (coupled ? 114 : 126);
   for (auto& x : p) {

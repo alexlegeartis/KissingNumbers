@@ -1,0 +1,170 @@
+# Unrestricted upper bounds through 96 dimensions
+
+**26 December 2026.** The checker verifies 80 upper bounds. It assumes
+unit vectors and inner products at most $1/2$ between distinct vectors.
+Every number below is an integer upper bound, with no symmetry assumption.
+The [CSV file](bounds_9_96.csv) includes all 87 requested dimensions.
+It identifies the evidence and uses the 25 December upper bounds through
+48D and the pure two-point LP floor thereafter. The first table below
+also isolates the changes since the previous release.
+
+- **9–15D**. The best bounds in our [reviewed sources](https://github.com/alexlegeartis/KissingUpperBounds/blob/main/research/signed_harmonic/BOUNDS.md#sources) remain
+  361, 550, 865, 1,347, 2,062, 3,172 and 4,851, respectively. We have no
+  new certificate in these dimensions. In 13–15D our numerical search
+  with larger projected kernels did not cross the next integer.
+- **16–48D**. We exclude 24D throughout. All 32 other rows improve the
+  [25 December comparison](../README.md#unrestricted-records). Of these, 31 improve on the bounds
+  available immediately before this extension.
+- **49–96D**. Each row beats the best pure two-point polynomial bound
+  over all degrees. The [MIT comparison table](https://dspace.mit.edu/entities/product/ad2b4535-57ab-43dc-8b6e-6a18c4001c0d)
+  ends at 48. We make no claim of an exhaustive priority comparison.
+
+## Dimensions 16–48
+
+The starting column uses our [previous certificates](certificates.json)
+where available and the dated comparison for 17D and 18D. A zero decrease
+means we keep the preceding certificate. Each [new entry](extension.json)
+gives the **excluded cardinality** $N$, the file and a SHA-256 digest of its
+decompressed bytes. Taking subsets gives $\tau(n)\le N-1$.
+
+| n | Starting upper | Current upper | Decrease |
+|---:|---:|---:|---:|
+| 16 | 7,311 | 7,311 | 0 |
+| 17 | 10,951 | 10,950 | 1 |
+| 18 | 16,368 | 16,366 | 2 |
+| 19 | 24,365 | 24,364 | 1 |
+| 20 | 36,127 | 36,125 | 2 |
+| 21 | 53,421 | 53,419 | 2 |
+| 22 | 80,633 | 80,629 | 4 |
+| 23 | 122,083 | 122,076 | 7 |
+| 25 | 264,266 | 264,261 | 5 |
+| 26 | 366,088 | 366,076 | 12 |
+| 27 | 519,757 | 519,755 | 2 |
+| 28 | 749,119 | 749,112 | 7 |
+| 29 | 1,072,948 | 1,072,947 | 1 |
+| 30 | 1,534,666 | 1,534,649 | 17 |
+| 31 | 2,209,202 | 2,209,188 | 14 |
+| 32 | 3,156,565 | 3,156,552 | 13 |
+| 33 | 4,486,364 | 4,486,251 | 113 |
+| 34 | 6,402,491 | 6,401,588 | 903 |
+| 35 | 9,108,879 | 9,108,609 | 270 |
+| 36 | 12,913,680 | 12,912,796 | 884 |
+| 37 | 18,298,795 | 18,295,395 | 3,400 |
+| 38 | 26,046,144 | 26,045,031 | 1,113 |
+| 39 | 37,260,066 | 37,256,616 | 3,450 |
+| 40 | 53,027,000 | 53,015,686 | 11,314 |
+| 41 | 75,154,500 | 75,153,373 | 1,127 |
+| 42 | 106,250,000 | 106,242,035 | 7,965 |
+| 43 | 150,960,000 | 150,947,410 | 12,590 |
+| 44 | 212,930,000 | 212,786,746 | 143,254 |
+| 45 | 305,205,000 | 305,045,000 | 160,000 |
+| 46 | 429,330,000 | 429,008,107 | 321,893 |
+| 47 | 598,700,000 | 598,589,566 | 110,434 |
+| 48 | 834,580,000 | 834,573,813 | 6,187 |
+
+### Verifying the coupled certificates
+
+Use the [coupled inequality](COUPLED.md#the-inequality) with the dimension
+and $N$ of the row and $d$ equal to the number of blocks minus one.
+There are $d+1$ positive definite matrices in monomial coordinates.
+All their entries and the $2d$ nonnegative pair coefficients have common
+denominator $2^{232}$. The strict margin is $2^{-30}$ per distinct ordered
+triple. The [reader](coupled.py) reconstructs the diagonal and rounds
+the Bernstein coefficients upward before subdivision.
+
+The [integer checker](triple.cpp) supports $d\le52$. With
+$L=d\,2^{32}<2^{38}$ the scaled determinant intermediates have magnitude
+at most $10dL^3<2^{124}$. Edge ordinates below $2^{114}$ in absolute value
+give a product below $4\cdot2^{114}\cdot26^2<2^{126}$ in the curvature
+correction. For $d\ge2$ its quotient is at most
+$4\cdot2^{114} d^2/(4(d-1))$ before rounding up. The sum of the tensor
+and three corrected edge terms fits signed 128 bits. The optional 64-bit
+path requires tensor magnitudes below $2^{61}$, which midpoint subdivision
+preserves. The short sign test also checks each correction is below
+$2^{60}$ in magnitude. The determinant test retains the wider arithmetic.
+
+For discovery we rewrote the projected kernels in the Chebyshev basis
+on $[-1,1/2]$. In projected degree zero one can center the sum over
+neighbors at a prescribed vector by subtracting that vector divided
+by $N-1$ from every feature. We optimized the matrix factors and
+harmonic coefficients by successive quadratic programs, and used
+linear programming with fixed blocks. We refined local maxima of the
+triangle polynomial and added constraints near unresolved Bernstein
+boxes, including the thin regions beside the contact face. Each file
+stores the final rounded matrices with a small diagonal correction.
+Replay checks their positive pivots and the entire continuous domain.
+
+## Dimensions 49–96
+
+The first numerical column is the certified floor of the infimum of
+$f(1)/f_0$ over Delsarte polynomials with nonnegative Gegenbauer
+coefficients, $f_0>0$ and $f\le0$ on $[-1,1/2]$. The [proof](BANDS.md)
+derives both the floor and the improved upper bound from the
+[archive](bands_49_96.json.xz). The largest relative reduction
+is **3.252831% in 89D**. The largest absolute decrease is in **90D**.
+In 72D the result also lowers the [earlier bound](https://github.com/alexlegeartis/KissingUpperBounds/blob/main/research/conditional_cap_72_20261029/README.md)
+of 2,545,610,861,876 by **40,604,632**.
+
+| n | Two-point LP floor | Current upper | Decrease |
+|---:|---:|---:|---:|
+| 49 | 1,266,000,146 | 1,265,727,508 | 272,638 |
+| 50 | 1,801,914,444 | 1,801,911,976 | 2,468 |
+| 51 | 2,508,698,400 | 2,508,696,666 | 1,734 |
+| 52 | 3,526,592,975 | 3,526,526,782 | 66,193 |
+| 53 | 5,037,931,328 | 5,037,102,300 | 829,028 |
+| 54 | 7,208,886,031 | 7,201,653,301 | 7,232,730 |
+| 55 | 9,994,015,688 | 9,877,764,095 | 116,251,593 |
+| 56 | 13,890,134,640 | 13,692,233,958 | 197,900,682 |
+| 57 | 18,892,931,453 | 18,845,963,565 | 46,967,888 |
+| 58 | 25,902,451,228 | 25,851,685,239 | 50,765,989 |
+| 59 | 36,226,627,636 | 36,173,467,652 | 53,159,984 |
+| 60 | 51,003,168,537 | 50,981,748,850 | 21,419,687 |
+| 61 | 70,233,864,561 | 70,208,257,367 | 25,607,194 |
+| 62 | 96,960,846,254 | 96,949,601,396 | 11,244,858 |
+| 63 | 135,764,403,104 | 135,741,514,151 | 22,888,953 |
+| 64 | 192,262,501,350 | 192,189,731,429 | 72,769,921 |
+| 65 | 270,809,537,041 | 270,694,350,860 | 115,186,181 |
+| 66 | 375,034,798,318 | 369,953,536,269 | 5,081,262,049 |
+| 67 | 519,917,479,617 | 510,314,842,491 | 9,602,637,126 |
+| 68 | 704,998,128,824 | 700,478,762,634 | 4,519,366,190 |
+| 69 | 972,378,142,553 | 967,234,140,393 | 5,144,002,160 |
+| 70 | 1,364,063,600,860 | 1,364,022,340,069 | 41,260,791 |
+| 71 | 1,869,091,941,986 | 1,869,085,625,085 | 6,316,901 |
+| 72 | 2,545,617,287,927 | 2,545,570,257,244 | 47,030,683 |
+| 73 | 3,491,984,930,941 | 3,491,829,371,978 | 155,558,963 |
+| 74 | 4,857,481,386,490 | 4,857,206,414,111 | 274,972,379 |
+| 75 | 6,852,831,275,159 | 6,852,637,837,118 | 193,438,041 |
+| 76 | 9,610,490,960,822 | 9,599,302,420,233 | 11,188,540,589 |
+| 77 | 13,271,027,619,478 | 13,075,396,565,073 | 195,631,054,405 |
+| 78 | 18,391,454,457,794 | 17,919,168,736,143 | 472,285,721,651 |
+| 79 | 24,995,537,246,149 | 24,647,366,372,055 | 348,170,874,094 |
+| 80 | 34,701,084,083,393 | 34,303,845,026,423 | 397,239,056,970 |
+| 81 | 47,837,146,276,863 | 47,829,067,594,553 | 8,078,682,310 |
+| 82 | 64,804,865,871,430 | 64,794,651,863,457 | 10,214,007,973 |
+| 83 | 87,473,564,463,012 | 87,467,933,588,689 | 5,630,874,323 |
+| 84 | 119,511,470,125,888 | 119,500,747,905,924 | 10,722,219,964 |
+| 85 | 165,558,040,629,679 | 165,536,228,270,576 | 21,812,359,103 |
+| 86 | 233,333,161,506,162 | 233,254,970,856,366 | 78,190,649,796 |
+| 87 | 326,733,249,278,277 | 326,266,650,637,167 | 466,598,641,110 |
+| 88 | 448,985,879,580,729 | 442,329,888,945,642 | 6,655,990,635,087 |
+| 89 | 622,923,974,705,339 | 602,661,311,228,189 | 20,262,663,477,150 |
+| 90 | 850,500,547,811,701 | 828,567,189,216,862 | 21,933,358,594,839 |
+| 91 | 1,183,941,484,995,850 | 1,162,241,963,013,606 | 21,699,521,982,244 |
+| 92 | 1,606,771,678,994,076 | 1,606,752,717,476,364 | 18,961,517,712 |
+| 93 | 2,162,236,507,977,720 | 2,162,215,441,054,304 | 21,066,923,416 |
+| 94 | 2,899,676,456,438,364 | 2,899,670,827,433,828 | 5,629,004,536 |
+| 95 | 3,944,898,201,387,178 | 3,944,821,532,319,628 | 76,669,067,550 |
+| 96 | 5,452,873,172,126,473 | 5,452,866,716,034,046 | 6,456,092,427 |
+
+## Replay
+
+From the repository root, the first command verifies three selected
+dimensions, the second checks all 80. The last reproduces the previous
+30 results. High dimensions require only the Python standard library.
+The other rows use a temporary C++17 executable with signed 128-bit integers.
+
+```sh
+python -B -S -m upper_bounds 18 48 72
+python -B -S -m upper_bounds
+python -B -S -m upper_bounds --legacy
+```

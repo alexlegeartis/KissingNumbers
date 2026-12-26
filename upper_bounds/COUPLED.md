@@ -1,6 +1,8 @@
 # Keeping the diagonal inside the three-point bound
 
-In 48 dimensions the [certificate](coupled_48.json.xz) excludes 834,580,001 unit vectors
+The [current table](EXTENDED.md) extends the following proof to other dimensions and improves the 48D bound.
+
+In 48 dimensions the earlier [certificate](coupled_48.json.xz) excludes 834,580,001 unit vectors
 with distinct-pair inner products at most $1/2$. Taking subsets proves
 **$\tau(48)\le 834{,}580{,}000$** without any assumption on symmetry or the set of
 inner products. This saves 630,000 points over the [first coupled bound of 835,210,000](https://github.com/alexlegeartis/KissingNumbers/blob/c87dc5a79c731e966d4587faedc03c36b8422fab/upper_bounds/COUPLED.md)
@@ -9,7 +11,7 @@ and 1,670,000 over the [cap bound](CAP_PAIRS.md).
 Run the following command at the repository root.
 
 ```sh
-python -B -S -m upper_bounds 48
+python -B -S -m upper_bounds --legacy 48
 ```
 
 The cap proof bounded a univariate polynomial and a polynomial in
