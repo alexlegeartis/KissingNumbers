@@ -2,7 +2,7 @@
 
 The [comparison table](../README.md#unrestricted-records) gives 30 strict decreases from the December 17
 bounds. For example, $\tau(43)\le150{,}960{,}000$ and
-$\tau(48)\le835{,}210{,}000$. The only constraints on the points are unit norm
+$\tau(48)\le834{,}580{,}000$. The only constraints on the points are unit norm
 and inner products at most $1/2$ for distinct points. See the [48D proof](COUPLED.md).
 
 ## Replay
@@ -38,7 +38,7 @@ Use `--previous 48` to replay the intermediate bound of 836,250,000.
 | 45 | 305,324,303 | **305,205,000** | 119,303 | 0.039074% |
 | 46 | 429,932,406 | **429,330,000** | 602,406 | 0.140116% |
 | 47 | 599,075,082 | **598,700,000** | 375,082 | 0.062610% |
-| 48 | 840,594,531 | **835,210,000** | 5,384,531 | 0.640562% |
+| 48 | 840,594,531 | **834,580,000** | 6,014,531 | 0.715509% |
 
 ## A fixed-cardinality inequality
 
@@ -134,7 +134,7 @@ $N$ points and any larger code by taking subsets.
 * The [45D certificate](blocks_45.json.xz) excludes $N=305{,}205{,}001$ with $d=30$.
 * The [46D certificate](blocks_46.json.xz) excludes $N=429{,}330{,}001$ with $d=30$.
 * The [47D certificate](blocks_47.json.xz) excludes $N=598{,}700{,}001$ with $d=31$.
-* The [48D certificate](coupled_48.json.xz) excludes $N=835{,}210{,}001$ by [coupling the edges](COUPLED.md).
+* The [48D certificate](coupled_48.json.xz) excludes $N=834{,}580{,}001$ by [coupling the edges](COUPLED.md).
 
 For the remaining rows and the previous 48D bound, replace $C_k(u)$ by the monomial
 column $(1,u,\ldots,u^{d-k})^T$ and use the supplied symmetric matrices

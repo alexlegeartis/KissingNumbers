@@ -91,7 +91,7 @@ A kissing configuration is a set of unit vectors with every pairwise inner produ
 
 ## Unrestricted records
 
-**26 December 2026.** We lowered the upper bounds in **30 dimensions** relative to the 25 December table. The largest decrease, both absolute and relative, is in **48D**. The bound fell from **846,960,383** to **835,210,000**, a decrease of **11,750,383 (1.387359%)**.
+**26 December 2026.** We lowered the upper bounds in **30 dimensions** relative to the 25 December table. The largest decrease, both absolute and relative, is in **48D**. The bound fell from **846,960,383** to **834,580,000**, a decrease of **12,380,383 (1.461743%)**.
 
 [Henry Cohn’s table](https://cohn.mit.edu/kissing-numbers/#data) credits A. Kravatskiy and this repository for our first 26 upper bounds in 16D, 23D and 25–48D. Since the [26 December snapshot](upper_bounds/cohn_20261226.json), we have improved **19D through 22D** and lowered our own bounds in **40D through 48D**. The [replay guide](upper_bounds/README.md#replay) compares the releases.
 
@@ -99,7 +99,7 @@ The bounds apply to every kissing configuration, with no symmetry assumptions. T
 
 The lower bounds $L$ use the [26 December snapshot](upper_bounds/cohn_20261226.json) with our later improvements in [34–35D and 37–38D](verifications/improved/dim34-38-signed-support-extensions/), [36D](verifications/improved/dim35-37-octad-rebuild/), [39–40D](verifications/improved/dim39-40-five-block-orbits/), [41D](verifications/improved/dim41-45-coupled-exchanges/) and [43–45D](verifications/improved/dim43-45-wider-exchanges/). For our upper bound $B$, **gain** is $(U-B)/U$ and **gap closed** is $(U-B)/(U-L)$.
 
-Each **Full blocks** certificate includes every matrix of the three-point bound. **Rank-one** adds projected kernels. **+ caps** adds bounds on points in spherical caps. The [48D proof](upper_bounds/COUPLED.md) checks each triangle together with its own edge contributions, saving another 1,040,000 over [our previous bound](upper_bounds/CAP_PAIRS.md). Each method links to its certificate.
+Each **Full blocks** certificate includes every matrix of the three-point bound. **Rank-one** adds projected kernels. **+ caps** adds bounds on points in spherical caps. The [48D proof](upper_bounds/COUPLED.md) checks each triangle together with its own edge contributions. The new coefficients save 630,000 points over the first such certificate and 1,670,000 over [our cap bound](upper_bounds/CAP_PAIRS.md). Each method links to its certificate.
 
 [Proof](upper_bounds/README.md#a-fixed-cardinality-inequality) · [Reproduce the 30 bounds](upper_bounds/README.md#replay) · [Earlier certificates](upper_bounds/README.md#sources)
 
@@ -134,7 +134,7 @@ Each **Full blocks** certificate includes every matrix of the three-point bound.
 | 45 | [7,656,159](verifications/improved/dim43-45-wider-exchanges/) | 305,760,626<br>[Chance Kremer](https://github.com/calistra-labs/calistra-math-proofs/blob/ed6b6ad2b93a44d1bd4b8960de01589a9558e0ce/kissing-upper-bounds/README.md?plain=1#L71) | **305,205,000** | 555,626 | 0.181719% | 0.186386% | [Full blocks](upper_bounds/certificates.json#L207-L220) |
 | 46 | [13,387,797](common/cohn_20261225.json#L489-L491) | 431,453,713<br>[Chance Kremer](https://github.com/calistra-labs/calistra-math-proofs/blob/ed6b6ad2b93a44d1bd4b8960de01589a9558e0ce/kissing-upper-bounds/README.md?plain=1#L72) | **429,330,000** | 2,123,713 | 0.492223% | 0.507985% | [Full blocks](upper_bounds/certificates.json#L221-L234) |
 | 47 | [23,766,960](common/cohn_20261225.json#L498-L500) | 600,268,411<br>[Chance Kremer](https://github.com/calistra-labs/calistra-math-proofs/blob/ed6b6ad2b93a44d1bd4b8960de01589a9558e0ce/kissing-upper-bounds/README.md?plain=1#L73) | **598,700,000** | 1,568,411 | 0.261285% | 0.272057% | [Full blocks](upper_bounds/certificates.json#L235-L248) |
-| 48 | [52,416,000](common/cohn_20261225.json#L507-L509) | 846,960,383<br>[Chance Kremer](https://github.com/calistra-labs/calistra-math-proofs/blob/ed6b6ad2b93a44d1bd4b8960de01589a9558e0ce/kissing-upper-bounds/README.md?plain=1#L74) | **835,210,000** | 11,750,383 | 1.387359% | 1.478883% | [Coupled edges](upper_bounds/certificates.json#L249-L267) |
+| 48 | [52,416,000](common/cohn_20261225.json#L507-L509) | 846,960,383<br>[Chance Kremer](https://github.com/calistra-labs/calistra-math-proofs/blob/ed6b6ad2b93a44d1bd4b8960de01589a9558e0ce/kissing-upper-bounds/README.md?plain=1#L74) | **834,580,000** | 12,380,383 | 1.461743% | 1.558174% | [Coupled edges](upper_bounds/certificates.json#L249-L267) |
 
 ## Recent updates
 

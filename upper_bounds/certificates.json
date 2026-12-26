@@ -247,9 +247,9 @@
     }
   },
   "48": {
-    "N": 835210001,
+    "N": 834580001,
     "blocks": "coupled_48.json.xz",
-    "sha256": "5d843513e3f23cf347000d3978c10a2a02041c81193046c6f0eb42462b87eb5f",
+    "sha256": "1f359a7a56e1f13c8e8e0df8da667604c0309e58ba46f060f6a24cdd83c4fe00",
     "previous": {
       "N": 836250001,
       "blocks": "blocks_48.json.xz",

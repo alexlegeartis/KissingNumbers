@@ -1,9 +1,10 @@
 # Keeping the diagonal inside the three-point bound
 
-In 48 dimensions the [certificate](coupled_48.json.xz) excludes 835,210,001 unit vectors
+In 48 dimensions the [certificate](coupled_48.json.xz) excludes 834,580,001 unit vectors
 with distinct-pair inner products at most $1/2$. Taking subsets proves
-**$\tau(48)\le 835{,}210{,}000$** without any assumption on symmetry or the set of
-inner products. This saves 1,040,000 points over our [previous certificate](CAP_PAIRS.md).
+**$\tau(48)\le 834{,}580{,}000$** without any assumption on symmetry or the set of
+inner products. This saves 630,000 points over the [first coupled bound of 835,210,000](https://github.com/alexlegeartis/KissingNumbers/blob/c87dc5a79c731e966d4587faedc03c36b8422fab/upper_bounds/COUPLED.md)
+and 1,670,000 over the [cap bound](CAP_PAIRS.md).
 
 Run the following command at the repository root.
 
@@ -11,7 +12,7 @@ Run the following command at the repository root.
 python -B -S -m upper_bounds 48
 ```
 
-The previous proof bounded a univariate polynomial and a polynomial in
+The cap proof bounded a univariate polynomial and a polynomial in
 three variables separately. We now average the three edge terms on each triangle and check
 the sum at compatible inner products.
 The edge terms can have degree 64 while the three-variable polynomial
@@ -110,13 +111,15 @@ For this mode, input magnitudes are below $2^{114}$ and stay so under
 subdivision. The largest product in the edge reduction is below
 $4\cdot 2^{114}\cdot 256=2^{124}$. All adjusted ordinates fit signed
 128-bit arithmetic. The determinant comparison uses exact 256-bit
-products. This replay used 79,640 boxes, including 226 applications of
+products. This replay used 97,451 boxes, including 227 applications of
 the determinant test.
 
 ## Finding the certificate
 
 We used the previous 48D matrices to initialize a search in a Chebyshev
-basis. We varied their factors and the harmonic coefficients together,
-then added triples found in unresolved boxes. The optimizer served only
+basis. We varied their factors and the harmonic coefficients together. In the
+second search we also kept recent changes to the factors as search
+directions and added local maxima from unresolved boxes back to the
+constraints. The optimizer served only
 to select coefficients. The replay starts from the integer file and
 needs no numerical solver or previous bound.
