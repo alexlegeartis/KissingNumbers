@@ -9,7 +9,7 @@ in dimensions 11 and 12 and our earlier 7,311 in dimension 16.
 | Dimension | Starting upper | Excluded size | Upper bound | Decrease | Certificate |
 |---:|---:|---:|---:|---:|---|
 | 10 | 550 | 549 | **548** | 2 | [Data](bisectors_10.json.xz) |
-| 11 | 865 | 861 | **860** | 5 | [Data](bisectors_11.json.xz) |
+| 11 | 865 | 860 | **859** | 6 | [Data](bisectors_11.json.xz) |
 | 12 | 1,347 | 1,347 | **1,346** | 1 | [Data](bisectors_12.json.xz) |
 | 13 | 2,062 | 2,053 | **2,052** | 10 | [Data](bisectors_13.json.xz) |
 | 14 | 3,172 | 3,154 | **3,153** | 19 | [Data](bisectors_14.json.xz) |

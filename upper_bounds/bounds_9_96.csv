@@ -1,7 +1,7 @@
 dimension,upper,evidence,comparison,previous_upper,decrease
 9,361,reference_Kremer_Wave_5,,,
 10,548,bisectors_10.json.xz,Kremer_Wave_5,550,2
-11,860,bisectors_11.json.xz,Gu_2026,865,5
+11,859,bisectors_11.json.xz,Gu_2026,865,6
 12,1346,bisectors_12.json.xz,Gu_2026,1347,1
 13,2052,bisectors_13.json.xz,Cohn_2026_12_25,2062,10
 14,3153,bisectors_14.json.xz,Cohn_2026_12_25,3172,19

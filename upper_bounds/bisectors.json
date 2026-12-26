@@ -25,9 +25,9 @@
     "sha256": "d93c3ddce07785344d84ea3da2704536f4d961872b11806c057f5a2937d1209b"
   },
   "11": {
-    "N": 861,
+    "N": 860,
     "blocks": "bisectors_11.json.xz",
-    "sha256": "7e5516cb851d44be1c0c5e9e2452618dbdba4e6334c8a703668f57c20fdfe04b"
+    "sha256": "bf99d193b208c94e00fff1027e9f3c00ac5a752948a98786bdabe65010882e75"
   },
   "10": {
     "N": 549,

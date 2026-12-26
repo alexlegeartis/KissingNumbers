@@ -30,7 +30,7 @@ decompressed bytes. Taking subsets gives $\tau(n)\le N-1$.
 | n | Starting upper | Current upper | Decrease |
 |---:|---:|---:|---:|
 | 10 | 550 | 548 | 2 |
-| 11 | 865 | 860 | 5 |
+| 11 | 865 | 859 | 6 |
 | 12 | 1,347 | 1,346 | 1 |
 | 13 | 2,062 | 2,052 | 10 |
 | 14 | 3,172 | 3,153 | 19 |

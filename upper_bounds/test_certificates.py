@@ -140,6 +140,29 @@ class HarmonicTests(unittest.TestCase):
             else:
                 self.assertEqual(row["upper"], prior["upper_bound"])
 
+    def test_second_december_26_snapshot(self):
+        later = json.loads((HERE / "cohn_20261226_2121.json").read_text())
+        credit = later["repository_reference"]["number"]
+        dimensions = later["upper_bounds_credited_to_this_repository"]
+        self.assertEqual(dimensions, [*range(16, 24), *range(25, 49)])
+        certs = json.loads((HERE / "certificates.json").read_text())
+        current = certs | read_edges(certs) | read_bisectors(certs)
+        self.assertEqual([r["dimension"] for r in later["bounds"]], list(range(1, 49)))
+        for row in later["bounds"]:
+            n = row["dimension"]
+            self.assertLessEqual(row["lower"], row["upper"])
+            if n in dimensions:
+                self.assertEqual(row["references"][-1], credit)
+            if str(n) not in current:
+                continue
+            bound = current[str(n)]["N"] - 1
+            if n <= 16:
+                self.assertLess(bound, row["upper"])
+                if n == 16:
+                    self.assertEqual(row["upper"], certs["16"]["N"] - 1)
+            else:
+                self.assertEqual(bound, row["upper"])
+
     def test_power_blocks(self):
         # Direct expansion for d=2. Check both orientations of each mixed term.
         blocks = [[[4, 1, -2], [6, 2], [3]], [[5, 1], [4]], [[2]]]

@@ -258,8 +258,12 @@ builds on [Qiyuan Gu’s retained contributions](https://doi.org/10.5281/zenodo.
 The [25 December snapshot](../common/cohn_20261225.json) agrees on all
 32 prior upper bounds. [Qiyuan Gu](https://doi.org/10.5281/zenodo.25225801)
 also obtained 16,368 in 18D, 24,366 in 19D and 122,084 in 23D. The lower bounds are used only to calculate the
-fraction of the gap closed. The [26 December snapshot](cohn_20261226.json)
-records our first 26 bounds and the previous values for 19D, 20D, 21D and 22D.
+fraction of the gap closed. The [earlier 26 December snapshot](cohn_20261226.json)
+records our first 26 bounds. The [21:21 UTC snapshot](cohn_20261226_2121.json)
+credits us for 32 upper bounds, including the current values in 17–23D and
+25–48D and our earlier bound of 7,311 in 16D. The new [bisector certificates](BISECTORS.md)
+improve all seven entries in 10–16D. Cohn’s [MIT archive](https://dspace.mit.edu/handle/1721.1/153312)
+covers dimensions 1–48.
 
 The compressed [input archive](calistra.json.xz) contains the original
 30 three-point certificate texts from Calistra Labs, distributed under
