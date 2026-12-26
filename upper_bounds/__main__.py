@@ -149,6 +149,7 @@ def main():
     if set(refs) != set(certs) or set(certs) != {
         "16",
         "20",
+        "21",
         "22",
         "23",
         *(str(n) for n in range(25, 49)),

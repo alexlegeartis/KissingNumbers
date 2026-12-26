@@ -31,7 +31,7 @@ class HarmonicTests(unittest.TestCase):
         data = (HERE / "certificates.json").read_text()
         certs = json.loads(data)
         self.assertEqual(
-            set(refs), {"16", "20", "22", "23", *(str(i) for i in range(25, 49))}
+            set(refs), {"16", "20", "21", "22", "23", *(str(i) for i in range(25, 49))}
         )
         self.assertEqual(set(certs), set(refs))
         readme = (HERE.parent / "README.md").read_text(encoding="utf-8")

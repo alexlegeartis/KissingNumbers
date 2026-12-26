@@ -234,5 +234,10 @@
     "N": 36128,
     "blocks": "blocks_20.json.xz",
     "sha256": "763121b70f5a1520f3a4fb535e9b0dd182a6b55a8e49d6c0a4af3e071545b40e"
+  },
+  "21": {
+    "N": 53422,
+    "blocks": "blocks_21.json.xz",
+    "sha256": "4966bc1dfa4f12305b434035a0bada7274a41d0361e4c32ca43aa15a026bb4cd"
   }
 }
