@@ -17,7 +17,7 @@ entry, as recorded there.
 **Gain over recorded comparison** measures the increase over the historical
 baseline in the same row: `(this work / recorded comparison - 1) * 100%`,
 or the ratio `this work / recorded comparison` when it is at least 2.
-The 35D result gains 41,156 points over the historical 415,308 and 120 over Ma’s 456,344. Only the first difference enters this column.
+The 35D result gains 41,160 points over the historical 415,308 and 124 over Ma’s 456,344. Only the first difference enters this column.
 
 **Later gain** compares a superseding SOTA with our retained result, using the
 same percentage/ratio convention. Small percentages retain enough digits to
@@ -47,7 +47,7 @@ registry offline. The historical baselines used by `floor_for` remain unchanged.
 
 26 December 2026 — [Coupled exchanges in four dimensions](verifications/improved/dim41-45-coupled-exchanges/) give **1,460,076 in 41D**, **2,921,660 in 43D**, **4,940,969 in 44D** and **7,656,143 in 45D**. The gains over the [26 December table](upper_bounds/cohn_20261226.json) are 2, 33, 4 and 133. The 45D construction moves 942 shared neighbors to admit 133 points.
 
-26 December 2026 — [Signed support extensions](verifications/improved/dim34-38-signed-support-extensions/) give **404,284** in 34D, **456,464** in 35D, **600,728** in 37D and **695,552** in 38D. The gains over the preceding repository certificates are 4, 4, 1,092 and 9,908 points.
+26 December 2026 — [Signed support extensions](verifications/improved/dim34-38-signed-support-extensions/) give **404,284** in 34D, **456,468** in 35D, **601,108** in 37D and **695,800** in 38D. The gains over the preceding repository certificates are 4, 8, 1,472 and 10,156 points.
 
 26 December 2026 — [An antipodal configuration in 32D](verifications/improved/dim32-antipodal-orbits/) gives **353,024 points** in **176,512 opposite pairs**. This adds 32 to the earlier repository count and matches [Kremer and Ma](README.md#results-and-construction-history).
 

@@ -15,32 +15,32 @@
     "dense": 180224,
     "full_supports": 2138,
     "partial_points": 0,
-    "star_banks": 47,
-    "root_edges": 456,
-    "lower_bound": 456464,
+    "star_banks": 49,
+    "root_edges": 449,
+    "lower_bound": 456468,
     "comparison": 456460,
-    "gain": 4
+    "gain": 8
   },
   {
     "dimension": 37,
     "dense": 262144,
-    "full_supports": 2619,
+    "full_supports": 2622,
     "partial_points": 576,
-    "star_banks": 37,
-    "root_edges": 546,
-    "lower_bound": 600728,
+    "star_banks": 34,
+    "root_edges": 557,
+    "lower_bound": 601108,
     "comparison": 599636,
-    "gain": 1092
+    "gain": 1472
   },
   {
     "dimension": 38,
     "dense": 327680,
-    "full_supports": 2847,
+    "full_supports": 2849,
     "partial_points": 576,
-    "star_banks": 26,
-    "root_edges": 616,
-    "lower_bound": 695552,
+    "star_banks": 24,
+    "root_edges": 622,
+    "lower_bound": 695800,
     "comparison": 685644,
-    "gain": 9908
+    "gain": 10156
   }
 ]

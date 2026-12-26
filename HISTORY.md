@@ -6,7 +6,7 @@ Dated milestones and comparison history retained from the main README. [Current 
 
 26 December 2026 — [Coupled exchanges in four dimensions](verifications/improved/dim41-45-coupled-exchanges/) give **1,460,076 in 41D**, **2,921,660 in 43D**, **4,940,969 in 44D** and **7,656,143 in 45D**. The gains over the [26 December table](upper_bounds/cohn_20261226.json) are 2, 33, 4 and 133. The 45D construction moves 942 shared neighbors to admit 133 points.
 
-26 December 2026 — [Signed support extensions](verifications/improved/dim34-38-signed-support-extensions/) give **404,284** in 34D, **456,464** in 35D, **600,728** in 37D and **695,552** in 38D. The gains over the preceding repository certificates are 4, 4, 1,092 and 9,908 points.
+26 December 2026 — [Signed support extensions](verifications/improved/dim34-38-signed-support-extensions/) give **404,284** in 34D, **456,468** in 35D, **601,108** in 37D and **695,800** in 38D. The gains over the starting certificates are 4, 8, 1,472 and 10,156 points. A second search added 4 in 35D, 380 in 37D and 248 in 38D relative to [the first version](https://github.com/alexlegeartis/KissingNumbers/commit/c6cfb1ebf82103817e7bca361462e238772bc8bb).
 
 26 December 2026 — [An antipodal configuration in 32D](verifications/improved/dim32-antipodal-orbits/) gives **353,024 points** in **176,512 opposite pairs**. This adds 32 to the earlier repository count and matches [Kremer and Ma](README.md#results-and-construction-history).
 
@@ -739,7 +739,7 @@ The gap below is the registered construction minus the entry at retrieval. The [
 | 29 | 232,392 | 232,515 | +123 | Takhanov | 232,515 | 232,515 |
 | 30 | 249,300 | 249,336 | +36 | Takhanov | 249,336 | 249,336 |
 | 31 | 251,536 | 251,942 | +406 | This repository | 251,942 | 251,942 |
-| 35 | 415,382 | 415,384 | +2 | This repository | 415,384 | 456,464 |
+| 35 | 415,382 | 415,384 | +2 | This repository | 415,384 | 456,468 |
 | 43 | 2,921,078 | 2,921,383 | +305 | This repository | 2,921,627 | 2,921,660 |
 | 45 | 7,655,897 | 7,655,929 | +32 | This repository | 7,656,010 | 7,656,143 |
 
@@ -805,7 +805,7 @@ comparison is given separately by its source.
 | 29 | 209 968 | 210 495 | [K. Li](https://github.com/Felpix-Studios/kissing-number/tree/main/preprints/leech-lift-d28-d31) | 232 515 | 232 515 |
 | 30 | 221 012 | 222 073 | [K. Li](https://github.com/Felpix-Studios/kissing-number/tree/main/preprints/leech-lift-d28-d31) | 249 336 | 249 336 |
 | 31 | 238 662 | 241 079 | [K. Li](https://github.com/Felpix-Studios/kissing-number/tree/main/preprints/leech-lift-d28-d31) | 251 942 | 251 942 |
-| 38 | 591 612 | 605 322 | [Q. Lin](https://github.com/QH-Lin/kissing-numbers-33-39) | 662 556 | 695 552 |
+| 38 | 591 612 | 605 322 | [Q. Lin](https://github.com/QH-Lin/kissing-numbers-33-39) | 662 556 | 695 800 |
 | 39 | 756 116 | 768 916 | [Q. Lin](https://github.com/QH-Lin/kissing-numbers-33-39) | 834 460 | 885 964 |
 
 The retained 29–30D and 38–39D certificates exceed those intervening records.

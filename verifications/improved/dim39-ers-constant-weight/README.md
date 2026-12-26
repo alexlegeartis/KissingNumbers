@@ -132,8 +132,8 @@ As of 2026-08-19:
 | 32 | 345408 | 346432 | 346432 | Echols 2026 | **353 024** |
 | 33 | 360640 | 362048 | 362048 | Echols 2026 | **375 804** |
 | 34 | 380868 | 381124 | 381124 | Echols 2026 | **404 284** |
-| 37 | 494312 | 496232 | 496232 | Echols 2026 | **600 728** |
-| **38** | 566652 | 566652 | **591612** | this project, but by a different construction — the ERS value here is 570236 | **695 552** |
+| 37 | 494312 | 496232 | 496232 | Echols 2026 | **601 108** |
+| **38** | 566652 | 566652 | **591612** | this project, but by a different construction — the ERS value here is 570236 | **695 800** |
 | **39** | 755988 | 755988 | **756116** | this project | **885 964** |
 
 The comparison and ERS counts above are historical. The 13 November 2026
