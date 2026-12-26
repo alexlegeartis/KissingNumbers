@@ -1,0 +1,26 @@
+[
+  {
+    "dimension": 43,
+    "retained": 2921556,
+    "added": 116,
+    "lower_bound": 2921672,
+    "comparison": 2921660,
+    "gain": 12
+  },
+  {
+    "dimension": 44,
+    "retained": 4940961,
+    "added": 17,
+    "lower_bound": 4940978,
+    "comparison": 4940969,
+    "gain": 9
+  },
+  {
+    "dimension": 45,
+    "retained": 7654113,
+    "added": 2046,
+    "lower_bound": 7656159,
+    "comparison": 7656143,
+    "gain": 16
+  }
+]

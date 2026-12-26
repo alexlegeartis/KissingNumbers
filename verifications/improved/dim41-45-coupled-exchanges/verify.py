@@ -214,12 +214,13 @@ def rotate(rays, skew, metric):
     return eliminate((eye-a).T, (rays @ (eye+a)).T)
 
 
-def section44(patch, args):
+def geometry44():
     p = np.load(old.D4 / 'ambient.npz')
     f = np.load(old.D4 / 'families.npz')
     g, n = p['gram'].astype(np.int64), p['normals'].astype(np.int64)
     lines = (OLD / 'frame.txt').read_text().splitlines()
     b = np.array([list(map(int, x.split()[2:])) for x in lines if x.startswith('B ')])
+    assert b.shape == (44, 48) and not (b @ g @ n.T).any()
     metric = b @ g @ b.T
     frame = np.vstack((b, n))
     inv = np.rint(324*np.linalg.inv(frame)).astype(np.int64)
@@ -241,7 +242,7 @@ def section44(patch, args):
     jobs = {j: (residues[tuple(l)], r, pops.pop((tuple(l), r)))
             for j, (l, r, h) in enumerate(families)}
     assert not pops and jobs[7][1] == 72 and all(h == 0 for l, r, h in families)
-    # The normal representative bounds every core-to-outer product by 0.487.
+    # The normal representative bounds every core-to-outer product by 0.48687.
     normal_metric = n @ g @ n.T
     profiles = np.array(list(product(range(-4, 5), repeat=4)), dtype=np.int64)
     adj = np.rint(324*np.linalg.inv(normal_metric)).astype(np.int64)
@@ -251,7 +252,12 @@ def section44(patch, args):
         if j != 7:
             match = np.all((profiles @ adj + families[7][0] - label) % 324 == 0, axis=1)
             cost = int(costs[match].min())
-            assert (1000*(27*r+cost))**2 <= (974*27)**2*72*r
+            assert (100000*(27*r+cost))**2 <= (97374*27)**2*72*r
+    return metric, jobs
+
+
+def section44(patch, args):
+    metric, jobs = geometry44()
     rays = old.bounded(patch['rays'], 10**14)
     old.pairwise(rays, metric)
     rotated = rotate(rays, old.bounded(patch['skew'], 10**15), metric)

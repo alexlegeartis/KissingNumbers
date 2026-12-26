@@ -45,6 +45,8 @@ registry offline. The historical baselines used by `floor_for` remain unchanged.
 
 ## Construction notes by dimension
 
+26 December 2026 — [Local exchanges and a larger rotation](verifications/improved/dim43-45-wider-exchanges/) give **2,921,672 in 43D**, **4,940,978 in 44D** and **7,656,159 in 45D**. The gains over the preceding constructions are 12, 9 and 16. The gains over the [26 December table](upper_bounds/cohn_20261226.json) are 45, 13 and 149.
+
 26 December 2026 — [Coupled exchanges in four dimensions](verifications/improved/dim41-45-coupled-exchanges/) give **1,460,076 in 41D**, **2,921,660 in 43D**, **4,940,969 in 44D** and **7,656,143 in 45D**. The gains over the [26 December table](upper_bounds/cohn_20261226.json) are 2, 33, 4 and 133. The 45D construction moves 942 shared neighbors to admit 133 points.
 
 26 December 2026 — [Signed support extensions](verifications/improved/dim34-38-signed-support-extensions/) give **404,284** in 34D, **456,468** in 35D, **601,108** in 37D and **695,800** in 38D. The gains over the preceding repository certificates are 4, 8, 1,472 and 10,156 points.
@@ -211,7 +213,7 @@ and SHA-256 inventory, before being removed here. The unrestricted bound remains
 `40 <= tau(5) <= 44`.
 
 
-### `verifications/improved/` — 302 packages, 70 dimensions
+### `verifications/improved/` — 303 packages, 70 dimensions
 
 Every current claim is in this tier. The historical 96D ERS evaluation remains
 in `closed/dim96-ers-takeover/`; the new doubled-support construction is larger.
@@ -425,7 +427,8 @@ For the December gains, run these commands from the repository root with Python 
 
 ```bash
 python common/check_cohn.py
-python verifications/improved/dim41-45-coupled-exchanges/verify.py --workers 8
+python verifications/improved/dim41-45-coupled-exchanges/verify.py 41 --workers 8
+OPENBLAS_NUM_THREADS=1 python verifications/improved/dim43-45-wider-exchanges/verify.py --workers 8
 python verifications/improved/dim34-38-signed-support-extensions/verify.py
 python verifications/improved/dim35-37-octad-rebuild/verify.py
 python verifications/improved/dim39-signed-octad-exchanges/verify.py
@@ -446,7 +449,7 @@ remain tied to its earlier registry scope until the deferred paper update.
 python run_all.py          # 274 scripts, including exact certificate replays
 python run_all.py --changed   # skip jobs whose inputs have not moved since they passed
 python run_all.py --only dim31 # just the jobs whose label or command matches
-python run_all.py --full   # 391 scripts: adds the all-pairs sweep, the
+python run_all.py --full   # 392 scripts: adds the all-pairs sweep, the
                            # negative controls, the class regeneration and the LP brackets
 python run_all.py --list   # what would run, and roughly how long each takes
 python run_all.py --only p48-heads  # October constructions: exact consistency replay
