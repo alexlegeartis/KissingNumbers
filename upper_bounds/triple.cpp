@@ -91,7 +91,8 @@ bool covered(I top, const Box& box) {
 
 using Edge = std::array<I, 2 * max_degree + 1>;
 using Edges = std::array<Edge, 3>;
-bool coupled = false;
+bool coupled = false, bisector_mode = false;
+#include "bisectors.hpp"
 
 // Upper polynomial of degree d for an edge of Bernstein degree 2d.
 // r[i+j] <= (r[2i]+r[2j]+D*(i-j)^2)/2 by discrete convexity.
@@ -123,11 +124,22 @@ bool check(std::vector<Word>& p, Box box, int depth, const Edges& e) {
   }
   if (++visits > 1000000) return false;
   if (coupled) {
-    I bound = top;
-    for (const auto& r : e)
-      bound += *std::max_element(r.begin(), r.begin() + 2 * d + 1);
-    if (bound <= 0 || covered(bound, box)) return true;
+    if (!bisector_mode) {
+      I bound = top;
+      for (const auto& r : e)
+        bound += *std::max_element(r.begin(), r.begin() + 2 * d + 1);
+      if (bound <= 0 || covered(bound, box)) return true;
+    }
     Edge a = major(e[0]), b = major(e[1]), c = major(e[2]);
+    if (bisector_mode) {
+      // The unadjusted polynomial can be negative even where the full
+      // expression is positive. Only test after adding every envelope.
+      bisectors::add(box, a, b, c);
+      I bound = top;
+      for (const Edge* r : {&a, &b, &c})
+        bound += *std::max_element(r->begin(), r->begin() + h);
+      if (bound <= 0) return true;
+    }
     if constexpr (std::is_same_v<Word, int64_t>) {
       // If the three corrections also fit, try the sign test with
       // 64-bit additions before constructing the Gram comparison.
@@ -210,6 +222,8 @@ bool check(std::vector<Word>& p, Box box, int depth, const Edges& e) {
 }
 int main(int argc, char** argv) {
   if (argc == 2 && std::string(argv[1]) == "--coupled") coupled = true;
+  else if (argc == 2 && std::string(argv[1]) == "--bisectors")
+    coupled = bisector_mode = true;
   else if (argc != 1) return 2;
   if (!(std::cin >> d) || d < 2 || d > max_degree || ((I(-3) >> 1) != -2)) return 2;
   h = d + 1;
@@ -240,8 +254,9 @@ int main(int argc, char** argv) {
     std::copy(p.begin() + h * h * h, p.end(), edge.begin());
     p.resize(h * h * h);
   }
+  if (bisector_mode && !bisectors::read()) return 2;
   int size;
-  if (!(std::cin >> size) || size < 0 || size > 200) return 2;
+  if (!(std::cin >> size) || size < 0 || size > 200 || (bisector_mode && size)) return 2;
   for (int j = 0; j < size; j++) {
     int64_t a, b, c;
     uint64_t hi, lo;

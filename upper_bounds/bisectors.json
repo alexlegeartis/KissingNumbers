@@ -1,0 +1,27 @@
+{
+  "12": {
+    "N": 1347,
+    "blocks": "bisectors_12.json.xz",
+    "sha256": "ad863363ec9ec12dc3ad990f9eaee62ec88cc72be75081de5545bcf91eb1f3fe"
+  },
+  "13": {
+    "N": 2053,
+    "blocks": "bisectors_13.json.xz",
+    "sha256": "7517dc8550f088d05b3e91195ffe75f4ac0c0d0394417bc4a0c0b34a36858995"
+  },
+  "14": {
+    "N": 3154,
+    "blocks": "bisectors_14.json.xz",
+    "sha256": "2f3397275fa18bb2e832e25e5318373d58e3098092ab6c43d4b3ea065c692e4f"
+  },
+  "15": {
+    "N": 4816,
+    "blocks": "bisectors_15.json.xz",
+    "sha256": "d3896afdf0ef520f49e466444fa601e2e33d7f779fdf5d4447d5df2530010d09"
+  },
+  "16": {
+    "N": 7273,
+    "blocks": "bisectors_16.json.xz",
+    "sha256": "d93c3ddce07785344d84ea3da2704536f4d961872b11806c057f5a2937d1209b"
+  }
+}

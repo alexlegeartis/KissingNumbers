@@ -1,6 +1,6 @@
-# Kissing numbers in dimensions 16–96
+# Kissing numbers in dimensions 12–96
 
-A kissing configuration is a set of unit vectors with every pairwise inner product at most 1/2. This repository gives verified lower bounds in **70 dimensions** and verified upper bounds in **80 dimensions from 16 to 96**, excluding 24D.
+A kissing configuration is a set of unit vectors with every pairwise inner product at most 1/2. This repository gives verified lower bounds in **70 dimensions** and verified upper bounds in **84 dimensions from 12 to 96**, excluding 24D.
 
 [Lower bounds](#results-and-construction-history) · [Upper bounds](#unrestricted-records) · [Recent highlights](#recent-updates) · [History](HISTORY.md) · [Verification guide](RESEARCH_GUIDE.md) · [Verification coverage](SOTA_VERIFY.md) · [Sphere-packing companion](https://github.com/alexlegeartis/SpherePackings)
 
@@ -91,23 +91,27 @@ A kissing configuration is a set of unit vectors with every pairwise inner produ
 
 ## Unrestricted records
 
-**26 December 2026.** We lowered the 25 December upper bounds in **32 dimensions**, covering 16–48D except 24D. In **48D** the upper bound fell from **846,960,383** to **834,573,813**, a decrease of **12,386,570 (1.462473%)**.
+**26 December 2026.** We lowered the previous upper bounds in **36 dimensions**, covering 12–48D except 24D. In **48D** the upper bound fell from **846,960,383** to **834,573,813**, a decrease of **12,386,570 (1.462473%)**.
 
 In **[49–96D](upper_bounds/EXTENDED.md#dimensions-4996)** all 48 upper bounds beat the certified optimum of the [two-point polynomial method](upper_bounds/BANDS.md#sharp-integer-comparison-for-the-two-point-lp) after rounding down. The largest relative gain is **3.252831% in 89D**. [Download all bounds in 9–96D except 24D as CSV](upper_bounds/bounds_9_96.csv).
 
-[Henry Cohn’s table](https://cohn.mit.edu/kissing-numbers/#data) credits A. Kravatskiy and this repository for our first 26 upper bounds in 16D, 23D and 25–48D. Since the [26 December snapshot](upper_bounds/cohn_20261226.json), we have improved **17D through 22D** and lowered our own bounds in **23D and 25–48D**. The [replay guide](upper_bounds/README.md#replay) compares the releases.
+[Henry Cohn’s table](https://cohn.mit.edu/kissing-numbers/#data) credits A. Kravatskiy and this repository for our first 26 upper bounds in 16D, 23D and 25–48D. Since the [26 December snapshot](upper_bounds/cohn_20261226.json), we have improved **12–15D and 17–22D** and lowered our own bounds in **16D, 23D and 25–48D**. The [replay guide](upper_bounds/README.md#replay) compares the releases.
 
-The bounds apply to every kissing configuration, with no symmetry assumptions. The prior upper bounds $U$ are listed in [Chance Kremer’s 17 December 2026 certificates](https://github.com/calistra-labs/calistra-math-proofs/tree/ed6b6ad2b93a44d1bd4b8960de01589a9558e0ce/kissing-upper-bounds). They match the [25 December snapshot](common/cohn_20261225.json) in all 32 dimensions.
+The bounds apply to every kissing configuration, with no symmetry assumptions. The prior upper bound $U$ for 12D is [Qiyuan Gu’s 1,347](https://doi.org/10.5281/zenodo.25225801). The other prior bounds are listed in [Chance Kremer’s 17 December 2026 certificates](https://github.com/calistra-labs/calistra-math-proofs/tree/ed6b6ad2b93a44d1bd4b8960de01589a9558e0ce/kissing-upper-bounds). They match the [25 December snapshot](common/cohn_20261225.json) in those 35 dimensions.
 
 The lower bounds $L$ use the [26 December snapshot](upper_bounds/cohn_20261226.json) with our later improvements in [34–35D and 37–38D](verifications/improved/dim34-38-signed-support-extensions/), [36D](verifications/improved/dim35-37-octad-rebuild/), [39–40D](verifications/improved/dim39-40-five-block-orbits/), [41D](verifications/improved/dim41-45-coupled-exchanges/) and [43–45D](verifications/improved/dim43-45-wider-exchanges/). For our upper bound $B$, **gain** is $(U-B)/U$ and **gap closed** is $(U-B)/(U-L)$.
 
-The [coupled certificates](upper_bounds/EXTENDED.md#verifying-the-coupled-certificates) check each triangle with its three edge contributions. **Full blocks** denotes the earlier proof using separate polynomial bounds. Each method links to its certificate.
+The [coupled certificates](upper_bounds/EXTENDED.md#verifying-the-coupled-certificates) check each triangle with its three edge contributions. In 12–16D, the [bisector inequality](upper_bounds/BISECTORS.md) also bounds how much the remaining points can contribute along each pair’s bisector. Each method links to its certificate.
 
-[Proof](upper_bounds/README.md#a-fixed-cardinality-inequality) · [Reproduce the 80 bounds](upper_bounds/README.md#replay) · [Earlier certificates](upper_bounds/README.md#sources)
+[Proof](upper_bounds/README.md#a-fixed-cardinality-inequality) · [Reproduce the 84 bounds](upper_bounds/README.md#replay) · [Earlier certificates](upper_bounds/README.md#sources)
 
 | n | Lower | Prior / source | Our upper | Decrease | Gain | Gap closed | Method |
 |---:|---:|---:|---:|---:|---:|---:|---|
-| 16 | [4,320](common/cohn_20261225.json#L223-L225) | 7,312<br>[Chance Kremer](https://github.com/calistra-labs/calistra-math-proofs/blob/ed6b6ad2b93a44d1bd4b8960de01589a9558e0ce/kissing-upper-bounds/README.md?plain=1#L43) | **7,311** | 1 | 0.013676% | 0.033422% | [Full blocks](upper_bounds/certificates.json#L268-L272) |
+| 12 | [841](common/cohn_20261225.json#L187-L189) | 1,347<br>[Qiyuan Gu](https://doi.org/10.5281/zenodo.25225801) | **1,346** | 1 | 0.074239% | 0.197628% | [Bisectors](upper_bounds/bisectors.json#L2-L6) |
+| 13 | [1,154](common/cohn_20261225.json#L196-L198) | 2,062<br>[Chance Kremer](https://github.com/calistra-labs/calistra-math-proofs/blob/ed6b6ad2b93a44d1bd4b8960de01589a9558e0ce/kissing-upper-bounds/README.md?plain=1#L40) | **2,052** | 10 | 0.484966% | 1.101322% | [Bisectors](upper_bounds/bisectors.json#L7-L11) |
+| 14 | [1,932](common/cohn_20261225.json#L205-L207) | 3,172<br>[Chance Kremer](https://github.com/calistra-labs/calistra-math-proofs/blob/ed6b6ad2b93a44d1bd4b8960de01589a9558e0ce/kissing-upper-bounds/README.md?plain=1#L41) | **3,153** | 19 | 0.598991% | 1.532258% | [Bisectors](upper_bounds/bisectors.json#L12-L16) |
+| 15 | [2,564](common/cohn_20261225.json#L214-L216) | 4,851<br>[Chance Kremer](https://github.com/calistra-labs/calistra-math-proofs/blob/ed6b6ad2b93a44d1bd4b8960de01589a9558e0ce/kissing-upper-bounds/README.md?plain=1#L42) | **4,815** | 36 | 0.742115% | 1.574115% | [Bisectors](upper_bounds/bisectors.json#L17-L21) |
+| 16 | [4,320](common/cohn_20261225.json#L223-L225) | 7,312<br>[Chance Kremer](https://github.com/calistra-labs/calistra-math-proofs/blob/ed6b6ad2b93a44d1bd4b8960de01589a9558e0ce/kissing-upper-bounds/README.md?plain=1#L43) | **7,272** | 40 | 0.547046% | 1.336898% | [Bisectors](upper_bounds/bisectors.json#L22-L26) |
 | 17 | [5,730](common/cohn_20261225.json#L232-L234) | 10,951<br>[Chance Kremer](https://github.com/calistra-labs/calistra-math-proofs/blob/ed6b6ad2b93a44d1bd4b8960de01589a9558e0ce/kissing-upper-bounds/README.md?plain=1#L44) | **10,950** | 1 | 0.009132% | 0.019153% | [Coupled edges](upper_bounds/extension.json#L2-L6) |
 | 18 | [8,358](common/cohn_20261225.json#L241-L243) | 16,368<br>[Chance Kremer](https://github.com/calistra-labs/calistra-math-proofs/blob/ed6b6ad2b93a44d1bd4b8960de01589a9558e0ce/kissing-upper-bounds/README.md?plain=1#L45) · [Qiyuan Gu](https://doi.org/10.5281/zenodo.25225801) | **16,366** | 2 | 0.012219% | 0.024969% | [Coupled edges](upper_bounds/extension.json#L7-L11) |
 | 19 | [12,460](common/cohn_20261225.json#L250-L252) | 24,366<br>[Chance Kremer](https://github.com/calistra-labs/calistra-math-proofs/blob/ed6b6ad2b93a44d1bd4b8960de01589a9558e0ce/kissing-upper-bounds/README.md?plain=1#L46) · [Qiyuan Gu](https://doi.org/10.5281/zenodo.25225801) | **24,364** | 2 | 0.008208% | 0.016798% | [Coupled edges](upper_bounds/extension.json#L12-L16) |
@@ -178,7 +182,8 @@ The [coupled certificates](upper_bounds/EXTENDED.md#verifying-the-coupled-certif
 For the [unrestricted upper bounds](#unrestricted-records), run these commands from the repository root with Python 3.10+ and a C++17 compiler supporting `__int128`. All [proof inputs](upper_bounds/README.md#sources) are included.
 
 ```sh
-python -B -S -m upper_bounds              # all 80 upper bounds
+python -B -S -m upper_bounds 12 13 14 15 16  # bisectors
+python -B -S -m upper_bounds              # all 84 upper bounds
 python -B -S -m upper_bounds 16 23        # two examples
 python -B -S -m upper_bounds --reference  # 30 comparison certificates
 ```

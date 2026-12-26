@@ -12,7 +12,9 @@ from .__main__ import (
     RUN,
     check_band,
     check_direct,
+    ADDITIONAL_PRIORS,
     read_bands,
+    read_bisectors,
     read_edges,
 )
 from .bands import SCALE, evaluate, ordinates, peak, stationary, upper
@@ -36,11 +38,11 @@ class ExtensionTests(unittest.TestCase):
                 self.assertNotIn(nums[0], rows)
                 rows[nums[0]] = nums[1:]
         certs = json.loads((RUN / "certificates.json").read_text())
-        edges = read_edges(certs)
-        self.assertEqual(set(rows), set(range(16, 97)) - {24})
+        edges = read_edges(certs) | read_bisectors(certs)
+        self.assertEqual(set(rows), set(range(12, 97)) - {24})
         for key, row in (certs | edges).items():
             n = int(key)
-            prior = certs[key]["N"] - 1 if key in certs else {17: 10951, 18: 16368}[n]
+            prior = (certs[key]["N"] - 1 if key in certs else ADDITIONAL_PRIORS[key])
             bound = row["N"] - 1
             self.assertEqual(rows[n], [prior, bound, prior - bound])
             if key in edges:
@@ -58,14 +60,14 @@ class ExtensionTests(unittest.TestCase):
             [int(row["dimension"]) for row in rows], sorted(set(range(9, 97)) - {24})
         )
         certs = json.loads((RUN / "certificates.json").read_text())
-        certs.update(read_edges(certs))
+        certs.update(read_edges(certs) | read_bisectors(certs))
         refs = json.loads((RUN / "reference.json").read_text())
         for row in rows:
             key = row["dimension"]
             n = int(key)
             bound = int(row["upper"])
-            if n < 16:
-                self.assertEqual(bound, [361, 550, 865, 1347, 2062, 3172, 4851][n - 9])
+            if n < 12:
+                self.assertEqual(bound, [361, 550, 865, 1347][n - 9])
                 self.assertTrue(row["evidence"].startswith("reference_"))
                 self.assertFalse(
                     row["decrease"] or row["comparison"] or row["previous_upper"]
@@ -74,8 +76,10 @@ class ExtensionTests(unittest.TestCase):
             if n <= 48:
                 self.assertEqual(bound, certs[key]["N"] - 1)
                 self.assertEqual(row["evidence"], certs[key]["blocks"])
-                prior = refs[key]["upper"] if key in refs else {17: 10951, 18: 16368}[n]
-                self.assertEqual(row["comparison"], "Cohn_2026_12_25")
+                prior = refs[key]["upper"] if key in refs else ADDITIONAL_PRIORS[key]
+                self.assertEqual(
+                    row["comparison"], "Gu_2026" if n == 12 else "Cohn_2026_12_25"
+                )
             else:
                 self.assertEqual(bound, self.rows[key]["upper"])
                 self.assertEqual(row["evidence"], "bands_49_96.json.xz")

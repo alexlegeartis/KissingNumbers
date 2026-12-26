@@ -21,7 +21,9 @@ RUN = HERE
 ARCHIVE = HERE / "calistra.json.xz"
 
 EXT = HERE
-ADDITIONAL_PRIORS = {"17": 10951, "18": 16368}
+ADDITIONAL_PRIORS = {
+    "12": 1347, "13": 2062, "14": 3172, "15": 4851, "17": 10951, "18": 16368,
+}
 BANDS_SHA256 = "63f2dcd191e055e7e8b7ae75a30867d70f2d5a389cb216451d1c62f91c7bf164"
 
 
@@ -59,6 +61,40 @@ def read_edges(certs):
     return rows
 
 
+def read_bisectors(certs):
+    rows = json.loads((EXT / "bisectors.json").read_text())
+    if set(rows) != {"12", "13", "14", "15", "16"}:
+        raise ValueError("incomplete bisector certificates")
+    prior = ADDITIONAL_PRIORS | {"16": certs["16"]["N"] - 1}
+    for key, row in rows.items():
+        if (
+            row["blocks"] != f"bisectors_{key}.json.xz"
+            or type(row["N"]) is not int
+            or not 3 <= row["N"] <= prior[key]
+        ):
+            raise ValueError("invalid bisector certificate index")
+    return rows
+
+
+def bisector_grid(data, bits, volume, axis):
+    """Match the exact price lattice by rounding both upper bounds upwards."""
+    grid = data["grid"]
+    prices = data["prices"]
+    if (
+        type(grid) is not int
+        or not 0 <= grid <= bits
+        or type(prices) is not list
+        or len(prices) != 47
+        or any(type(x) is not int or not 0 <= x <= 1 << 40 for x in prices)
+    ):
+        raise ValueError("invalid bisector parameters")
+
+    def rescale(values):
+        return [-((-v) >> (bits - grid)) for v in values]
+
+    return rescale(volume), rescale(axis), (data["N"] - 2, *prices)
+
+
 def compile_checker(exe):
     subprocess.run(
         [
@@ -74,7 +110,7 @@ def compile_checker(exe):
     )
 
 
-def triple(exe, d, ordinates, rules=(), bits=0, *, edge=None):
+def triple(exe, d, ordinates, rules=(), bits=0, *, edge=None, bisectors=None):
     if len(ordinates) != (d + 1) ** 3:
         raise ValueError("wrong number of ordinates")
     data = str(d) + "\n" + " ".join(map(str, ordinates)) + "\n"
@@ -82,8 +118,12 @@ def triple(exe, d, ordinates, rules=(), bits=0, *, edge=None):
     if edge is not None:
         if len(edge) != 2 * d + 1:
             raise ValueError("wrong edge degree")
-        command.append("--coupled")
+        command.append("--bisectors" if bisectors is not None else "--coupled")
         data += " ".join(map(str, edge)) + "\n"
+    if bisectors is not None:
+        if edge is None or rules or len(bisectors) != 48:
+            raise ValueError("incompatible bisector arguments")
+        data += " ".join(map(str, bisectors)) + "\n"
     data += str(len(rules)) + "\n"
     for a, b, c, t in rules:
         # Round allowances down on the same lattice as the upper ordinates.
@@ -148,7 +188,8 @@ def check_direct(n, reference, cert, exe):
     N = cert["N"]
     if type(N) is not int or not 3 <= N <= reference["upper"] or not 4 <= n <= 48:
         raise ValueError("bad dimension or cardinality")
-    joint = cert["blocks"] in (f"coupled_{n}.json.xz", f"edges_{n}.json.xz")
+    priced = cert["blocks"] == f"bisectors_{n}.json.xz"
+    joint = priced or cert["blocks"] in (f"coupled_{n}.json.xz", f"edges_{n}.json.xz")
     path = EXT / cert["blocks"] if joint else RUN / f"blocks_{n}.json.xz"
     raw = lzma.decompress(path.read_bytes())
     if cert["blocks"] != path.name or hashlib.sha256(raw).hexdigest() != cert["sha256"]:
@@ -156,8 +197,11 @@ def check_direct(n, reference, cert, exe):
     data = json.loads(raw)
     d = len(data["Y"]) - 1
     if joint:
-        volume, axis, _bits, margin = coupled(n, N, data)
-        status = triple(exe, d, volume, edge=axis)
+        volume, axis, bits, margin = coupled(n, N, data)
+        terms = None
+        if priced:
+            volume, axis, terms = bisector_grid(data, bits, volume, axis)
+        status = triple(exe, d, volume, edge=axis, bisectors=terms)
         return N - 1, margin, status
     if (data["n"], data["N"], data["bits"]) != (n, N, 90) or not 2 <= d <= 32:
         raise ValueError("block certificate parameters")
@@ -240,7 +284,7 @@ def main():
         raise ValueError("inconsistent dimension lists")
     table = refs if args.reference else certs
     if not (args.initial or args.previous or args.reference or args.legacy):
-        table = certs | read_edges(certs) | read_bands()
+        table = certs | read_edges(certs) | read_bisectors(certs) | read_bands()
     dims = args.dimension or sorted(map(int, table))
     for n in dims:
         if str(n) not in table:

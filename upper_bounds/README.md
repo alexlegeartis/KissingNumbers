@@ -1,7 +1,8 @@
-# Unrestricted kissing bounds in 16–96D except 24D
+# Unrestricted kissing bounds in 12–96D except 24D
 
-The [comparison table](../README.md#unrestricted-records) gives 32 strict decreases from the December 17 bounds.
-The [extension](EXTENDED.md) lists all 80 verified bounds and covers the new
+The [comparison table](../README.md#unrestricted-records) gives 36 strict decreases against Gu in 12D and the December 17 bounds in 13–48D except 24D.
+The [extension](EXTENDED.md) lists all 84 verified bounds and covers the new
+[bisector bounds in 12–16D](BISECTORS.md),
 [coupled certificates](EXTENDED.md#verifying-the-coupled-certificates) and
 [projected neighbor proof](BANDS.md) for 49–96D.
 
@@ -12,11 +13,12 @@ From the repository root, these commands verify the full matrices, the complete
 results table, the 30 comparison certificates and small positive and negative controls.
 
 ```sh
+python -B -S -m upper_bounds 12 13 14 15 16
 python -B -S -m upper_bounds 17 18 48 72 96
 python -B -S -m upper_bounds --initial 40 41 42 43 44 45 46 47 48
 python -B -S -m upper_bounds
 python -B -S -m upper_bounds --reference
-python -B -S -m unittest upper_bounds.test_certificates upper_bounds.test_bands
+python -B -S -m unittest upper_bounds.test_certificates upper_bounds.test_bands upper_bounds.test_bisectors
 ```
 
 The [reader](__main__.py) uses the Python standard library and compiles

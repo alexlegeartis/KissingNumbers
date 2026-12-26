@@ -14,7 +14,7 @@ from pathlib import Path
 
 from .coupled import coupled, diagonal
 from .wedges import count, nonpositive, price
-from .__main__ import HERE, compile_checker, read_edges, triple
+from .__main__ import HERE, compile_checker, read_bisectors, read_edges, triple
 from .bounds import capacity, lower, pairbound, root, root_power
 from .kernel import build, cube, direct, extra, increment, pd
 
@@ -40,8 +40,9 @@ class HarmonicTests(unittest.TestCase):
         self.assertEqual(set(certs), set(refs))
         updated = (HERE / "extension.json").read_text()
         extension = read_edges(certs)
-        certs.update(extension)
-        self.assertEqual(set(certs), {str(n) for n in range(16, 49) if n != 24})
+        bisectors = read_bisectors(certs)
+        certs.update(extension | bisectors)
+        self.assertEqual(set(certs), {str(n) for n in range(12, 49) if n != 24})
         readme = (HERE.parent / "README.md").read_text(encoding="utf-8")
         snapshot = json.loads((HERE.parent / "common/cohn_20261225.json").read_text())
         cohn = {x["dimension"]: x for x in snapshot["bounds"]}
@@ -69,11 +70,17 @@ class HarmonicTests(unittest.TestCase):
             if L > current[n]["lower"]:
                 self.assertIn("](verifications/improved/", low)
                 self.assertTrue((HERE.parent / low.split("](")[1][:-1]).is_dir())
+            if n == 12:
+                U = 1347
             self.assertLessEqual(L, B)
             self.assertLess(B, U)
-            self.assertEqual(U, cohn[n]["upper_bound"])
+            if n != 12:
+                self.assertEqual(U, cohn[n]["upper_bound"])
             self.assertTrue(low.startswith(f"[{L:,}]("))
-            self.assertTrue(old.startswith(f"{U:,}<br>[Chance Kremer]("))
+            if n == 12:
+                self.assertEqual(old, "1,347<br>[Qiyuan Gu](https://doi.org/10.5281/zenodo.25225801)")
+            else:
+                self.assertTrue(old.startswith(f"{U:,}<br>[Chance Kremer]("))
             if n in (18, 19, 23):
                 self.assertIn(
                     "[Qiyuan Gu](https://doi.org/10.5281/zenodo.25225801)", old
@@ -84,6 +91,8 @@ class HarmonicTests(unittest.TestCase):
             self.assertEqual(gap, f"{Decimal(100)*(U-B)/(U-L):.6f}%")
 
             filename = "extension" if dim in extension else "certificates"
+            if dim in bisectors:
+                filename = "bisectors"
             link = re.fullmatch(
                 rf"\[([^]]+)\]\(upper_bounds/{filename}\.json#L(\d+)-L(\d+)\)", method
             )
@@ -91,12 +100,16 @@ class HarmonicTests(unittest.TestCase):
             label, start, end = link.groups()
             if "blocks" in row:
                 expected = "Coupled edges" if dim in extension else "Full blocks"
+                if dim in bisectors:
+                    expected = "Bisectors"
                 self.assertEqual(label, expected)
                 self.assertTrue((HERE / row["blocks"]).is_file())
             else:
                 self.assertEqual("Rank-one" in label, bool(row["extras"]))
                 self.assertEqual("caps" in label, bool(row["caps"]))
             source = updated if dim in extension else data
+            if dim in bisectors:
+                source = (HERE / "bisectors.json").read_text()
             excerpt = "".join(source.splitlines()[int(start) - 1 : int(end)]).rstrip(",")
             self.assertEqual(json.loads("{" + excerpt + "}"), {dim: row})
 
