@@ -18,7 +18,7 @@ Checkpoint: **28 October 2026**. Both new bounds pass two exact proof representa
 | Dimension | Previous repository bound | Retained construction | Increase | Current repository result |
 |---|---:|---:|---:|---:|
 | 36 | 501,672 | **501,687** | **15** | **538,136** |
-| 37 | 505,488 | **505,503** | **15** | **599,636** |
+| 37 | 505,488 | **505,503** | **15** | **600,728** |
 
 The fixed base has 403,704 points. Replacing 147 retained original phase orbits
 by 165 new ones gives 32,661 orbits, hence **501,687** equatorial points.

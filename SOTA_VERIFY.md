@@ -439,6 +439,8 @@ The 27 October [26–31D residual completion package](verifications/improved/dim
 
 ## Current verification scope
 
+26 December 2026 — [Signed support extensions](verifications/improved/dim34-38-signed-support-extensions/) give **404,284** in 34D, **456,464** in 35D, **600,728** in 37D and **695,552** in 38D. The gains over the preceding repository certificates are 4, 4, 1,092 and 9,908 points. Run `python run_all.py --sota --quick --only dim34-38-signed-support-extensions` for the four exact checks.
+
 26 December 2026 — [An antipodal configuration in 32D](verifications/improved/dim32-antipodal-orbits/) gives **353,024 points** in **176,512 opposite pairs**. This adds 32 to the earlier repository count and matches [Kremer and Ma](README.md#results-and-construction-history). Run `python verifications/improved/dim32-antipodal-orbits/verify.py` with Python 3.10 or later and its standard library.
 
 26 December 2026 — [Five blocks of eight coordinates](verifications/improved/dim39-40-five-block-orbits/) give **885,964 in 39D** and **1,270,640 in 40D**, gains of **44,984** and **58,240** over [Ma’s bounds in the 26 December table](upper_bounds/cohn_20261226.json). In 40D, 27 orbit representatives generate 4,765 full octads. Deleting one axis leaves 3,812 in 39D. Run `python verifications/improved/dim39-40-five-block-orbits/verify.py` with Python 3.10 or later and its standard library.
@@ -447,7 +449,7 @@ The 27 October [26–31D residual completion package](verifications/improved/dim
 
 26 December 2026 — [New octad families in 35–37D](verifications/improved/dim35-37-octad-rebuild/) give **456,460**, **538,136** and **599,636** points. They exceed [Ma’s bounds](upper_bounds/cohn_20261226.json) by **116**, **640** and **5,196** respectively. The standalone integer replay checks every layer using Python 3.10+ and the standard library.
 
-The [38D certificate](verifications/improved/dim33-38-joint-sign-exchanges/) gives **685,644**, four above the 685,640 listed in [Cohn’s live table](https://cohn.mit.edu/kissing-numbers/) on the later check of 25 December. Run `python run_all.py --sota --quick --only dim33-38-joint-sign-exchanges` to replay the lower bounds. A [separate C++ check](research/signed-support-barriers-20261225/) establishes conditional limits on further changes in 32–40D.
+The [previous 38D certificate](verifications/improved/dim33-38-joint-sign-exchanges/) gives **685,644**, four above the 685,640 listed in [Cohn’s live table](https://cohn.mit.edu/kissing-numbers/) on the later check of 25 December. Run `python run_all.py --sota --quick --only dim33-38-joint-sign-exchanges` to replay the lower bounds. A [separate C++ check](research/signed-support-barriers-20261225/) establishes conditional limits on further changes in 32–40D.
 
 25 December 2026 — [Joint changes to supports, signs and stars](verifications/improved/dim33-38-joint-sign-exchanges/) improve [S. Ma’s witnesses](https://github.com/seanmamasde/llmcosolver/tree/2d4f6188f254d92d7dce4a47151230ec098d0829/examples/gemma4_kissing#dimensions-covered-by-cohn) by **68 points in 33D, 64 in 34D and 132 in 38D**.
 

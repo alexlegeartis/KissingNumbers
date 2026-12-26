@@ -1022,8 +1022,9 @@ for _package, _dimensions in (
             bad(_package + ': inconsistent ledger for %dD' % _d)
         add(_d, _size, _package, 'verify.py: changed layers and exact population ledger')
 
-# Use the preceding repository count for the 32D tie and dated external comparisons otherwise.
+# Check each signed construction against its own dated or preceding repository count.
 for _package, _dimensions, _comparisons in (
+        ('dim34-38-signed-support-extensions', [34, 35, 37, 38], [404280, 456460, 599636, 685644]),
         ('dim32-antipodal-orbits', [32], [352992]),
         ('dim33-38-joint-sign-exchanges', [33, 34, 38], [375736, 404216, 685512]),
         ('dim35-37-octad-rebuild', [35, 36, 37], [456344, 537496, 594440]),
@@ -3092,6 +3093,7 @@ if '--write-results' in sys.argv and not fail:
         'dim39-qr-pentapolar': 'QR quotient fibres at five rational heads with exact sparse pruning',
         'dim40-affine-shells': 'affine lattice shells and eight minimum-shell vectors, verified by exact integer products',
         'dim40-affine-centre-refill': 'alternate affine centre and thirteen individual short-shell points',
+        'dim34-38-signed-support-extensions': 'Projective extensions, half octads and reciprocal stars',
         'dim32-antipodal-orbits': 'Antipodal octad orbits',
         'dim39-40-five-block-orbits': 'Five-block orbits and stars',
         'dim39-signed-octad-exchanges': 'Order-three symmetry and signed octad exchanges',
@@ -3207,6 +3209,8 @@ if '--write-results' in sys.argv and not fail:
     PKGTREE = {'dim96-ers-takeover': 'closed'}
     out = []
     out.append("# Results")
+    out.append("")
+    out.append('26 December 2026 — [Signed support extensions](verifications/improved/dim34-38-signed-support-extensions/) give **404,284** in 34D, **456,464** in 35D, **600,728** in 37D and **695,552** in 38D. The gains over the preceding repository certificates are 4, 4, 1,092 and 9,908 points.')
     out.append("")
     out.append('26 December 2026 — [An antipodal configuration in 32D](verifications/improved/dim32-antipodal-orbits/) gives **353,024 points** in **176,512 opposite pairs**. This adds 32 to the earlier repository count and matches [Kremer and Ma](README.md#results-and-construction-history).')
     out.append("")

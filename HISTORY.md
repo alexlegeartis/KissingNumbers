@@ -4,6 +4,8 @@ Dated milestones and comparison history retained from the main README. [Current 
 
 ## Recent updates
 
+26 December 2026 — [Signed support extensions](verifications/improved/dim34-38-signed-support-extensions/) give **404,284** in 34D, **456,464** in 35D, **600,728** in 37D and **695,552** in 38D. The gains over the preceding repository certificates are 4, 4, 1,092 and 9,908 points.
+
 26 December 2026 — [An antipodal configuration in 32D](verifications/improved/dim32-antipodal-orbits/) gives **353,024 points** in **176,512 opposite pairs**. This adds 32 to the earlier repository count and matches [Kremer and Ma](README.md#results-and-construction-history).
 
 26 December 2026 — [Five blocks of eight coordinates](verifications/improved/dim39-40-five-block-orbits/) give **885,964 in 39D** and **1,270,640 in 40D**, gains of **44,984** and **58,240** over [Ma’s bounds in the 26 December table](upper_bounds/cohn_20261226.json). In 40D, 27 orbit representatives generate 4,765 full octads. Deleting one axis leaves 3,812 in 39D.
@@ -710,7 +712,7 @@ its [documented earlier snapshot](common/manuscript_scope.json).
 
 ## Record status and retained results
 
-**26 December 2026.** The [new 35–37D bounds](verifications/improved/dim35-37-octad-rebuild/) replace the earlier repository counts of 415,384, 506,646 and 544,666. [The 39D exchange](verifications/improved/dim39-signed-octad-exchanges/) first raised 834,460 to 841,748. [Five-block orbits](verifications/improved/dim39-40-five-block-orbits/) then raised 39D to 885,964 and 40D from 1,140,183 to 1,270,640. [The antipodal 32D construction](verifications/improved/dim32-antipodal-orbits/) matches the published 353,024. Seven registered bounds remain below the reviewed comparisons, in 25–31D.
+**26 December 2026.** The [first 35–37D bounds of the day](verifications/improved/dim35-37-octad-rebuild/) replace the earlier repository counts of 415,384, 506,646 and 544,666. [The 39D exchange](verifications/improved/dim39-signed-octad-exchanges/) first raised 834,460 to 841,748. [Five-block orbits](verifications/improved/dim39-40-five-block-orbits/) then raised 39D to 885,964 and 40D from 1,140,183 to 1,270,640. [The antipodal 32D construction](verifications/improved/dim32-antipodal-orbits/) matches the published 353,024. Seven registered bounds remain below the reviewed comparisons, in 25–31D.
 
 **25 December 2026, before the P48p update.** In the [48-row snapshot](common/cohn_20261225.json), reference 10 credits this repository in 18D, 42D and 46D. Twenty of our 23 registered results through 48D now have larger published counterparts. The [separate comparison for 49–59D](common/llmcosolver_20261225.json) adds eleven more. Of these 31 dimensions, 25–27D already had larger bounds in the previous review. The [25–27D research archive](research/25-27-centres-and-frames-20261212/) matches Takhanov’s December counts, including the former 25D bound of 197,595. Our registered independent constructions keep their original counts.
 
@@ -801,7 +803,7 @@ comparison is given separately by its source.
 | 29 | 209 968 | 210 495 | [K. Li](https://github.com/Felpix-Studios/kissing-number/tree/main/preprints/leech-lift-d28-d31) | 232 515 | 232 515 |
 | 30 | 221 012 | 222 073 | [K. Li](https://github.com/Felpix-Studios/kissing-number/tree/main/preprints/leech-lift-d28-d31) | 249 336 | 249 336 |
 | 31 | 238 662 | 241 079 | [K. Li](https://github.com/Felpix-Studios/kissing-number/tree/main/preprints/leech-lift-d28-d31) | 251 942 | 251 942 |
-| 38 | 591 612 | 605 322 | [Q. Lin](https://github.com/QH-Lin/kissing-numbers-33-39) | 662 556 | 685 644 |
+| 38 | 591 612 | 605 322 | [Q. Lin](https://github.com/QH-Lin/kissing-numbers-33-39) | 662 556 | 695 552 |
 | 39 | 756 116 | 768 916 | [Q. Lin](https://github.com/QH-Lin/kissing-numbers-33-39) | 834 460 | 885 964 |
 
 The retained 29–30D and 38–39D certificates exceed those intervening records.

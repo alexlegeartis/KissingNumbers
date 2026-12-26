@@ -1,0 +1,6 @@
+[
+  {"dimension": 34, "compatible": 1981, "removed": 26, "inserted": 26},
+  {"dimension": 35, "compatible": 2138, "removed": 31, "inserted": 31},
+  {"dimension": 37, "permutation": [4, 28, 3, 5, 27, 1, 25, 29, 24, 0, 31, 10, 34, 7, 11, 35, 19, 21, 18, 16, 14, 17, 20, 12, 8, 9, 2, 32, 33, 6, 30, 26, 36, 22, 15, 13, 23], "compatible": 2406, "removed": 52, "inserted": 265, "extra_axis_counts": [229]},
+  {"dimension": 38, "permutation": [18, 20, 12, 19, 17, 16, 14, 21, 35, 11, 7, 10, 0, 24, 31, 34, 3, 27, 5, 4, 29, 25, 1, 28, 2, 8, 26, 32, 6, 33, 9, 30, 22, 13, 23, 15, 36, 37], "compatible": 2338, "removed": 61, "inserted": 570, "extra_axis_counts": [328, 330]}
+]
