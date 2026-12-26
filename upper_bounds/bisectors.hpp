@@ -3,15 +3,19 @@
 // Values here already include the factor 1/3 for averaging over edges.
 namespace bisectors {
 int others;  // N - 2
-I knots[3][25]{};
+int dimension = 0;  // Positive in the finite-cap mode.
+I knots[10][25]{};
+constexpr int lo[] = {-15, -15, 1, -9, -6, -5, -4, -3, -3, -2};
+constexpr int hi[] = {-1, 8, 8, -5, -3, -3, -2, -2, -2, -1};
 bool differences = false;
 
-bool read() {
+bool read(bool finite) {
   if (!(std::cin >> others) || others < 1 || others > 8192) return false;
+  if (finite && (!(std::cin >> dimension) || dimension < 4 || dimension > 48)) return false;
   // x+y and -(x+y) may have different weights. Both signs of x-y
   // must use the same weight for the expression to be symmetric.
-  for (int side = 0; side < 3; ++side) {
-    for (int i = (side == 2 ? 17 : 1); i <= (side == 0 ? 15 : 24); ++i) {
+  for (int side = 0; side < (finite ? 10 : 3); ++side) {
+    for (int i = 16 + lo[side]; i <= 16 + hi[side]; ++i) {
       int64_t value;
       if (!(std::cin >> value) || value < 0 || value > (int64_t(1) << 40)) return false;
       knots[side][i] = value;
@@ -37,21 +41,30 @@ void add(const Box& box, Edge& x, Edge& y, Edge& z) {
     auto [a, b] = box[k];
     int j = (k + 1) % 3, l = (k + 2) % 3;
     I wj = box[j].b - box[j].a, wl = box[l].b - box[l].a;
-    for (int sign = 0; sign < (differences ? 4 : 2); ++sign) {
-      int side = std::min(sign, 2);
-      if ((side == 0 && a >= 0) || (side == 2 && b <= 0)) continue;
+    for (int sign = 0; sign < (dimension ? 11 : (differences ? 4 : 2)); ++sign) {
+      int side = sign < 3 ? sign : sign - 1;
+      if (a >= (hi[side] + 1) * (unit / 16) || b <= (lo[side] - 1) * (unit / 16))
+        continue;
       I slope = side == 2 ? -1 : 1;
-      bool flip_j = sign % 2, flip_l = flip_j != (side == 2);
+      bool flip_j = sign == 1 || sign == 3, flip_l = flip_j != (side == 2);
       I s0 = (flip_j ? -box[j].b : box[j].a) + (flip_l ? -box[l].b : box[l].a);
       I s1 = s0 + wj + wl;
       I p = std::max(I(0), (s0 + s1) / 2);
-      I c = p * p > unit * (unit + slope * (a + b) / 2) ? others : 0;
-      // The hinge dominates both 0 and 2ps - p^2 - L for every p >= 0.
-      // Choose either lower bound on the entire box, even across a kink.
-      // The inner quotient has magnitude < 2^50, lambda <= 2^72.
+      // A positive count limits the number of contributors.
+      I count = side < 3 ? 0 : side - 2;
+      I A0 = count + 1, B0 = count ? count + 2 : 1;
+      if (count && B0 * (unit + a) >= A0 * unit) continue;  // s <= 1
+      I c = A0 * p * p > B0 * unit * (unit + slope * (a + b) / 2) ? others : 0;
+      // Either branch gives an upper bound on the whole interval.
+      bool rank = dimension && side == 0 && (dimension + 1) * (a + b) > -2 * unit;
+      // The hinge dominates 0 and A0*(2ps - p^2) - B0*L everywhere.
+      // Use the chord of the convex allowance when count is positive.
       auto vertex = [&](I lambda, I t, I s) {
-        I r = (1 + c) * (unit + slope * t) * unit + c * p * (p - 2 * s);
-        return ceil_div(lambda * ceil_div(r, unit), unit * unit);
+        I L = unit + slope * t;
+        I budget = rank ? -dimension * t : L;
+        if (count) budget = count * std::max(I(0), A0 * unit - B0 * L);
+        I value = (budget + c * B0 * L) * unit + c * A0 * p * (p - 2 * s);
+        return ceil_div(lambda * ceil_div(value, unit), unit * unit);
       };
       I wa = weight(side, a), wb = weight(side, b);
       I A = vertex(wa, a, s0), B = vertex(wa, a, s1);

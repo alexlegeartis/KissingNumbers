@@ -42,7 +42,7 @@ class HarmonicTests(unittest.TestCase):
         extension = read_edges(certs)
         bisectors = read_bisectors(certs)
         certs.update(extension | bisectors)
-        self.assertEqual(set(certs), {str(n) for n in range(11, 49) if n != 24})
+        self.assertEqual(set(certs), {str(n) for n in range(10, 49) if n != 24})
         readme = (HERE.parent / "README.md").read_text(encoding="utf-8")
         snapshot = json.loads((HERE.parent / "common/cohn_20261225.json").read_text())
         cohn = {x["dimension"]: x for x in snapshot["bounds"]}
@@ -70,14 +70,17 @@ class HarmonicTests(unittest.TestCase):
             if L > current[n]["lower"]:
                 self.assertIn("](verifications/improved/", low)
                 self.assertTrue((HERE.parent / low.split("](")[1][:-1]).is_dir())
-            if n in (11, 12):
-                U = {11: 865, 12: 1347}[n]
+            if n in (10, 11, 12):
+                U = {10: 550, 11: 865, 12: 1347}[n]
             self.assertLessEqual(L, B)
             self.assertLess(B, U)
-            if n not in (11, 12):
+            if n not in (10, 11, 12):
                 self.assertEqual(U, cohn[n]["upper_bound"])
             self.assertTrue(low.startswith(f"[{L:,}]("))
-            if n in (11, 12):
+            if n == 10:
+                self.assertTrue(old.endswith("/kissing-upper-bounds/wave5)"))
+                self.assertTrue(old.startswith("550<br>[Chance Kremer]("))
+            elif n in (11, 12):
                 self.assertEqual(old, f"{U:,}<br>[Qiyuan Gu](https://doi.org/10.5281/zenodo.25225801)")
             else:
                 self.assertTrue(old.startswith(f"{U:,}<br>[Chance Kremer]("))

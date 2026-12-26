@@ -25,8 +25,13 @@
     "sha256": "d93c3ddce07785344d84ea3da2704536f4d961872b11806c057f5a2937d1209b"
   },
   "11": {
-    "N": 865,
+    "N": 861,
     "blocks": "bisectors_11.json.xz",
-    "sha256": "c0eb55324381b533307d771b38ba36c219efc62ec2dd6aef1a143a2ee4e4cdab"
+    "sha256": "7e5516cb851d44be1c0c5e9e2452618dbdba4e6334c8a703668f57c20fdfe04b"
+  },
+  "10": {
+    "N": 549,
+    "blocks": "bisectors_10.json.xz",
+    "sha256": "d5de020d7278d939a03cbabc2f396e403ca056ec2db53e9e8f9fcb1ca55e8c79"
   }
 }

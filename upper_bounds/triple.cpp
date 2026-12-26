@@ -122,7 +122,7 @@ bool check(std::vector<Word>& p, Box box, int depth, const Edges& e) {
       return check(small, box, depth, e);
     }
   }
-  if (++visits > 1000000) return false;
+  if (++visits > (bisectors::dimension ? 3000000 : 1000000)) return false;
   if (coupled) {
     if (!bisector_mode) {
       I bound = top;
@@ -221,8 +221,9 @@ bool check(std::vector<Word>& p, Box box, int depth, const Edges& e) {
   return child(lo, {r.a, m}, left) && child(hi, {m, r.b}, right);
 }
 int main(int argc, char** argv) {
+  bool finite = argc == 2 && std::string(argv[1]) == "--finite-caps";
   if (argc == 2 && std::string(argv[1]) == "--coupled") coupled = true;
-  else if (argc == 2 && std::string(argv[1]) == "--bisectors")
+  else if (finite || (argc == 2 && std::string(argv[1]) == "--bisectors"))
     coupled = bisector_mode = true;
   else if (argc != 1) return 2;
   if (!(std::cin >> d) || d < 2 || d > max_degree || ((I(-3) >> 1) != -2)) return 2;
@@ -254,7 +255,7 @@ int main(int argc, char** argv) {
     std::copy(p.begin() + h * h * h, p.end(), edge.begin());
     p.resize(h * h * h);
   }
-  if (bisector_mode && !bisectors::read()) return 2;
+  if (bisector_mode && !bisectors::read(finite)) return 2;
   int size;
   if (!(std::cin >> size) || size < 0 || size > 200 || (bisector_mode && size)) return 2;
   for (int j = 0; j < size; j++) {

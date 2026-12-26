@@ -65,3 +65,29 @@ class BisectorTests(unittest.TestCase):
                 triple(exe, 2, plain, edge=edge, bisectors=(2, *([0] * 46), 1000))
             with self.assertRaises(ValueError):
                 triple(exe, 2, plain, edge=edge, bisectors=(8193, *([0] * 47)))
+
+    def test_integer_cap_counts(self):
+        data = {"grid": 5, "n": 10, "N": 549, "prices": [0] * 68}
+        _, _, terms = bisector_grid(data, 5, [0], [0])
+        self.assertEqual(terms, (547, 10, *data["prices"]))
+        for key, value in [
+            ("n", 0), ("n", 9.5), ("prices", [0] * 67), ("prices", [0] * 67 + [-1]),
+        ]:
+            with self.assertRaises(ValueError):
+                bisector_grid(dict(data, **{key: value}), 5, [0], [0])
+        with tempfile.TemporaryDirectory() as tmp:
+            exe = Path(tmp) / "check"
+            compile_checker(exe)
+            plain, edge = [-100] * 27, [0] * 5
+            triple(exe, 2, plain, edge=edge, bisectors=terms)
+            for bad in (3, 49):
+                with self.assertRaises(ValueError):
+                    triple(exe, 2, plain, edge=edge, bisectors=(547, bad, *terms[2:]))
+            # At the first knot of each group take both other inner
+            # products zero. The allowance exceeds 100 and the hinge
+            # vanishes. The checker must reject the combined expression.
+            for start in (47, 52, 56, 59, 62, 64, 66):
+                prices = [0] * 68
+                prices[start] = 1000
+                with self.assertRaisesRegex(ValueError, "triple check failed"):
+                    triple(exe, 2, plain, edge=edge, bisectors=(547, 10, *prices))

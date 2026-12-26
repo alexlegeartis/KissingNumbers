@@ -22,7 +22,8 @@ ARCHIVE = HERE / "calistra.json.xz"
 
 EXT = HERE
 ADDITIONAL_PRIORS = {
-    "11": 865, "12": 1347, "13": 2062, "14": 3172, "15": 4851, "17": 10951, "18": 16368,
+    "10": 550, "11": 865, "12": 1347, "13": 2062, "14": 3172,
+    "15": 4851, "17": 10951, "18": 16368,
 }
 BANDS_SHA256 = "63f2dcd191e055e7e8b7ae75a30867d70f2d5a389cb216451d1c62f91c7bf164"
 
@@ -63,7 +64,7 @@ def read_edges(certs):
 
 def read_bisectors(certs):
     rows = json.loads((EXT / "bisectors.json").read_text())
-    if set(rows) != {"11", "12", "13", "14", "15", "16"}:
+    if set(rows) != {str(n) for n in range(10, 17)}:
         raise ValueError("incomplete bisector certificates")
     prior = ADDITIONAL_PRIORS | {"16": certs["16"]["N"] - 1}
     for key, row in rows.items():
@@ -84,7 +85,7 @@ def bisector_grid(data, bits, volume, axis):
         type(grid) is not int
         or not 0 <= grid <= bits
         or type(prices) is not list
-        or len(prices) != 47
+        or len(prices) not in (47, 68)
         or any(type(x) is not int or not 0 <= x <= 1 << 40 for x in prices)
     ):
         raise ValueError("invalid bisector parameters")
@@ -92,7 +93,14 @@ def bisector_grid(data, bits, volume, axis):
     def rescale(values):
         return [-((-v) >> (bits - grid)) for v in values]
 
-    return rescale(volume), rescale(axis), (data["N"] - 2, *prices)
+    prefix = (data["N"] - 2,)
+    if len(prices) == 68:
+        # coupled() checks this dimension against the requested row.
+        n = data.get("n")
+        if type(n) is not int or not 4 <= n <= 48:
+            raise ValueError("invalid finite-cap dimension")
+        prefix += (n,)
+    return rescale(volume), rescale(axis), (*prefix, *prices)
 
 
 def compile_checker(exe):
@@ -121,8 +129,10 @@ def triple(exe, d, ordinates, rules=(), bits=0, *, edge=None, bisectors=None):
         command.append("--bisectors" if bisectors is not None else "--coupled")
         data += " ".join(map(str, edge)) + "\n"
     if bisectors is not None:
-        if edge is None or rules or len(bisectors) != 48:
+        if edge is None or rules or len(bisectors) not in (48, 70):
             raise ValueError("incompatible bisector arguments")
+        if len(bisectors) == 70:
+            command[-1] = "--finite-caps"
         data += " ".join(map(str, bisectors)) + "\n"
     data += str(len(rules)) + "\n"
     for a, b, c, t in rules:

@@ -39,7 +39,7 @@ class ExtensionTests(unittest.TestCase):
                 rows[nums[0]] = nums[1:]
         certs = json.loads((RUN / "certificates.json").read_text())
         edges = read_edges(certs) | read_bisectors(certs)
-        self.assertEqual(set(rows), set(range(11, 97)) - {24})
+        self.assertEqual(set(rows), set(range(10, 97)) - {24})
         for key, row in (certs | edges).items():
             n = int(key)
             prior = (certs[key]["N"] - 1 if key in certs else ADDITIONAL_PRIORS[key])
@@ -66,8 +66,8 @@ class ExtensionTests(unittest.TestCase):
             key = row["dimension"]
             n = int(key)
             bound = int(row["upper"])
-            if n < 11:
-                self.assertEqual(bound, [361, 550][n - 9])
+            if n == 9:
+                self.assertEqual(bound, 361)
                 self.assertTrue(row["evidence"].startswith("reference_"))
                 self.assertFalse(
                     row["decrease"] or row["comparison"] or row["previous_upper"]
@@ -78,7 +78,10 @@ class ExtensionTests(unittest.TestCase):
                 self.assertEqual(row["evidence"], certs[key]["blocks"])
                 prior = refs[key]["upper"] if key in refs else ADDITIONAL_PRIORS[key]
                 self.assertEqual(
-                    row["comparison"], "Gu_2026" if n in (11, 12) else "Cohn_2026_12_25"
+                    row["comparison"],
+                    {10: "Kremer_Wave_5", 11: "Gu_2026", 12: "Gu_2026"}.get(
+                        n, "Cohn_2026_12_25"
+                    ),
                 )
             else:
                 self.assertEqual(bound, self.rows[key]["upper"])
