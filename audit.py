@@ -1026,7 +1026,8 @@ for _package, _dimensions in (
 for _package, _dimensions, _comparisons in (
         ('dim33-38-joint-sign-exchanges', [33, 34, 38], [375736, 404216, 685512]),
         ('dim35-37-octad-rebuild', [35, 36, 37], [456344, 537496, 594440]),
-        ('dim39-signed-octad-exchanges', [39], [840980])):
+        ('dim39-signed-octad-exchanges', [39], [840980]),
+        ('dim39-40-five-block-orbits', [39, 40], [840980, 1212400])):
     with io.open(os.path.join(IMP, _package, 'claims.json'), encoding='utf-8') as _file:
         _changes = json.load(_file)
     if [r['dimension'] for r in _changes] != _dimensions:
@@ -3088,6 +3089,7 @@ if '--write-results' in sys.argv and not fail:
         'dim39-qr-pentapolar': 'QR quotient fibres at five rational heads with exact sparse pruning',
         'dim40-affine-shells': 'affine lattice shells and eight minimum-shell vectors, verified by exact integer products',
         'dim40-affine-centre-refill': 'alternate affine centre and thirteen individual short-shell points',
+        'dim39-40-five-block-orbits': 'Five-block orbits and stars',
         'dim39-signed-octad-exchanges': 'Order-three symmetry and signed octad exchanges',
         'dim35-37-octad-rebuild': 'Rebuilt octads, signed families and reciprocal stars',
         'dim33-38-joint-sign-exchanges': 'Joint changes to signed octads, stars and roots',
@@ -3201,6 +3203,8 @@ if '--write-results' in sys.argv and not fail:
     PKGTREE = {'dim96-ers-takeover': 'closed'}
     out = []
     out.append("# Results")
+    out.append("")
+    out.append('26 December 2026 — [Five blocks of eight coordinates](verifications/improved/dim39-40-five-block-orbits/) give **885,964 in 39D** and **1,270,640 in 40D**, gains of **44,984** and **58,240** over [Ma’s bounds in the 26 December table](upper_bounds/cohn_20261226.json). In 40D, 27 orbit representatives generate 4,765 full octads. Deleting one axis leaves 3,812 in 39D.')
     out.append("")
     out.append('26 December 2026 — [A new 39D signed octad layer](verifications/improved/dim39-signed-octad-exchanges/) raises the lower bound to **841,748**, an increase of **768** over [Ma’s 840,980](upper_bounds/cohn_20261226.json). It exchanges 43 full supports for 22 others and increases the number of half supports from 666 to 720.')
     out.append("")

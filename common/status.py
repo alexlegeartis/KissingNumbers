@@ -684,7 +684,7 @@ STATUS[36] = ('cosets', 'block rotation and exact coordinate exchange (dim36-ct-
 STATUS[37] = ('codes', 'QR phase repacking on a 12-flat (dim37-qr-flat-repack/verify.py)')
 STATUS[38] = ('codes', 'four coupled octad exchanges with a signed star bank (dim38-joint-sparse-continuation/verify.py)')
 STATUS[39] = ('codes', 'binary coset orthoplex lift (dim39-binary-orthoplex-cosets-834460/verify.cjs)')
-STATUS[40] = ('codes', 'joint octad and star rebuild (dim40-joint-octad-star-rebuild/verify.py)')
+STATUS[40] = ('codes', 'Five-block orbits and stars (dim39-40-five-block-orbits/verify.py)')
 STATUS[43] = ('heads', '119 complete families and 3,470 individual body points admit eight pure heads (dim41-43-affine-sections/verify.py)')
 STATUS[45] = ('heads', 'P48m section with 56 full families, 33 tilted directions and a pole (dim45-p48m-partial-section/verify.py)')
 
@@ -707,4 +707,4 @@ STATUS[35] = ('codes', 'Lin support exchanges and reciprocal stars (dim35-37-oct
 STATUS[36] = ('codes', 'Three projective lines and nine signed families (dim35-37-octad-rebuild/verify.py)')
 STATUS[37] = ('codes', 'Three projective lines with an extra axis and reciprocal stars (dim35-37-octad-rebuild/verify.py)')
 STATUS[38] = ('codes', 'Octad exchanges and a reciprocal pair of stars (dim33-38-joint-sign-exchanges/verify.py)')
-STATUS[39] = ('codes', 'Order-three symmetry and signed octad exchanges (dim39-signed-octad-exchanges/verify.py)')
+STATUS[39] = ('codes', 'Five-block orbits and stars (dim39-40-five-block-orbits/verify.py)')

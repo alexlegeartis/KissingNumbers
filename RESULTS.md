@@ -1,5 +1,7 @@
 # Results
 
+26 December 2026 — [Five blocks of eight coordinates](verifications/improved/dim39-40-five-block-orbits/) give **885,964 in 39D** and **1,270,640 in 40D**, gains of **44,984** and **58,240** over [Ma’s bounds in the 26 December table](upper_bounds/cohn_20261226.json). In 40D, 27 orbit representatives generate 4,765 full octads. Deleting one axis leaves 3,812 in 39D.
+
 26 December 2026 — [A new 39D signed octad layer](verifications/improved/dim39-signed-octad-exchanges/) raises the lower bound to **841,748**, an increase of **768** over [Ma’s 840,980](upper_bounds/cohn_20261226.json). It exchanges 43 full supports for 22 others and increases the number of half supports from 666 to 720.
 
 26 December 2026 — [New octad families in 35–37D](verifications/improved/dim35-37-octad-rebuild/) give **456,460**, **538,136** and **599,636** points. They exceed [Ma’s bounds](upper_bounds/cohn_20261226.json) by **116**, **640** and **5,196** respectively.
@@ -386,8 +388,8 @@ The 28 October fill/correct continuation gives 13290553536 in 96D (+294912 over 
 | 36 | 484 760 | **538 136** | 1.11 | `codes` | [Rebuilt octads, signed families and reciprocal stars](verifications/improved/dim35-37-octad-rebuild/) |
 | 37 | 500 008 | **599 636** | 1.20 | `codes` | [Rebuilt octads, signed families and reciprocal stars](verifications/improved/dim35-37-octad-rebuild/) |
 | 38 | 566 652 | **685 644** | 1.21 | `codes` | [Joint changes to signed octads, stars and roots](verifications/improved/dim33-38-joint-sign-exchanges/) |
-| 39 | 755 988 | **841 748** | 1.11 | `codes` | [Order-three symmetry and signed octad exchanges](verifications/improved/dim39-signed-octad-exchanges/) |
-| 40 | 1 092 000 | **1 140 183** | 1.04 | `codes` | [Joint octad and star rebuild](verifications/improved/dim40-joint-octad-star-rebuild/) |
+| 39 | 755 988 | **885 964** | 1.17 | `codes` | [Five-block orbits and stars](verifications/improved/dim39-40-five-block-orbits/) |
+| 40 | 1 092 000 | **1 270 640** | 1.16 | `codes` | [Five-block orbits and stars](verifications/improved/dim39-40-five-block-orbits/) |
 | 41 | 1 324 472 | **1 460 074** | 1.10 | `heads` | [Local exchanges and a relative rotation of projected families](verifications/improved/dim41-45-tilted-exchanges/) |
 | 42 | 1 792 386 | **1 991 475** | 1.11 | `heads` | [affine body shells with rational heads and fresh counts for every family](verifications/improved/dim41-43-affine-sections/) |
 | 43 | 2 553 792 | **2 921 627** | 1.14 | `heads` | [Local exchanges and a relative rotation of projected families](verifications/improved/dim41-45-tilted-exchanges/) |
@@ -459,8 +461,7 @@ bound is known in any dimension here, so no value below is known to be optimal -
 | `codes` | 36 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | Three projective lines and nine signed families (dim35-37-octad-rebuild/verify.py) |
 | `codes` | 37 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | Three projective lines with an extra axis and reciprocal stars (dim35-37-octad-rebuild/verify.py) |
 | `codes` | 38 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | Octad exchanges and a reciprocal pair of stars (dim33-38-joint-sign-exchanges/verify.py) |
-| `codes` | 39 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | Order-three symmetry and signed octad exchanges (dim39-signed-octad-exchanges/verify.py) |
-| `codes` | 40 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | joint octad and star rebuild (dim40-joint-octad-star-rebuild/verify.py) |
+| `codes` | 39-40 (2) | larger input codes or different layer and section geometry can improve these explicit constructions | Five-block orbits and stars (dim39-40-five-block-orbits/verify.py) |
 | `codes` | 61-62, 66 (3) | larger input codes or different layer and section geometry can improve these explicit constructions | affine sign-subcode reconstruction with exact affected geometry and independent replay (dim61-62-66-affine-reconstruction/verify.py) |
 | `codes` | 63-65 (3) | larger input codes or different layer and section geometry can improve these explicit constructions | affine sign-subcode reconstruction with exact affected geometry and independent replay (dim63-65-affine-reconstruction/verify.py) |
 | `codes` | 67 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | larger compatible support and sign families in shortened, compressed and extended code layers; exact finite replay; broader support and parity choices remain open (dim61-67-compatible-sign-families/verify.py) |
@@ -507,8 +508,7 @@ refreshed table, not more search.
 | 32 | `dim32-35-signed-layers` | verify.py: isolated replay of supplied codes, integer geometry and exact certificate checks |
 | 33-34, 38 | `dim33-38-joint-sign-exchanges` | verify.py: all dense differences, signed supports, stars and roots |
 | 35-37 | `dim35-37-octad-rebuild` | verify.py: all dense differences, signed supports, stars and roots |
-| 39 | `dim39-signed-octad-exchanges` | verify.py: all dense differences, signed supports, stars and roots |
-| 40 | `dim40-joint-octad-star-rebuild` | verify.py: exact layer and angle checks |
+| 39-40 | `dim39-40-five-block-orbits` | verify.py: all dense differences, signed supports, stars and roots |
 | 41, 43-45 | `dim41-45-tilted-exchanges` | verify.py: exact exchanges and relative rotation with inherited section data |
 | 42 | `dim41-43-affine-sections` | verify.py (fresh affine shell counts, exact ranks and integer angle checks) |
 | 46 | `dim41-46-p48-heads` | verify.py (integer angles and exact ranks; inherited population tables, not a fresh body enumeration) |

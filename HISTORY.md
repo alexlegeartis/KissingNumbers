@@ -4,6 +4,8 @@ Dated milestones and comparison history retained from the main README. [Current 
 
 ## Recent updates
 
+26 December 2026 — [Five blocks of eight coordinates](verifications/improved/dim39-40-five-block-orbits/) give **885,964 in 39D** and **1,270,640 in 40D**, gains of **44,984** and **58,240** over [Ma’s bounds in the 26 December table](upper_bounds/cohn_20261226.json). In 40D, 27 orbit representatives generate 4,765 full octads. Deleting one axis leaves 3,812 in 39D.
+
 26 December 2026 — [A new 39D signed octad layer](verifications/improved/dim39-signed-octad-exchanges/) raises the lower bound to **841,748**, an increase of **768** over [Ma’s 840,980](upper_bounds/cohn_20261226.json). It exchanges 43 full supports for 22 others and increases the number of half supports from 666 to 720.
 
 26 December 2026 — [New octad families in 35–37D](verifications/improved/dim35-37-octad-rebuild/) give **456,460**, **538,136** and **599,636** points. They exceed [Ma’s bounds](upper_bounds/cohn_20261226.json) by **116**, **640** and **5,196** respectively.
@@ -706,7 +708,7 @@ its [documented earlier snapshot](common/manuscript_scope.json).
 
 ## Record status and retained results
 
-**26 December 2026.** The [new 35–37D bounds](verifications/improved/dim35-37-octad-rebuild/) replace the earlier repository counts of 415,384, 506,646 and 544,666. [The 39D exchange](verifications/improved/dim39-signed-octad-exchanges/) replaces the earlier 834,460. Nine registered bounds remain below the reviewed comparisons, in 25–32D and 40D.
+**26 December 2026.** The [new 35–37D bounds](verifications/improved/dim35-37-octad-rebuild/) replace the earlier repository counts of 415,384, 506,646 and 544,666. [The 39D exchange](verifications/improved/dim39-signed-octad-exchanges/) first raised 834,460 to 841,748. [Five-block orbits](verifications/improved/dim39-40-five-block-orbits/) then raised 39D to 885,964 and 40D from 1,140,183 to 1,270,640. Eight registered bounds remain below the reviewed comparisons, in 25–32D.
 
 **25 December 2026, before the P48p update.** In the [48-row snapshot](common/cohn_20261225.json), reference 10 credits this repository in 18D, 42D and 46D. Twenty of our 23 registered results through 48D now have larger published counterparts. The [separate comparison for 49–59D](common/llmcosolver_20261225.json) adds eleven more. Of these 31 dimensions, 25–27D already had larger bounds in the previous review. The [25–27D research archive](research/25-27-centres-and-frames-20261212/) matches Takhanov’s December counts, including the former 25D bound of 197,595. Our registered independent constructions keep their original counts.
 
@@ -798,7 +800,7 @@ comparison is given separately by its source.
 | 30 | 221 012 | 222 073 | [K. Li](https://github.com/Felpix-Studios/kissing-number/tree/main/preprints/leech-lift-d28-d31) | 249 336 | 249 336 |
 | 31 | 238 662 | 241 079 | [K. Li](https://github.com/Felpix-Studios/kissing-number/tree/main/preprints/leech-lift-d28-d31) | 251 942 | 251 942 |
 | 38 | 591 612 | 605 322 | [Q. Lin](https://github.com/QH-Lin/kissing-numbers-33-39) | 662 556 | 685 644 |
-| 39 | 756 116 | 768 916 | [Q. Lin](https://github.com/QH-Lin/kissing-numbers-33-39) | 834 460 | 841 748 |
+| 39 | 756 116 | 768 916 | [Q. Lin](https://github.com/QH-Lin/kissing-numbers-33-39) | 834 460 | 885 964 |
 
 The retained 29–30D and 38–39D certificates exceed those intervening records.
 PackingStar's October update surpassed the residual-completion values in 26–31D;
