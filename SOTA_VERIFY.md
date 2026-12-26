@@ -439,6 +439,10 @@ The 27 October [26–31D residual completion package](verifications/improved/dim
 
 ## Current verification scope
 
+26 December 2026 — [A new 39D signed octad layer](verifications/improved/dim39-signed-octad-exchanges/) raises the lower bound to **841,748**, an increase of **768** over [Ma’s 840,980](upper_bounds/cohn_20261226.json). It exchanges 43 full supports for 22 others and increases the number of half supports from 666 to 720. The integer verifier uses only the Python standard library.
+
+26 December 2026 — [New octad families in 35–37D](verifications/improved/dim35-37-octad-rebuild/) give **456,460**, **538,136** and **599,636** points. They exceed [Ma’s bounds](upper_bounds/cohn_20261226.json) by **116**, **640** and **5,196** respectively. The standalone integer replay checks every layer using Python 3.10+ and the standard library.
+
 The [38D certificate](verifications/improved/dim33-38-joint-sign-exchanges/) gives **685,644**, four above the 685,640 listed in [Cohn’s live table](https://cohn.mit.edu/kissing-numbers/) on the later check of 25 December. Run `python run_all.py --sota --quick --only dim33-38-joint-sign-exchanges` to replay the lower bounds. A [separate C++ check](research/signed-support-barriers-20261225/) establishes conditional limits on further changes in 32–40D.
 
 25 December 2026 — [Joint changes to supports, signs and stars](verifications/improved/dim33-38-joint-sign-exchanges/) improve [S. Ma’s witnesses](https://github.com/seanmamasde/llmcosolver/tree/2d4f6188f254d92d7dce4a47151230ec098d0829/examples/gemma4_kissing#dimensions-covered-by-cohn) by **68 points in 33D, 64 in 34D and 132 in 38D**.
@@ -447,11 +451,11 @@ The [38D certificate](verifications/improved/dim33-38-joint-sign-exchanges/) giv
 
 25 December 2026 — [A class of 16,462 signed P48p heads](verifications/improved/dim49-59-p48-reassignment/) improves all eleven of [Ma’s 49–59D bounds](common/llmcosolver_20261225.json) by 120 to 48,548 points. [Three layer changes in 89–96D](verifications/improved/dim89-96-heads-and-rows/PROOF.md) improve eight earlier repository bounds. The P48p verifier rechecks the full common class, the signed images and every tail family. The 89–96D verifier checks the changes and inherits old pair bounds. It requires a C++17 compiler.
 
-As of 25 December 2026, `--sota` selects the **57** constructions marked **SOTA**
-in the [results table](README.md#results-and-construction-history) (18D, 33–34D, 38D, 41–46D,
+As of 26 December 2026, `--sota` selects the **61** constructions marked **SOTA**
+in the [results table](README.md#results-and-construction-history) (18D, 33–39D, 41–46D,
 49–71D and 73–96D). The verification notes also cover earlier results.
 All 70 registered counts remain in [RESULTS.md](RESULTS.md). The external
-bounds in 25–32D, 35–37D and 39–40D are comparisons. Their witnesses are
+bounds in 25–32D and 40D are comparisons. Their witnesses are
 outside this replay suite.
 
 From this repository's root:

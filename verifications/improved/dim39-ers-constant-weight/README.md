@@ -132,9 +132,9 @@ As of 2026-08-19:
 | 32 | 345408 | 346432 | 346432 | Echols 2026 | **352 992** |
 | 33 | 360640 | 362048 | 362048 | Echols 2026 | **375 804** |
 | 34 | 380868 | 381124 | 381124 | Echols 2026 | **404 280** |
-| 37 | 494312 | 496232 | 496232 | Echols 2026 | **544 666** |
+| 37 | 494312 | 496232 | 496232 | Echols 2026 | **599 636** |
 | **38** | 566652 | 566652 | **591612** | this project, but by a different construction — the ERS value here is 570236 | **685 644** |
-| **39** | 755988 | 755988 | **756116** | this project | **834 460** |
+| **39** | 755988 | 755988 | **756116** | this project | **841 748** |
 
 The comparison and ERS counts above are historical. The 13 November 2026
 Coxeter–Todd orbit exchange gives **505,638** in dimension 37; see

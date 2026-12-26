@@ -7,13 +7,15 @@ shows where the doors are shut.
 
 ## [`improved/`](improved/) — all 70 claims, including retained historical records
 
-296 packages, one per **construction idea** rather than one per dimension, because several
+298 packages, one per **construction idea** rather than one per dimension, because several
 ideas each cover a range. Each package reports its own construction. Earlier results are retained constructions.
 For the strongest registered bound in each dimension see [RESULTS.md](../RESULTS.md). The index also links
 to replay scripts and helpers omitted from those documents, including frozen proofs.
 
 | package | dims | status |
 |---|---|---|
+| [`dim39-signed-octad-exchanges`](improved/dim39-signed-octad-exchanges/) | 39 | Affine sign checks on 720 half supports and an exact replay of all layers |
+| [`dim35-37-octad-rebuild`](improved/dim35-37-octad-rebuild/) | 35, 36, 37 | Rebuilt octads from Lin and projective codes, signed families and reciprocal stars |
 | [`dim33-38-joint-sign-exchanges`](improved/dim33-38-joint-sign-exchanges/) | 33, 34, 38 | Joint support and sign exchanges with an offline proof of all layers |
 | [`dim41-45-tilted-exchanges`](improved/dim41-45-tilted-exchanges/) | 41, 43–45 | Local exchanges of tilted rays and an exact rotation in the 44D section |
 | [`dim49-59-p48-reassignment`](improved/dim49-59-p48-reassignment/) | 49–59 | A signed class of 16,462 P48p heads, disjoint assignments and exact tail checks |

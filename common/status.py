@@ -703,4 +703,8 @@ STATUS[45] = ('heads', 'Five new rays and 30 moved blockers (dim41-45-tilted-exc
 
 STATUS[33] = ('codes', 'Split-axis parity and a star exchange (dim33-38-joint-sign-exchanges/verify.py)')
 STATUS[34] = ('codes', 'Thirteen half-sized sign families (dim33-38-joint-sign-exchanges/verify.py)')
+STATUS[35] = ('codes', 'Lin support exchanges and reciprocal stars (dim35-37-octad-rebuild/verify.py)')
+STATUS[36] = ('codes', 'Three projective lines and nine signed families (dim35-37-octad-rebuild/verify.py)')
+STATUS[37] = ('codes', 'Three projective lines with an extra axis and reciprocal stars (dim35-37-octad-rebuild/verify.py)')
 STATUS[38] = ('codes', 'Octad exchanges and a reciprocal pair of stars (dim33-38-joint-sign-exchanges/verify.py)')
+STATUS[39] = ('codes', 'Order-three symmetry and signed octad exchanges (dim39-signed-octad-exchanges/verify.py)')

@@ -2,7 +2,7 @@
 """Run every verification in this repository and report a single verdict.
 
     python run_all.py              # 274 scripts, including large exact certificate replays
-    python run_all.py --full       # 385 scripts
+    python run_all.py --full       # 387 scripts
     python run_all.py --list       # just list what would run
     python run_all.py --changed    # do not re-run a job whose inputs have not moved
     python run_all.py --only dim31 # just the jobs whose label or command matches
@@ -656,6 +656,8 @@ JOBS.append(('49-60D pointwise P48 refill: two exact proofs and complete tails',
 
 # Current additions share a single definition for scheduling and coverage.
 _CERTIFICATE_REPLAYS = [
+    ('dim39-signed-octad-exchanges', [39], ('verify.py',), 'Dense affine banks, full and half octads, roots and mixed products'),
+    ('dim35-37-octad-rebuild', [35, 36, 37], ('verify.py',), 'All dense differences, rebuilt octads, signed families, stars and roots'),
     ('dim33-38-joint-sign-exchanges', [33, 34, 38], ('verify.py',), 'All dense differences, signed supports, stars and roots'),
     ('dim41-45-tilted-exchanges', [41, 43, 44, 45], ('verify.py',), 'Exact tilted rays, changed families and relative rotation, inherited parent geometry'),
     ('dim49-59-p48-reassignment', list(range(49, 60)), ('verify.py',), 'Signed P48p classes, exact disjoint ownership and tails, inherited lattice minimum and shell count'),
