@@ -533,7 +533,7 @@ not a new mathematical verification. All commands require assertions enabled.
 | 31 | Rebuild all products, verify their local scalar products and check saturation of the lattice shell. The independent C++ check reads the 31 integer coefficients with the last coefficient weighted by 2 in the scalar product | Python 3.10+ and NumPy. Optional C++17 coordinate replay |
 | 40 | Self-contained exact QR enumeration, octad/support and signed-star checks, root ledger, and radical daughter angles | Python 3, NumPy 2.0+ |
 | 26 | 27D section, exact rational kernel, and every unordered exterior pair with `--full` | NumPy |
-| 32 | Rebuild the frame and the split triangles, check all lift products and 32D shell saturation | Python 3.10+ and NumPy. Optional C++17 coordinate replay |
+| 32 | Rebuild the frame and the split triangles, check all lift products and 32D shell saturation. Optional [completion and exchange checks](verifications/improved/dim32-e8-split-triangles/optimality.md) | Python 3.10+ and NumPy. Optional C++17 coordinate replay and OpenMP exchange search |
 | 38 | Reconstruct the dense banks, projective octads, roots and 640 signs from five cosets | Python 3.10+ |
 | 39 | Replay sparse supports and root replacements; check every relative pair of 1,281 dense sign orbits | Bounded integer arithmetic and complete Walsh enumeration |
 | 33–35 | Rebuild all packets on one, three and six lines. Check local lifts and every pair of products | Python 3.10+ and NumPy. Optional C++17 coordinate replay |

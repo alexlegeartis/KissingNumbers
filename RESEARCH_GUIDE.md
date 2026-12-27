@@ -50,6 +50,8 @@ registry offline. The historical baselines used by `floor_for` remain unchanged.
 
 27 December 2026 — [Cycle matchings in 31D](verifications/improved/dim31-e7-hexagons/) give **275,726 points**, up **19,210** from 256,516. Trading 64 points for 80 raises the first E7 section result of 275,710 by 16. The coordinate check covers all 38,012,275,675 pairs. No further point from this lattice shell fits.
 
+27 December 2026 — In 32D, [a sharp completion bound](verifications/improved/dim32-e8-split-triangles/optimality.md) fixes 102,624 of the 431,824 points and proves that replacing the other 329,200 anywhere on the same lattice shell cannot give a gain. A separate exhaustive check excludes improvements by deleting up to 24 individual points anywhere in the configuration.
+
 27 December 2026 — [Split triangles on four E8 blocks](verifications/improved/dim32-e8-split-triangles/) raise 32D by 976 to **431,824**. Choosing orientations separately on the eight antipodal pairs of a heavy label admits 529 extra four-root words. Both orientations are necessary in 256 comparisons. A direct integer check covers all 93,235,767,576 pairs.
 
 27 December 2026 — [Two alternating forms on four E8 blocks](verifications/improved/dim32-e8-alternating-forms/) raise 32D by 2,368 to **430,848**. The two forms generate 2,880 four-root words. Allowing a different triangle orientation at each heavy position makes room for 468 more words. A direct integer check covers all 92,814,784,128 pairs.
@@ -478,6 +480,7 @@ python verifications/improved/dim49-59-p48-exchanges/verify.py
 python verifications/improved/dim38-40-projective-sign-layers/verify.py
 python verifications/improved/dim33-35-e8-packets/verify.py
 python verifications/improved/dim32-e8-split-triangles/verify.py
+python verifications/improved/dim32-e8-split-triangles/optimality.py
 python verifications/improved/dim32-e8-alternating-forms/verify.py
 python verifications/improved/dim32-34-e8-tournaments/verify.py
 python verifications/improved/dim32-34-four-e8-blocks/verify.py

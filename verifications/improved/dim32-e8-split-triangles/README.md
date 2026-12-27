@@ -4,6 +4,8 @@ This antipodal configuration gives **431,824 points in 32 dimensions**, a gain o
 
 The extra freedom comes from the eight antipodal pairs in each heavy factor. Each pair can carry its own orientation of a triangle. This allows 529 extra four-root words, up from 468. The triangle layer keeps its size.
 
+[Two further checks](optimality.md) give a sharp bound on this lattice shell. Keeping a specified 102,624 points allows at most 329,200 more. Independently, deleting up to 24 arbitrary points never allows a gain on the shell. Both checks allow individual signed points. Run [optimality.py](optimality.py) for the completion bound. Add `--exchanges 24` to compile and run [the individual exchange search](exchanges.cpp).
+
 ## Replay
 
 Run `python verify.py` here with Python 3.10+ and NumPy. [The verifier](verify.py) reconstructs the orientations from [529 four-byte words](extra.txt) and checks the [population ledger](claims.json), squared norms, all product distances and saturation of the lattice shell. It reuses the [E8 alphabet](../dim32-34-four-e8-blocks/verify.py), the [two alternating forms](../dim32-e8-alternating-forms/verify.py) and the [shell routines](../dim32-34-e8-tournaments/saturation.py). The earlier lists of extra words are unnecessary.
@@ -55,4 +57,4 @@ The frame fixes 960 comparisons completely and leaves 720 free. Projecting onto 
 
 Two words conflict if their products violate the distance bound or if their masks forbid opposite orientations on a common pair. The graph has **2,769,960 edges**, down from 2,999,880 with uniform orientations. We searched for independent sets by replacing conflicting words and refilling the selection, allowing temporary losses. We also exchanged whole groups supported on three low nibbles $x,z,x+z$ with $Mx\cdot z=Nx\cdot z=0$. The final set has 529 words.
 
-Run `python pool.py --check-exchanges` to repeat the [connected exchange check](../dim32-e8-alternating-forms/#search-and-scope). With the frame fixed, no gain is possible by removing up to seven selected extra words and refilling. The test visits 220,601 connected unions of blocker sets. Larger exchanges and changes to the frame remain open.
+Run `python pool.py --check-exchanges` to repeat the [connected exchange check](../dim32-e8-alternating-forms/#search-and-scope). With the frame fixed, no gain is possible by removing up to seven selected extra words and refilling. The test visits 220,601 connected unions of blocker sets. The separate [individual exchange test](optimality.md#arbitrary-exchanges-of-individual-points) allows deletions from all layers.

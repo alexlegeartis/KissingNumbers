@@ -163,7 +163,7 @@ The [coupled certificates](upper_bounds/EXTENDED.md#verifying-the-coupled-certif
 | 27 Dec 2026 | 38D | [Five sign cosets](verifications/improved/dim38-five-sign-cosets/) replace the 512-point layer with 640 points, gaining **128**. |
 | 27 Dec 2026 | 43D | [Optimizing 344,529 directions together](verifications/improved/dim43-coupled-displacements/) gives **2,947,230** points, a net gain of 4,017. |
 | 27 Dec 2026 | 31D | [Cycle matchings in an E7 section](verifications/improved/dim31-e7-hexagons/) give **275,726**, up **19,210**. The direct check covers 38,012,275,675 pairs. |
-| 27 Dec 2026 | 32D | [Split triangles on four E8 blocks](verifications/improved/dim32-e8-split-triangles/) replace 68,672 points with 69,648, raising the bound to **431,824**. |
+| 27 Dec 2026 | 32D | [Split triangles on four E8 blocks](verifications/improved/dim32-e8-split-triangles/) replace 68,672 points with 69,648, raising the bound to **431,824**. With 102,624 points fixed, [this is optimal on the shell](verifications/improved/dim32-e8-split-triangles/optimality.md). |
 | 27 Dec 2026 | 32D | [Two alternating forms on four E8 blocks](verifications/improved/dim32-e8-alternating-forms/) replace 219,280 points with 221,648, raising the bound to **430,848**. |
 | 27 Dec 2026 | 33–35D | [Three-root packets on four E8 blocks](verifications/improved/dim33-35-e8-packets/) add 8,960, 22,274 and 24,628 points. Direct coordinate checks give maximum inner product 16 at squared norm 32. |
 | 27 Dec 2026 | 31D | [Three active octads](verifications/improved/dim31-three-octads/) give **256,516**, up **1,364**. |
