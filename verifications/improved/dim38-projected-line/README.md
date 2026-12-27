@@ -64,3 +64,22 @@ OMP_NUM_THREADS=8 ./check_pairs points38.bin
 ```
 
 The file holds 711,036 rows of 38 signed bytes in the table order, with no header. Multiply the last two entries of each of the first 262,144 rows by √2, then normalize each row. The file's SHA-256 digest is `c151f8f9980dca97e08c60609b6a268ee2962b371f1c8487e2cbb93f2afef1e8`.
+
+## Can another signed support be added?
+
+With the 711,036 points fixed, **no nonzero vector with entries in {−1, 0, 1}** can be normalized and added. The following optional check proves this statement for the displayed coordinates. Vectors with unequal nonzero magnitudes and exchanges of existing points remain outside its scope.
+
+```sh
+g++ -std=c++20 -O3 -march=native -fopenmp check_extension.cpp -o check_extension
+python check_extension.py | OMP_NUM_THREADS=8 ./check_extension
+```
+
+Write `n` for the number of nonzero entries. The maximum allowed product against a root or a signed octad is √(2n).
+
+* **Weights 1–7.** A root gives product two at weight one and four at every other weight in this range.
+* **Weights 8–24.** An octad can match all signs on any proper intersection. On a full intersection it can match at least seven signs, giving product at least six. For weights 8–12 and 13–17 we therefore exclude intersections above four and five respectively. For weights 18–24 we exclude intersections of size seven and keep size eight as a possibility. To enumerate the supports, the Python script checks all 171 simultaneous permutations fixing infinity on both lines. The C++ program uses one representative per orbit of the first half, then searches every second half, pruning whenever an intersection is forbidden. Only 18 or 19 positions on a single line can survive. For those supports it checks every signing against the dense banks. All 65,536 survivors violate the bound with some point on the first line.
+* **Weights 25–38.** The dense banks alone exclude every candidate. Suppose `h` of the last two axes are present. A bank with `j` head disagreements and minimum body distance `d` on the selected positions gives maximum product `n − h − 2d + (h − 2j)√2`. This must be at most √(10n). The script computes the required minimum distances using integer bounds on √2.
+
+For the last test, the four offsets are a linear function of the two head signs. Translating the body by an offset and flipping the corresponding head signs permutes the banks. We may thus fix every present head sign to positive. For each absent head coordinate we include the corresponding offset in the binary span, since both choices have the same head product.
+
+Label each binary coset by a syndrome. The distance array starts at zero for the zero syndrome and infinity elsewhere. For each coordinate column `v`, replace each distance `D(s)` by the minimum of itself and `1 + D(s XOR v)`. After the 36 columns this gives the least weight of a word in each coset. Mark a syndrome allowed when its distances from all four offsets meet the thresholds. If positions are omitted, their signs can be chosen freely when maximizing the product with a dense row. Thus **every** syndrome obtained by toggling any subset of the omitted columns must be allowed. The search tries each possible starting syndrome and builds this entire set one omitted column at a time. It keeps only the least integer as a starting representative. A new pivot bit already set in the start would give a smaller representative by XOR with the reduced column.
