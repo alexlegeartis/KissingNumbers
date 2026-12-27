@@ -36,13 +36,15 @@ improvements. See
 
 The [25 December 2026 snapshot](common/cohn_20261225.json) covers all 48 rows of
 [Cohn’s table](https://cohn.mit.edu/kissing-numbers/). The three entries credited
-to this repository (18D, 42D and 46D) match our registered results. Our bounds in 32–41D and 43–45D exceed both that snapshot and the [26 December table](upper_bounds/cohn_20261226.json). [Tournaments on four E8 blocks](verifications/improved/dim32-34-e8-tournaments/) improve all three dimensions from 32 to 34. [New variants in 25–31D](verifications/improved/dim25-31-leech-recombinations/) match the counts in both tables. For 49–59D we use
+to this repository (18D, 42D and 46D) match our registered results. Our bounds in 31–41D and 43–45D exceed both that snapshot and the [26 December table](upper_bounds/cohn_20261226.json). [Tournaments on four E8 blocks](verifications/improved/dim32-34-e8-tournaments/) improve all three dimensions from 32 to 34. [The 25–30D variants](verifications/improved/dim25-31-leech-recombinations/) match the counts in both tables. For 49–59D we use
 [Ma’s LLMCoSolver witnesses](common/llmcosolver_20261225.json). The [new P48p class](verifications/improved/dim49-59-p48-reassignment/) exceeds each of those eleven counts. The last column also retains the source of this comparison. See the
 [chronology and sources](HISTORY.md#record-status-and-retained-results).
 Run `python common/check_cohn.py` to compare both snapshots with the README and
 registry offline. The historical baselines used by `floor_for` remain unchanged.
 
 ## Construction notes by dimension
+
+27 December 2026 — [Three active octads in 31D](verifications/improved/dim31-three-octads/) give **256,516 points**, a gain of **1,364** over the previous 255,152. All three octads contribute groups of midpoint replacements. Python and C++ independently check all 32,900,100,870 pairs.
 
 27 December 2026 — [Tournaments on four E8 blocks](verifications/improved/dim32-34-e8-tournaments/) raise 32D by 7,936 to **428,480**. The 1,600 representatives determine both the four-root words and the triangle orientations. A separate check shows that the 32D set admits no further point from its lattice shell. Orthogonal extensions give **430,530 in 33D** and **432,836 in 34D**.
 
@@ -232,7 +234,7 @@ and SHA-256 inventory, before being removed here. The unrestricted bound remains
 `40 <= tau(5) <= 44`.
 
 
-### `verifications/improved/` — 312 packages, 70 dimensions
+### `verifications/improved/` — 313 packages, 70 dimensions
 
 Every current claim is in this tier. The historical 96D ERS evaluation remains
 in `closed/dim96-ers-takeover/`; the new doubled-support construction is larger.
@@ -478,7 +480,7 @@ remain tied to its earlier registry scope until the deferred paper update.
 python run_all.py          # 274 scripts, including exact certificate replays
 python run_all.py --changed   # skip jobs whose inputs have not moved since they passed
 python run_all.py --only dim31 # just the jobs whose label or command matches
-python run_all.py --full   # 402 scripts: adds the all-pairs sweep, the
+python run_all.py --full   # 403 scripts: adds the all-pairs sweep, the
                            # negative controls, the class regeneration and the LP brackets
 python run_all.py --list   # what would run, and roughly how long each takes
 python run_all.py --only p48-heads  # October constructions: exact consistency replay

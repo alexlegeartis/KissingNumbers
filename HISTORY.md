@@ -4,6 +4,8 @@ Dated milestones and comparison history retained from the main README. [Current 
 
 ## Recent updates
 
+27 December 2026 — [Three active octads in 31D](verifications/improved/dim31-three-octads/) give **256,516 points**, a gain of **1,364** over the previous 255,152. All three octads contribute groups of midpoint replacements. Python and C++ independently check all 32,900,100,870 pairs.
+
 27 December 2026 — [Tournaments on four E8 blocks](verifications/improved/dim32-34-e8-tournaments/) raise 32D by 7,936 to **428,480**. The 1,600 representatives determine both the four-root words and the triangle orientations. A separate check shows that the 32D set admits no further point from its lattice shell. Orthogonal extensions give **430,530 in 33D** and **432,836 in 34D**.
 
 27 December 2026 — [A 37D exchange](verifications/improved/dim37-two-octad-extension/) replaces 57 octads by 59 and selects new stars. Two additional octads gain 256 points and two fewer reciprocal pairs cost eight. The result is **601,356 points**, up 248.
@@ -758,7 +760,7 @@ The gap below is the registered construction minus the entry at retrieval. The [
 | 28 | 223,528 | 224,656 | +1,128 | This repository | 224,656 | 225,072 |
 | 29 | 232,392 | 232,515 | +123 | Takhanov | 232,515 | 232,932 |
 | 30 | 249,300 | 249,336 | +36 | Takhanov | 249,336 | 249,856 |
-| 31 | 251,536 | 251,942 | +406 | This repository | 251,942 | 255,152 |
+| 31 | 251,536 | 251,942 | +406 | This repository | 251,942 | 256,516 |
 | 35 | 415,382 | 415,384 | +2 | This repository | 415,384 | 456,472 |
 | 43 | 2,921,078 | 2,921,383 | +305 | This repository | 2,921,627 | 2,943,213 |
 | 45 | 7,655,897 | 7,655,929 | +32 | This repository | 7,656,010 | 7,669,363 |
@@ -824,7 +826,7 @@ comparison is given separately by its source.
 | 25 | 197 579 | 197 583 | [Takhanov–Yun](https://github.com/k-nic/kissing_d25-31) | 197 586 | 197 600 |
 | 29 | 209 968 | 210 495 | [K. Li](https://github.com/Felpix-Studios/kissing-number/tree/main/preprints/leech-lift-d28-d31) | 232 515 | 232 932 |
 | 30 | 221 012 | 222 073 | [K. Li](https://github.com/Felpix-Studios/kissing-number/tree/main/preprints/leech-lift-d28-d31) | 249 336 | 249 856 |
-| 31 | 238 662 | 241 079 | [K. Li](https://github.com/Felpix-Studios/kissing-number/tree/main/preprints/leech-lift-d28-d31) | 251 942 | 255 152 |
+| 31 | 238 662 | 241 079 | [K. Li](https://github.com/Felpix-Studios/kissing-number/tree/main/preprints/leech-lift-d28-d31) | 251 942 | 256 516 |
 | 38 | 591 612 | 605 322 | [Q. Lin](https://github.com/QH-Lin/kissing-numbers-33-39) | 662 556 | 710 524 |
 | 39 | 756 116 | 768 916 | [Q. Lin](https://github.com/QH-Lin/kissing-numbers-33-39) | 834 460 | 951 700 |
 

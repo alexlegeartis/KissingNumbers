@@ -1,0 +1,12 @@
+{
+  "dimension": 31,
+  "comparison": 255152,
+  "lower_bound": 256516,
+  "gain": 1364,
+  "groups": [20, 20, 9],
+  "edges": [21, 18, 18],
+  "pairs": 32900100870,
+  "contacts": 357257320,
+  "antipodes": 128258,
+  "sha256": "0cd9f04f9eb695be2228d1d982f6979d49621996190527d798637f2e437664fb"
+}

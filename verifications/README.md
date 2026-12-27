@@ -7,13 +7,14 @@ shows where the doors are shut.
 
 ## [`improved/`](improved/) — all 70 claims, including retained historical records
 
-312 packages, one per **construction idea** rather than one per dimension, because several
+313 packages, one per **construction idea** rather than one per dimension, because several
 ideas each cover a range. Each package reports its own construction. Earlier results are retained constructions.
 For the strongest registered bound in each dimension see [RESULTS.md](../RESULTS.md). The index also links
 to replay scripts and helpers omitted from those documents, including frozen proofs.
 
 | package | dims | status |
 |---|---|---|
+| [`dim31-three-octads`](improved/dim31-three-octads/) | 31 | Midpoint groups in three octads and two exact pair checks |
 | [`dim32-34-e8-tournaments`](improved/dim32-34-e8-tournaments/) | 32–34 | Tournaments, four-root words, two orthogonal extensions and a 32D insertion test |
 | [`dim37-two-octad-extension`](improved/dim37-two-octad-extension/) | 37 | Two extra octads and a new choice of stars, with exact sign checks |
 | [`dim38-40-projective-sign-layers`](improved/dim38-40-projective-sign-layers/) | 38–40 | Sign layers supported on individual projective lines and an exact rotation in 39D |

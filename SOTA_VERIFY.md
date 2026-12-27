@@ -439,6 +439,8 @@ The 27 October [26–31D residual completion package](verifications/improved/dim
 
 ## Current verification scope
 
+27 December 2026 — [Three active octads in 31D](verifications/improved/dim31-three-octads/) give **256,516 points**, a gain of **1,364** over the previous 255,152. All three octads contribute groups of midpoint replacements. Python and C++ independently check all 32,900,100,870 pairs.
+
 27 December 2026 — [Tournaments on four E8 blocks](verifications/improved/dim32-34-e8-tournaments/) raise 32D by 7,936 to **428,480**. The 1,600 representatives determine both the four-root words and the triangle orientations. A separate check shows that the 32D set admits no further point from its lattice shell. Orthogonal extensions give **430,530 in 33D** and **432,836 in 34D**.
 
 27 December 2026 — [A 37D exchange](verifications/improved/dim37-two-octad-extension/) replaces 57 octads by 59 and selects new stars. Two additional octads gain 256 points and two fewer reciprocal pairs cost eight. The result is **601,356 points**, up 248. Run `python run_all.py --sota --quick --only dim37-two-octad-extension` to check the exchange.
@@ -482,7 +484,7 @@ The [previous 38D certificate](verifications/improved/dim33-38-joint-sign-exchan
 As of 26 December 2026, `--sota` selects the **70** constructions marked **SOTA**
 in the [results table](README.md#results-and-construction-history) (18D, 25–46D,
 49–71D and 73–96D). The verification notes also cover earlier results.
-All 70 registered counts remain in [RESULTS.md](RESULTS.md). The 25–31D check reconstructs the new variants offline. An optional comparison reads the original public coordinate files to check how each variant differs.
+All 70 registered counts remain in [RESULTS.md](RESULTS.md). The 31D three-octad certificate and the earlier 25–31D variants all reconstruct offline. An optional comparison reads the original public coordinate files to check how each variant differs.
 
 From this repository's root:
 

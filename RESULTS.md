@@ -1,5 +1,7 @@
 # Results
 
+27 December 2026 — [Three active octads in 31D](verifications/improved/dim31-three-octads/) give **256,516 points**, a gain of **1,364** over the previous 255,152. All three octads contribute groups of midpoint replacements. Python and C++ independently check all 32,900,100,870 pairs.
+
 27 December 2026 — [Tournaments on four E8 blocks](verifications/improved/dim32-34-e8-tournaments/) raise 32D by 7,936 to **428,480**. The 1,600 representatives determine both the four-root words and the triangle orientations. A separate check shows that the 32D set admits no further point from its lattice shell. Orthogonal extensions give **430,530 in 33D** and **432,836 in 34D**.
 
 27 December 2026 — [A 37D exchange](verifications/improved/dim37-two-octad-extension/) replaces 57 octads by 59 and selects new stars. Two additional octads gain 256 points and two fewer reciprocal pairs cost eight. The result is **601,356 points**, up 248.
@@ -406,7 +408,7 @@ The 28 October fill/correct continuation gives 13290553536 in 96D (+294912 over 
 | 28 | 205 172 | **225 072** | 1.10 | `heads` | [Leech shell deformations and signed exchanges](verifications/improved/dim25-31-leech-recombinations/) |
 | 29 | 209 496 | **232 932** | 1.11 | `heads` | [Leech shell deformations and signed exchanges](verifications/improved/dim25-31-leech-recombinations/) |
 | 30 | 220 440 | **249 856** | 1.13 | `heads` | [Leech shell deformations and signed exchanges](verifications/improved/dim25-31-leech-recombinations/) |
-| 31 | 238 350 | **255 152** | 1.07 | `heads` | [Leech shell deformations and signed exchanges](verifications/improved/dim25-31-leech-recombinations/) |
+| 31 | 238 350 | **256 516** | 1.08 | `heads` | [Midpoint groups on three active octads](verifications/improved/dim31-three-octads/) |
 | 32 | 352 320 | **428 480** | 1.22 | `codes` | [Tournaments on four E8 blocks and orthogonal extensions](verifications/improved/dim32-34-e8-tournaments/) |
 | 33 | 370 240 | **430 530** | 1.16 | `codes` | [Tournaments on four E8 blocks and orthogonal extensions](verifications/improved/dim32-34-e8-tournaments/) |
 | 34 | 390 980 | **432 836** | 1.11 | `codes` | [Tournaments on four E8 blocks and orthogonal extensions](verifications/improved/dim32-34-e8-tournaments/) |
@@ -504,7 +506,8 @@ bound is known in any dimension here, so no value below is known to be optimal -
 | `heads` | 27 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | Head exchanges and signed components (dim25-31-leech-recombinations/verify.py) |
 | `heads` | 28 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | Signed exchanges and eight movable points (dim25-31-leech-recombinations/verify.py) |
 | `heads` | 29 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | Signed exchanges on the midpoint layers (dim25-31-leech-recombinations/verify.py) |
-| `heads` | 30-31 (2) | joint body-family and head searches remain open; no construction ceiling is claimed | Signed exchanges and balanced components (dim25-31-leech-recombinations/verify.py) |
+| `heads` | 30 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | Signed exchanges and balanced components (dim25-31-leech-recombinations/verify.py) |
+| `heads` | 31 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | Midpoint groups on three active octads (dim31-three-octads/verify.py) |
 | `heads` | 41 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | Two six-point polar simplices (dim41-45-coupled-exchanges/verify.py) |
 | `heads` | 42 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | all selected affine shells are freshly enumerated and all angles checked by short differences or direct products (dim41-43-affine-sections/verify.py) |
 | `heads` | 43 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | E₆ section and 438 complete affine families (dim43-45-rebuilt-sections/verify43.py) |
@@ -526,7 +529,8 @@ refreshed table, not more search.
 | dim(s) | package | in this audit |
 |---|---|---|
 | 18 | `dim18-bent-hexagon` | verify18.py (exact: integers on the R^16 side, a + b sqrt3 on the R^2 side, every sign decided by squaring) |
-| 25-31 | `dim25-31-leech-recombinations` | verify.py: all pairs, height intervals and antipodal components |
+| 25-30 | `dim25-31-leech-recombinations` | verify.py: all pairs, height intervals and antipodal components |
+| 31 | `dim31-three-octads` | verify.py and check_pairs.cpp check all signed pairs of the integer construction |
 | 32-34 | `dim32-34-e8-tournaments` | verify.py: all lift sets, product pairs, orthogonal extensions and 32D shell saturation |
 | 35 | `dim35-reciprocal-star-exchange` | verify.py: all dense differences, signed supports, stars and roots |
 | 36 | `dim35-37-octad-rebuild` | verify.py: all dense differences, signed supports, stars and roots |

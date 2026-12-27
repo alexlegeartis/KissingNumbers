@@ -1105,6 +1105,23 @@ else:
             'verify43.py: 438 complete affine families' if _dim == 43 else
             'verify45.py: 16 groups and exact displacement and contact checks')
 
+# Recount the 31D construction from its three octad assignments.
+_package = 'dim31-three-octads'
+with io.open(os.path.join(IMP, _package, 'claims.json'), encoding='utf-8') as _file:
+    _r = json.load(_file)
+with io.open(os.path.join(IMP, _package, 'design.txt'), encoding='ascii') as _file:
+    _plan = [line.split() for line in _file if line.strip()]
+def _octad_counts(kind):
+    return [sum(line[:2] == [kind, str(j)] for line in _plan) for j in range(3)]
+_groups = _octad_counts('group')
+_edges = _octad_counts('edge')
+_size = 196560 + 1024*sum(_groups) + 64*sum(_edges) + 3*63*32 + 84
+if (_groups != _r['groups'] or _edges != _r['edges'] or _r['dimension'] != 31 or
+        _r['comparison'] != 255152 or _r['lower_bound'] != _size or
+        _r['gain'] != _size - 255152 or _r['pairs'] != _size*(_size-1)//2):
+    bad(_package + ': inconsistent three-octad count')
+add(31, _size, _package, 'verify.py and check_pairs.cpp check all signed pairs of the integer construction')
+
 # New triangle orientations and 1,600 pairs of four-root products.
 _package = 'dim32-34-e8-tournaments'
 with io.open(os.path.join(IMP, _package, 'claims.json'), encoding='utf-8') as _file:
@@ -3218,6 +3235,7 @@ if '--write-results' in sys.argv and not fail:
         'dim40-affine-centre-refill': 'alternate affine centre and thirteen individual short-shell points',
         'dim37-two-octad-extension': 'Exchange 57 octads for 59 and reselect the stars',
         'dim38-40-projective-sign-layers': 'Extra sign classes on the two projective lines',
+        'dim31-three-octads': 'Midpoint groups on three active octads',
         'dim32-34-e8-tournaments': 'Tournaments on four E8 blocks and orthogonal extensions',
         'dim32-34-four-e8-blocks': 'Four E8 blocks and antipodal extensions',
         'dim35-reciprocal-star-exchange': 'Joint octad exchange and 51 reciprocal star pairs',
@@ -3343,6 +3361,8 @@ if '--write-results' in sys.argv and not fail:
     PKGTREE = {'dim96-ers-takeover': 'closed'}
     out = []
     out.append("# Results")
+    out.append("")
+    out.append('27 December 2026 — [Three active octads in 31D](verifications/improved/dim31-three-octads/) give **256,516 points**, a gain of **1,364** over the previous 255,152. All three octads contribute groups of midpoint replacements. Python and C++ independently check all 32,900,100,870 pairs.')
     out.append("")
     out.append('27 December 2026 — [Tournaments on four E8 blocks](verifications/improved/dim32-34-e8-tournaments/) raise 32D by 7,936 to **428,480**. The 1,600 representatives determine both the four-root words and the triangle orientations. A separate check shows that the 32D set admits no further point from its lattice shell. Orthogonal extensions give **430,530 in 33D** and **432,836 in 34D**.')
     out.append("")
