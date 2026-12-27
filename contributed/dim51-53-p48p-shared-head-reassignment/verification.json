@@ -1,0 +1,90 @@
+{
+  "status": "SCOPED_ACCEPT",
+  "created_utc": "2026-12-27T02:44:41.530253+00:00",
+  "elapsed_seconds": 5.266000000061467,
+  "witness_sha256": "8c73ca997f67276d72264b837a402f50ad9fb5e6e0c0b8eabc8d8036ddde0fce",
+  "gram_file_sha256": "01a5d107e4424092e5300e201592aaff62804ee27eeb1d23b6e516249897d3e1",
+  "edits_sha256": "f6f2332834de6c7239b73855c4ce373a5d67dccf1d90fee9957e4875e9037c8d",
+  "verifier_sha256": "7c0a000ff9b460ebf858c090217e3f882945a360364693d4ae8b93256b6872b6",
+  "class": {
+    "pairs": 135490491,
+    "maximum": 2
+  },
+  "negative_controls": {
+    "duplicate_pair_rejected": true,
+    "floating_input_rejected": true,
+    "antipodal_pair_allowed": true,
+    "wrong_gram_comparison_rejected": true,
+    "repeated_tail_rejected_51": true,
+    "repeated_tail_rejected_52": true,
+    "repeated_tail_rejected_53": true
+  },
+  "dimensions": {
+    "51": {
+      "public_comparator": 52514771,
+      "selected_signed_heads": 98760,
+      "retained_distinct_heads": 98756,
+      "new_heads": 4,
+      "removed_occurrences": 4,
+      "dedup_discarded_occurrences": 12,
+      "tail_lines": 6,
+      "pure_points": 12,
+      "count": 52514772,
+      "strict_gain": 1,
+      "addition_pair_checks": 65834,
+      "all_isometries_exact": true,
+      "addition_global_collisions": 0
+    },
+    "52": {
+      "public_comparator": 52613424,
+      "selected_signed_heads": 197407,
+      "retained_distinct_heads": 197382,
+      "new_heads": 25,
+      "removed_occurrences": 25,
+      "dedup_discarded_occurrences": 137,
+      "tail_lines": 12,
+      "pure_points": 24,
+      "count": 52613431,
+      "strict_gain": 7,
+      "addition_pair_checks": 411274,
+      "all_isometries_exact": true,
+      "addition_global_collisions": 0
+    },
+    "53": {
+      "public_comparator": 52744707,
+      "selected_signed_heads": 328698,
+      "retained_distinct_heads": 328634,
+      "new_heads": 64,
+      "removed_occurrences": 65,
+      "dedup_discarded_occurrences": 541,
+      "tail_lines": 20,
+      "pure_points": 40,
+      "count": 52744738,
+      "strict_gain": 31,
+      "addition_pair_checks": 1051421,
+      "all_isometries_exact": true,
+      "addition_global_collisions": 0
+    }
+  },
+  "inherited_facts": [
+    "Archival Gram matrix is positive definite",
+    "Its integral lattice has minimum squared norm six",
+    "Its full norm-six shell has exactly 52416000 vectors"
+  ],
+  "construction": "Remove every distinct selected signed shell head v; replace by (sqrt(3)/2*v, +/-sqrt(3)/2*t_j); add (0,+/-sqrt(3)*t_j). All points have squared norm six and pair products at most three.",
+  "pair_coverage": {
+    "shell_shell": "Inherited lattice minimum gives products <=3.",
+    "shell_lift": "Selected heads removed; distinct shell heads have product <=3, so lifted product <=3*sqrt(3)/2<3.",
+    "same_head_split": "Opposite tails give product (3/4)*(6-2)=3.",
+    "same_line_distinct_heads": "Exact cap <=2; largest tail contribution 2 gives product <=(3/4)*(2+2)=3.",
+    "different_lines": "All selected signed heads globally distinct, so head product <=3; absolute tail product <=1 gives <=(3/4)*(3+1)=3.",
+    "pure_lift": "Product at most (3/2)*2=3.",
+    "pure_pure": "Different lines have absolute product <=1, giving <=3; antipodes give -6.",
+    "pure_shell": "Orthogonal subspaces give zero."
+  },
+  "limitations": [
+    "No verification of inherited full shell cardinality or minimum from scratch.",
+    "Public comparison is dated 27 December 2026; no absolute priority claim.",
+    "Only dimensions 51, 52 and 53 are in scope; no new 49D/50D result is asserted."
+  ]
+}
