@@ -699,7 +699,7 @@ for _d in range(94, 97):
 STATUS[41] = ('heads', 'Short bodies and two polar simplices (dim41-short-body-exchange/verify.py)')
 STATUS[43] = ('heads', 'Coupled displacements of 344,529 directions (dim43-coupled-displacements/verify.py)')
 STATUS[44] = ('heads', '17 rays and a common rotation (dim43-45-wider-exchanges/verify.py)')
-STATUS[45] = ('heads', 'A₃ section with 399,816 adjusted directions (dim43-45-rebuilt-sections/verify45.py)')
+STATUS[45] = ('heads', 'A₃ section with nine jointly fitted groups (dim45-nine-movable-groups/verify.py)')
 
 STATUS[25] = ('heads', 'Independent heights on the Leech shell (dim25-31-leech-recombinations/verify.py)')
 STATUS[26] = ('heads', 'Guard exchanges and independent heights (dim25-31-leech-recombinations/verify.py)')
