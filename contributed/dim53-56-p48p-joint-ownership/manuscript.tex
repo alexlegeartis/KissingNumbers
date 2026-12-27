@@ -1,0 +1,224 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\title{Four constructive kissing-number lower bounds\\in dimensions 53--56}
+\author{Joshua Smandych\\Polytechnique Montr\'eal}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give finite certificates for kissing configurations of sizes
+\(52\,744\,740\), \(53\,006\,672\), \(53\,445\,925\) and \(54\,362\,027\)
+in dimensions 53, 54, 55 and 56, respectively. The construction retains
+the signed \(P_{48p}\) class and tail lines of Kravatskiy and changes the
+joint ownership and local assignments of shell heads. An exact integer
+verifier checks all necessary finite head and tail conditions; pairs
+involving the full lattice shell are covered analytically by the
+known lattice minimum and shell cardinality.
+\end{abstract}
+\begin{theorem}
+For the unrestricted Euclidean kissing number \(K(d)\),
+\[
+\begin{array}{c|r}
+d& K(d)\text{ is at least}\\\hline
+53&52\,744\,740\\
+54&53\,006\,672\\
+55&53\,445\,925\\
+56&54\,362\,027
+\end{array}
+\]
+\end{theorem}
+These are lower bounds, not claims of optimality. We use the established
+\(P_{48p}\) lattice \(L\) of squared minimum six, with a shell of
+\(N=52\,416\,000\) vectors of norm squared six \cite{nebe,kamenetsky}.
+The accompanying data retain the integral Gram matrix \(G\) in the
+basis specified by the catalogue \cite{nebe}; its 2,304 entries agree
+with the archived Gram array. Equip \(\R^{48}\) with this inner product.
+The orthogonal tail is an ordinary Euclidean space of dimension \(d-48\);
+a checked rank condition allows the raw eight-dimensional tail arrays
+in dimensions 54 and 55 to be restricted to their actual span.
+
+\section{Construction and pair inequalities}
+Let \(S\) be the norm-six shell. Distinct \(h,h'\in S\) satisfy
+\(\langle h,h'\rangle\le3\), because their nonzero lattice difference
+has squared norm at least six. Let \(u_j\) be the unit representative
+of tail line \(j\), with
+\[
+ |\langle u_j,u_k\rangle|\le\tfrac12\quad(j\ne k).
+\]
+Let \(X_j\subset S\) be disjoint signed-head sets, with within-line
+products at most two. Some shell heads are retired; no such head
+belongs to an \(X_j\). In the construction these sets are obtained
+from isometric copies of the common signed class by deleting specified
+occurrences, assigning each remaining signed head to its first line,
+then inserting the certified new local rows.
+
+For every unassigned, unretired head use the equatorial point
+\((h/\sqrt6,0)\). For each assigned head \(h\in X_j\), use the two unit
+points
+\[
+ (h/\sqrt8,\ \pm u_j/2).
+\]
+Include also the two pure tail points \((0,\pm u_j)\).
+All points have norm one. The equatorial pairs satisfy the bound
+\(1/2\) by the lattice minimum; distinct equatorial--ordinary heads
+give at most \(3/\sqrt{48}<1/2\). The two points from a single ordinary
+head have product \(1/2\). Distinct ordinary heads on one line have
+product at most \(2/8+1/4=1/2\). On distinct lines the bound is
+\(3/8+1/8=1/2\), since the head sets are disjoint and the absolute
+tail products are at most \(1/2\). Pure pairs satisfy the bound by
+tail separation and opposite signs; a pure--ordinary pair has product
+at most \(1/2\) by Cauchy--Schwarz. Equatorial and pure points are
+orthogonal.
+
+In dimensions 54 and 55 retain the exceptional family in the signed
+construction \cite{krav}. Its unit points are
+\[
+ (\sqrt{A/6}\,h,\sqrt B\,z),
+\]
+with \((A,B)=(1/3,1/72)\) and \((3/8,5/48)\) respectively, prescribed
+integer \(z\), and \(h\in S\). The certificate checks
+\(A+B\|z\|^2=1\), all exceptional pairs by rational products, and
+retirement of every exceptional head. The remaining equatorial points
+therefore give products at most \(\sqrt A/2\).
+For these dimensions \(u_j=t_j/\sqrt8\) with integer \(t_j\).
+A pure--exceptional pair is bounded by the exact rational inequality
+\((9B/2)|z\cdot t_j|^2\le9\).
+For an ordinary point on line \(j\), multiply the product by six.
+Its upper bound is
+\[
+ H_j(h)\sqrt{3A/4}+|z\cdot t_j|\sqrt{9B/8}\le3,
+ \qquad
+ H_j(h)=\max_{q\in X_j}\langle h,q\rangle .
+\]
+The verifier computes each actual maximum in bounded integer blocks
+and compares the two radicals with three by sign-aware squaring.
+An empty line has no ordinary points. This covers both tail signs and
+every exceptional--ordinary pair, not just sampled pairs. Dimension
+56 uses no exceptional points. The checked rank of the union of
+integer tail lines and exceptional tails is \(d-48\).
+All point types are distinct since any two listed unit points have
+product at most \(1/2\). Thus the number of points is
+\[
+ N+\sum_j|X_j|-|\{\text{retired heads}\}|+2\,|\{\text{lines}\}|
+ +|\{\text{exceptional points}\}|.
+\]
+
+\section{Exact finite certificate}
+The supplied \texttt{joint.json} contains for each dimension a list
+of triples (line index, deleted local indices, added local rows),
+with zero-based indices. The unmodified upstream \texttt{kr.npz}
+contains the common signed class \(X\) of 16,462 integer vectors,
+integral matrices \(T_j\), tail lines and exceptional arrays.
+The \texttt{p48p\_gram.npy} array is the unmodified upstream Gram data.
+The verifier \texttt{exact.py} checks all stated hashes; it does
+not import any search program or reconstruct the complete lattice shell.
+
+The verifier checks \(T_jGT_j^t=G\) and norm six for \(X\) and every
+added row. It checks the strict lower triangle of the common class
+product matrix, i.e.\ exactly
+\(\binom{16462}{2}=135\,490\,491\) pairs, with maximum two.
+After all deletions, it processes the original transformed vectors
+\(xT_j\) in fixed order, excluding reserved and retired heads and
+keeping only the first owner of a full signed integer key. For every
+addition it checks all retained local rows on its line and all earlier
+additions on that line. A new head is accepted only if its full signed
+key after transformation is absent from the union, reservations
+and retirements. Thus within-line product bounds and global head
+distinctness hold for the final sets. Sign is not identified with
+its negative. The exceptional arrays are checked by the procedure
+above. Integer matrix multiplication is safe within signed 64-bit
+bounds: raw coordinates and integral matrix entries have absolute
+value at most 64, transformed head keys are checked to have coordinates
+between \(-127\) and 127, and the actual exceptional rational
+coefficients have small denominators. All radical comparisons use
+exact rational arithmetic.
+
+\begin{center}
+\begin{tabular}{rrrrrrr}
+\toprule
+$d$&Lines&Retained&Added&Final assigned&Exceptional&Retired\\
+\midrule
+53&20&328614&86&328700&0&0\\
+54&36&590126&318&590444&162&6\\
+55&63&1028203&1428&1029631&224&56\\
+56&120&1937930&7857&1945787&0&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The global count formula gives the four theorem values. The exact
+finite verifier also checks 239 isometries, 157,003,991 addition-pair
+comparisons, 652,578,544 exceptional--ordinary pair incidences
+through exact line maxima, and all exceptional--exceptional and
+exceptional--pure pairs. The accompanying replay reproduces all
+counts and 16 controls. This is an independently replayed
+construction certificate, not enumeration of every pair in the
+52-million-point shell; the shell pairs are proved by its minimum.
+
+\section{Relationship to earlier results}
+The paired lift is due to Yang et al.\ \cite{yang}; Kamenetsky
+\cite{kamenetsky} improved its class and image assignments.
+Ma's public optimization \cite{ma} and Kravatskiy's later signed
+reassignment \cite{krav} are the direct comparators and sources.
+The new contribution is joint removal and insertion across line
+ownership, using the common signed-head pool; the lattice, the
+tail geometry and both retained exceptional families are inherited.
+The finite witness is independent of the search algorithm.
+The following comparison is as of 27 December 2026.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$d$&Main table \cite{krav}&Strongest located&This work&Gain\\
+\midrule
+53&52744707&52744738&52744740&2\\
+54&53006555&53006555&53006672&117\\
+55&53445426&53445426&53445925&499\\
+56&54359819&54359819&54362027&2208\\
+\bottomrule
+\end{tabular}
+\end{center}
+The 53-dimensional comparator 52,744,738 is the author's earlier
+open public contribution \cite{pr6}; the main-table improvement is
+33, of which 31 were already contributed there. The comparison is
+dated and not a claim of global priority.
+
+\paragraph{Declarations.}
+The author conceived the research ideas and directed the mathematical
+research. AI tools were used to execute and develop the mathematical
+arguments, implement and check computational proofs, and draft the
+manuscript. This workflow was adopted in response to the rapid
+AI-driven changes in mathematical research and publishing.
+AI assistance also generated and verified the sparse witness, and
+a separate AI-assisted exact replay reproduced its certificate.
+The author retains responsibility for the work; no independent human
+referee or formal Lean verification is claimed. The author declares
+no separate funding and no competing interests.
+The original author-owned prose and newly written standalone verifier
+are offered under MIT + NO CLAUDE License (MITNC-1.0;
+LicenseRef-MITNC-1.0). Upstream data, derived data and third-party rights
+are not relicensed or restricted; see the scope and original notices
+in the accompanying files.
+
+\begin{thebibliography}{9}
+\bibitem{nebe} G. Nebe and N. J. A. Sloane, Catalogue of Lattices:
+\(P_{48p}\), \url{https://www.math.rwth-aachen.de/~Gabriele.Nebe/LATTICES/P48p.html}.
+\bibitem{yang} S. Yang et al., Large-Scale Autonomous Discovery of
+Kissing Number Constructions, arXiv:2609.35051, 2026,
+\url{https://arxiv.org/abs/2609.35051}, section 8.
+\bibitem{kamenetsky} D. Kamenetsky, Improved lower bounds for the kissing
+number in dimensions 49 to 61, arXiv:2611.01906, 2026,
+\url{https://arxiv.org/abs/2611.01906}.
+\bibitem{ma} S. Ma, LLMCoSolver witnesses (2026), repository commit
+\texttt{2d4f6188}, \url{https://github.com/seanmamasde/llmcosolver/tree/2d4f6188f254d92d7dce4a47151230ec098d0829/examples/gemma4_kissing}.
+\bibitem{krav} A. Kravatskiy, signed \(P_{48p}\) reassignment (2026),
+repository commit \texttt{3c898898},
+\url{https://github.com/alexlegeartis/KissingNumbers/tree/3c8988989cc0774d3a83b874940e9fde81ad949e/verifications/improved/dim49-59-p48-reassignment}.
+\bibitem{pr6} J. Smandych, Contribute verified \(P_{48p}\) lower bounds
+in dimensions 51--53, open contribution (2026),
+\url{https://github.com/alexlegeartis/KissingNumbers/pull/6}.
+\end{thebibliography}
+\end{document}
+
