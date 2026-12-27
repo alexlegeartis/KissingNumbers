@@ -30,6 +30,8 @@
 
 26 December 2026 — [Leech shell deformations and exchanges](verifications/improved/dim25-31-leech-recombinations/) match Ma’s 25D and Takhanov’s 26–31D lower bounds. The seven configurations differ from their inputs in the number of unpaired points. The 25D construction permits **77,239 independent height choices**. The 31D construction changes **62,030 directions** and raises our previous count by **3,210** to **255,152**.
 
+27 December 2026 — [A new fit of 18 short-body families in 42D](verifications/improved/dim42-eighteen-families/) gives **1,994,382 points** (+1,605). We move 43,575 neighbors and replace a family of 30 points with 2,937 new directions.
+
 27 December 2026 — [Joint exchanges in 41D and 42D](verifications/improved/dim41-42-neighbor-exchanges/) give **1,460,160 points in 41D** (+57) and **1,992,777 in 42D** (+1,302). We insert short bodies and refit the neighboring directions together.
 
 27 December 2026 — [Nine movable groups in 45D](verifications/improved/dim45-nine-movable-groups/) give **7,672,846 points** (+3,483). Jointly fitting 969,003 directions accommodates three new groups of 1,161 points each without any deletions.
@@ -441,7 +443,7 @@ The 28 October fill/correct continuation gives 13290553536 in 96D (+294912 over 
 | 39 | 755 988 | **951 700** | 1.26 | `codes` | [Extra sign classes on the two projective lines](verifications/improved/dim38-40-projective-sign-layers/) |
 | 40 | 1 092 000 | **1 355 696** | 1.24 | `codes` | [Extra sign classes on the two projective lines](verifications/improved/dim38-40-projective-sign-layers/) |
 | 41 | 1 324 472 | **1 460 160** | 1.10 | `heads` | [Joint exchange of short bodies and their neighbors on an affine section](verifications/improved/dim41-42-neighbor-exchanges/) |
-| 42 | 1 792 386 | **1 992 777** | 1.11 | `heads` | [Joint exchange of short bodies and their neighbors on an affine section](verifications/improved/dim41-42-neighbor-exchanges/) |
+| 42 | 1 792 386 | **1 994 382** | 1.11 | `heads` | [Joint fit of 18 short-body families in the P48q section](verifications/improved/dim42-eighteen-families/) |
 | 43 | 2 553 792 | **2 947 230** | 1.15 | `heads` | [Ten new families and 104 individual points with 344,529 coupled displacements](verifications/improved/dim43-coupled-displacements/) |
 | 44 | 4 153 600 | **4 940 978** | 1.19 | `heads` | [Local exchanges and a larger rotation](verifications/improved/dim43-45-wider-exchanges/) |
 | 45 | 7 380 090 | **7 672 846** | 1.04 | `heads` | [Joint fit of nine groups with 3,483 new points and no deletions](verifications/improved/dim45-nine-movable-groups/) |
@@ -531,7 +533,7 @@ bound is known in any dimension here, so no value below is known to be optimal -
 | `heads` | 29 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | Signed exchanges on the midpoint layers (dim25-31-leech-recombinations/verify.py) |
 | `heads` | 30 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | Signed exchanges and balanced components (dim25-31-leech-recombinations/verify.py) |
 | `heads` | 41 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | Joint exchange of 1,920 neighbors (dim41-42-neighbor-exchanges/verify.py) |
-| `heads` | 42 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | Movable neighbors of short bodies (dim41-42-neighbor-exchanges/verify.py) |
+| `heads` | 42 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | Joint fit of 18 short-body families (dim42-eighteen-families/verify.py) |
 | `heads` | 43 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | Coupled displacements of 344,529 directions (dim43-coupled-displacements/verify.py) |
 | `heads` | 44 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | 17 rays and a common rotation (dim43-45-wider-exchanges/verify.py) |
 | `heads` | 45 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | A₃ section with nine jointly fitted groups (dim45-nine-movable-groups/verify.py) |
@@ -559,7 +561,8 @@ refreshed table, not more search.
 | 37 | `dim37-two-octad-extension` | verify.py: all dense differences, signed supports, stars and roots |
 | 38 | `dim38-projected-line` | verify.py: dense differences, signed octads, roots and the projected line code |
 | 39-40 | `dim38-40-projective-sign-layers` | verify.py: all dense differences, signed supports, stars and roots |
-| 41-42 | `dim41-42-neighbor-exchanges` | verify.py: exact exchanges on the 42D section and its projection |
+| 41 | `dim41-42-neighbor-exchanges` | verify.py: exact exchanges on the 42D section and its projection |
+| 42 | `dim42-eighteen-families` | verify.py: joint fit of 18 short-body families and their neighbors |
 | 43 | `dim43-coupled-displacements` | verify.py: joint displacement bounds and integral contact tests |
 | 44 | `dim43-45-wider-exchanges` | verify.py: local exchanges and a common rotation with exact displacement bounds |
 | 45 | `dim45-nine-movable-groups` | verify.py: joint fit, angular bounds and integral contact tests |

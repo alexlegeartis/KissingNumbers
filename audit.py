@@ -1106,6 +1106,17 @@ for _r, _base, _words, _poles in zip(_changes, [353024, 375804, 404284], [0, 156
         bad(_package + ': inconsistent four-block population ledger')
     add(_r['dimension'], _size, _package, 'verify.py: all E8 lift distances, product pairs and extra coordinates')
 
+# Refit short bodies from 18 families in the 42D affine section.
+_package = 'dim42-eighteen-families'
+with io.open(os.path.join(IMP, _package, 'claims.json'), encoding='utf-8') as _file:
+    _changes = json.load(_file)
+_n = 1991475 - 43605 + 46512
+if _changes != [dict(dimension=42, parent=1991475, removed=43605, inserted=46512,
+                     comparison=1992777, lower_bound=_n, gain=_n-1992777)]:
+    bad(_package + ': inconsistent 42D exchange counts')
+else:
+    add(42, _n, _package, 'verify.py: joint fit of 18 short-body families and their neighbors')
+
 # Two larger exchanges from the projected and unprojected 42D families.
 _package = 'dim41-42-neighbor-exchanges'
 with io.open(os.path.join(IMP, _package, 'claims.json'), encoding='utf-8') as _file:
@@ -3396,6 +3407,7 @@ if '--write-results' in sys.argv and not fail:
         'dim39-signed-octad-exchanges': 'Order-three symmetry and signed octad exchanges',
         'dim35-37-octad-rebuild': 'Rebuilt octads, signed families and reciprocal stars',
         'dim33-38-joint-sign-exchanges': 'Joint changes to signed octads, stars and roots',
+        'dim42-eighteen-families': 'Joint fit of 18 short-body families in the P48q section',
         'dim41-42-neighbor-exchanges': 'Joint exchange of short bodies and their neighbors on an affine section',
         'dim45-nine-movable-groups': 'Joint fit of nine groups with 3,483 new points and no deletions',
         'dim41-short-body-exchange': 'Joint fit of 27 short bodies and 72 neighbors with the polar exchange',
@@ -3544,6 +3556,8 @@ if '--write-results' in sys.argv and not fail:
     out.append('27 December 2026 — [Two projective lines](verifications/improved/dim38-40-two-projective-lines/) give **710,012 in 38D**, **950,676 in 39D** and **1,351,600 in 40D**. Seven orbits yield 5,415 octads in 40D. Shortening at one or both points at infinity gives 4,332 and 3,477 octads. The gains over the preceding repository certificates are 14,212, 64,712 and 80,960.')
     out.append("")
     out.append('26 December 2026 — [Leech shell deformations and exchanges](verifications/improved/dim25-31-leech-recombinations/) match Ma’s 25D and Takhanov’s 26–31D lower bounds. The seven configurations differ from their inputs in the number of unpaired points. The 25D construction permits **77,239 independent height choices**. The 31D construction changes **62,030 directions** and raises our previous count by **3,210** to **255,152**.')
+    out.append("")
+    out.append('27 December 2026 — [A new fit of 18 short-body families in 42D](verifications/improved/dim42-eighteen-families/) gives **1,994,382 points** (+1,605). We move 43,575 neighbors and replace a family of 30 points with 2,937 new directions.')
     out.append("")
     out.append('27 December 2026 — [Joint exchanges in 41D and 42D](verifications/improved/dim41-42-neighbor-exchanges/) give **1,460,160 points in 41D** (+57) and **1,992,777 in 42D** (+1,302). We insert short bodies and refit the neighboring directions together.')
     out.append("")

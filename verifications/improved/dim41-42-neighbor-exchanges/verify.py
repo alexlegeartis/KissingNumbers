@@ -32,7 +32,7 @@ def plane(h):
     return h[:, [0,2]]
 
 
-def verify(dim, data, args, lib):
+def verify(dim, data, args, lib, folder, comparison):
     g,c,r,w,h = (data[key].astype(np.int64)
                  for key in ('gram','residues','radii','populations','heads'))
     scale = int(data['denominator'])
@@ -52,7 +52,7 @@ def verify(dim, data, args, lib):
     base = int(w[indices].sum()) + len(fixed)
     assert base == {41: 1460064, 42: 1991475}[dim]
 
-    with np.load(HERE/f'delta{dim}.npz', allow_pickle=False) as patch:
+    with np.load(folder/f'delta{dim}.npz', allow_pickle=False) as patch:
         groups = old.bounded(patch['groups'],len(c)-1)
         removed = old.bounded(patch['remove'],32767)
         new = old.bounded(patch['rays'],10**12)
@@ -97,15 +97,15 @@ def verify(dim, data, args, lib):
     assert checked == base-len(fixed)-len(removed)
     n = checked+len(rays)
     result = dict(dimension=dim, parent=base, removed=len(removed), inserted=len(new),
-                  comparison=BASE[dim], lower_bound=n, gain=n-BASE[dim])
-    assert n>BASE[dim] and result in json.loads((HERE/'claims.json').read_text())
-    print(f'{dim}D verified {n:,} points (+{n-BASE[dim]:,})',flush=True)
+                  comparison=comparison, lower_bound=n, gain=n-comparison)
+    assert n>comparison and result in json.loads((folder/'claims.json').read_text())
+    print(f'{dim}D verified {n:,} points (+{n-comparison:,})',flush=True)
 
 
-def main():
+def main(folder=HERE, bounds=BASE, description=__doc__):
     if not __debug__:
         raise RuntimeError('Assertions must be enabled')
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description=description)
     parser.add_argument('dimensions',nargs='*',type=int)
     parser.add_argument('--cache')
     parser.add_argument('--cxx',default='g++')
@@ -120,9 +120,9 @@ def main():
         subprocess.run([args.cxx,'-O3','-march=native','-std=c++17','-fPIC','-fopenmp',
                         '-shared',str(HERE/'check.cpp'),'-o',str(binary)],check=True)
         lib = ctypes.CDLL(str(binary))
-        for dim in args.dimensions or BASE:
-            assert dim in BASE
-            verify(dim,data,args,lib)
+        for dim in args.dimensions or bounds:
+            assert dim in bounds
+            verify(dim,data,args,lib,folder,bounds[dim])
 
 
 if __name__ == '__main__':
