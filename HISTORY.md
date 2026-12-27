@@ -26,6 +26,8 @@ Dated milestones and comparison history retained from the main README. [Current 
 
 26 December 2026 — [Leech shell deformations and exchanges](verifications/improved/dim25-31-leech-recombinations/) match Ma’s 25D and Takhanov’s 26–31D lower bounds. The seven configurations differ from their inputs in the number of unpaired points. The 25D construction permits **77,239 independent height choices**. The 31D construction changes **62,030 directions** and raises our previous count by **3,210** to **255,152**.
 
+27 December 2026 — [Coupled displacements in 43D](verifications/improved/dim43-coupled-displacements/) give **2,947,230 points** (+4,017). We jointly optimize 344,529 directions and replace 1,037 old points with ten families of 495 points each and 104 individual points.
+
 27 December 2026 — [New sections in 43D and 45D](verifications/improved/dim43-45-rebuilt-sections/) give **2,943,213 in 43D** (+21,541) and **7,669,363 in 45D** (+484). The 43D construction has 103 families at squared body length 12. In 45D three groups of 133,272 directions move individually.
 
 27 December 2026 — [Three new shells in a P48m section](verifications/improved/dim45-three-new-shells/) raise the 45D lower bound from 7,656,159 to **7,668,879**. Each shell adds 4,328 points. Replacing the earlier 264 individual additions gives a net gain of 12,720.
@@ -768,7 +770,7 @@ The gap below is the registered construction minus the entry at retrieval. The [
 | 30 | 249,300 | 249,336 | +36 | Takhanov | 249,336 | 249,856 |
 | 31 | 251,536 | 251,942 | +406 | This repository | 251,942 | 275,710 |
 | 35 | 415,382 | 415,384 | +2 | This repository | 415,384 | 456,472 |
-| 43 | 2,921,078 | 2,921,383 | +305 | This repository | 2,921,627 | 2,943,213 |
+| 43 | 2,921,078 | 2,921,383 | +305 | This repository | 2,921,627 | 2,947,230 |
 | 45 | 7,655,897 | 7,655,929 | +32 | This repository | 7,656,010 | 7,669,363 |
 
 The [contact-midpoint replay](research/26-30-midpoint-obstruction-20261212/) covers all 55,796,797 eligible Leech contact edges across the four Takhanov inputs in 26D, 27D, 29D and 30D. Keeping the input fixed, no single midpoint can be added even when its tail can point in any real direction. The [frame exchanges](verifications/improved/dim29-30-frame-exchanges/) improve 29D and 30D by moving multiple layers together.
