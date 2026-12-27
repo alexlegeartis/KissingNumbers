@@ -439,6 +439,8 @@ The 27 October [26–31D residual completion package](verifications/improved/dim
 
 ## Current verification scope
 
+27 December 2026 — [A 17-coordinate projection](verifications/improved/dim38-projected-line/) raises the 38D lower bound to **711,036**, up **384**. New square offsets and four parity equations allow 1,024 sign vectors on one projective line. The coordinate check covers all 252,785,741,130 pairs. Run `python run_all.py --sota --quick --only dim38-projected-line` to replay the proof.
+
 27 December 2026 — [A class of 16,500 signed P48p heads](verifications/improved/dim49-59-p48-exchanges/) and exchanges between tail lines improve all eleven bounds in 49–59D. In 56D we reach **54,382,653**, up **20,626** from [Joshua Smandych’s PR #6](https://github.com/alexlegeartis/KissingNumbers/pull/6). In 59D we reach **57,311,506**, up **135,388** from the previous repository result. Run `python run_all.py --sota --only dim49-59-p48-exchanges` to verify the eleven configurations.
 
 27 December 2026 — [Five sign cosets](verifications/improved/dim38-five-sign-cosets/) raise the 38D lower bound to **710,652**. Puncturing a binary code of distance six gives 640 sign rows on a projective line, up from 512. A separate coordinate check covers all 252,512,777,226 pairs. Run `python run_all.py --sota --quick --only dim38-five-sign-cosets` to replay the proof.
@@ -536,7 +538,7 @@ not a new mathematical verification. All commands require assertions enabled.
 | 40 | Self-contained exact QR enumeration, octad/support and signed-star checks, root ledger, and radical daughter angles | Python 3, NumPy 2.0+ |
 | 26 | 27D section, exact rational kernel, and every unordered exterior pair with `--full` | NumPy |
 | 32 | Rebuild the frame and the split triangles, check all lift products and 32D shell saturation. Optional [completion and exchange checks](verifications/improved/dim32-e8-split-triangles/optimality.md) | Python 3.10+ and NumPy. Optional C++17 coordinate replay and OpenMP exchange search |
-| 38 | Reconstruct the dense banks, projective octads, roots and 640 signs from five cosets | Python 3.10+ |
+| 38 | Reconstruct the dense banks, projective octads, roots and 1,024 signs using four parity equations | Python 3.10+ |
 | 39 | Replay sparse supports and root replacements; check every relative pair of 1,281 dense sign orbits | Bounded integer arithmetic and complete Walsh enumeration |
 | 33–35 | Rebuild all packets on one, three and six lines. Check local lifts and every pair of products | Python 3.10+ and NumPy. Optional C++17 coordinate replay |
 | 36–37 | Fresh exact source replay and independent reconstruction of all retained base switches; every added/retained phase and latitude interaction, plus malformed-proof controls | Python 3.9+, NumPy and SymPy; no unverified parent population |

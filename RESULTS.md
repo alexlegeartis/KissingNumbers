@@ -16,6 +16,8 @@
 
 27 December 2026 — [A class of 16,500 signed P48p heads](verifications/improved/dim49-59-p48-exchanges/) and exchanges between tail lines improve all eleven bounds in 49–59D. In 56D we reach **54,382,653**, up **20,626** from [Joshua Smandych’s PR #6](https://github.com/alexlegeartis/KissingNumbers/pull/6). In 59D we reach **57,311,506**, up **135,388** from the previous repository result.
 
+27 December 2026 — [A 17-coordinate projection](verifications/improved/dim38-projected-line/) raises the 38D lower bound to **711,036**, up **384**. New square offsets and four parity equations allow 1,024 sign vectors on one projective line. The coordinate check covers all 252,785,741,130 pairs.
+
 27 December 2026 — [Five sign cosets](verifications/improved/dim38-five-sign-cosets/) raise the 38D lower bound to **710,652**. Puncturing a binary code of distance six gives 640 sign rows on a projective line, up from 512. A separate coordinate check covers all 252,512,777,226 pairs.
 
 27 December 2026 — [Sign layers on projective lines](verifications/improved/dim38-40-projective-sign-layers/) give **710,524 in 38D**, **951,700 in 39D** and **1,355,696 in 40D**. The new points use 18 or 19 axes of a single line. Parity checks and a rational rotation allow gains of 512, 1,024 and 4,096 over the preceding constructions.
@@ -435,7 +437,7 @@ The 28 October fill/correct continuation gives 13290553536 in 96D (+294912 over 
 | 35 | 415 308 | **481 100** | 1.16 | `codes` | [Three-root packets on four E8 blocks](verifications/improved/dim33-35-e8-packets/) |
 | 36 | 484 760 | **538 136** | 1.11 | `codes` | [Rebuilt octads, signed families and reciprocal stars](verifications/improved/dim35-37-octad-rebuild/) |
 | 37 | 500 008 | **601 356** | 1.20 | `codes` | [Exchange 57 octads for 59 and reselect the stars](verifications/improved/dim37-two-octad-extension/) |
-| 38 | 566 652 | **710 652** | 1.25 | `codes` | [Five cosets of 128 signs on a projective line](verifications/improved/dim38-five-sign-cosets/) |
+| 38 | 566 652 | **711 036** | 1.25 | `codes` | [A 17-coordinate projection and 1,024 signs on a projective line](verifications/improved/dim38-projected-line/) |
 | 39 | 755 988 | **951 700** | 1.26 | `codes` | [Extra sign classes on the two projective lines](verifications/improved/dim38-40-projective-sign-layers/) |
 | 40 | 1 092 000 | **1 355 696** | 1.24 | `codes` | [Extra sign classes on the two projective lines](verifications/improved/dim38-40-projective-sign-layers/) |
 | 41 | 1 324 472 | **1 460 160** | 1.10 | `heads` | [Joint exchange of short bodies and their neighbors on an affine section](verifications/improved/dim41-42-neighbor-exchanges/) |
@@ -509,7 +511,7 @@ bound is known in any dimension here, so no value below is known to be optimal -
 | `codes` | 35 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | Three-root E8 packets on six lines (dim33-35-e8-packets/verify.py) |
 | `codes` | 36 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | Three projective lines and nine signed families (dim35-37-octad-rebuild/verify.py) |
 | `codes` | 37 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | Three projective lines, 2,624 octads and nine half octads (dim37-two-octad-extension/verify.py) |
-| `codes` | 38 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | Five cosets of 128 signs on a projective line (dim38-five-sign-cosets/verify.py) |
+| `codes` | 38 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | A 17-coordinate projection and 1,024 signs on a projective line (dim38-projected-line/verify.py) |
 | `codes` | 39 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | Projective octads and 1,024 additional sign vectors (dim38-40-projective-sign-layers/verify.py) |
 | `codes` | 40 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | Projective octads and 4,096 additional sign vectors (dim38-40-projective-sign-layers/verify.py) |
 | `codes` | 61-62, 66 (3) | larger input codes or different layer and section geometry can improve these explicit constructions | affine sign-subcode reconstruction with exact affected geometry and independent replay (dim61-62-66-affine-reconstruction/verify.py) |
@@ -555,7 +557,7 @@ refreshed table, not more search.
 | 33-35 | `dim33-35-e8-packets` | verify.py: all four-block lift products, packets and poles |
 | 36 | `dim35-37-octad-rebuild` | verify.py: all dense differences, signed supports, stars and roots |
 | 37 | `dim37-two-octad-extension` | verify.py: all dense differences, signed supports, stars and roots |
-| 38 | `dim38-five-sign-cosets` | verify.py: all dense differences, signed supports, stars and roots |
+| 38 | `dim38-projected-line` | verify.py: dense differences, signed octads, roots and the projected line code |
 | 39-40 | `dim38-40-projective-sign-layers` | verify.py: all dense differences, signed supports, stars and roots |
 | 41-42 | `dim41-42-neighbor-exchanges` | verify.py: exact exchanges on the 42D section and its projection |
 | 43 | `dim43-coupled-displacements` | verify.py: joint displacement bounds and integral contact tests |

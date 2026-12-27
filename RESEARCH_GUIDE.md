@@ -44,6 +44,8 @@ registry offline. The historical baselines used by `floor_for` remain unchanged.
 
 ## Construction notes by dimension
 
+27 December 2026 — [A 17-coordinate projection](verifications/improved/dim38-projected-line/) raises the 38D lower bound to **711,036**, up **384**. New square offsets and four parity equations allow 1,024 sign vectors on one projective line. The coordinate check covers all 252,785,741,130 pairs.
+
 27 December 2026 — [A class of 16,500 signed P48p heads](verifications/improved/dim49-59-p48-exchanges/) and exchanges between tail lines improve all eleven bounds in 49–59D. In 56D we reach **54,382,653**, up **20,626** from [Joshua Smandych’s PR #6](https://github.com/alexlegeartis/KissingNumbers/pull/6). In 59D we reach **57,311,506**, up **135,388** from the previous repository result.
 
 27 December 2026 — [Five sign cosets](verifications/improved/dim38-five-sign-cosets/) raise the 38D lower bound to **710,652**. Puncturing a binary code of distance six gives 640 sign rows on a projective line, up from 512. A separate coordinate check covers all 252,512,777,226 pairs.
@@ -256,7 +258,7 @@ and SHA-256 inventory, before being removed here. The unrestricted bound remains
 `40 <= tau(5) <= 44`.
 
 
-### `verifications/improved/` — 323 packages, 70 dimensions
+### `verifications/improved/` — 324 packages, 70 dimensions
 
 Every current claim is in this tier. The historical 96D ERS evaluation remains
 in `closed/dim96-ers-takeover/`; the new doubled-support construction is larger.
@@ -477,6 +479,7 @@ OPENBLAS_NUM_THREADS=1 python verifications/improved/dim43-45-rebuilt-sections/v
 OPENBLAS_NUM_THREADS=1 python verifications/improved/dim43-coupled-displacements/verify.py --workers 8
 OPENBLAS_NUM_THREADS=1 python verifications/improved/dim45-nine-movable-groups/verify.py --workers 8  # allow 45 GB scratch
 python verifications/improved/dim37-two-octad-extension/verify.py
+python verifications/improved/dim38-projected-line/verify.py
 python verifications/improved/dim38-five-sign-cosets/verify.py
 python verifications/improved/dim49-59-p48-exchanges/verify.py
 python verifications/improved/dim38-40-projective-sign-layers/verify.py
@@ -509,7 +512,7 @@ remain tied to its earlier registry scope until the deferred paper update.
 python run_all.py          # 274 scripts, including exact certificate replays
 python run_all.py --changed   # skip jobs whose inputs have not moved since they passed
 python run_all.py --only dim31 # just the jobs whose label or command matches
-python run_all.py --full   # 413 scripts: adds the all-pairs sweep, the
+python run_all.py --full   # 414 scripts: adds the all-pairs sweep, the
                            # negative controls, the class regeneration and the LP brackets
 python run_all.py --list   # what would run, and roughly how long each takes
 python run_all.py --only p48-heads  # October constructions: exact consistency replay

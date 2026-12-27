@@ -15,7 +15,11 @@ struct Row {
 
 // Groups are dense rows, octads, roots divided by two, and line rows.
 // Signs on dense axes 36 and 37 have amplitude sqrt(2).
-constexpr int sizes[] = {262144, 3477*128, 2812, 640};
+#ifndef LINE_POINTS
+#define LINE_POINTS 640
+#endif
+constexpr int sizes[] = {262144, 3477*128, 2812, LINE_POINTS};
+constexpr long long total = 710012 + LINE_POINTS;
 constexpr int norms[] = {40, 8, 2, 19};
 constexpr Mask body = (Mask(1) << 36) - 1;
 
@@ -105,6 +109,6 @@ int main(int argc, char** argv) {
             bad += errors;
         }
     }
-    if (bad || count != 252512777226LL) return 1;
-    std::cout << "PASS 38D  710652 rows  " << count << " pairs\n";
+    if (bad || count != total*(total-1)/2) return 1;
+    std::cout << "PASS 38D  " << total << " rows  " << count << " pairs\n";
 }

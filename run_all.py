@@ -2,7 +2,7 @@
 """Run every verification in this repository and report a single verdict.
 
     python run_all.py              # 274 scripts, including large exact certificate replays
-    python run_all.py --full       # 413 scripts
+    python run_all.py --full       # 414 scripts
     python run_all.py --list       # just list what would run
     python run_all.py --changed    # do not re-run a job whose inputs have not moved
     python run_all.py --only dim31 # just the jobs whose label or command matches
@@ -656,6 +656,7 @@ JOBS.append(('49-60D pointwise P48 refill: two exact proofs and complete tails',
 
 # Current additions share a single definition for scheduling and coverage.
 _CERTIFICATE_REPLAYS = [
+    ('dim38-projected-line', [38], ('verify.py',), 'Rebuild the four square banks and 1,024 projected signs in 38D'),
     ('dim41-42-neighbor-exchanges', [41, 42], ('verify.py',), 'Check the enlarged exchanges in 41D and 42D'),
     ('dim45-nine-movable-groups', [45], ('verify.py',), 'Check the 45D joint fit and three new groups (45 GB scratch)'),
     ('dim49-59-p48-exchanges', list(range(49, 60)), ('verify.py',), 'Check signed P48p exchanges, disjoint ownership and all tails'),
