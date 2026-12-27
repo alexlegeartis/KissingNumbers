@@ -439,6 +439,8 @@ The 27 October [26–31D residual completion package](verifications/improved/dim
 
 ## Current verification scope
 
+27 December 2026 — [Cycle matchings in 31D](verifications/improved/dim31-e7-hexagons/) give **275,710 points**, up **19,194** from 256,516. Rebuilding the three-block products in an E7 section gains 20,208 points over a direct section of the 32D set. An independent coordinate check covers all 38,007,864,195 pairs.
+
 27 December 2026 — [Two alternating forms on four E8 blocks](verifications/improved/dim32-e8-alternating-forms/) raise 32D by 2,368 to **430,848**. The two forms generate 2,880 four-root words. Allowing a different triangle orientation at each heavy position makes room for 468 more words. A direct integer check covers all 92,814,784,128 pairs.
 
 27 December 2026 — [Three-root packets on four E8 blocks](verifications/improved/dim33-35-e8-packets/) give **439,490 in 33D**, **455,110 in 34D** and **481,100 in 35D**, gains of **8,960**, **22,274** and **24,628**. Each packet contributes 128 points. An independent coordinate check covers all 315,866,203,250 pairs across the three configurations. Run `python run_all.py --sota --quick --only dim33-35-e8-packets` to replay the product proof.
@@ -515,7 +517,8 @@ not a new mathematical verification. All commands require assertions enabled.
 |---|---|---|
 | 18 | Reconstruct all 8,358 points and check every pair exactly | None beyond the stated mathematical construction |
 | 25 | Independent Leech rebuild, all 971 circles and 102 moved points; exact biquadratic comparisons | Standard Leech shell kissing property |
-| 27–31 | Complete integer coordinates, all unordered point pairs and direct-int64 inserted-point checks; current 30D/31D modules also have independent exact reconstruction | NumPy; no baseline validity assumption. The retained earlier 31D package additionally provides an integer-only C++ full-pair replay |
+| 27–30 | Complete integer coordinates, all unordered point pairs and direct-int64 inserted-point checks. The current 30D module also has independent exact reconstruction | NumPy |
+| 31 | Rebuild all products and verify their local scalar products. The independent C++ check reads the 31 integer coefficients with the last coefficient weighted by 2 in the scalar product | Python 3.10+ and NumPy. Optional C++17 coordinate replay |
 | 40 | Self-contained exact QR enumeration, octad/support and signed-star checks, root ledger, and radical daughter angles | Python 3, NumPy 2.0+ |
 | 26 | 27D section, exact rational kernel, and every unordered exterior pair with `--full` | NumPy |
 | 32 | Rebuild the two forms and position-dependent triangles, check all lift products and 32D shell saturation | Python 3.10+ and NumPy. Optional C++17 coordinate replay |

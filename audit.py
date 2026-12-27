@@ -1122,6 +1122,20 @@ if (_groups != _r['groups'] or _edges != _r['edges'] or _r['dimension'] != 31 or
     bad(_package + ': inconsistent three-octad count')
 add(31, _size, _package, 'verify.py and check_pairs.cpp check all signed pairs of the integer construction')
 
+# Recount the 31D products in three full blocks and a section.
+_package = 'dim31-e7-hexagons'
+with io.open(os.path.join(IMP, _package, 'claims.json'), encoding='utf-8') as _file:
+    _r = json.load(_file)
+with io.open(os.path.join(IMP, _package, 'four.txt'), encoding='ascii') as _file:
+    _words = [line.strip() for line in _file]
+_size = 3*240 + 126 + 45*256 + 21*192 + 3195*64 + 644*48 + 16*len(_words)
+if (len(_words) != len(set(_words)) or len(_words) != _r['four'] or
+        not all(re.fullmatch(r'[0-9a-f]{8}', w) for w in _words) or
+        _r['dimension'] != 31 or _r['comparison'] != 256516 or _r['lower_bound'] != _size or
+        _r['gain'] != _size - 256516 or _r['pairs'] != _size*(_size-1)//2):
+    bad(_package + ': inconsistent E7 section count')
+add(31, _size, _package, 'verify.py checks all products and check_pairs.cpp checks all coordinate pairs')
+
 # New triangle orientations and 1,600 pairs of four-root products.
 _package = 'dim32-34-e8-tournaments'
 with io.open(os.path.join(IMP, _package, 'claims.json'), encoding='utf-8') as _file:
@@ -3269,6 +3283,7 @@ if '--write-results' in sys.argv and not fail:
         'dim40-affine-centre-refill': 'alternate affine centre and thirteen individual short-shell points',
         'dim37-two-octad-extension': 'Exchange 57 octads for 59 and reselect the stars',
         'dim38-40-projective-sign-layers': 'Extra sign classes on the two projective lines',
+        'dim31-e7-hexagons': 'Cycle matchings in three E8 blocks and an E7 section',
         'dim31-three-octads': 'Midpoint groups on three active octads',
         'dim32-e8-alternating-forms': 'Two alternating forms and position-dependent triangles on four E8 blocks',
         'dim33-35-e8-packets': 'Three-root packets on four E8 blocks',
@@ -3397,6 +3412,8 @@ if '--write-results' in sys.argv and not fail:
     PKGTREE = {'dim96-ers-takeover': 'closed'}
     out = []
     out.append("# Results")
+    out.append("")
+    out.append('27 December 2026 — [Cycle matchings in 31D](verifications/improved/dim31-e7-hexagons/) give **275,710 points**, up **19,194** from 256,516. Rebuilding the three-block products in an E7 section gains 20,208 points over a direct section of the 32D set. An independent coordinate check covers all 38,007,864,195 pairs.')
     out.append("")
     out.append('27 December 2026 — [Two alternating forms on four E8 blocks](verifications/improved/dim32-e8-alternating-forms/) raise 32D by 2,368 to **430,848**. The two forms generate 2,880 four-root words. Allowing a different triangle orientation at each heavy position makes room for 468 more words. A direct integer check covers all 92,814,784,128 pairs.')
     out.append("")

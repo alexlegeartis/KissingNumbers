@@ -1,5 +1,7 @@
 # Results
 
+27 December 2026 — [Cycle matchings in 31D](verifications/improved/dim31-e7-hexagons/) give **275,710 points**, up **19,194** from 256,516. Rebuilding the three-block products in an E7 section gains 20,208 points over a direct section of the 32D set. An independent coordinate check covers all 38,007,864,195 pairs.
+
 27 December 2026 — [Two alternating forms on four E8 blocks](verifications/improved/dim32-e8-alternating-forms/) raise 32D by 2,368 to **430,848**. The two forms generate 2,880 four-root words. Allowing a different triangle orientation at each heavy position makes room for 468 more words. A direct integer check covers all 92,814,784,128 pairs.
 
 27 December 2026 — [Three active octads in 31D](verifications/improved/dim31-three-octads/) give **256,516 points**, a gain of **1,364** over the previous 255,152. All three octads contribute groups of midpoint replacements. Python and C++ independently check all 32,900,100,870 pairs.
@@ -412,7 +414,7 @@ The 28 October fill/correct continuation gives 13290553536 in 96D (+294912 over 
 | 28 | 205 172 | **225 072** | 1.10 | `heads` | [Leech shell deformations and signed exchanges](verifications/improved/dim25-31-leech-recombinations/) |
 | 29 | 209 496 | **232 932** | 1.11 | `heads` | [Leech shell deformations and signed exchanges](verifications/improved/dim25-31-leech-recombinations/) |
 | 30 | 220 440 | **249 856** | 1.13 | `heads` | [Leech shell deformations and signed exchanges](verifications/improved/dim25-31-leech-recombinations/) |
-| 31 | 238 350 | **256 516** | 1.08 | `heads` | [Midpoint groups on three active octads](verifications/improved/dim31-three-octads/) |
+| 31 | 238 350 | **275 710** | 1.16 | `codes` | [Cycle matchings in three E8 blocks and an E7 section](verifications/improved/dim31-e7-hexagons/) |
 | 32 | 352 320 | **430 848** | 1.22 | `codes` | [Two alternating forms and position-dependent triangles on four E8 blocks](verifications/improved/dim32-e8-alternating-forms/) |
 | 33 | 370 240 | **439 490** | 1.19 | `codes` | [Three-root packets on four E8 blocks](verifications/improved/dim33-35-e8-packets/) |
 | 34 | 390 980 | **455 110** | 1.16 | `codes` | [Three-root packets on four E8 blocks](verifications/improved/dim33-35-e8-packets/) |
@@ -486,6 +488,7 @@ bound is known in any dimension here, so no value below is known to be optimal -
 |---|---|---|---|
 | `classes` | 49-59 (11) | larger class families or improved direction and pole codes can help | signed P48p class, isometry choices and collision-dependent insertions (dim49-59-p48-reassignment/verify.py) |
 | `classes` | 60 (1) | larger class families or improved direction and pole codes can help | signed P48 mother-class exchanges with individual ownership; complete finite class and tail checks, independent full seed proof, and published mother-shell inputs (dim49-60-p48-signed-refill/verify.py) |
+| `codes` | 31 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | Cycle matchings in three E8 blocks and an E7 section (dim31-e7-hexagons/verify.py) |
 | `codes` | 32 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | Two alternating forms and position-dependent E8 triangles (dim32-e8-alternating-forms/verify.py) |
 | `codes` | 33 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | Three-root E8 packets on one line (dim33-35-e8-packets/verify.py) |
 | `codes` | 34 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | Three-root E8 packets on three lines (dim33-35-e8-packets/verify.py) |
@@ -511,7 +514,6 @@ bound is known in any dimension here, so no value below is known to be optimal -
 | `heads` | 28 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | Signed exchanges and eight movable points (dim25-31-leech-recombinations/verify.py) |
 | `heads` | 29 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | Signed exchanges on the midpoint layers (dim25-31-leech-recombinations/verify.py) |
 | `heads` | 30 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | Signed exchanges and balanced components (dim25-31-leech-recombinations/verify.py) |
-| `heads` | 31 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | Midpoint groups on three active octads (dim31-three-octads/verify.py) |
 | `heads` | 41 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | Two six-point polar simplices (dim41-45-coupled-exchanges/verify.py) |
 | `heads` | 42 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | all selected affine shells are freshly enumerated and all angles checked by short differences or direct products (dim41-43-affine-sections/verify.py) |
 | `heads` | 43 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | E₆ section and 438 complete affine families (dim43-45-rebuilt-sections/verify43.py) |
@@ -534,7 +536,7 @@ refreshed table, not more search.
 |---|---|---|
 | 18 | `dim18-bent-hexagon` | verify18.py (exact: integers on the R^16 side, a + b sqrt3 on the R^2 side, every sign decided by squaring) |
 | 25-30 | `dim25-31-leech-recombinations` | verify.py: all pairs, height intervals and antipodal components |
-| 31 | `dim31-three-octads` | verify.py and check_pairs.cpp check all signed pairs of the integer construction |
+| 31 | `dim31-e7-hexagons` | verify.py checks all products and check_pairs.cpp checks all coordinate pairs |
 | 32 | `dim32-e8-alternating-forms` | verify.py: all lift sets, products and 32D shell saturation |
 | 33-35 | `dim33-35-e8-packets` | verify.py: all four-block lift products, packets and poles |
 | 36 | `dim35-37-octad-rebuild` | verify.py: all dense differences, signed supports, stars and roots |
