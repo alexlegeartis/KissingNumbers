@@ -1,5 +1,9 @@
 # Research campaigns
 
+## Two block constructions in dimensions 36–40
+
+[Four E8 blocks and three Coxeter–Todd blocks](dim36-40-block-rebuild-20261227/) give two saturated 36D lattice-shell configurations of sizes 533,592 and 508,194. The package checks a restricted orbit maximum and extends the three-block construction to dimensions 37–40. The registered bounds stay unchanged.
+
 ## Constructions in dimensions 89–96
 
 [Signed heads, multiple ternary phases and six-row replacements](../verifications/improved/dim89-96-heads-and-rows/PROOF.md) give eight lower bounds above the 25 December comparison. The [witness package](../verifications/improved/dim89-96-heads-and-rows/) checks the changed layers with Python and C++17 and retains the parent geometry as an explicit premise.
