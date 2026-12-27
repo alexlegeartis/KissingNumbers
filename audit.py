@@ -1042,6 +1042,7 @@ for _r, _base, _target in zip(_changes, [197586, 201214, 209884, 224656, 232515,
 # Check each signed construction against its own dated or preceding repository count.
 for _package, _dimensions, _comparisons in (
         ('dim37-two-octad-extension', [37], [601108]),
+        ('dim38-five-sign-cosets', [38], [710524]),
         ('dim38-40-projective-sign-layers', [38, 39, 40], [710012, 950676, 1351600]),
         ('dim35-reciprocal-star-exchange', [35], [456468]),
         ('dim38-40-two-projective-lines', [38, 39, 40], [695800, 885964, 1270640]),
@@ -1059,6 +1060,10 @@ for _package, _dimensions, _comparisons in (
         _d = _r['dimension']
         _size = (_r['dense'] + 128 * _r['full_supports'] + _r['partial_points']
                  + 16 * _r['star_banks'] + 4 * _r['root_edges'])
+        if _package == 'dim38-five-sign-cosets':
+            if _r['line_points'] != 640 or _size + 512 != _base:
+                bad(_package + ': inconsistent 38D coset count')
+            _size += _r['line_points']
         if _package == 'dim38-40-projective-sign-layers':
             if _r['line_points'] != {38: 512, 39: 1024, 40: 4096}[_d] or _size != _base:
                 bad(_package + ': inconsistent projective layers for %dD' % _d)
@@ -3296,6 +3301,7 @@ if '--write-results' in sys.argv and not fail:
         'dim40-affine-shells': 'affine lattice shells and eight minimum-shell vectors, verified by exact integer products',
         'dim40-affine-centre-refill': 'alternate affine centre and thirteen individual short-shell points',
         'dim37-two-octad-extension': 'Exchange 57 octads for 59 and reselect the stars',
+        'dim38-five-sign-cosets': 'Five cosets of 128 signs on a projective line',
         'dim38-40-projective-sign-layers': 'Extra sign classes on the two projective lines',
         'dim31-e7-hexagons': 'Cycle matchings in three E8 blocks and an E7 section',
         'dim31-three-octads': 'Midpoint groups on three active octads',
@@ -3439,6 +3445,8 @@ if '--write-results' in sys.argv and not fail:
     out.append('27 December 2026 — [Tournaments on four E8 blocks](verifications/improved/dim32-34-e8-tournaments/) raise 32D by 7,936 to **428,480**. The 1,600 representatives determine both the four-root words and the triangle orientations. A separate check shows that the 32D set admits no further point from its lattice shell. Orthogonal extensions give **430,530 in 33D** and **432,836 in 34D**.')
     out.append("")
     out.append('27 December 2026 — [A 37D exchange](verifications/improved/dim37-two-octad-extension/) replaces 57 octads by 59 and selects new stars. Two additional octads gain 256 points and two fewer reciprocal pairs cost eight. The result is **601,356 points**, up 248.')
+    out.append("")
+    out.append('27 December 2026 — [Five sign cosets](verifications/improved/dim38-five-sign-cosets/) raise the 38D lower bound to **710,652**. Puncturing a binary code of distance six gives 640 sign rows on a projective line, up from 512. A separate coordinate check covers all 252,512,777,226 pairs.')
     out.append("")
     out.append('27 December 2026 — [Sign layers on projective lines](verifications/improved/dim38-40-projective-sign-layers/) give **710,524 in 38D**, **951,700 in 39D** and **1,355,696 in 40D**. The new points use 18 or 19 axes of a single line. Parity checks and a rational rotation allow gains of 512, 1,024 and 4,096 over the preceding constructions.')
     out.append("")

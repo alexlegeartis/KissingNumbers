@@ -7,7 +7,7 @@ shows where the doors are shut.
 
 ## [`improved/`](improved/) — all 70 claims, including retained historical records
 
-317 packages, one per **construction idea** rather than one per dimension, because several
+318 packages, one per **construction idea** rather than one per dimension, because several
 ideas each cover a range. Each package reports its own construction. Earlier results are retained constructions.
 For the strongest registered bound in each dimension see [RESULTS.md](../RESULTS.md). The index also links
 to replay scripts and helpers omitted from those documents, including frozen proofs.
@@ -20,6 +20,7 @@ to replay scripts and helpers omitted from those documents, including frozen pro
 | [`dim33-35-e8-packets`](improved/dim33-35-e8-packets/) | 33–35 | Reconstruct the common 32D section and the three-root packets, then test all pairs of products |
 | [`dim32-34-e8-tournaments`](improved/dim32-34-e8-tournaments/) | 32–34 | Tournaments, four-root words, two orthogonal extensions and a 32D insertion test |
 | [`dim37-two-octad-extension`](improved/dim37-two-octad-extension/) | 37 | Two extra octads and a new choice of stars, with exact sign checks |
+| [`dim38-five-sign-cosets`](improved/dim38-five-sign-cosets/) | 38 | Puncture five sign cosets on a projective line and check all cross products |
 | [`dim38-40-projective-sign-layers`](improved/dim38-40-projective-sign-layers/) | 38–40 | Sign layers supported on individual projective lines and an exact rotation in 39D |
 | [`dim32-34-four-e8-blocks`](improved/dim32-34-four-e8-blocks/) | 32–34 | Four E8 blocks, exact product distances and independent coordinate replay |
 | [`dim35-reciprocal-star-exchange`](improved/dim35-reciprocal-star-exchange/) | 35 | Reconstruct the changed octads, count reciprocal pairs and check every layer |

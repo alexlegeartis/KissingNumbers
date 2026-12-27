@@ -714,5 +714,5 @@ STATUS[34] = ('codes', 'Three-root E8 packets on three lines (dim33-35-e8-packet
 STATUS[35] = ('codes', 'Three-root E8 packets on six lines (dim33-35-e8-packets/verify.py)')
 STATUS[36] = ('codes', 'Three projective lines and nine signed families (dim35-37-octad-rebuild/verify.py)')
 STATUS[37] = ('codes', 'Three projective lines, 2,624 octads and nine half octads (dim37-two-octad-extension/verify.py)')
-STATUS[38] = ('codes', 'Projective octads and 512 additional sign vectors (dim38-40-projective-sign-layers/verify.py)')
+STATUS[38] = ('codes', 'Five cosets of 128 signs on a projective line (dim38-five-sign-cosets/verify.py)')
 STATUS[39] = ('codes', 'Projective octads and 1,024 additional sign vectors (dim38-40-projective-sign-layers/verify.py)')
