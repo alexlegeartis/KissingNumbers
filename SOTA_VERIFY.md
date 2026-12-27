@@ -451,6 +451,8 @@ The 27 October [26–31D residual completion package](verifications/improved/dim
 
 26 December 2026 — [Leech shell deformations and exchanges](verifications/improved/dim25-31-leech-recombinations/) match Ma’s 25D and Takhanov’s 26–31D lower bounds. The seven configurations differ from their inputs in the number of unpaired points. The 25D construction permits **77,239 independent height choices**. The 31D construction changes **62,030 directions** and raises our previous count by **3,210** to **255,152**. The verifier checks every pair and replays the bounds on the number of inequivalent configurations.
 
+27 December 2026 — [New sections in 43D and 45D](verifications/improved/dim43-45-rebuilt-sections/) give **2,943,213 in 43D** (+21,541) and **7,669,363 in 45D** (+484). The 43D construction has 103 families at squared body length 12. In 45D three groups of 133,272 directions move individually.
+
 27 December 2026 — [Three new shells in a P48m section](verifications/improved/dim45-three-new-shells/) raise the 45D lower bound from 7,656,159 to **7,668,879**. Each shell adds 4,328 points. Replacing the earlier 264 individual additions gives a net gain of 12,720.
 
 26 December 2026 — [Local exchanges and a larger rotation](verifications/improved/dim43-45-wider-exchanges/) give **2,921,672 in 43D**, **4,940,978 in 44D** and **7,656,159 in 45D**. The gains over the preceding constructions are 12, 9 and 16. The gains over the [26 December table](upper_bounds/cohn_20261226.json) are 45, 13 and 149.
@@ -514,10 +516,10 @@ not a new mathematical verification. All commands require assertions enabled.
 | 35 | Octad exchanges, reciprocal stars and roots | Python and NumPy |
 | 36–37 | Fresh exact source replay and independent reconstruction of all retained base switches; every added/retained phase and latitude interaction, plus malformed-proof controls | Python 3.9+, NumPy and SymPy; no unverified parent population |
 | 41 | Exact cutoff transfer for 150 projected families and direct checks of all changed pairs | 42D affine section |
-| 43 | 74 family deletions, 30 individual deletions and 116 rays checked against retained points and one another | Earlier 43D geometry and affine shell counts |
+| 43 | Recount 438 complete families and exclude every forbidden difference by integer enumeration | P48p Gram matrix and rational heads |
 | 42 | Fresh counts, head ranks and integer angle checks | Gram matrix and explicit head coordinates supplied |
 | 44 | Exact Cayley transform, residual pairs after displacement bounds and 17 rays against every family | Parent minimum, moment counts and family angles |
-| 45 | 59 shells, exact displacement bounds and direct integer tests for the remaining pairs after moving 268,788 directions | Earlier 45D geometry and calibrated shell counts |
+| 45 | 61 shells in 16 groups, exact displacement bounds and 213,316,490 contact tests for 399,816 adjusted directions | Earlier 45D geometry and calibrated shell counts |
 | 46 | Exact head ranks and angles | Complete-family population identities and tables are inherited; the latest large shells have not all been freshly enumerated |
 | 49–60 | All 7,387 base lines, 577 integral isometries, 3,901,694 distinct lines and cap directions | Published parent lattice minimum/shell size; the 12D Coxeter–Todd direction count is a literature input |
 | 61–67 | Fresh exact compatible-support, sign-family and code replays; direct retained parent-support pairs, exact section/compression geometry and controls | NumPy and C++17 g++; the unchanged auxiliary layer constructions are replayed locally |

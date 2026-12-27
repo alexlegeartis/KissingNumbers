@@ -1084,6 +1084,27 @@ for _r, _base, _words, _poles in zip(_changes, [353024, 375804, 404284], [0, 156
         bad(_package + ': inconsistent four-block population ledger')
     add(_r['dimension'], _size, _package, 'verify.py: all E8 lift distances, product pairs and extra coordinates')
 
+# New affine sections in 43D and 45D, each with a separate exact replay.
+_package = 'dim43-45-rebuilt-sections'
+with io.open(os.path.join(IMP, _package, 'claims.json'), encoding='utf-8') as _file:
+    _changes = json.load(_file)
+_expected_sections = [
+    dict(dimension=43, fixed=1084590+1389900+45*9180+103*495+4638, adjusted=0,
+         lower_bound=2943213, comparison=2921672, gain=21541),
+    dict(dimension=45, fixed=6656040+1161+3*9072+256+216+3*188568+3*6318,
+         adjusted=3*133272, lower_bound=7669363, comparison=7668879, gain=484)]
+if _changes != _expected_sections:
+    bad(_package + ': inconsistent section populations')
+else:
+    for _r in _changes:
+        _dim = _r['dimension']
+        if (_r['fixed'] + _r['adjusted'] != _r['lower_bound'] or
+                _r['comparison'] + _r['gain'] != _r['lower_bound']):
+            bad(_package + ': section population sum mismatch')
+        add(_dim, _r['lower_bound'], _package,
+            'verify43.py: 438 complete affine families' if _dim == 43 else
+            'verify45.py: 16 groups and exact displacement and contact checks')
+
 # Replace the individual additions in the preceding 45D code with three full shells.
 _package = 'dim45-three-new-shells'
 with io.open(os.path.join(IMP, _package, 'claims.json'), encoding='utf-8') as _file:
@@ -3191,6 +3212,7 @@ if '--write-results' in sys.argv and not fail:
         'dim39-signed-octad-exchanges': 'Order-three symmetry and signed octad exchanges',
         'dim35-37-octad-rebuild': 'Rebuilt octads, signed families and reciprocal stars',
         'dim33-38-joint-sign-exchanges': 'Joint changes to signed octads, stars and roots',
+        'dim43-45-rebuilt-sections': 'New sections with 438 affine families in 43D and 16 groups in 45D',
         'dim45-three-new-shells': 'Three extra shells in a P48m section',
         'dim43-45-wider-exchanges': 'Local exchanges and a larger rotation',
         'dim41-45-coupled-exchanges': 'Coupled exchanges in affine and D4 sections',
@@ -3316,6 +3338,8 @@ if '--write-results' in sys.argv and not fail:
     out.append('27 December 2026 — [Two projective lines](verifications/improved/dim38-40-two-projective-lines/) give **710,012 in 38D**, **950,676 in 39D** and **1,351,600 in 40D**. Seven orbits yield 5,415 octads in 40D. Shortening at one or both points at infinity gives 4,332 and 3,477 octads. The gains over the preceding repository certificates are 14,212, 64,712 and 80,960.')
     out.append("")
     out.append('26 December 2026 — [Leech shell deformations and exchanges](verifications/improved/dim25-31-leech-recombinations/) match Ma’s 25D and Takhanov’s 26–31D lower bounds. The seven configurations differ from their inputs in the number of unpaired points. The 25D construction permits **77,239 independent height choices**. The 31D construction changes **62,030 directions** and raises our previous count by **3,210** to **255,152**.')
+    out.append("")
+    out.append('27 December 2026 — [New sections in 43D and 45D](verifications/improved/dim43-45-rebuilt-sections/) give **2,943,213 in 43D** (+21,541) and **7,669,363 in 45D** (+484). The 43D construction has 103 families at squared body length 12. In 45D three groups of 133,272 directions move individually.')
     out.append("")
     out.append('27 December 2026 — [Three new shells in a P48m section](verifications/improved/dim45-three-new-shells/) raise the 45D lower bound from 7,656,159 to **7,668,879**. Each shell adds 4,328 points. Replacing the earlier 264 individual additions gives a net gain of 12,720.')
     out.append("")

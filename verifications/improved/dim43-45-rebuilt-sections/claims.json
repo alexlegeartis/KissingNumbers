@@ -1,0 +1,18 @@
+[
+  {
+    "dimension": 43,
+    "fixed": 2943213,
+    "adjusted": 0,
+    "lower_bound": 2943213,
+    "comparison": 2921672,
+    "gain": 21541
+  },
+  {
+    "dimension": 45,
+    "fixed": 7269547,
+    "adjusted": 399816,
+    "lower_bound": 7669363,
+    "comparison": 7668879,
+    "gain": 484
+  }
+]

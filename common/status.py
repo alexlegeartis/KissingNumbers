@@ -697,9 +697,9 @@ for _d in range(94, 97):
     STATUS[_d] = ('codes', 'mixed row selection followed by a six-site packing (dim89-96-heads-and-rows/verify.py)')
 
 STATUS[41] = ('heads', 'Two six-point polar simplices (dim41-45-coupled-exchanges/verify.py)')
-STATUS[43] = ('heads', '12 insertions and 104 moved neighbors (dim43-45-wider-exchanges/verify.py)')
+STATUS[43] = ('heads', 'E₆ section and 438 complete affine families (dim43-45-rebuilt-sections/verify43.py)')
 STATUS[44] = ('heads', '17 rays and a common rotation (dim43-45-wider-exchanges/verify.py)')
-STATUS[45] = ('heads', 'Three new shells and 268,788 adjusted directions (dim45-three-new-shells/verify.py)')
+STATUS[45] = ('heads', 'A₃ section with 399,816 adjusted directions (dim43-45-rebuilt-sections/verify45.py)')
 
 STATUS[25] = ('heads', 'Independent heights on the Leech shell (dim25-31-leech-recombinations/verify.py)')
 STATUS[26] = ('heads', 'Guard exchanges and independent heights (dim25-31-leech-recombinations/verify.py)')
