@@ -44,6 +44,10 @@ registry offline. The historical baselines used by `floor_for` remain unchanged.
 
 ## Construction notes by dimension
 
+27 December 2026 — [A 37D exchange](verifications/improved/dim37-two-octad-extension/) replaces 57 octads by 59 and selects new stars. Two additional octads gain 256 points and two fewer reciprocal pairs cost eight. The result is **601,356 points**, up 248.
+
+27 December 2026 — [Sign layers on projective lines](verifications/improved/dim38-40-projective-sign-layers/) give **710,524 in 38D**, **951,700 in 39D** and **1,355,696 in 40D**. The new points use 18 or 19 axes of a single line. Parity checks and a rational rotation allow gains of 512, 1,024 and 4,096 over the preceding constructions.
+
 27 December 2026 — [A 35D exchange](verifications/improved/dim35-reciprocal-star-exchange/) replaces 58 full octads and raises the number of reciprocal star pairs from 50 to 51. The new bound of **456,472** adds 4 points.
 
 27 December 2026 — [Two projective lines](verifications/improved/dim38-40-two-projective-lines/) give **710,012 in 38D**, **950,676 in 39D** and **1,351,600 in 40D**. Seven orbits yield 5,415 octads in 40D. Shortening at one or both points at infinity gives 4,332 and 3,477 octads. The gains over the preceding repository certificates are 14,212, 64,712 and 80,960.
@@ -222,7 +226,7 @@ and SHA-256 inventory, before being removed here. The unrestricted bound remains
 `40 <= tau(5) <= 44`.
 
 
-### `verifications/improved/` — 307 packages, 70 dimensions
+### `verifications/improved/` — 309 packages, 70 dimensions
 
 Every current claim is in this tier. The historical 96D ERS evaluation remains
 in `closed/dim96-ers-takeover/`; the new doubled-support construction is larger.
@@ -440,6 +444,8 @@ python verifications/improved/dim25-31-leech-recombinations/verify.py --workers 
 python verifications/improved/dim41-45-coupled-exchanges/verify.py 41 --workers 8
 OPENBLAS_NUM_THREADS=1 python verifications/improved/dim43-45-wider-exchanges/verify.py 43 44 --workers 8
 OPENBLAS_NUM_THREADS=1 python verifications/improved/dim45-three-new-shells/verify.py --workers 8
+python verifications/improved/dim37-two-octad-extension/verify.py
+python verifications/improved/dim38-40-projective-sign-layers/verify.py
 python verifications/improved/dim35-reciprocal-star-exchange/verify.py
 python verifications/improved/dim38-40-two-projective-lines/verify.py
 python verifications/improved/dim38-40-two-projective-lines/check_search.py
@@ -463,7 +469,7 @@ remain tied to its earlier registry scope until the deferred paper update.
 python run_all.py          # 274 scripts, including exact certificate replays
 python run_all.py --changed   # skip jobs whose inputs have not moved since they passed
 python run_all.py --only dim31 # just the jobs whose label or command matches
-python run_all.py --full   # 396 scripts: adds the all-pairs sweep, the
+python run_all.py --full   # 398 scripts: adds the all-pairs sweep, the
                            # negative controls, the class regeneration and the LP brackets
 python run_all.py --list   # what would run, and roughly how long each takes
 python run_all.py --only p48-heads  # October constructions: exact consistency replay

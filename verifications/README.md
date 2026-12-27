@@ -7,13 +7,15 @@ shows where the doors are shut.
 
 ## [`improved/`](improved/) — all 70 claims, including retained historical records
 
-307 packages, one per **construction idea** rather than one per dimension, because several
+309 packages, one per **construction idea** rather than one per dimension, because several
 ideas each cover a range. Each package reports its own construction. Earlier results are retained constructions.
 For the strongest registered bound in each dimension see [RESULTS.md](../RESULTS.md). The index also links
 to replay scripts and helpers omitted from those documents, including frozen proofs.
 
 | package | dims | status |
 |---|---|---|
+| [`dim37-two-octad-extension`](improved/dim37-two-octad-extension/) | 37 | Two extra octads and a new choice of stars, with exact sign checks |
+| [`dim38-40-projective-sign-layers`](improved/dim38-40-projective-sign-layers/) | 38–40 | Sign layers supported on individual projective lines and an exact rotation in 39D |
 | [`dim35-reciprocal-star-exchange`](improved/dim35-reciprocal-star-exchange/) | 35 | Reconstruct the changed octads, count reciprocal pairs and check every layer |
 | [`dim38-40-two-projective-lines`](improved/dim38-40-two-projective-lines/) | 38–40 | Seven projective orbits, square and orthoplex lifts, with a separate orbit maximum check |
 | [`dim25-31-leech-recombinations`](improved/dim25-31-leech-recombinations/) | 25–31 | Reconstruct the Leech variants, check all signed products and distinguish families by antipodal components |

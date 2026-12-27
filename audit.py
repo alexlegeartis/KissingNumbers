@@ -1041,6 +1041,8 @@ for _r, _base, _target in zip(_changes, [197586, 201214, 209884, 224656, 232515,
 
 # Check each signed construction against its own dated or preceding repository count.
 for _package, _dimensions, _comparisons in (
+        ('dim37-two-octad-extension', [37], [601108]),
+        ('dim38-40-projective-sign-layers', [38, 39, 40], [710012, 950676, 1351600]),
         ('dim35-reciprocal-star-exchange', [35], [456468]),
         ('dim38-40-two-projective-lines', [38, 39, 40], [695800, 885964, 1270640]),
         ('dim34-38-signed-support-extensions', [34, 35, 37, 38], [404280, 456460, 599636, 685644]),
@@ -1057,6 +1059,10 @@ for _package, _dimensions, _comparisons in (
         _d = _r['dimension']
         _size = (_r['dense'] + 128 * _r['full_supports'] + _r['partial_points']
                  + 16 * _r['star_banks'] + 4 * _r['root_edges'])
+        if _package == 'dim38-40-projective-sign-layers':
+            if _r['line_points'] != {38: 512, 39: 1024, 40: 4096}[_d] or _size != _base:
+                bad(_package + ': inconsistent projective layers for %dD' % _d)
+            _size += _r['line_points']
         if _d == 32 and (_size != _r['published'] or _size != 353024 or 2 * _r['antipodal_pairs'] != _size):
             bad(_package + ': inconsistent 32D antipodal comparison')
         if (_r['comparison'] != _base or _r['lower_bound'] != _size
@@ -3159,6 +3165,8 @@ if '--write-results' in sys.argv and not fail:
         'dim39-qr-pentapolar': 'QR quotient fibres at five rational heads with exact sparse pruning',
         'dim40-affine-shells': 'affine lattice shells and eight minimum-shell vectors, verified by exact integer products',
         'dim40-affine-centre-refill': 'alternate affine centre and thirteen individual short-shell points',
+        'dim37-two-octad-extension': 'Exchange 57 octads for 59 and reselect the stars',
+        'dim38-40-projective-sign-layers': 'Extra sign classes on the two projective lines',
         'dim35-reciprocal-star-exchange': 'Joint octad exchange and 51 reciprocal star pairs',
         'dim38-40-two-projective-lines': 'Seven orbits on two projective lines and binary sign layers',
         'dim34-38-signed-support-extensions': 'Projective extensions, half octads and reciprocal stars',
@@ -3281,6 +3289,10 @@ if '--write-results' in sys.argv and not fail:
     PKGTREE = {'dim96-ers-takeover': 'closed'}
     out = []
     out.append("# Results")
+    out.append("")
+    out.append('27 December 2026 — [A 37D exchange](verifications/improved/dim37-two-octad-extension/) replaces 57 octads by 59 and selects new stars. Two additional octads gain 256 points and two fewer reciprocal pairs cost eight. The result is **601,356 points**, up 248.')
+    out.append("")
+    out.append('27 December 2026 — [Sign layers on projective lines](verifications/improved/dim38-40-projective-sign-layers/) give **710,524 in 38D**, **951,700 in 39D** and **1,355,696 in 40D**. The new points use 18 or 19 axes of a single line. Parity checks and a rational rotation allow gains of 512, 1,024 and 4,096 over the preceding constructions.')
     out.append("")
     out.append('27 December 2026 — [A 35D exchange](verifications/improved/dim35-reciprocal-star-exchange/) replaces 58 full octads and raises the number of reciprocal star pairs from 50 to 51. The new bound of **456,472** adds 4 points.')
     out.append("")

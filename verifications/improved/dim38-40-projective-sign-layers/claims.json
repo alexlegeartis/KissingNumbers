@@ -1,0 +1,38 @@
+[
+  {
+    "dimension": 38,
+    "dense": 262144,
+    "full_supports": 3477,
+    "root_edges": 703,
+    "partial_points": 0,
+    "star_banks": 0,
+    "line_points": 512,
+    "lower_bound": 710524,
+    "comparison": 710012,
+    "gain": 512
+  },
+  {
+    "dimension": 39,
+    "dense": 393216,
+    "full_supports": 4332,
+    "root_edges": 741,
+    "partial_points": 0,
+    "star_banks": 0,
+    "line_points": 1024,
+    "lower_bound": 951700,
+    "comparison": 950676,
+    "gain": 1024
+  },
+  {
+    "dimension": 40,
+    "dense": 655360,
+    "full_supports": 5415,
+    "root_edges": 780,
+    "partial_points": 0,
+    "star_banks": 0,
+    "line_points": 4096,
+    "lower_bound": 1355696,
+    "comparison": 1351600,
+    "gain": 4096
+  }
+]
