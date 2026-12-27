@@ -443,6 +443,8 @@ The 27 October [26–31D residual completion package](verifications/improved/dim
 
 27 December 2026 — [Five sign cosets](verifications/improved/dim38-five-sign-cosets/) raise the 38D lower bound to **710,652**. Puncturing a binary code of distance six gives 640 sign rows on a projective line, up from 512. A separate coordinate check covers all 252,512,777,226 pairs. Run `python run_all.py --sota --quick --only dim38-five-sign-cosets` to replay the proof.
 
+27 December 2026 — [Independent matchings on heavy lines](verifications/improved/dim31-e7-line-matchings/) give **277,078 points in 31D**, up **1,352** from 275,726. Each heavy line can keep its own compatible edges. The coordinate check covers all 38,385,970,503 pairs, and the shell test rules out further single insertions.
+
 27 December 2026 — [Cycle matchings in 31D](verifications/improved/dim31-e7-hexagons/) give **275,726 points**, up **19,210** from 256,516. Trading 64 points for 80 raises the first E7 section result of 275,710 by 16. The coordinate check covers all 38,012,275,675 pairs. No further point from this lattice shell fits.
 
 27 December 2026 — [Split triangles on four E8 blocks](verifications/improved/dim32-e8-split-triangles/) raise 32D by 976 to **431,824**. Choosing orientations separately on the eight antipodal pairs of a heavy label admits 529 extra four-root words. Both orientations are necessary in 256 comparisons. A direct integer check covers all 93,235,767,576 pairs.
@@ -528,7 +530,7 @@ not a new mathematical verification. All commands require assertions enabled.
 | 18 | Reconstruct all 8,358 points and check every pair exactly | None beyond the stated mathematical construction |
 | 25 | Independent Leech rebuild, all 971 circles and 102 moved points; exact biquadratic comparisons | Standard Leech shell kissing property |
 | 27–30 | Complete integer coordinates, all unordered point pairs and direct-int64 inserted-point checks. The current 30D module also has independent exact reconstruction | NumPy |
-| 31 | Rebuild all products, verify their local scalar products and check saturation of the lattice shell. The independent C++ check reads the 31 integer coefficients with the last coefficient weighted by 2 in the scalar product | Python 3.10+ and NumPy. Optional C++17 coordinate replay |
+| 31 | Choose separate matchings for each heavy line, reconstruct the products, verify their local scalar products and check saturation of the lattice shell. The independent C++ check reads the 31 integer coefficients with the last coefficient weighted by 2 in the scalar product | Python 3.10+ and NumPy. Optional C++17 coordinate replay |
 | 40 | Self-contained exact QR enumeration, octad/support and signed-star checks, root ledger, and radical daughter angles | Python 3, NumPy 2.0+ |
 | 26 | 27D section, exact rational kernel, and every unordered exterior pair with `--full` | NumPy |
 | 32 | Rebuild the frame and the split triangles, check all lift products and 32D shell saturation | Python 3.10+ and NumPy. Optional C++17 coordinate replay |

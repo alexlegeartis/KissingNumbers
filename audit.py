@@ -1175,6 +1175,23 @@ if (len(_words) != len(set(_words)) or len(_words) != _r['four'] or
     bad(_package + ': inconsistent E7 section count')
 add(31, _size, _package, 'verify.py checks all products and shell saturation, check_pairs.cpp checks all coordinate pairs')
 
+# Count the 31D products after separating the heavy lines of each cycle.
+_package = 'dim31-e7-line-matchings'
+with io.open(os.path.join(IMP, _package, 'claims.json'), encoding='utf-8') as _file:
+    _r = json.load(_file)
+with io.open(os.path.join(IMP, _package, 'four.txt'), encoding='ascii') as _file:
+    _words = _file.read().splitlines()
+_lost = sum(int(k)*v for k, v in _r['losses'].items())
+_edges = 29424 - _lost
+_size = 3*240 + 126 + 45*256 + 21*192 + 8*_edges + 16*len(_words)
+if (len(_words) != len(set(_words)) or len(_words) != _r['four'] or
+        not all(re.fullmatch(r'[0-9a-f]{8}', w) for w in _words) or
+        sum(_r['losses'].values()) != 14472 or _r['edges'] != _edges or
+        _r['dimension'] != 31 or _r['comparison'] != 275726 or _r['lower_bound'] != _size or
+        _r['gain'] != _size - 275726 or _r['pairs'] != _size*(_size-1)//2):
+    bad(_package + ': inconsistent heavy-line count')
+add(31, _size, _package, 'verify.py checks line matchings and shell saturation, check_pairs.cpp checks all coordinate pairs')
+
 # New triangle orientations and 1,600 pairs of four-root products.
 _package = 'dim32-34-e8-tournaments'
 with io.open(os.path.join(IMP, _package, 'claims.json'), encoding='utf-8') as _file:
@@ -3339,6 +3356,7 @@ if '--write-results' in sys.argv and not fail:
         'dim37-two-octad-extension': 'Exchange 57 octads for 59 and reselect the stars',
         'dim38-five-sign-cosets': 'Five cosets of 128 signs on a projective line',
         'dim38-40-projective-sign-layers': 'Extra sign classes on the two projective lines',
+        'dim31-e7-line-matchings': 'Independent matchings on heavy lines in three E8 blocks and an E7 section',
         'dim31-e7-hexagons': 'Cycle matchings in three E8 blocks and an E7 section',
         'dim31-three-octads': 'Midpoint groups on three active octads',
         'dim32-e8-split-triangles': 'Split triangles on heavy antipodal pairs in four E8 blocks',
@@ -3471,6 +3489,8 @@ if '--write-results' in sys.argv and not fail:
     PKGTREE = {'dim96-ers-takeover': 'closed'}
     out = []
     out.append("# Results")
+    out.append("")
+    out.append('27 December 2026 — [Independent matchings on heavy lines](verifications/improved/dim31-e7-line-matchings/) give **277,078 points in 31D**, up **1,352** from 275,726. Each heavy line can keep its own compatible edges. The coordinate check covers all 38,385,970,503 pairs, and the shell test rules out further single insertions.')
     out.append("")
     out.append('27 December 2026 — [Cycle matchings in 31D](verifications/improved/dim31-e7-hexagons/) give **275,726 points**, up **19,210** from 256,516. Trading 64 points for 80 raises the first E7 section result of 275,710 by 16. The coordinate check covers all 38,012,275,675 pairs. No further point from this lattice shell fits.')
     out.append("")

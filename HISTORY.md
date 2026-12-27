@@ -8,6 +8,8 @@ Dated milestones and comparison history retained from the main README. [Current 
 
 27 December 2026 — [Five sign cosets](verifications/improved/dim38-five-sign-cosets/) raise the 38D lower bound to **710,652**. Puncturing a binary code of distance six gives 640 sign rows on a projective line, up from 512. A separate coordinate check covers all 252,512,777,226 pairs.
 
+27 December 2026 — [Independent matchings on heavy lines](verifications/improved/dim31-e7-line-matchings/) give **277,078 points in 31D**, up **1,352** from 275,726. Each heavy line can keep its own compatible edges. The coordinate check covers all 38,385,970,503 pairs, and the shell test rules out further single insertions.
+
 27 December 2026 — [Cycle matchings in 31D](verifications/improved/dim31-e7-hexagons/) give **275,726 points**, up **19,210** from 256,516. Trading 64 points for 80 raises the first E7 section result of 275,710 by 16. The coordinate check covers all 38,012,275,675 pairs. No further point from this lattice shell fits.
 
 27 December 2026 — [Split triangles on four E8 blocks](verifications/improved/dim32-e8-split-triangles/) raise 32D by 976 to **431,824**. Choosing orientations separately on the eight antipodal pairs of a heavy label admits 529 extra four-root words. Both orientations are necessary in 256 comparisons. A direct integer check covers all 93,235,767,576 pairs.
@@ -776,7 +778,7 @@ The gap below is the registered construction minus the entry at retrieval. The [
 | 28 | 223,528 | 224,656 | +1,128 | This repository | 224,656 | 225,072 |
 | 29 | 232,392 | 232,515 | +123 | Takhanov | 232,515 | 232,932 |
 | 30 | 249,300 | 249,336 | +36 | Takhanov | 249,336 | 249,856 |
-| 31 | 251,536 | 251,942 | +406 | This repository | 251,942 | 275,726 |
+| 31 | 251,536 | 251,942 | +406 | This repository | 251,942 | 277,078 |
 | 35 | 415,382 | 415,384 | +2 | This repository | 415,384 | 456,472 |
 | 43 | 2,921,078 | 2,921,383 | +305 | This repository | 2,921,627 | 2,947,230 |
 | 45 | 7,655,897 | 7,655,929 | +32 | This repository | 7,656,010 | 7,669,363 |
@@ -842,7 +844,7 @@ comparison is given separately by its source.
 | 25 | 197 579 | 197 583 | [Takhanov–Yun](https://github.com/k-nic/kissing_d25-31) | 197 586 | 197 600 |
 | 29 | 209 968 | 210 495 | [K. Li](https://github.com/Felpix-Studios/kissing-number/tree/main/preprints/leech-lift-d28-d31) | 232 515 | 232 932 |
 | 30 | 221 012 | 222 073 | [K. Li](https://github.com/Felpix-Studios/kissing-number/tree/main/preprints/leech-lift-d28-d31) | 249 336 | 249 856 |
-| 31 | 238 662 | 241 079 | [K. Li](https://github.com/Felpix-Studios/kissing-number/tree/main/preprints/leech-lift-d28-d31) | 251 942 | 275 726 |
+| 31 | 238 662 | 241 079 | [K. Li](https://github.com/Felpix-Studios/kissing-number/tree/main/preprints/leech-lift-d28-d31) | 251 942 | 277 078 |
 | 38 | 591 612 | 605 322 | [Q. Lin](https://github.com/QH-Lin/kissing-numbers-33-39) | 662 556 | 710 652 |
 | 39 | 756 116 | 768 916 | [Q. Lin](https://github.com/QH-Lin/kissing-numbers-33-39) | 834 460 | 951 700 |
 

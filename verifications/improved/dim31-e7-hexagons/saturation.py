@@ -106,7 +106,8 @@ def four_roots(roots, words, triples, tables):
         nz = np.flatnonzero(row)
         tab = allowed[int(np.argmin(row))]
         for pos, j in enumerate(nz):
-            if weight(int(row[j])) == 1:
+            # Labels above AXIS denote subsets of heavy groups in the line construction.
+            if row[j] < AXIS and weight(int(row[j])) == 1:
                 k, l = [i for i in nz if i != j]
                 a = tables[k][roots[k], row[k]]
                 b = tables[l][roots[l], row[l]]
