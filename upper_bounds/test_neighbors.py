@@ -8,7 +8,7 @@ from fractions import Fraction as Q
 from pathlib import Path
 
 from .__main__ import NINE, compile_checker, triple
-from .common import capacities
+from .common import capacities, capacity
 from .neighbors import adaptive, cells, corrections, cutoff, projection
 
 
@@ -36,6 +36,55 @@ class NeighborTests(unittest.TestCase):
             a = Q(1, 2) - Q(1, e)
             s = (Q(1, 2) - a * a) / (1 - a * a)
             self.assertTrue(s <= Q(cutoff(e), 2**21) < s + Q(1, 2**21))
+
+    def test_dimension_dependent_allowances(self):
+        for n in range(9, 49):
+            it = iter(adaptive(n))
+            for i in range(-75, -3):
+                e, j = next(it), next(it)
+                B = 1 + Q(i + 1, 128)
+                self.assertEqual(j, min(n, B // (1 - B)))
+                self.assertTrue(1 <= e <= 256)
+                if j == n:
+                    self.assertGreaterEqual((1 - Q(1, e)) ** 2, B)
+                else:
+                    k = j + 1
+                    self.assertGreater((k - Q(1, e)) ** 2, B * k * (k + 1))
+        self.assertEqual(capacity(64, -6, 10, 546), 9)  # Obtuse residuals.
+        self.assertEqual(capacity(256, 22, 10, 546), 39)  # Cubic.
+        self.assertEqual(capacity(16, 22, 14, 3100), 3100)  # Trivial bound.
+        self.assertEqual(capacity(256, 22, 10, 17), 17)
+        with self.assertRaises(ValueError):
+            tuple(adaptive(8))
+
+    def test_adaptive_only(self):
+        data = dict(n=10, N=548, prices=[0] * 436, local=[])
+        extra = corrections(data, None)
+        self.assertEqual(extra, [0] * 72 + list(adaptive(10)) + [0] * 137 + [0])
+        for bad in (dict(prices=[0] * 435), dict(local=[{"e": 96}]), dict(n=9)):
+            with self.assertRaisesRegex(ValueError, "invalid neighborhood"):
+                corrections(dict(data, **bad), None)
+        with tempfile.TemporaryDirectory() as tmp:
+            exe = Path(tmp) / "check"
+            compile_checker(exe)
+            # N - 2 exceeds the old 8192 limit. Keep the product with
+            # every price within 2^53, even on the first, coarse mesh.
+            m = 1 << 14
+            terms = [m, 18, *([0] * 227), *capacities(18, m)]
+            fine = [0] * 72 + list(adaptive(18)) + [0] * 137 + [0]
+
+            def check():
+                triple(exe, 2, [-100] * 27, edge=[0] * 5, bisectors=terms, neighborhood=fine)
+
+            check()
+            terms[2] = (1 << 39) + 1
+            with self.assertRaises(ValueError):
+                check()
+            terms[2] = 0
+            fine[72 + 1] = 19
+            with self.assertRaises(ValueError):
+                check()
+
 
     def test_diagonal_and_outward_rounding(self):
         for block in witness()["local"]:

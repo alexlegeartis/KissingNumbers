@@ -7,7 +7,7 @@ import lzma
 import os
 import subprocess
 import tempfile
-from concurrent.futures import ProcessPoolExecutor
+from concurrent.futures import FIRST_COMPLETED, ProcessPoolExecutor, wait
 from fractions import Fraction as Q
 from functools import lru_cache
 from pathlib import Path
@@ -25,6 +25,7 @@ ARCHIVE = HERE / "calistra.json.xz"
 
 EXT = HERE
 NINE = EXT
+ADAPTIVE = NINE  # The December 27 proofs share a directory.
 ADDITIONAL_PRIORS = {
     "9": 361, "10": 550, "11": 865, "12": 1347, "13": 2062, "14": 3172,
     "15": 4851, "17": 10951, "18": 16368,
@@ -81,6 +82,21 @@ def read_bisectors(certs):
     return rows
 
 
+def read_adaptive(previous):
+    """Check that the new certificates strictly improve the last release."""
+    rows = json.loads((ADAPTIVE / "adaptive.json").read_text())
+    if set(rows) != {str(n) for n in range(10, 24)}:
+        raise ValueError("incomplete adaptive certificates")
+    for key, row in rows.items():
+        if (
+            row["blocks"] != f"neighbors_{key}.json.xz"
+            or type(row["N"]) is not int
+            or not 3 <= row["N"] < previous[key]["N"]
+        ):
+            raise ValueError("invalid adaptive certificate index")
+    return rows
+
+
 def bisector_grid(data, bits, volume, axis):
     """Match the exact price lattice by rounding both upper bounds upwards."""
     grid = data["grid"]
@@ -105,9 +121,9 @@ def bisector_grid(data, bits, volume, axis):
             raise ValueError("invalid finite-cap dimension")
         prefix += (n,)
     if len(prices) == 227:
-        if n != 9 or not 3 <= data["N"] <= 362:
+        if not 9 <= n <= 48 or not 3 <= data["N"] <= (362 if n == 9 else (1 << 30) + 2):
             raise ValueError("invalid common-neighbor parameters")
-        prices = [*prices, *capacities()]
+        prices = [*prices, *capacities(n, data["N"] - 2)]
     return rescale(volume), rescale(axis), (*prefix, *prices)
 
 
@@ -224,10 +240,10 @@ def check_direct(n, reference, cert, exe, threads=1):
     limit = reference["upper"] + (n == 9 and cert["blocks"] == "bisectors_9.json.xz")
     if type(N) is not int or not 3 <= N <= limit or not 4 <= n <= 48:
         raise ValueError("bad dimension or cardinality")
-    projected = n == 9 and cert["blocks"] == "neighbors_9.json.xz"
-    priced = projected or cert["blocks"] == f"bisectors_{n}.json.xz"
+    adaptive = cert["blocks"] == f"neighbors_{n}.json.xz"
+    priced = adaptive or cert["blocks"] == f"bisectors_{n}.json.xz"
     joint = priced or cert["blocks"] in (f"coupled_{n}.json.xz", f"edges_{n}.json.xz")
-    directory = NINE if n == 9 else EXT
+    directory = ADAPTIVE if adaptive or n == 9 else EXT
     path = directory / cert["blocks"] if joint else RUN / f"blocks_{n}.json.xz"
     raw = lzma.decompress(path.read_bytes())
     if cert["blocks"] != path.name or hashlib.sha256(raw).hexdigest() != cert["sha256"]:
@@ -238,7 +254,7 @@ def check_direct(n, reference, cert, exe, threads=1):
         volume, axis, bits, margin = coupled(n, N, data)
         terms = neighborhood = None
         local = []
-        if projected:
+        if adaptive:
             def check_local(degree, values, cutoff):
                 local.append(triple(exe, degree, values, local_cutoff=cutoff, threads=threads))
 
@@ -335,6 +351,40 @@ def verify_row(task):
     return f"{status} tau({n}) <= {upper} margin={float(gap):.8g}"
 
 
+def parallel_rows(tasks, jobs):
+    """Schedule expensive trees first and keep total checker threads within jobs."""
+    # When a long run has more rows than workers the cheap rows finish
+    # early. Give the larger adaptive trees multiple threads from the start.
+    base = jobs // min(len(tasks), jobs)
+
+    def cost(task):
+        n = task[0]
+        if 9 <= n <= 23:
+            return max(base, jobs // (4 if n == 18 else 12))
+        return base
+
+    queue = sorted(enumerate(tasks), key=lambda item: (cost(item[1]), -item[0]))
+    pending = {}
+    free = jobs
+    results = {}
+    next_index = 0
+    with ProcessPoolExecutor(max_workers=min(jobs, len(tasks))) as pool:
+        while queue or pending:
+            while queue and cost(queue[-1][1]) <= free:
+                index, task = queue.pop()
+                threads = cost(task)
+                pending[pool.submit(verify_row, (*task, threads))] = index, threads
+                free -= threads
+            done, _ = wait(pending, return_when=FIRST_COMPLETED)
+            for future in done:
+                index, threads = pending.pop(future)
+                results[index] = future.result()
+                free += threads
+            while next_index in results:
+                yield results.pop(next_index)
+                next_index += 1
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -345,6 +395,11 @@ def main():
         "--initial",
         action="store_true",
         help="Replay our first certificate for each requested dimension",
+    )
+    mode.add_argument(
+        "--before-transfer",
+        action="store_true",
+        help="Replay the 9D neighborhood proof and the earlier 10–96D rows",
     )
     mode.add_argument(
         "--previous",
@@ -387,6 +442,8 @@ def main():
     table = refs if args.reference else certs
     if not (args.initial or args.previous or args.reference or args.legacy):
         table = certs | read_edges(certs) | read_bisectors(certs) | read_bands()
+        if not args.before_transfer:
+            table.update(read_adaptive(table))
     if args.initial and 9 in args.dimension:
         table["9"] = {
             "N": 362,
@@ -403,21 +460,16 @@ def main():
         exe = Path(tmp) / "check"
         if any(n <= 48 and n != 24 for n in dims):
             compile_checker(exe)
-        # One process per concurrent row. Extra threads are used only by
-        # the C++ checker, while its parent waits. Keep the sum within J.
-        workers = min(args.jobs, len(dims))
-        threads = args.jobs // workers
         tasks = [
-            (n, None if args.reference else table[str(n)], refs, exe, threads)
+            (n, None if args.reference else table[str(n)], refs, exe)
             for n in dims
         ]
-        if workers == 1:
+        if args.jobs == 1 or len(dims) == 1:
             for task in tasks:
-                print(verify_row(task), flush=True)
+                print(verify_row((*task, args.jobs)), flush=True)
         else:
-            with ProcessPoolExecutor(max_workers=workers) as pool:
-                for line in pool.map(verify_row, tasks):
-                    print(line, flush=True)
+            for line in parallel_rows(tasks, args.jobs):
+                print(line, flush=True)
     print(f"PASS {len(dims)} unrestricted bounds")
 
 

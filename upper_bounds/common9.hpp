@@ -1,22 +1,22 @@
-// Common neighbors of a pair in dimension nine. A hat at i/64 uses
+// Common neighbors of a pair in dimensions 9 through 48. A hat at i/64 uses
 // the upper count for its entire support [(i-1)/64,(i+1)/64].
 namespace common9 {
 constexpr int size = 53;
 I price[3][size + 2]{}, cost[size + 2]{};
 
 bool read() {
-  if (bisectors::dimension != 9 || bisectors::others > 360) return false;
+  if (bisectors::dimension < 9 || bisectors::dimension > 48) return false;
   for (int k = 0; k < 3; ++k)
     for (int i = 1; i <= size; ++i) {
       int64_t p;
-      if (!(std::cin >> p) || p < 0 || p > (int64_t(1) << 40)) return false;
+      if (!(std::cin >> p) || !bisectors::valid_price(p)) return false;
       price[k][i] = p;
     }
   // These counts are recomputed by common.py, independently of the data file.
   for (int k = 0; k < 3; ++k)
     for (int i = 1; i <= size; ++i) {
       int count;
-      if (!(std::cin >> count) || count < 1 || count > 52) return false;
+      if (!(std::cin >> count) || count < 1 || count > bisectors::others) return false;
       cost[i] += count * price[k][i];
     }
   return true;
@@ -28,12 +28,13 @@ I adaptive[74]{}, slope[74]{}, allowance[74]{};
 bool read_adaptive() {
   for (int i = 1; i <= 72; ++i) {
     int64_t p;
-    if (!(std::cin >> p) || p < 0 || p > (int64_t(1) << 40)) return false;
+    if (!(std::cin >> p) || !bisectors::valid_price(p)) return false;
     adaptive[i] = p;
   }
   for (int i = 1; i <= 72; ++i) {
     int e, count;
-    if (!(std::cin >> e >> count) || e < 1 || e > 256 || count < 0 || count > 9)
+    if (!(std::cin >> e >> count) || e < 1 || e > 256 ||
+        count < 0 || count > bisectors::dimension)
       return false;
     slope[i] = e;
     allowance[i] = count * adaptive[i];
@@ -50,6 +51,18 @@ void add_mesh(const Box& box, Edge& x, Edge& y, Edge& z) {
   for (int k = 0; k < 3; ++k) {
     auto [a, b] = box[k];
     if (b <= first * step || a >= last * step) continue;
+    // With no interior knot, vanishing prices on the two bracketing
+    // knots imply a zero contribution throughout the interval.
+    if (a >= first * step && b <= last * step) {
+      int i = int((a - first * step) / step);
+      if (b <= (first + i + 1) * step) {
+        if constexpr (mesh == 128) {
+          if (!adaptive[i] && !adaptive[i + 1]) continue;
+        } else if (!cost[i] && !cost[i + 1]) {
+          continue;  // Positive counts and nonnegative prices.
+        }
+      }
+    }
     int j = (k + 1) % 3, l = (k + 2) % 3;
     I wj = box[j].b - box[j].a, wl = box[l].b - box[l].a;
     I s0 = box[j].a + box[l].a, w = wj + wl;

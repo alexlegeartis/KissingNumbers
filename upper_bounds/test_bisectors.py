@@ -106,7 +106,7 @@ class BisectorTests(unittest.TestCase):
         self.assertEqual(len(capacities()), 159)
         for e, i, expected in ((16, -30, 1), (64, -6, 8), (256, 22, 30)):
             self.assertEqual(capacity(e, i), expected)
-        for key, value in (("n", 10), ("N", 363), ("prices", [0] * 226),
+        for key, value in (("n", 8), ("N", 363), ("prices", [0] * 226),
                            ("prices", [0] * 386), ("prices", [0] * 226 + [-1])):
             with self.assertRaises(ValueError):
                 bisector_grid(dict(data, **{key: value}), 4, [0], [0])

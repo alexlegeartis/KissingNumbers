@@ -319,8 +319,9 @@ int main(int argc, char** argv) {
   }
   if (bisector_mode && !bisectors::read(finite)) return 2;
   if (common_mode && !common9::read()) return 2;
-  if (neighbors && (bisectors::others != 359 || !common9::read_adaptive() ||
-                    !bisectors::read_dense() || !projected9::read())) return 2;
+  if (neighbors && ((bisectors::dimension == 9 && bisectors::others != 359) ||
+                    !common9::read_adaptive() || !bisectors::read_dense() ||
+                    !projected9::read())) return 2;
   int size;
   if (!(std::cin >> size) || size < 0 || size > 200 || (bisector_mode && size)) return 2;
   for (int j = 0; j < size; j++) {

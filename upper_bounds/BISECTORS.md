@@ -16,6 +16,7 @@ in dimensions 11 and 12 and our earlier 7,311 in dimension 16.
 | 15 | 4,851 | 4,816 | **4,815** | 36 | [Data](bisectors_15.json.xz) |
 | 16 | 7,311 | 7,273 | **7,272** | 39 | [Data](bisectors_16.json.xz) |
 
+The [adaptive certificates](ADAPTIVE.md) improve all seven bounds above.
 The [9D extension](NEIGHBORS.md) combines [common-neighbor counts](COMMON.md)
 with two projected 8D inequalities and gives 360.
 
@@ -23,7 +24,7 @@ Run this from the repository root with Python 3.10+ and a C++17 compiler
 supporting `__int128`. No solver or external certificate is needed.
 
 ```sh
-python -B -S -m upper_bounds --jobs 12 9 10 11 12 13 14 15 16
+python -B -S -m upper_bounds --before-transfer --jobs 12 9 10 11 12 13 14 15 16
 ```
 
 ## A cap inequality on every ordered edge

@@ -14,7 +14,7 @@ from pathlib import Path
 
 from .coupled import coupled, diagonal
 from .wedges import count, nonpositive, price
-from .__main__ import HERE, compile_checker, read_bisectors, read_edges, triple
+from .__main__ import HERE, compile_checker, read_adaptive, read_bisectors, read_edges, triple
 from .bounds import capacity, lower, pairbound, root, root_power
 from .kernel import build, cube, direct, extra, increment, pd
 
@@ -41,7 +41,8 @@ class HarmonicTests(unittest.TestCase):
         updated = (HERE / "extension.json").read_text()
         extension = read_edges(certs)
         bisectors = read_bisectors(certs)
-        certs.update(extension | bisectors)
+        adaptive = read_adaptive(extension | bisectors)
+        certs.update(extension | bisectors | adaptive)
         self.assertEqual(certs["9"]["N"] - 1, 360)
         self.assertEqual(set(certs), {str(n) for n in range(9, 49) if n != 24})
         readme = (HERE.parent / "README.md").read_text(encoding="utf-8")
@@ -97,6 +98,8 @@ class HarmonicTests(unittest.TestCase):
             filename = "extension" if dim in extension else "certificates"
             if dim in bisectors:
                 filename = "bisectors"
+            if dim in adaptive:
+                filename = "adaptive"
             link = re.fullmatch(
                 rf"\[([^]]+)\]\(upper_bounds/{filename}\.json#L(\d+)-L(\d+)\)", method
             )
@@ -106,6 +109,8 @@ class HarmonicTests(unittest.TestCase):
                 expected = "Coupled edges" if dim in extension else "Full blocks"
                 if dim in bisectors:
                     expected = "Projected neighborhoods" if n == 9 else "Bisectors"
+                if dim in adaptive:
+                    expected = "Adaptive bisectors"
                 self.assertEqual(label, expected)
                 self.assertTrue((HERE / row["blocks"]).is_file())
             else:
@@ -114,6 +119,8 @@ class HarmonicTests(unittest.TestCase):
             source = updated if dim in extension else data
             if dim in bisectors:
                 source = (HERE / "bisectors.json").read_text()
+            if dim in adaptive:
+                source = (HERE / "adaptive.json").read_text()
             excerpt = "".join(source.splitlines()[int(start) - 1 : int(end)]).rstrip(",")
             self.assertEqual(json.loads("{" + excerpt + "}"), {dim: row})
 
@@ -148,6 +155,7 @@ class HarmonicTests(unittest.TestCase):
         self.assertEqual(dimensions, [*range(16, 24), *range(25, 49)])
         certs = json.loads((HERE / "certificates.json").read_text())
         current = certs | read_edges(certs) | read_bisectors(certs)
+        current.update(read_adaptive(current))
         self.assertEqual([r["dimension"] for r in later["bounds"]], list(range(1, 49)))
         for row in later["bounds"]:
             n = row["dimension"]
@@ -157,7 +165,7 @@ class HarmonicTests(unittest.TestCase):
             if str(n) not in current:
                 continue
             bound = current[str(n)]["N"] - 1
-            if n <= 16:
+            if n <= 23:
                 self.assertLess(bound, row["upper"])
                 if n == 16:
                     self.assertEqual(row["upper"], certs["16"]["N"] - 1)

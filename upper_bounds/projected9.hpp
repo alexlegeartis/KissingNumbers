@@ -104,7 +104,7 @@ struct Cost {
 std::vector<Cost> inputs;
 bool read() {
   int n;
-  if (!(std::cin >> n) || n != 2) return false;
+  if (!(std::cin >> n) || n != (bisectors::dimension == 9 ? 2 : 0)) return false;
   inputs.resize(n);
   for (auto& c : inputs)
     if (!c.read()) return false;

@@ -10,9 +10,9 @@ also isolates the changes since the first coupled 48D release at 834,580,000.
 
 - **9D**. The [projected neighborhood certificate](NEIGHBORS.md) excludes
   361 and lowers the [earlier upper bound](COMMON.md) to 360.
-- **10–16D**. The [bisector certificates](BISECTORS.md) improve Gu’s bounds in 11–12D, Kremer’s
-  bounds in 10D and 13–15D and our earlier 7,311 in 16D.
-- **17–48D**. We exclude 24D throughout. All 31 other rows improve the
+- **10–23D**. The [adaptive bisector certificates](ADAPTIVE.md) improve
+  each of the previous fourteen upper bounds.
+- **25–48D**. The coupled certificates improve the
   [25 December comparison](../README.md#unrestricted-records).
 - **49–96D**. Each row beats the best pure two-point polynomial bound
   over all degrees. The [MIT comparison table](https://dspace.mit.edu/entities/product/ad2b4535-57ab-43dc-8b6e-6a18c4001c0d)
@@ -23,27 +23,27 @@ also isolates the changes since the first coupled 48D release at 834,580,000.
 The starting column uses our [previous certificates](certificates.json)
 where available, [Kremer](https://github.com/calistra-labs/calistra-math-proofs/tree/ed6b6ad2b93a44d1bd4b8960de01589a9558e0ce/kissing-upper-bounds/wave5) in 9–10D,
 [Gu](https://doi.org/10.5281/zenodo.25225801) in 11–12D and the dated comparison for 13–15D, 17D and 18D.
-Each entry in the [bisector index](bisectors.json) or [coupled index](extension.json)
+Each entry in the [adaptive index](adaptive.json), [bisector index](bisectors.json) or [coupled index](extension.json)
 gives the **excluded cardinality** $N$, the file and a SHA-256 digest of its
 decompressed bytes. Taking subsets gives $\tau(n)\le N-1$.
 
 | n | Starting upper | Current upper | Decrease |
 |---:|---:|---:|---:|
 | 9 | 361 | 360 | 1 |
-| 10 | 550 | 548 | 2 |
-| 11 | 865 | 859 | 6 |
-| 12 | 1,347 | 1,346 | 1 |
-| 13 | 2,062 | 2,052 | 10 |
-| 14 | 3,172 | 3,153 | 19 |
-| 15 | 4,851 | 4,815 | 36 |
-| 16 | 7,311 | 7,272 | 39 |
-| 17 | 10,951 | 10,950 | 1 |
-| 18 | 16,368 | 16,366 | 2 |
-| 19 | 24,365 | 24,364 | 1 |
-| 20 | 36,127 | 36,125 | 2 |
-| 21 | 53,421 | 53,419 | 2 |
-| 22 | 80,633 | 80,629 | 4 |
-| 23 | 122,083 | 122,076 | 7 |
+| 10 | 550 | 547 | 3 |
+| 11 | 865 | 858 | 7 |
+| 12 | 1,347 | 1,336 | 11 |
+| 13 | 2,062 | 2,031 | 31 |
+| 14 | 3,172 | 3,102 | 70 |
+| 15 | 4,851 | 4,714 | 137 |
+| 16 | 7,311 | 7,117 | 194 |
+| 17 | 10,951 | 10,824 | 127 |
+| 18 | 16,368 | 16,292 | 76 |
+| 19 | 24,365 | 24,305 | 60 |
+| 20 | 36,127 | 36,098 | 29 |
+| 21 | 53,421 | 53,414 | 7 |
+| 22 | 80,633 | 80,619 | 14 |
+| 23 | 122,083 | 122,065 | 18 |
 | 25 | 264,266 | 264,261 | 5 |
 | 26 | 366,088 | 366,076 | 12 |
 | 27 | 519,757 | 519,755 | 2 |
@@ -71,7 +71,7 @@ decompressed bytes. Taking subsets gives $\tau(n)\le N-1$.
 
 ### Verifying the coupled certificates
 
-For 10–16D also include the [bisector terms](BISECTORS.md).
+For 10–23D also include the [adaptive terms](ADAPTIVE.md).
 Use the [coupled inequality](COUPLED.md#the-inequality) with the dimension
 and $N$ of the row and $d$ equal to the number of blocks minus one.
 There are $d+1$ positive definite matrices in monomial coordinates.

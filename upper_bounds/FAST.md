@@ -13,15 +13,17 @@ python -B -S -m upper_bounds --jobs 40 $(seq 9 96)
 
 Choose a job count that fits the machine. The default is one. The
 [driver](__main__.py) compiles the integer checker once per run.
-It distributes dimensions among processes and uses remaining capacity
-for independent subtrees of each checker. For a budget $J$ and $m$
-rows, there are $p=\min(J,m)$ processes with up to $\lfloor J/p\rfloor$
-checker threads each. A process waits for its own checker to finish.
-The output order follows the requested dimensions.
+It schedules the larger trees first. With $J$ jobs for $m$ rows, each
+worker gets at least $\lfloor J/\min(J,m)\rfloor$ slots. The 9–23D
+checks get at least $\lfloor J/12\rfloor$, and 18D gets at least
+$\lfloor J/4\rfloor$ because of its larger tree. Slots are reserved
+until that row finishes. A worker waits while its C++ checker uses
+the assigned slots. Results appear in the requested order.
 
 * **9D** combines [projected 8D inequalities](NEIGHBORS.md),
   [common-neighbor counts](COMMON.md) and [bisector inequalities](BISECTORS.md).
-* **17–48D**, except 24D, use [coupled edges](EXTENDED.md#verifying-the-coupled-certificates).
+* **10–23D** use [adaptive bisectors](ADAPTIVE.md) and dimension-specific counts.
+* **25–48D** use [coupled edges](EXTENDED.md#verifying-the-coupled-certificates).
 * **24D** uses the polynomial
   $(t+1)(t-1/2)[(t+1/2)(t+1/4)t(t-1/4)]^2$.
   It is nonpositive on $[-1,1/2]$. An exact Gegenbauer expansion
@@ -31,10 +33,11 @@ The output order follows the requested dimensions.
 * **49–96D** use [projected neighborhoods](BANDS.md) and check the
   pure two-point LP comparison over all degrees.
 
-On a 128-logical-CPU AMD EPYC 7543 host, the public 88-row command
-took 74.5 seconds with 40 workers, including compilation. The standalone
-9D command took 20.4 seconds with 12 workers. These timings on a shared
-host cover exact replay of the saved certificates. The optional
+After the transfer, all 88 rows passed in **183.7 seconds** with
+`--jobs 40` on a shared 128-logical-CPU AMD EPYC 7543 host, including
+compilation. The standalone 10D and 23D full-degree controls visited
+229,758 and 63,873 boxes. These figures measure replay of the saved
+certificates. Finding the coefficients takes additional time. The optional
 [9D optimizer](COMMON.md#repeating-the-numerical-search) reproduces the
 earlier bound of 361 from a numerical iterate.
 

@@ -1,4 +1,4 @@
-"""Exact local restrictions for excluding 361 points in dimension nine."""
+"""Exact common-neighbor restrictions and the two local 8D inequalities."""
 
 from fractions import Fraction as Q
 from math import ceil, comb, lcm
@@ -10,14 +10,16 @@ DEGREE = 11
 CUTOFF_SCALE = 1 << 21
 
 
-def adaptive():
+def adaptive(n=9):
     """Slopes and common-neighbor allowances on negative edge supports."""
+    if not 9 <= n <= 48:
+        raise ValueError("invalid adaptive dimension")
     for i in range(-75, -3):
         L = 1 + Q(i + 1, 128)
-        j = min(9, L // (1 - L))
+        j = min(n, L // (1 - L))
         k = j + 1
         e = 1
-        if j == 9:
+        if j == n:
             # Positive weight implies membership in a strict obtuse cap.
             while (e - 1) ** 2 < L * e**2:
                 e += 1
@@ -111,15 +113,19 @@ def cells(poly):
 
 
 def corrections(data, check_local):
-    """Only release the pair corrections after both projected checks pass."""
+    """Only 9D uses local energies, which need their own two sign checks."""
+    n = data["n"]
+    slopes = SLOPES if n == 9 else ()
     if (
-        (data["n"], data["N"]) != (9, 361)
-        or len(data["prices"]) != 438
-        or tuple(b["e"] for b in data["local"]) != SLOPES
+        not 9 <= n <= 48
+        or (n == 9 and data["N"] != 361)
+        or type(data["local"]) is not list
+        or len(data["prices"]) != 436 + len(slopes)
+        or tuple(b["e"] for b in data["local"]) != slopes
     ):
         raise ValueError("invalid neighborhood certificate")
     prices = data["prices"]
-    extra = [*prices[227:299], *adaptive(), *prices[299:436], len(SLOPES)]
+    extra = [*prices[227:299], *adaptive(n), *prices[299:436], len(slopes)]
     for block, price in zip(data["local"], prices[436:]):
         p, volume, upper = projection(block)
         check_local(DEGREE, volume, upper)

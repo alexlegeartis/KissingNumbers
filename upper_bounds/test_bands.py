@@ -14,6 +14,7 @@ from .__main__ import (
     check_band,
     check_direct,
     ADDITIONAL_PRIORS,
+    read_adaptive,
     read_bands,
     read_bisectors,
     read_edges,
@@ -28,6 +29,18 @@ class ExtensionTests(unittest.TestCase):
     def setUpClass(cls):
         cls.rows = read_bands()
 
+    def test_adaptive_index(self):
+        certs = json.loads((RUN / "certificates.json").read_text())
+        previous = read_edges(certs) | read_bisectors(certs)
+        rows = read_adaptive(previous)
+        self.assertEqual(set(rows), {str(n) for n in range(10, 24)})
+        for key, row in rows.items():
+            self.assertLess(row["N"], previous[key]["N"])
+            with self.assertRaisesRegex(ValueError, "invalid adaptive"):
+                read_adaptive(previous | {key: row})
+            with self.assertRaisesRegex(ValueError, "hash mismatch"):
+                check_direct(int(key), {"upper": row["N"]}, dict(row, sha256=""), None)
+
     def test_tables(self):
         text = (RUN / "EXTENDED.md").read_text(encoding="utf-8")
         rows = {}
@@ -40,6 +53,7 @@ class ExtensionTests(unittest.TestCase):
                 rows[nums[0]] = nums[1:]
         certs = json.loads((RUN / "certificates.json").read_text())
         edges = read_edges(certs) | read_bisectors(certs)
+        edges.update(read_adaptive(edges))
         self.assertEqual(set(rows), set(range(9, 97)) - {24})
         for key, row in (certs | edges).items():
             n = int(key)
@@ -47,7 +61,9 @@ class ExtensionTests(unittest.TestCase):
             bound = row["N"] - 1
             self.assertEqual(rows[n], [prior, bound, prior - bound])
             if key in edges:
-                data = json.loads(lzma.decompress(((NINE if n == 9 else EXT) / row["blocks"]).read_bytes()))
+                directory = NINE if row["blocks"].startswith("neighbors_") else EXT
+                raw = lzma.decompress((directory / row["blocks"]).read_bytes())
+                data = json.loads(raw)
                 self.assertEqual((data["n"], data["N"]), (n, bound + 1))
         for key, row in self.rows.items():
             n = int(key)
@@ -62,6 +78,7 @@ class ExtensionTests(unittest.TestCase):
         )
         certs = json.loads((RUN / "certificates.json").read_text())
         certs.update(read_edges(certs) | read_bisectors(certs))
+        certs.update(read_adaptive(certs))
         refs = json.loads((RUN / "reference.json").read_text())
         for row in rows:
             key = row["dimension"]
