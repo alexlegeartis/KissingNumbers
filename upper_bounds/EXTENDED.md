@@ -12,7 +12,7 @@ also isolates the changes since the first coupled 48D release at 834,580,000.
   361 and lowers the [earlier upper bound](COMMON.md) to 360.
 - **10–23D**. The [adaptive bisector certificates](ADAPTIVE.md) improve
   each of the previous fourteen upper bounds.
-- **25–48D**. The coupled certificates improve the
+- **25–48D**. The [refined coupled certificates](REFINED.md) improve the
   [25 December comparison](../README.md#unrestricted-records).
 - **49–96D**. Each row beats the best pure two-point polynomial bound
   over all degrees. The [MIT comparison table](https://dspace.mit.edu/entities/product/ad2b4535-57ab-43dc-8b6e-6a18c4001c0d)
@@ -23,7 +23,7 @@ also isolates the changes since the first coupled 48D release at 834,580,000.
 The starting column uses our [previous certificates](certificates.json)
 where available, [Kremer](https://github.com/calistra-labs/calistra-math-proofs/tree/ed6b6ad2b93a44d1bd4b8960de01589a9558e0ce/kissing-upper-bounds/wave5) in 9–10D,
 [Gu](https://doi.org/10.5281/zenodo.25225801) in 11–12D and the dated comparison for 13–15D, 17D and 18D.
-Each entry in the [adaptive index](adaptive.json), [bisector index](bisectors.json) or [coupled index](extension.json)
+Each entry in the [refinement index](refined.json), [adaptive index](adaptive.json), [bisector index](bisectors.json) or [coupled index](extension.json)
 gives the **excluded cardinality** $N$, the file and a SHA-256 digest of its
 decompressed bytes. Taking subsets gives $\tau(n)\le N-1$.
 
@@ -44,30 +44,30 @@ decompressed bytes. Taking subsets gives $\tau(n)\le N-1$.
 | 21 | 53,421 | 53,414 | 7 |
 | 22 | 80,633 | 80,619 | 14 |
 | 23 | 122,083 | 122,065 | 18 |
-| 25 | 264,266 | 264,261 | 5 |
-| 26 | 366,088 | 366,076 | 12 |
-| 27 | 519,757 | 519,755 | 2 |
-| 28 | 749,119 | 749,112 | 7 |
-| 29 | 1,072,948 | 1,072,947 | 1 |
-| 30 | 1,534,666 | 1,534,649 | 17 |
-| 31 | 2,209,202 | 2,209,188 | 14 |
-| 32 | 3,156,565 | 3,156,552 | 13 |
-| 33 | 4,486,364 | 4,486,251 | 113 |
-| 34 | 6,402,491 | 6,401,588 | 903 |
-| 35 | 9,108,879 | 9,108,609 | 270 |
-| 36 | 12,913,680 | 12,912,796 | 884 |
-| 37 | 18,298,795 | 18,295,395 | 3,400 |
-| 38 | 26,046,144 | 26,045,031 | 1,113 |
-| 39 | 37,260,066 | 37,256,616 | 3,450 |
-| 40 | 53,027,000 | 53,015,686 | 11,314 |
-| 41 | 75,154,500 | 75,153,373 | 1,127 |
-| 42 | 106,250,000 | 106,242,035 | 7,965 |
-| 43 | 150,960,000 | 150,947,410 | 12,590 |
-| 44 | 212,930,000 | 212,786,746 | 143,254 |
-| 45 | 305,205,000 | 305,045,000 | 160,000 |
-| 46 | 429,330,000 | 429,008,107 | 321,893 |
-| 47 | 598,700,000 | 598,589,566 | 110,434 |
-| 48 | 834,580,000 | 834,573,813 | 6,187 |
+| 25 | 264,266 | 264,257 | 9 |
+| 26 | 366,088 | 366,056 | 32 |
+| 27 | 519,757 | 519,748 | 9 |
+| 28 | 749,119 | 749,102 | 17 |
+| 29 | 1,072,948 | 1,072,936 | 12 |
+| 30 | 1,534,666 | 1,534,631 | 35 |
+| 31 | 2,209,202 | 2,209,175 | 27 |
+| 32 | 3,156,565 | 3,156,517 | 48 |
+| 33 | 4,486,364 | 4,486,196 | 168 |
+| 34 | 6,402,491 | 6,401,118 | 1,373 |
+| 35 | 9,108,879 | 9,108,359 | 520 |
+| 36 | 12,913,680 | 12,912,106 | 1,574 |
+| 37 | 18,298,795 | 18,292,870 | 5,925 |
+| 38 | 26,046,144 | 26,041,731 | 4,413 |
+| 39 | 37,260,066 | 37,253,746 | 6,320 |
+| 40 | 53,027,000 | 53,013,286 | 13,714 |
+| 41 | 75,154,500 | 75,150,848 | 3,652 |
+| 42 | 106,250,000 | 106,220,635 | 29,365 |
+| 43 | 150,960,000 | 150,915,410 | 44,590 |
+| 44 | 212,930,000 | 212,696,746 | 233,254 |
+| 45 | 305,205,000 | 304,894,000 | 311,000 |
+| 46 | 429,330,000 | 428,863,107 | 466,893 |
+| 47 | 598,700,000 | 598,416,566 | 283,434 |
+| 48 | 834,580,000 | 834,570,813 | 9,187 |
 
 ### Verifying the coupled certificates
 

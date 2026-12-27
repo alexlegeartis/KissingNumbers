@@ -83,14 +83,16 @@ def transforms(factors, step):
     return out
 
 
-def linearize(x, factors, b, changes):
+def linearize(x, factors, b, changes, *, n=9, size=N, basis_fn=None):
     """Compute F and differentiate the first seven columns of each active block."""
+    m = size - 1
     nodes = x.ravel()
     pairs = [np.ones_like(nodes), nodes]
     for k in range(1, len(b)):
-        pairs.append(((2 * k + 7) * nodes * pairs[-1] - k * pairs[-2]) / (k + 7))
+        pairs.append(((2 * k + n - 2) * nodes * pairs[-1] - k * pairs[-2]) / (k + n - 2))
     pair = np.array(pairs[1:]).T.reshape(len(x), 3, len(b)).mean(axis=1)
-    basis = chebyshev.chebvander((4 * nodes + 1) / 3, DEGREE)
+    if basis_fn is None:
+        basis = chebyshev.chebvander((4 * nodes + 1) / 3, len(factors) - 1)
     kernel = x[:, [2, 0, 1]] - x * x[:, [1, 2, 0]]
     weight = 1 - x * x
     cross = weight * weight[:, [1, 2, 0]]
@@ -98,26 +100,27 @@ def linearize(x, factors, b, changes):
     diagonal = off = 0
     derivatives = []
     for k, block in enumerate(factors):
-        basis_k = basis[:, :len(block)]
+        basis_k = (basis[:, :len(block)] if basis_fn is None
+                   else basis_fn(nodes, len(block) - 1, k))
         z = (basis_k @ block).reshape(len(x), 3, -1)
         diagonal = diagonal + power * np.sum(z * z, axis=2)
         off = off + q * np.sum(z * z[:, [1, 2, 0]], axis=2)
         if k < len(changes):
             u = z[:, :, :7]
-            grad = u * (2 * power[:, :, None] / M)
-            w = (1 - 1 / M) * q[:, :, None]
+            grad = u * (2 * power[:, :, None] / m)
+            w = (1 - 1 / m) * q[:, :, None]
             grad += w * u[:, [1, 2, 0]] + (w * u)[:, [2, 0, 1]]
             jac = basis_k.reshape(len(x), 3, -1).transpose(0, 2, 1) @ grad / 3
             jac = np.einsum("pik,ij->pjk", jac, changes[k], optimize=True)
             derivatives.append(jac.reshape(len(x), -1))
         power = power * weight
-        q, last = ((6 + 2 * k) * kernel * q - k * cross * last) / (6 + k), q
+        q, last = ((n - 3 + 2 * k) * kernel * q - k * cross * last) / (n - 3 + k), q
     off = off.mean(axis=1)
     scale = diagonal.mean(axis=1) + b.sum() - off
-    return off + pair @ b + scale / M, pair + 1 / M, scale, derivatives
+    return off + pair @ b + scale / m, pair + 1 / m, scale, derivatives
 
 
-def minimax(matrix, residual, u):
+def minimax(matrix, residual, u, tol=1e-8):
     """Predictor-corrector steps for min 0.5 ||p||² + t subject to A p + r <= u t."""
     weights = np.maximum(1, np.linalg.norm(matrix, axis=1))
     a = matrix / weights[:, None]
@@ -134,7 +137,7 @@ def minimax(matrix, residual, u):
         err = r - gram @ y - u * t
         dual = 1 - u @ y
         gap = z @ y
-        if gap < 1e-8 and np.max(np.abs(err + z)) < 1e-8:
+        if gap < tol and np.max(np.abs(err + z)) < tol:
             break
         diag = z / y
         hessian = gram.copy()
@@ -218,21 +221,26 @@ def monomials(d):
     return [[x * 3**(d - j) for x in row] for j, row in enumerate(rows)]
 
 
-def candidate(b, alpha, factors):
+def dyadic_blocks(factors, scale, basis):
     """Rebuild the dyadic Gram blocks. Positive definiteness is checked later."""
-    scale = 16
     blocks = []
-    for block in factors:
+    for k, block in enumerate(factors):
         d = len(block) - 1
         den = 3**(2 * d)
         fixed = [[round(float(x) * 2**112) for x in row] for row in block]
-        w = matmul(list(zip(*monomials(d))), fixed)
+        w = matmul(list(zip(*basis(d, k))), fixed)
         gram = matmul(w, list(zip(*w)))
         blocks.append([
             [(scale * 256 * row[j] + den // 2) // den + 50 * (i == j)
              for j in range(i, d + 1)]
             for i, row in enumerate(gram)
         ])
+    return blocks
+
+
+def candidate(b, alpha, factors):
+    scale = 16
+    blocks = dyadic_blocks(factors, scale, lambda d, k: monomials(d))
     return dict(n=9, N=N, bits=232, Y=blocks,
                 b=[round(float(v) * 2**232 * scale) for v in b],
                 grid=46, prices=[round(float(v) * scale * 2**46 / 3) for v in alpha])

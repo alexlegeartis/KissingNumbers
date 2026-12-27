@@ -16,14 +16,15 @@ Choose a job count that fits the machine. The default is one. The
 It schedules the larger trees first. With $J$ jobs for $m$ rows, each
 worker gets at least $\lfloor J/\min(J,m)\rfloor$ slots. The 9–23D
 checks get at least $\lfloor J/12\rfloor$, and 18D gets at least
-$\lfloor J/4\rfloor$ because of its larger tree. Slots are reserved
+$\lfloor J/4\rfloor$ because of its larger tree. Refined 25–48D rows get
+at least $\lfloor J/16\rfloor$ slots. Slots are reserved
 until that row finishes. A worker waits while its C++ checker uses
 the assigned slots. Results appear in the requested order.
 
 * **9D** combines [projected 8D inequalities](NEIGHBORS.md),
   [common-neighbor counts](COMMON.md) and [bisector inequalities](BISECTORS.md).
 * **10–23D** use [adaptive bisectors](ADAPTIVE.md) and dimension-specific counts.
-* **25–48D** use [coupled edges](EXTENDED.md#verifying-the-coupled-certificates).
+* **25–48D** use [refined coupled edges](REFINED.md).
 * **24D** uses the polynomial
   $(t+1)(t-1/2)[(t+1/2)(t+1/4)t(t-1/4)]^2$.
   It is nonpositive on $[-1,1/2]$. An exact Gegenbauer expansion
@@ -33,10 +34,11 @@ the assigned slots. Results appear in the requested order.
 * **49–96D** use [projected neighborhoods](BANDS.md) and check the
   pure two-point LP comparison over all degrees.
 
-After the transfer, all 88 rows passed in **183.7 seconds** with
-`--jobs 40` on a shared 128-logical-CPU AMD EPYC 7543 host, including
-compilation. The standalone 10D and 23D full-degree controls visited
-229,758 and 63,873 boxes. These figures measure replay of the saved
+The 88-row replay with `--jobs 40` took **259.6 seconds** on a shared
+128-logical-CPU AMD EPYC 7543 host, including compilation. The 24 new rows alone took 58.7 seconds with the same
+thread budget. The previous 88-row release took 183.7 seconds in a separate run. Host load varied.
+The standalone 10D, 23D and 25D full-degree controls visited 229,758,
+63,873 and 76,841 boxes. These figures measure replay of the saved
 certificates. Finding the coefficients takes additional time. The optional
 [9D optimizer](COMMON.md#repeating-the-numerical-search) reproduces the
 earlier bound of 361 from a numerical iterate.
@@ -76,9 +78,11 @@ other two Bernstein bases are nonnegative. Reduce the three separate edge
 polynomials directly from degree $2d$ to five. Compute the cap envelopes
 and the Gram test on the resulting box as usual.
 
-The trial starts at depth 24 for bisectors and depth 18 for plain coupled
-edges when $d\ge16$ and the size checks pass. The entire reduced subtree
-has to pass. If a box remains open at depth 60, resume with the unchanged
+The trial starts at depth 24 for bisectors. For plain coupled edges it
+runs at depths 18, 24 and 30 on the remaining original-degree boxes when
+$d\ge16$ and the size checks pass. On the same refined 32D input, retrying
+on smaller boxes reduced the visit count from 820,357 to 240,000.
+The entire reduced subtree has to pass. If a box remains open at depth 60, resume with the unchanged
 original tensor. The original depth and visit limits still reject an
 inconclusive traversal. Set `KISSING_FULL_DEGREE=1` to disable the local
 reduction throughout.

@@ -97,6 +97,21 @@ def read_adaptive(previous):
     return rows
 
 
+def read_refined(previous):
+    """Check that the new certificates strictly improve the coupled release."""
+    rows = json.loads((ADAPTIVE / "refined.json").read_text())
+    if set(rows) != {str(n) for n in range(25, 49)}:
+        raise ValueError("incomplete refined certificates")
+    for key, row in rows.items():
+        if (
+            row["blocks"] != f"refined_{key}.json.xz"
+            or type(row["N"]) is not int
+            or not 3 <= row["N"] < previous[key]["N"]
+        ):
+            raise ValueError("invalid refined certificate index")
+    return rows
+
+
 def bisector_grid(data, bits, volume, axis):
     """Match the exact price lattice by rounding both upper bounds upwards."""
     grid = data["grid"]
@@ -242,8 +257,9 @@ def check_direct(n, reference, cert, exe, threads=1):
         raise ValueError("bad dimension or cardinality")
     adaptive = cert["blocks"] == f"neighbors_{n}.json.xz"
     priced = adaptive or cert["blocks"] == f"bisectors_{n}.json.xz"
-    joint = priced or cert["blocks"] in (f"coupled_{n}.json.xz", f"edges_{n}.json.xz")
-    directory = ADAPTIVE if adaptive or n == 9 else EXT
+    refined = cert["blocks"] == f"refined_{n}.json.xz"
+    joint = priced or refined or cert["blocks"] in (f"coupled_{n}.json.xz", f"edges_{n}.json.xz")
+    directory = ADAPTIVE if adaptive or refined or n == 9 else EXT
     path = directory / cert["blocks"] if joint else RUN / f"blocks_{n}.json.xz"
     raw = lzma.decompress(path.read_bytes())
     if cert["blocks"] != path.name or hashlib.sha256(raw).hexdigest() != cert["sha256"]:
@@ -361,6 +377,8 @@ def parallel_rows(tasks, jobs):
         n = task[0]
         if 9 <= n <= 23:
             return max(base, jobs // (4 if n == 18 else 12))
+        if 25 <= n <= 48 and (task[1] or {}).get("blocks") == f"refined_{n}.json.xz":
+            return max(base, jobs // 16)
         return base
 
     queue = sorted(enumerate(tasks), key=lambda item: (cost(item[1]), -item[0]))
@@ -400,6 +418,11 @@ def main():
         "--before-transfer",
         action="store_true",
         help="Replay the 9D neighborhood proof and the earlier 10–96D rows",
+    )
+    mode.add_argument(
+        "--before-refinement",
+        action="store_true",
+        help="Replay the 25–48D bounds before the numerical refinement",
     )
     mode.add_argument(
         "--previous",
@@ -444,6 +467,8 @@ def main():
         table = certs | read_edges(certs) | read_bisectors(certs) | read_bands()
         if not args.before_transfer:
             table.update(read_adaptive(table))
+            if not args.before_refinement:
+                table.update(read_refined(table))
     if args.initial and 9 in args.dimension:
         table["9"] = {
             "N": 362,

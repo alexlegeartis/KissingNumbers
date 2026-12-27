@@ -4,7 +4,7 @@ The [comparison table](../README.md#unrestricted-records) gives 39 strict decrea
 The [extension](EXTENDED.md) lists 87 verified bounds, including the
 [9D upper bound of 360](NEIGHBORS.md),
 [adaptive bisector bounds in 10–23D](ADAPTIVE.md),
-[coupled certificates](EXTENDED.md#verifying-the-coupled-certificates) and
+[refined coupled bounds in 25–48D](REFINED.md) and
 [projected neighbor proof](BANDS.md) for 49–96D.
 
 ## Replay
@@ -31,7 +31,8 @@ The [fast replay guide](FAST.md) explains the CPU budget, the optional
 24D control, and how to repeat the checks at full degree. The
 [earlier 9D search](COMMON.md#repeating-the-numerical-search) targets 361.
 Use `--initial 9` for that certificate and `9` for the new bound of 360.
-Use `--before-transfer` to replay the prior 10–23D bounds.
+Use `--before-refinement` to replay the previous 25–48D bounds.
+Use `--before-transfer` for the earlier 10–23D and 25–48D bounds.
 
 The proofs and comparison below describe the **earlier 30 bounds** (`--legacy`).
 Use `--initial` for the first certificate of that release.
@@ -267,8 +268,8 @@ The [25 December snapshot](../common/cohn_20261225.json) agrees on all
 also obtained 16,368 in 18D, 24,366 in 19D and 122,084 in 23D. The lower bounds are used only to calculate the
 fraction of the gap closed. The [earlier 26 December snapshot](cohn_20261226.json)
 records our first 26 bounds. The [21:21 UTC snapshot](cohn_20261226_2121.json)
-credits us for 32 upper bounds, including the current values in 25–48D
-and earlier results in 16–23D. The [adaptive certificates](ADAPTIVE.md)
+credits us for 32 earlier upper bounds in 16–23D and 25–48D.
+The [refined certificates](REFINED.md) improve all 24 entries in 25–48D. The [adaptive certificates](ADAPTIVE.md)
 improve all fourteen entries in 10–23D. Cohn’s [MIT archive](https://dspace.mit.edu/handle/1721.1/153312)
 covers dimensions 1–48.
 

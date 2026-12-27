@@ -14,7 +14,7 @@ from pathlib import Path
 
 from .coupled import coupled, diagonal
 from .wedges import count, nonpositive, price
-from .__main__ import HERE, compile_checker, read_adaptive, read_bisectors, read_edges, triple
+from .__main__ import HERE, compile_checker, read_adaptive, read_bisectors, read_edges, read_refined, triple
 from .bounds import capacity, lower, pairbound, root, root_power
 from .kernel import build, cube, direct, extra, increment, pd
 
@@ -42,7 +42,8 @@ class HarmonicTests(unittest.TestCase):
         extension = read_edges(certs)
         bisectors = read_bisectors(certs)
         adaptive = read_adaptive(extension | bisectors)
-        certs.update(extension | bisectors | adaptive)
+        refined = read_refined(extension)
+        certs.update(extension | bisectors | adaptive | refined)
         self.assertEqual(certs["9"]["N"] - 1, 360)
         self.assertEqual(set(certs), {str(n) for n in range(9, 49) if n != 24})
         readme = (HERE.parent / "README.md").read_text(encoding="utf-8")
@@ -100,6 +101,8 @@ class HarmonicTests(unittest.TestCase):
                 filename = "bisectors"
             if dim in adaptive:
                 filename = "adaptive"
+            if dim in refined:
+                filename = "refined"
             link = re.fullmatch(
                 rf"\[([^]]+)\]\(upper_bounds/{filename}\.json#L(\d+)-L(\d+)\)", method
             )
@@ -111,6 +114,8 @@ class HarmonicTests(unittest.TestCase):
                     expected = "Projected neighborhoods" if n == 9 else "Bisectors"
                 if dim in adaptive:
                     expected = "Adaptive bisectors"
+                if dim in refined:
+                    expected = "Refined edges"
                 self.assertEqual(label, expected)
                 self.assertTrue((HERE / row["blocks"]).is_file())
             else:
@@ -121,6 +126,8 @@ class HarmonicTests(unittest.TestCase):
                 source = (HERE / "bisectors.json").read_text()
             if dim in adaptive:
                 source = (HERE / "adaptive.json").read_text()
+            if dim in refined:
+                source = (HERE / "refined.json").read_text()
             excerpt = "".join(source.splitlines()[int(start) - 1 : int(end)]).rstrip(",")
             self.assertEqual(json.loads("{" + excerpt + "}"), {dim: row})
 
@@ -156,6 +163,7 @@ class HarmonicTests(unittest.TestCase):
         certs = json.loads((HERE / "certificates.json").read_text())
         current = certs | read_edges(certs) | read_bisectors(certs)
         current.update(read_adaptive(current))
+        refined = read_refined(current)
         self.assertEqual([r["dimension"] for r in later["bounds"]], list(range(1, 49)))
         for row in later["bounds"]:
             n = row["dimension"]
@@ -171,6 +179,7 @@ class HarmonicTests(unittest.TestCase):
                     self.assertEqual(row["upper"], certs["16"]["N"] - 1)
             else:
                 self.assertEqual(bound, row["upper"])
+                self.assertLess(refined[str(n)]["N"] - 1, bound)
 
     def test_power_blocks(self):
         # Direct expansion for d=2. Check both orientations of each mixed term.

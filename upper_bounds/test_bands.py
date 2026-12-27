@@ -1,6 +1,7 @@
 """Independent exact controls for the projected bounds and the all-degree comparison."""
 
 import csv
+import hashlib
 import json
 import lzma
 import unittest
@@ -18,6 +19,7 @@ from .__main__ import (
     read_bands,
     read_bisectors,
     read_edges,
+    read_refined,
 )
 from .bands import SCALE, evaluate, ordinates, peak, stationary, upper
 from .cap_polynomials import basis, capacity, kernel, value
@@ -41,6 +43,32 @@ class ExtensionTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "hash mismatch"):
                 check_direct(int(key), {"upper": row["N"]}, dict(row, sha256=""), None)
 
+    def test_refined_index(self):
+        certs = json.loads((RUN / "certificates.json").read_text())
+        previous = read_edges(certs) | read_bisectors(certs)
+        rows = read_refined(previous)
+        self.assertEqual(set(rows), {str(n) for n in range(25, 49)})
+        text = (RUN / "REFINED.md").read_text(encoding="utf-8")
+        table = {}
+        for line in text.splitlines():
+            if line.startswith("| ") and line.split("|")[1].strip().isdigit():
+                values = [int(x.strip().replace(",", "").replace("*", ""))
+                          for x in line.split("|")[1:6]]
+                self.assertNotIn(values[0], table)
+                table[values[0]] = values[1:]
+        self.assertEqual(set(table), set(range(25, 49)))
+        for key, row in rows.items():
+            self.assertLess(row["N"], previous[key]["N"])
+            old, new = previous[key]["N"] - 1, row["N"] - 1
+            self.assertEqual(table[int(key)], [old, new + 1, new, old - new])
+            raw = lzma.decompress((NINE / row["blocks"]).read_bytes())
+            self.assertEqual(hashlib.sha256(raw).hexdigest(), row["sha256"])
+            self.assertEqual(len(json.loads(raw)["Y"]), 37)
+            with self.assertRaisesRegex(ValueError, "invalid refined"):
+                read_refined(previous | {key: row})
+            with self.assertRaisesRegex(ValueError, "hash mismatch"):
+                check_direct(int(key), {"upper": row["N"]}, dict(row, sha256=""), None)
+
     def test_tables(self):
         text = (RUN / "EXTENDED.md").read_text(encoding="utf-8")
         rows = {}
@@ -54,6 +82,7 @@ class ExtensionTests(unittest.TestCase):
         certs = json.loads((RUN / "certificates.json").read_text())
         edges = read_edges(certs) | read_bisectors(certs)
         edges.update(read_adaptive(edges))
+        edges.update(read_refined(edges))
         self.assertEqual(set(rows), set(range(9, 97)) - {24})
         for key, row in (certs | edges).items():
             n = int(key)
@@ -61,7 +90,7 @@ class ExtensionTests(unittest.TestCase):
             bound = row["N"] - 1
             self.assertEqual(rows[n], [prior, bound, prior - bound])
             if key in edges:
-                directory = NINE if row["blocks"].startswith("neighbors_") else EXT
+                directory = NINE if row["blocks"].startswith(("neighbors_", "refined_")) else EXT
                 raw = lzma.decompress((directory / row["blocks"]).read_bytes())
                 data = json.loads(raw)
                 self.assertEqual((data["n"], data["N"]), (n, bound + 1))
@@ -79,6 +108,7 @@ class ExtensionTests(unittest.TestCase):
         certs = json.loads((RUN / "certificates.json").read_text())
         certs.update(read_edges(certs) | read_bisectors(certs))
         certs.update(read_adaptive(certs))
+        certs.update(read_refined(certs))
         refs = json.loads((RUN / "reference.json").read_text())
         for row in rows:
             key = row["dimension"]

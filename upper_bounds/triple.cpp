@@ -139,7 +139,10 @@ bool check(std::vector<Word>& p, Box box, int depth, const Edges& e) {
   if (work.cancelled() || ++visits > (bisectors::dimension ? 3000000 : 1000000)) return false;
   // Local reduction is optional. Only accept it after the entire smaller
   // tree passes. Otherwise keep the original tensor and split as usual.
-  if (allow_reduction && coupled && depth == (bisector_mode ? 24 : 18)
+  // A coarse quintic can fail on a large box but succeed on its children.
+  // Each retry starts from the original degree on that smaller box.
+  bool attempt = depth == 24 || (!bisector_mode && (depth == 18 || depth == 30));
+  if (allow_reduction && coupled && attempt
       && d >= 16 && top < (I(1) << 61)
       && *std::min_element(p.begin(), p.end()) > -(I(1) << 61)) {
     bool fits = true;
@@ -226,7 +229,11 @@ bool check(std::vector<Word>& p, Box box, int depth, const Edges& e) {
     return false;
   }
   if (depth == 90) {
-    std::cerr << "unresolved cube at depth 90\n";
+    // Twice the integer midpoint, for a subsequent numerical search.
+    std::cerr << "unresolved cube at depth 90, cell "
+              << int64_t(box[0].a + box[0].b) << ' '
+              << int64_t(box[1].a + box[1].b) << ' '
+              << int64_t(box[2].a + box[2].b) << '\n';
     return false;
   }
   // Axis 0 is the next to split. A cyclic rotation restores the
