@@ -7,6 +7,7 @@ from pathlib import Path
 
 import numpy as np
 
+import saturation
 from construct import HERE, construct, expand, populations, products, require
 
 
@@ -29,12 +30,13 @@ def main():
     types = Counter(zip(map(int, (words != 0).sum(axis=1)), map(int, cardinalities)))
     count = int(cardinalities.sum())
     require(types == {(1, 240): 3, (1, 126): 1, (2, 256): 45, (2, 192): 21,
-                      (3, 64): 3195, (3, 48): 644, (4, 16): claims['four']},
+                      (3, 64): 3194, (3, 48): 644, (4, 16): claims['four']},
             'Unexpected distribution')
     require(claims['dimension'] == 31 and claims['comparison'] == 256516 and
             claims['lower_bound'] == count == claims['comparison'] + claims['gain'] and
             claims['pairs'] == count*(count-1)//2, 'Point count')
     verify(words, tables)
+    saturation.check(words, sizes)
     points = expand(words, groups)
     squared = points.astype(np.int32)**2
     require(points.shape == (count, 31) and

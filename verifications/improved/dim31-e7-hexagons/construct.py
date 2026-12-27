@@ -1,6 +1,7 @@
 """Build a seven-dimensional section and refill the triangles via cycle matchings."""
 from functools import lru_cache
 from itertools import combinations, product
+from math import isqrt
 from pathlib import Path
 
 import numpy as np
@@ -42,9 +43,9 @@ def lattice(prefix, parity, remaining):
         if sum(prefix) % 4 == 0:
             yield prefix
         return
-    for v in range(parity - 4, 5, 2):
-        if v*v <= remaining:
-            yield from lattice(prefix + (v,), parity, remaining - v*v)
+    bound = isqrt(remaining)
+    for v in range(-bound + (bound + parity) % 2, bound + 1, 2):
+        yield from lattice(prefix + (v,), parity, remaining - v*v)
 
 
 def alphabet():
@@ -176,15 +177,19 @@ def construct():
     good = compatible(edges, four, tables)
     chosen = []
     start = 0
+    omitted = []
     for ring in groups_of_edges:
         stop = start + len(ring)
         score = size[start:stop]
         options = matchings(len(ring))
         candidate = options @ (score * good[start:stop])
-        require(candidate.max() == (options @ score).max(), 'Cycle lost capacity')
+        if candidate.max() < (options @ score).max():
+            omitted.extend(r for r, size in zip(ring, score) if size)
+            require(candidate.max() == 0, 'Unexpected partial matching')
         pick = options[candidate.argmax()].astype(bool) & good[start:stop] & (score > 0)
         chosen.extend(edges[start:stop][pick])
         start = stop
+    require(omitted == [[10, 154, 154, 0]], 'Unexpected cost of the four-root products')
     words = np.vstack((fixed, chosen, four)).astype(np.int16)
     return words, sizes, groups, tables
 

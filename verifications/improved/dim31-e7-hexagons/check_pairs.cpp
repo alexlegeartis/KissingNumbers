@@ -18,7 +18,7 @@ int main(int argc, char** argv) {
         std::cerr << "Provide the point file as a single argument\n";
         return 2;
     }
-    constexpr int n = 275710;
+    constexpr int n = 275726;
     std::ifstream input(argv[1], std::ios::binary);
     std::vector<Point> v(n);
     for (auto& p : v) {

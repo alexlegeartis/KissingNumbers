@@ -15,7 +15,7 @@ to replay scripts and helpers omitted from those documents, including frozen pro
 | package | dims | status |
 |---|---|---|
 | [`dim32-e8-alternating-forms`](improved/dim32-e8-alternating-forms/) | 32 | Two alternating forms, position-dependent triangle orientations, a conflict graph and a shell saturation check |
-| [`dim31-e7-hexagons`](improved/dim31-e7-hexagons/) | 31 | Matchings on 2,160 cycles, four-root products and an independent coordinate check |
+| [`dim31-e7-hexagons`](improved/dim31-e7-hexagons/) | 31 | Matchings on 2,160 cycles, four-root products, shell saturation and an independent coordinate check |
 | [`dim31-three-octads`](improved/dim31-three-octads/) | 31 | Midpoint groups in three octads and two exact pair checks |
 | [`dim33-35-e8-packets`](improved/dim33-35-e8-packets/) | 33–35 | Reconstruct the common 32D section and the three-root packets, then test all pairs of products |
 | [`dim32-34-e8-tournaments`](improved/dim32-34-e8-tournaments/) | 32–34 | Tournaments, four-root words, two orthogonal extensions and a 32D insertion test |

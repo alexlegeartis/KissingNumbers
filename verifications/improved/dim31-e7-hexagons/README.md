@@ -1,12 +1,12 @@
-# 275,710 points in dimension 31
+# 275,726 points in dimension 31
 
 The construction uses three copies of $E_8$ and a seven-dimensional section
 of a fourth copy. The resulting set is antipodal. Every point has squared
 norm 32 and every two distinct points have scalar product at most 16.
-This gives a lower bound of **275,710** for the kissing number in dimension 31.
+This gives a lower bound of **275,726** for the kissing number in dimension 31.
 
-The gain is **19,194** over the [three-octad construction](../dim31-three-octads/)
-and **20,558** over the 255,152 listed in the [26 December comparison](../../../upper_bounds/cohn_20261226_2121.json).
+The gain is **19,210** over the [three-octad construction](../dim31-three-octads/)
+and **20,574** over the 255,152 listed in the [26 December comparison](../../../upper_bounds/cohn_20261226_2121.json).
 
 ## What changed in the section
 
@@ -14,9 +14,9 @@ Intersecting the [428,480-point configuration](../dim32-34-e8-tournaments/)
 with the hyperplane below gives 255,502 points. Some three-block products
 disappear entirely in the section. We can then fill previously occupied
 positions with other products. A matching on each of 2,160 small cycles
-chooses which products to keep. This allows 366 more products of size 64
-while giving up 201 products of size 16. The net gain over the intersection
-is $366\cdot64-201\cdot16=20{,}208$.
+chooses which products to keep. This allows 365 more products of size 64
+while giving up 196 products of size 16. The net gain over the intersection
+is $365\cdot64-196\cdot16=20{,}224$.
 
 | Nonzero blocks | Product size | Direct section | New count | New points |
 | --- | ---: | ---: | ---: | ---: |
@@ -24,12 +24,12 @@ is $366\cdot64-201\cdot16=20{,}208$.
 | One doubled root in the section | 126 | 1 | 1 | 126 |
 | Two heavy labels | 256 | 45 | 45 | 11,520 |
 | Two heavy labels including the section | 192 | 21 | 21 | 4,032 |
-| One heavy label and two roots | 64 | 2,829 | 3,195 | 204,480 |
+| One heavy label and two roots | 64 | 2,829 | 3,194 | 204,416 |
 | One heavy label in the section and two roots | 48 | 644 | 644 | 30,912 |
-| Four roots | 16 | 1,696 | 1,495 | 23,920 |
-| **Total** | | **5,239** | **5,404** | **275,710** |
+| Four roots | 16 | 1,696 | 1,500 | 24,000 |
+| **Total** | | **5,239** | **5,408** | **275,726** |
 
-The 1,495 lines of `four.txt` specify the four-root products, one byte per
+The 1,500 lines of `four.txt` specify the four-root products, one byte per
 block in hexadecimal. Everything else follows from them. The generator and
 both checks work without the 32D files or the search program.
 
@@ -45,7 +45,7 @@ g++ -O3 -march=native -std=c++17 -fopenmp check_pairs.cpp -o check_pairs
 OMP_NUM_THREADS=16 ./check_pairs points31.bin
 ```
 
-The binary file has 275,710 consecutive rows of 31 signed one-byte integers
+The binary file has 275,726 consecutive rows of 31 signed one-byte integers
 with no header. For ordinary Euclidean coordinates, **multiply the last
 entry of every row by $\sqrt{2}$**. Divide the entire row by $\sqrt{32}$
 to obtain unit vectors. Equivalently, keep the integers and use the exact
@@ -66,9 +66,9 @@ local group. This covers all pairs. The check also expands the products and
 tests every norm and the SHA-256 digest in `claims.json`.
 
 The independent C++ check reads only the binary coordinates. It repeats
-the last coefficient to evaluate the metric and tests all **38,007,864,195**
-unordered pairs directly. It finds **377,568,624** pairs at scalar product
-16 and **137,855** pairs at scalar product −32.
+the last coefficient to evaluate the metric and tests all **38,012,275,675**
+unordered pairs directly. It finds **377,520,000** pairs at scalar product
+16 and **137,863** pairs at scalar product −32.
 
 ## Local groups
 
@@ -113,20 +113,59 @@ indicated roots in their positions and zero in the remaining position.
 This gives 1,680 hexagons and 480 triangles. The edge weight is the size
 of the product. Remove edges incompatible with any word of `four.txt`.
 Enumerate the matchings of each cycle and take one of maximum weight,
-breaking ties by the order in `matchings`. The generator checks that
-every cycle still attains its maximum weight before the removals.
-The final pair test checks compatibility across all cycles as well.
+breaking ties by the order in `matchings`. Exactly one cycle loses weight.
+Its only nonempty product, $(10,154,154,0)$ in decimal, would contribute
+64 points. The final pair test checks compatibility across all cycles.
 
 ## Finding the certificate
 
-There are $120^3\cdot63=108{,}864{,}000$ possible four-root words. Keep
-track of the maximum-weight matchings allowed by each word on every cycle.
-A word that eliminates every maximum on any one cycle can be discarded,
-leaving 968,730 candidates. To accelerate local search, try candidates
-affecting few cycles first. Maintain the intersection of allowed matchings
-for every cycle as words enter and leave the set. Two words may be
-compatible individually with a cycle while collectively blocking every
-maximum. The search also checks scalar products between four-root words.
-Random insertions, removal of conflicting words and restarts produced
-the supplied list. The result establishes a lower bound. Optimality
-within this family remains open.
+There are $120^3\cdot63=108{,}864{,}000$ possible four-root words.
+Initially we required every cycle to retain a maximum-weight matching.
+This left 968,730 words that individually met that condition. During
+local search we tracked the intersection of allowed matchings on each
+cycle as words entered and left the set. Random insertions, removal of
+conflicts and restarts produced a list of 1,495 four-root words and
+**275,710 points**.
+
+We then allowed the matchings to lose weight. We kept the 1,495 words
+and considered an additional 3,953. For each new word the number of
+conflicting old four-root words plus the number of cycles losing all
+their previously available optimal matchings was at most two. We solved
+a weighted independent set problem on these 5,448 words and the 7,248
+nonempty edges, with actual product sizes as weights. In the solution
+21 of the old four-root words left and 26 entered. The net change is
+$5\cdot16-64=16$ points. The verifier only needs the final list.
+
+## Can one more lattice point be added?
+
+`saturation.py` proves that every vector of squared norm 32 in the same
+product lattice has scalar product greater than 16 with a retained point,
+possibly itself. The test covers **2,670,280,398** vectors. Run
+`python saturation.py` to repeat just this part of the proof.
+The result is specific to this lattice shell and this configuration.
+It leaves open exchanges, other point sets and the kissing number optimum.
+
+For a proposed label $a$ and a retained label $b$ with lift sets $G_a,G_b$,
+the test computes
+
+$$
+B(a,b)=\min_{p\in G_a}\max_{q\in G_b} p\cdot q.
+$$
+
+Because a retained product contains all independent choices of lifts,
+a sum of four such bounds above 16 excludes every single proposed lift.
+The local squared norms are multiples of eight, so there are few cases.
+
+* Axial points exclude all blocks of squared norm 24 or 32 except
+  56 vectors of squared norm 24 in the last block. Each of these is
+  tested together with every possible root in another block.
+* Two heavy labels are excluded by the retained two-block products.
+* With one heavy label and two roots, matching the heavy lift already
+  uses the full allowance of 16. The roots must therefore be orthogonal
+  to every root in the corresponding positions paired with that label.
+  We test the remaining words against the full configuration. For the
+  unresolved product $(10,154,154,0)$ we test each of its 16 heavy lifts
+  separately. Five retained products jointly block all of them.
+* With four roots, the test first rules out incompatible triples of
+  labels on each projection. This leaves 20,752 words. The retained
+  four-root products exclude every one.

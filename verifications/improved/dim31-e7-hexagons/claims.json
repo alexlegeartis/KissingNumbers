@@ -1,9 +1,9 @@
 {
   "dimension": 31,
   "comparison": 256516,
-  "lower_bound": 275710,
-  "gain": 19194,
-  "four": 1495,
-  "pairs": 38007864195,
-  "sha256": "c517b0d6da95a48d24c7e8ea56cbe03ba2330b5983d95a6a0a8c7b29e2e03a38"
+  "lower_bound": 275726,
+  "gain": 19210,
+  "four": 1500,
+  "pairs": 38012275675,
+  "sha256": "969ecbf4d2857e326bd0a8d1016e7ab899b717767b7ec7a951d79fd3126b75b8"
 }

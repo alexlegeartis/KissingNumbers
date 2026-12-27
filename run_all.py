@@ -659,7 +659,7 @@ _CERTIFICATE_REPLAYS = [
     ('dim43-coupled-displacements', [43], ('verify.py',), 'Check 344,529 displacement bounds and the 43D exchange'),
     ('dim43-45-rebuilt-sections', [43], ('verify43.py',), 'Recount all 438 affine families and exclude short differences in 43D'),
     ('dim43-45-rebuilt-sections', [45], ('verify45.py',), 'Rebuild 16 groups and check 399,816 adjusted rays in 45D'),
-    ('dim31-e7-hexagons', [31], ('verify.py',), 'Rebuild E7 cycle matchings, check every product pair and expand all lifts'),
+    ('dim31-e7-hexagons', [31], ('verify.py',), 'Rebuild E7 matchings, check every product pair and prove 31D shell saturation'),
     ('dim31-three-octads', [31], ('verify.py',), 'Three octads, cyclic exchanges and all signed point pairs'),
     ('dim32-e8-alternating-forms', [32], ('verify.py',), 'Two alternating forms on four E8 blocks, triangle orientations and saturation in 32D'),
     ('dim33-35-e8-packets', [33, 34, 35], ('verify.py',), 'Three-root packets on four E8 blocks, all lifts and all pairs of products'),

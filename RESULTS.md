@@ -1,6 +1,6 @@
 # Results
 
-27 December 2026 — [Cycle matchings in 31D](verifications/improved/dim31-e7-hexagons/) give **275,710 points**, up **19,194** from 256,516. Rebuilding the three-block products in an E7 section gains 20,208 points over a direct section of the 32D set. An independent coordinate check covers all 38,007,864,195 pairs.
+27 December 2026 — [Cycle matchings in 31D](verifications/improved/dim31-e7-hexagons/) give **275,726 points**, up **19,210** from 256,516. Trading 64 points for 80 raises the first E7 section result of 275,710 by 16. The coordinate check covers all 38,012,275,675 pairs. No further point from this lattice shell fits.
 
 27 December 2026 — [Two alternating forms on four E8 blocks](verifications/improved/dim32-e8-alternating-forms/) raise 32D by 2,368 to **430,848**. The two forms generate 2,880 four-root words. Allowing a different triangle orientation at each heavy position makes room for 468 more words. A direct integer check covers all 92,814,784,128 pairs.
 
@@ -416,7 +416,7 @@ The 28 October fill/correct continuation gives 13290553536 in 96D (+294912 over 
 | 28 | 205 172 | **225 072** | 1.10 | `heads` | [Leech shell deformations and signed exchanges](verifications/improved/dim25-31-leech-recombinations/) |
 | 29 | 209 496 | **232 932** | 1.11 | `heads` | [Leech shell deformations and signed exchanges](verifications/improved/dim25-31-leech-recombinations/) |
 | 30 | 220 440 | **249 856** | 1.13 | `heads` | [Leech shell deformations and signed exchanges](verifications/improved/dim25-31-leech-recombinations/) |
-| 31 | 238 350 | **275 710** | 1.16 | `codes` | [Cycle matchings in three E8 blocks and an E7 section](verifications/improved/dim31-e7-hexagons/) |
+| 31 | 238 350 | **275 726** | 1.16 | `codes` | [Cycle matchings in three E8 blocks and an E7 section](verifications/improved/dim31-e7-hexagons/) |
 | 32 | 352 320 | **430 848** | 1.22 | `codes` | [Two alternating forms and position-dependent triangles on four E8 blocks](verifications/improved/dim32-e8-alternating-forms/) |
 | 33 | 370 240 | **439 490** | 1.19 | `codes` | [Three-root packets on four E8 blocks](verifications/improved/dim33-35-e8-packets/) |
 | 34 | 390 980 | **455 110** | 1.16 | `codes` | [Three-root packets on four E8 blocks](verifications/improved/dim33-35-e8-packets/) |
@@ -538,7 +538,7 @@ refreshed table, not more search.
 |---|---|---|
 | 18 | `dim18-bent-hexagon` | verify18.py (exact: integers on the R^16 side, a + b sqrt3 on the R^2 side, every sign decided by squaring) |
 | 25-30 | `dim25-31-leech-recombinations` | verify.py: all pairs, height intervals and antipodal components |
-| 31 | `dim31-e7-hexagons` | verify.py checks all products and check_pairs.cpp checks all coordinate pairs |
+| 31 | `dim31-e7-hexagons` | verify.py checks all products and shell saturation, check_pairs.cpp checks all coordinate pairs |
 | 32 | `dim32-e8-alternating-forms` | verify.py: all lift sets, products and 32D shell saturation |
 | 33-35 | `dim33-35-e8-packets` | verify.py: all four-block lift products, packets and poles |
 | 36 | `dim35-37-octad-rebuild` | verify.py: all dense differences, signed supports, stars and roots |
