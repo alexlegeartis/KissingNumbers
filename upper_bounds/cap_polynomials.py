@@ -74,13 +74,13 @@ def capacity(n, h2):
     h2 is the *squared* height in dimension n. The projection lives in
     dimension n-1. For negative q use the norm of the sum directly.
     """
-    if not R(1, 5) <= h2 < 1:
+    if not R(1, 64) <= h2 < 1:
         raise ValueError("bad height")
     q = (R(1, 2) - h2) / (1 - h2)
     if q < 0:
         return int(1 - 1 / q)
     # The sign test chooses trial degrees. It is not a bound.
-    for d in range(2, 22):
+    for d in range(2, 36):
         k = (d + 1) // 2
         P = basis(n - 1 + 2 * (d % 2 == 0), k + 1)
         if value(P[k], q) > (value(P[k + 1], q) if d % 2 else 0):

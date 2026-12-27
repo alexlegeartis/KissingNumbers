@@ -112,6 +112,29 @@ def dyadics(values):
     return [R(x, 1 << 108) for x in values]
 
 
+def projected_capacity(n, h2):
+    """For strictly negative products, at most n points fit in R^(n-1)."""
+    count = capacity(n, h2)
+    return min(n, count) if h2 > HALF else count
+
+
+def intersection_capacity(n, a, end):
+    """Bound common neighbors for all t <= end, with heights in [a,1/2]."""
+    h2 = 2 * a * a / (1 + end)
+    count = projected_capacity(n, h2)
+    if h2 >= HALF:
+        return count
+    # After removing y+z, the squared coordinate along y-z is at most
+    # delta when t >= -1/4. The other case has at most 12 points.
+    delta = 3 * (HALF - a) ** 2
+    q = ((HALF - h2) / (1 - h2) + delta) / (1 - delta)
+    if q > R(3, 10):
+        return count
+    # Reuse the cap polynomial with product q in dimension n-2.
+    second = capacity(n - 1, (HALF - q) / (1 - q))
+    return min(count, max(12, second))
+
+
 def evaluate(n, data):
     """Return the exact rational bound before the integer floor."""
     if type(n) is not int or not 49 <= n <= 96:
@@ -120,7 +143,14 @@ def evaluate(n, data):
     if min(c) < 0 or c[0] != 1:
         raise ValueError("bad f")
     f = powers(n, c)
-    cost = sum(c)
+    # The original archive omits mass. Keep its exact rounding and counts
+    # for historical replay, even where we can now prove something stronger.
+    refined = "mass" in data
+    count = projected_capacity if refined else capacity
+    mass = dyadics([data.get("mass", 0)])[0]
+    if mass < 0:
+        raise ValueError("negative squared-height price")
+    cost = sum(c) + mass
     cuts = {
         R(-1),
         R(-867, 1000),
@@ -135,6 +165,13 @@ def evaluate(n, data):
         R(9, 20),
         R(2, 5),
     }
+    if refined:
+        # In each added strip [h,2h] the derivative test still applies.
+        cuts.update({R(k, 8) for k in (-2, -1, 1, 2)})
+    if mass:
+        # Split near the kink of max(0, 2t^2-1). Validity does not
+        # depend on which side of the kink this rational falls on.
+        cuts.add(R(-707106781186547525, 10**18))
     charges = []
     for h, A, fee in data["caps"]:
         h = R(h)
@@ -147,7 +184,7 @@ def evaluate(n, data):
             and fee > 0
         ):
             raise ValueError(("bad cap", h, A, fee))
-        m = capacity(n, h * h)
+        m = count(n, h * h)
         cost += fee * m
         cuts.update([-h, -A])
         # The deeper threshold uses the remainder of this same cap budget.
@@ -157,7 +194,7 @@ def evaluate(n, data):
     common = {}
     z = []
     p = []
-    d = len(f) - 1
+    d = max(len(f) - 1, 2 if mass else 0)
     if "band" in data:
         a, M, Q, ends = data["band"]
         a = R(a)
@@ -177,7 +214,10 @@ def evaluate(n, data):
         for t in map(R, ends):
             if not 2 * a * a - 1 < t <= HALF:
                 raise ValueError("invalid range")
-            common[t] = capacity(n, 2 * a * a / (1 + t))
+            common[t] = (
+                intersection_capacity(n, a, t) if refined
+                else capacity(n, 2 * a * a / (1 + t))
+            )
         if HALF not in common:
             raise ValueError("missing final endpoint")
         cuts.update([a, 2 * a * a - 1, *common])
@@ -194,6 +234,11 @@ def evaluate(n, data):
     for lo, hi in zip(cuts, cuts[1:]):
         row = upper(f, lo, hi, d)
         v = peak(row)
+        if mass and hi < 0 and lo * lo > HALF:
+            # Subtract mass * max(0, 2t^2-1). Both polynomials are
+            # upper bounds, including on an interval straddling the kink.
+            charge = upper([mass, R(0), -2 * mass], lo, hi, d)
+            v = min(v, peak([x + y for x, y in zip(row, charge)]))
         if common and lo >= 2 * a * a - 1:
             m = common[min(t for t in common if t >= hi)]
             # A positive maximum in the projection interval is stationary
@@ -214,14 +259,32 @@ def evaluate(n, data):
         if v > 0:
             h = max(lo, -hi)
             if lo >= R(9, 20) or hi <= R(-9, 20):
-                cap = capacity(n, h * h) + int(hi < 0 and h <= HALF)
+                cap = count(n, h * h) + int(hi < 0 and h <= HALF)
+            elif refined and h >= R(1, 8) and max(-lo, hi) <= 2 * h:
+                cap = count(n, h * h)
             else:
                 cap = None
             bounds.append((lo, hi, v, cap))
-    # The common price eps occurs on N-1 edges per point. Extra
-    # allowances are nonnegative, so double charging endpoints is safe.
-    eps = max([R(0)] + [v for lo, hi, v, cap in bounds if cap is None])
+    return residual_bound(cost, bounds, refined)
+
+
+def residual_bound(cost, bounds, refined):
+    """Charge each root for at most N-1 edges plus the priced excess."""
+    eps = max([R(0)] + [v for _, _, v, cap in bounds if cap is None])
     if eps >= 1:
         raise ValueError("residual at least one")
-    extra = sum((v - eps) * cap for lo, hi, v, cap in bounds if v > eps)
-    return (cost + extra - eps) / (1 - eps)
+    excess = sorted((v, cap) for _, _, v, cap in bounds if v > eps)
+    total = sum(cap for v, cap in excess)
+    extra = sum((v - eps) * cap for v, cap in excess)
+    best = (cost + extra - eps) / (1 - eps)
+    if refined:
+        # Any larger global allowance below one also proves a bound.
+        # Evaluate each breakpoint, updating the excess by its exact slope.
+        for value, cap in excess:
+            if value >= 1:
+                break
+            extra -= (value - eps) * total
+            eps = value
+            total -= cap
+            best = min(best, (cost + extra - eps) / (1 - eps))
+    return best
