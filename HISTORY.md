@@ -4,6 +4,8 @@ Dated milestones and comparison history retained from the main README. [Current 
 
 ## Recent updates
 
+27 December 2026 — [A 35D exchange](verifications/improved/dim35-reciprocal-star-exchange/) replaces 58 full octads and raises the number of reciprocal star pairs from 50 to 51. The new bound of **456,472** adds 4 points.
+
 27 December 2026 — [Two projective lines](verifications/improved/dim38-40-two-projective-lines/) give **710,012 in 38D**, **950,676 in 39D** and **1,351,600 in 40D**. Seven orbits yield 5,415 octads in 40D. Shortening at one or both points at infinity gives 4,332 and 3,477 octads. The gains over the preceding repository certificates are 14,212, 64,712 and 80,960.
 
 26 December 2026 — [Leech shell deformations and exchanges](verifications/improved/dim25-31-leech-recombinations/) match Ma’s 25D and Takhanov’s 26–31D lower bounds. The seven configurations differ from their inputs in the number of unpaired points. The 25D construction permits **77,239 independent height choices**. The 31D construction changes **62,030 directions** and raises our previous count by **3,210** to **255,152**.
@@ -745,7 +747,7 @@ The gap below is the registered construction minus the entry at retrieval. The [
 | 29 | 232,392 | 232,515 | +123 | Takhanov | 232,515 | 232,932 |
 | 30 | 249,300 | 249,336 | +36 | Takhanov | 249,336 | 249,856 |
 | 31 | 251,536 | 251,942 | +406 | This repository | 251,942 | 255,152 |
-| 35 | 415,382 | 415,384 | +2 | This repository | 415,384 | 456,468 |
+| 35 | 415,382 | 415,384 | +2 | This repository | 415,384 | 456,472 |
 | 43 | 2,921,078 | 2,921,383 | +305 | This repository | 2,921,627 | 2,921,672 |
 | 45 | 7,655,897 | 7,655,929 | +32 | This repository | 7,656,010 | 7,656,159 |
 

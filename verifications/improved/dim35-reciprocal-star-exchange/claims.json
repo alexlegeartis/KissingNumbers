@@ -1,0 +1,13 @@
+[
+  {
+    "dimension": 35,
+    "dense": 180224,
+    "full_supports": 2138,
+    "partial_points": 0,
+    "star_banks": 50,
+    "root_edges": 446,
+    "comparison": 456468,
+    "lower_bound": 456472,
+    "gain": 4
+  }
+]

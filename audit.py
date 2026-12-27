@@ -1041,6 +1041,7 @@ for _r, _base, _target in zip(_changes, [197586, 201214, 209884, 224656, 232515,
 
 # Check each signed construction against its own dated or preceding repository count.
 for _package, _dimensions, _comparisons in (
+        ('dim35-reciprocal-star-exchange', [35], [456468]),
         ('dim38-40-two-projective-lines', [38, 39, 40], [695800, 885964, 1270640]),
         ('dim34-38-signed-support-extensions', [34, 35, 37, 38], [404280, 456460, 599636, 685644]),
         ('dim32-antipodal-orbits', [32], [352992]),
@@ -3144,6 +3145,7 @@ if '--write-results' in sys.argv and not fail:
         'dim39-qr-pentapolar': 'QR quotient fibres at five rational heads with exact sparse pruning',
         'dim40-affine-shells': 'affine lattice shells and eight minimum-shell vectors, verified by exact integer products',
         'dim40-affine-centre-refill': 'alternate affine centre and thirteen individual short-shell points',
+        'dim35-reciprocal-star-exchange': 'Joint octad exchange and 51 reciprocal star pairs',
         'dim38-40-two-projective-lines': 'Seven orbits on two projective lines and binary sign layers',
         'dim34-38-signed-support-extensions': 'Projective extensions, half octads and reciprocal stars',
         'dim25-31-leech-recombinations': 'Leech shell deformations and signed exchanges',
@@ -3264,6 +3266,8 @@ if '--write-results' in sys.argv and not fail:
     PKGTREE = {'dim96-ers-takeover': 'closed'}
     out = []
     out.append("# Results")
+    out.append("")
+    out.append('27 December 2026 — [A 35D exchange](verifications/improved/dim35-reciprocal-star-exchange/) replaces 58 full octads and raises the number of reciprocal star pairs from 50 to 51. The new bound of **456,472** adds 4 points.')
     out.append("")
     out.append('27 December 2026 — [Two projective lines](verifications/improved/dim38-40-two-projective-lines/) give **710,012 in 38D**, **950,676 in 39D** and **1,351,600 in 40D**. Seven orbits yield 5,415 octads in 40D. Shortening at one or both points at infinity gives 4,332 and 3,477 octads. The gains over the preceding repository certificates are 14,212, 64,712 and 80,960.')
     out.append("")
