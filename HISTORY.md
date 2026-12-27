@@ -10,6 +10,8 @@ Dated milestones and comparison history retained from the main README. [Current 
 
 26 December 2026 — [Leech shell deformations and exchanges](verifications/improved/dim25-31-leech-recombinations/) match Ma’s 25D and Takhanov’s 26–31D lower bounds. The seven configurations differ from their inputs in the number of unpaired points. The 25D construction permits **77,239 independent height choices**. The 31D construction changes **62,030 directions** and raises our previous count by **3,210** to **255,152**.
 
+27 December 2026 — [Three new shells in a P48m section](verifications/improved/dim45-three-new-shells/) raise the 45D lower bound from 7,656,159 to **7,668,879**. Each shell adds 4,328 points. Replacing the earlier 264 individual additions gives a net gain of 12,720.
+
 26 December 2026 — [Local exchanges and a larger rotation](verifications/improved/dim43-45-wider-exchanges/) give **2,921,672 in 43D**, **4,940,978 in 44D** and **7,656,159 in 45D**. The gains over the preceding constructions are 12, 9 and 16. The gains over the [26 December table](upper_bounds/cohn_20261226.json) are 45, 13 and 149.
 
 26 December 2026 — [Coupled exchanges in four dimensions](verifications/improved/dim41-45-coupled-exchanges/) give **1,460,076 in 41D**, **2,921,660 in 43D**, **4,940,969 in 44D** and **7,656,143 in 45D**. The gains over the [26 December table](upper_bounds/cohn_20261226.json) are 2, 33, 4 and 133. The 45D construction moves 942 shared neighbors to admit 133 points.
@@ -749,7 +751,7 @@ The gap below is the registered construction minus the entry at retrieval. The [
 | 31 | 251,536 | 251,942 | +406 | This repository | 251,942 | 255,152 |
 | 35 | 415,382 | 415,384 | +2 | This repository | 415,384 | 456,472 |
 | 43 | 2,921,078 | 2,921,383 | +305 | This repository | 2,921,627 | 2,921,672 |
-| 45 | 7,655,897 | 7,655,929 | +32 | This repository | 7,656,010 | 7,656,159 |
+| 45 | 7,655,897 | 7,655,929 | +32 | This repository | 7,656,010 | 7,668,879 |
 
 The [contact-midpoint replay](research/26-30-midpoint-obstruction-20261212/) covers all 55,796,797 eligible Leech contact edges across the four Takhanov inputs in 26D, 27D, 29D and 30D. Keeping the input fixed, no single midpoint can be added even when its tail can point in any real direction. The [frame exchanges](verifications/improved/dim29-30-frame-exchanges/) improve 29D and 30D by moving multiple layers together.
 

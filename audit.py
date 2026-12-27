@@ -1064,6 +1064,20 @@ for _package, _dimensions, _comparisons in (
             bad(_package + ': inconsistent ledger for %dD' % _d)
         add(_d, _size, _package, 'verify.py: all dense differences, signed supports, stars and roots')
 
+# Replace the individual additions in the preceding 45D code with three full shells.
+_package = 'dim45-three-new-shells'
+with io.open(os.path.join(IMP, _package, 'claims.json'), encoding='utf-8') as _file:
+    _changes = json.load(_file)
+if _changes != [dict(dimension=45, fixed=7400091, adjusted=3*89596, lower_bound=7668879,
+                     comparison=7656159, gain=12720)]:
+    bad(_package + ': inconsistent 45D population ledger')
+else:
+    _r = _changes[0]
+    if (_r['fixed'] + _r['adjusted'] != _r['lower_bound'] or
+            _r['comparison'] + _r['gain'] != _r['lower_bound']):
+        bad(_package + ': 45D sum mismatch')
+    add(45, _r['lower_bound'], _package, 'verify.py: three additional shells and exact checks of individual displacements')
+
 # The 43D exchange uses the preceding configuration. The other two
 # constructions rebuild the 44D rotation and the 45D exchange from earlier bases.
 _package = 'dim43-45-wider-exchanges'
@@ -3154,6 +3168,7 @@ if '--write-results' in sys.argv and not fail:
         'dim39-signed-octad-exchanges': 'Order-three symmetry and signed octad exchanges',
         'dim35-37-octad-rebuild': 'Rebuilt octads, signed families and reciprocal stars',
         'dim33-38-joint-sign-exchanges': 'Joint changes to signed octads, stars and roots',
+        'dim45-three-new-shells': 'Three extra shells in a P48m section',
         'dim43-45-wider-exchanges': 'Local exchanges and a larger rotation',
         'dim41-45-coupled-exchanges': 'Coupled exchanges in affine and D4 sections',
         'dim41-45-tilted-exchanges': 'Local exchanges and a relative rotation of projected families',
@@ -3272,6 +3287,8 @@ if '--write-results' in sys.argv and not fail:
     out.append('27 December 2026 — [Two projective lines](verifications/improved/dim38-40-two-projective-lines/) give **710,012 in 38D**, **950,676 in 39D** and **1,351,600 in 40D**. Seven orbits yield 5,415 octads in 40D. Shortening at one or both points at infinity gives 4,332 and 3,477 octads. The gains over the preceding repository certificates are 14,212, 64,712 and 80,960.')
     out.append("")
     out.append('26 December 2026 — [Leech shell deformations and exchanges](verifications/improved/dim25-31-leech-recombinations/) match Ma’s 25D and Takhanov’s 26–31D lower bounds. The seven configurations differ from their inputs in the number of unpaired points. The 25D construction permits **77,239 independent height choices**. The 31D construction changes **62,030 directions** and raises our previous count by **3,210** to **255,152**.')
+    out.append("")
+    out.append('27 December 2026 — [Three new shells in a P48m section](verifications/improved/dim45-three-new-shells/) raise the 45D lower bound from 7,656,159 to **7,668,879**. Each shell adds 4,328 points. Replacing the earlier 264 individual additions gives a net gain of 12,720.')
     out.append("")
     out.append('26 December 2026 — [Local exchanges and a larger rotation](verifications/improved/dim43-45-wider-exchanges/) give **2,921,672 in 43D**, **4,940,978 in 44D** and **7,656,159 in 45D**. The gains over the preceding constructions are 12, 9 and 16. The gains over the [26 December table](upper_bounds/cohn_20261226.json) are 45, 13 and 149.')
     out.append("")
