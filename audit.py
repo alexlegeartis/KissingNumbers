@@ -1051,6 +1051,7 @@ for _r, _base, _target in zip(_changes, [197586, 201214, 209884, 224656, 232515,
 # Check each signed construction against its own dated or preceding repository count.
 for _package, _dimensions, _comparisons in (
         ('dim37-two-octad-extension', [37], [601108]),
+        ('dim38-projected-line', [38], [710652]),
         ('dim38-five-sign-cosets', [38], [710524]),
         ('dim38-40-projective-sign-layers', [38, 39, 40], [710012, 950676, 1351600]),
         ('dim35-reciprocal-star-exchange', [35], [456468]),
@@ -1069,6 +1070,10 @@ for _package, _dimensions, _comparisons in (
         _d = _r['dimension']
         _size = (_r['dense'] + 128 * _r['full_supports'] + _r['partial_points']
                  + 16 * _r['star_banks'] + 4 * _r['root_edges'])
+        if _package == 'dim38-projected-line':
+            if _r['line_points'] != 1024 or _size + 640 != _base:
+                bad(_package + ': inconsistent projected line count')
+            _size += _r['line_points']
         if _package == 'dim38-five-sign-cosets':
             if _r['line_points'] != 640 or _size + 512 != _base:
                 bad(_package + ': inconsistent 38D coset count')
@@ -1082,7 +1087,10 @@ for _package, _dimensions, _comparisons in (
         if (_r['comparison'] != _base or _r['lower_bound'] != _size
                 or _size - _base != _r['gain'] or _r['gain'] <= 0):
             bad(_package + ': inconsistent ledger for %dD' % _d)
-        add(_d, _size, _package, 'verify.py: all dense differences, signed supports, stars and roots')
+        _checks = ('dense differences, signed octads, roots and the projected line code'
+                   if _package == 'dim38-projected-line'
+                   else 'all dense differences, signed supports, stars and roots')
+        add(_d, _size, _package, 'verify.py: ' + _checks)
 
 # Count full products of the four E8 block alphabets and the two extensions.
 _package = 'dim32-34-four-e8-blocks'
@@ -1097,6 +1105,17 @@ for _r, _base, _words, _poles in zip(_changes, [353024, 375804, 404284], [0, 156
             or _r['tail_words'] != _words or _r['poles'] != _poles):
         bad(_package + ': inconsistent four-block population ledger')
     add(_r['dimension'], _size, _package, 'verify.py: all E8 lift distances, product pairs and extra coordinates')
+
+# Refit short bodies from 18 families in the 42D affine section.
+_package = 'dim42-eighteen-families'
+with io.open(os.path.join(IMP, _package, 'claims.json'), encoding='utf-8') as _file:
+    _changes = json.load(_file)
+_n = 1991475 - 43605 + 46512
+if _changes != [dict(dimension=42, parent=1991475, removed=43605, inserted=46512,
+                     comparison=1992777, lower_bound=_n, gain=_n-1992777)]:
+    bad(_package + ': inconsistent 42D exchange counts')
+else:
+    add(42, _n, _package, 'verify.py: joint fit of 18 short-body families and their neighbors')
 
 # Two larger exchanges from the projected and unprojected 42D families.
 _package = 'dim41-42-neighbor-exchanges'
@@ -3386,6 +3405,7 @@ if '--write-results' in sys.argv and not fail:
         'dim40-affine-shells': 'affine lattice shells and eight minimum-shell vectors, verified by exact integer products',
         'dim40-affine-centre-refill': 'alternate affine centre and thirteen individual short-shell points',
         'dim37-two-octad-extension': 'Exchange 57 octads for 59 and reselect the stars',
+        'dim38-projected-line': 'A 17-coordinate projection and 1,024 signs on a projective line',
         'dim38-five-sign-cosets': 'Five cosets of 128 signs on a projective line',
         'dim38-40-projective-sign-layers': 'Extra sign classes on the two projective lines',
         'dim31-e7-line-matchings': 'Independent matchings on heavy lines in three E8 blocks and an E7 section',
@@ -3405,6 +3425,7 @@ if '--write-results' in sys.argv and not fail:
         'dim39-signed-octad-exchanges': 'Order-three symmetry and signed octad exchanges',
         'dim35-37-octad-rebuild': 'Rebuilt octads, signed families and reciprocal stars',
         'dim33-38-joint-sign-exchanges': 'Joint changes to signed octads, stars and roots',
+        'dim42-eighteen-families': 'Joint fit of 18 short-body families in the P48q section',
         'dim41-42-neighbor-exchanges': 'Joint exchange of short bodies and their neighbors on an affine section',
         'dim45-nine-movable-groups': 'Joint fit of nine groups with 3,483 new points and no deletions',
         'dim41-short-body-exchange': 'Joint fit of 27 short bodies and 72 neighbors with the polar exchange',
@@ -3542,6 +3563,8 @@ if '--write-results' in sys.argv and not fail:
     out.append("")
     out.append('27 December 2026 — [A class of 16,500 signed P48p heads](verifications/improved/dim49-59-p48-exchanges/) and exchanges between tail lines improve all eleven bounds in 49–59D. In 56D we reach **54,382,653**, up **20,626** from [Joshua Smandych’s PR #6](https://github.com/alexlegeartis/KissingNumbers/pull/6). In 59D we reach **57,311,506**, up **135,388** from the previous repository result.')
     out.append("")
+    out.append('27 December 2026 — [A 17-coordinate projection](verifications/improved/dim38-projected-line/) raises the 38D lower bound to **711,036**, up **384**. New square offsets and four parity equations allow 1,024 sign vectors on one projective line. The coordinate check covers all 252,785,741,130 pairs.')
+    out.append("")
     out.append('27 December 2026 — [Five sign cosets](verifications/improved/dim38-five-sign-cosets/) raise the 38D lower bound to **710,652**. Puncturing a binary code of distance six gives 640 sign rows on a projective line, up from 512. A separate coordinate check covers all 252,512,777,226 pairs.')
     out.append("")
     out.append('27 December 2026 — [Sign layers on projective lines](verifications/improved/dim38-40-projective-sign-layers/) give **710,524 in 38D**, **951,700 in 39D** and **1,355,696 in 40D**. The new points use 18 or 19 axes of a single line. Parity checks and a rational rotation allow gains of 512, 1,024 and 4,096 over the preceding constructions.')
@@ -3553,6 +3576,8 @@ if '--write-results' in sys.argv and not fail:
     out.append('27 December 2026 — [Two projective lines](verifications/improved/dim38-40-two-projective-lines/) give **710,012 in 38D**, **950,676 in 39D** and **1,351,600 in 40D**. Seven orbits yield 5,415 octads in 40D. Shortening at one or both points at infinity gives 4,332 and 3,477 octads. The gains over the preceding repository certificates are 14,212, 64,712 and 80,960.')
     out.append("")
     out.append('26 December 2026 — [Leech shell deformations and exchanges](verifications/improved/dim25-31-leech-recombinations/) match Ma’s 25D and Takhanov’s 26–31D lower bounds. The seven configurations differ from their inputs in the number of unpaired points. The 25D construction permits **77,239 independent height choices**. The 31D construction changes **62,030 directions** and raises our previous count by **3,210** to **255,152**.')
+    out.append("")
+    out.append('27 December 2026 — [A new fit of 18 short-body families in 42D](verifications/improved/dim42-eighteen-families/) gives **1,994,382 points** (+1,605). We move 43,575 neighbors and replace a family of 30 points with 2,937 new directions.')
     out.append("")
     out.append('27 December 2026 — [Joint exchanges in 41D and 42D](verifications/improved/dim41-42-neighbor-exchanges/) give **1,460,160 points in 41D** (+57) and **1,992,777 in 42D** (+1,302). We insert short bodies and refit the neighboring directions together.')
     out.append("")

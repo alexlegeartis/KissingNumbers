@@ -697,7 +697,7 @@ for _d in range(94, 97):
     STATUS[_d] = ('codes', 'mixed row selection followed by a six-site packing (dim89-96-heads-and-rows/verify.py)')
 
 STATUS[41] = ('heads', 'Joint exchange of 1,920 neighbors (dim41-42-neighbor-exchanges/verify.py)')
-STATUS[42] = ('heads', 'Movable neighbors of short bodies (dim41-42-neighbor-exchanges/verify.py)')
+STATUS[42] = ('heads', 'Joint fit of 18 short-body families (dim42-eighteen-families/verify.py)')
 STATUS[43] = ('heads', 'Coupled displacements of 344,529 directions (dim43-coupled-displacements/verify.py)')
 STATUS[44] = ('heads', '17 rays and a common rotation (dim43-45-wider-exchanges/verify.py)')
 STATUS[45] = ('heads', 'A₃ section with nine jointly fitted groups (dim45-nine-movable-groups/verify.py)')
@@ -715,5 +715,5 @@ STATUS[34] = ('codes', 'Three-root E8 packets on three lines (dim33-35-e8-packet
 STATUS[35] = ('codes', 'Three-root E8 packets on six lines (dim33-35-e8-packets/verify.py)')
 STATUS[36] = ('codes', 'Three projective lines and nine signed families (dim35-37-octad-rebuild/verify.py)')
 STATUS[37] = ('codes', 'Three projective lines, 2,624 octads and nine half octads (dim37-two-octad-extension/verify.py)')
-STATUS[38] = ('codes', 'Five cosets of 128 signs on a projective line (dim38-five-sign-cosets/verify.py)')
+STATUS[38] = ('codes', 'A 17-coordinate projection and 1,024 signs on a projective line (dim38-projected-line/verify.py)')
 STATUS[39] = ('codes', 'Projective octads and 1,024 additional sign vectors (dim38-40-projective-sign-layers/verify.py)')

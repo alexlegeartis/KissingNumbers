@@ -2,21 +2,24 @@
 from itertools import combinations, product
 import json
 from pathlib import Path
+from runpy import run_path
 from struct import Struct
 import sys
 
-from verify import PARTS, original, prior, sign_code
+proof = run_path(str(Path(__file__).resolve().with_name('verify.py')))
+PARTS, original, prior = proof['PARTS'], proof['original'], proof['prior']
 
 
-def points():
+def points(sign_code=proof['sign_code'], square=prior['SQUARE'], line=None):
     data = json.loads((prior['PARENT'] / 'dense.json').read_text())
     words = original['span'](data['generators'])
-    for offset, u, v in prior['SQUARE']:
+    for offset, u, v in square:
         for w in words:
             yield [1 - 2*(((w ^ offset) >> j) & 1) for j in range(36)] + [u, v]
 
-    line = [j for h in PARTS for j in range(36) if (h >> j) & 1] + [1]
-    order = line + [j for j in range(38) if j not in line]
+    if line is None:
+        line = [j for h in PARTS for j in range(36) if (h >> j) & 1] + [1]
+    order = list(line) + [j for j in range(38) if j not in line]
     for octad in sorted(original['supports'](38, original['supports40']())):
         for w in range(128):
             row = [0]*38
