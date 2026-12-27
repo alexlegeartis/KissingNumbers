@@ -1105,6 +1105,22 @@ else:
             'verify43.py: 438 complete affine families' if _dim == 43 else
             'verify45.py: 16 groups and exact displacement and contact checks')
 
+# New triangle orientations and 1,600 pairs of four-root products.
+_package = 'dim32-34-e8-tournaments'
+with io.open(os.path.join(IMP, _package, 'claims.json'), encoding='utf-8') as _file:
+    _changes = json.load(_file)
+_core = 4*240 + 90*256 + 4*(3*420+120)*64 + 2*1600*16
+if [r['dimension'] for r in _changes] != [32, 33, 34]:
+    bad(_package + ': missing or repeated dimensions')
+for _r, _base in zip(_changes, [420544, 423042, 426054]):
+    _d = _r['dimension']
+    _extra = (_d-32)*(2 + 4*8*32*2) + (4*16*4 if _d == 34 else 0)
+    _size = _core + _extra
+    if (_r['comparison'] != _base or _r['lower_bound'] != _size or
+            _r['gain'] != _size - _base or _r['extra'] != _extra):
+        bad(_package + ': inconsistent tournament population ledger')
+    add(_d, _size, _package, 'verify.py: all lift sets, product pairs, orthogonal extensions and 32D shell saturation')
+
 # Replace the individual additions in the preceding 45D code with three full shells.
 _package = 'dim45-three-new-shells'
 with io.open(os.path.join(IMP, _package, 'claims.json'), encoding='utf-8') as _file:
@@ -3202,6 +3218,7 @@ if '--write-results' in sys.argv and not fail:
         'dim40-affine-centre-refill': 'alternate affine centre and thirteen individual short-shell points',
         'dim37-two-octad-extension': 'Exchange 57 octads for 59 and reselect the stars',
         'dim38-40-projective-sign-layers': 'Extra sign classes on the two projective lines',
+        'dim32-34-e8-tournaments': 'Tournaments on four E8 blocks and orthogonal extensions',
         'dim32-34-four-e8-blocks': 'Four E8 blocks and antipodal extensions',
         'dim35-reciprocal-star-exchange': 'Joint octad exchange and 51 reciprocal star pairs',
         'dim38-40-two-projective-lines': 'Seven orbits on two projective lines and binary sign layers',
@@ -3326,6 +3343,8 @@ if '--write-results' in sys.argv and not fail:
     PKGTREE = {'dim96-ers-takeover': 'closed'}
     out = []
     out.append("# Results")
+    out.append("")
+    out.append('27 December 2026 — [Tournaments on four E8 blocks](verifications/improved/dim32-34-e8-tournaments/) raise 32D by 7,936 to **428,480**. The 1,600 representatives determine both the four-root words and the triangle orientations. A separate check shows that the 32D set admits no further point from its lattice shell. Orthogonal extensions give **430,530 in 33D** and **432,836 in 34D**.')
     out.append("")
     out.append('27 December 2026 — [A 37D exchange](verifications/improved/dim37-two-octad-extension/) replaces 57 octads by 59 and selects new stars. Two additional octads gain 256 points and two fewer reciprocal pairs cost eight. The result is **601,356 points**, up 248.')
     out.append("")

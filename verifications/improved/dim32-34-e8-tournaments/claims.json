@@ -1,0 +1,23 @@
+[
+  {
+    "dimension": 32,
+    "comparison": 420544,
+    "lower_bound": 428480,
+    "gain": 7936,
+    "extra": 0
+  },
+  {
+    "dimension": 33,
+    "comparison": 423042,
+    "lower_bound": 430530,
+    "gain": 7488,
+    "extra": 2050
+  },
+  {
+    "dimension": 34,
+    "comparison": 426054,
+    "lower_bound": 432836,
+    "gain": 6782,
+    "extra": 4356
+  }
+]

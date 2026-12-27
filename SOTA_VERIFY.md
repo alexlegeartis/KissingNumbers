@@ -439,6 +439,8 @@ The 27 October [26–31D residual completion package](verifications/improved/dim
 
 ## Current verification scope
 
+27 December 2026 — [Tournaments on four E8 blocks](verifications/improved/dim32-34-e8-tournaments/) raise 32D by 7,936 to **428,480**. The 1,600 representatives determine both the four-root words and the triangle orientations. A separate check shows that the 32D set admits no further point from its lattice shell. Orthogonal extensions give **430,530 in 33D** and **432,836 in 34D**.
+
 27 December 2026 — [A 37D exchange](verifications/improved/dim37-two-octad-extension/) replaces 57 octads by 59 and selects new stars. Two additional octads gain 256 points and two fewer reciprocal pairs cost eight. The result is **601,356 points**, up 248. Run `python run_all.py --sota --quick --only dim37-two-octad-extension` to check the exchange.
 
 27 December 2026 — [Sign layers on projective lines](verifications/improved/dim38-40-projective-sign-layers/) give **710,524 in 38D**, **951,700 in 39D** and **1,355,696 in 40D**. The new points use 18 or 19 axes of a single line. Parity checks and a rational rotation allow gains of 512, 1,024 and 4,096 over the preceding constructions. Run `python run_all.py --sota --quick --only dim38-40-projective-sign-layers` for all three bounds.
@@ -510,7 +512,7 @@ not a new mathematical verification. All commands require assertions enabled.
 | 27–31 | Complete integer coordinates, all unordered point pairs and direct-int64 inserted-point checks; current 30D/31D modules also have independent exact reconstruction | NumPy; no baseline validity assumption. The retained earlier 31D package additionally provides an integer-only C++ full-pair replay |
 | 40 | Self-contained exact QR enumeration, octad/support and signed-star checks, root ledger, and radical daughter angles | Python 3, NumPy 2.0+ |
 | 26 | 27D section, exact rational kernel, and every unordered exterior pair with `--full` | NumPy |
-| 32–34 | Rebuild all four E8 blocks, check all lift distances and both extensions | Python 3.10+ and NumPy. Optional C++17 coordinate replay |
+| 32–34 | Rebuild the tournaments and all lifts, check both extensions and 32D shell saturation | Python 3.10+ and NumPy. Optional C++17 coordinate replay |
 | 38 | All dense sign differences, full and partial octads, stars, root edges and mixed products | Python 3.10+ and NumPy 2.0+ |
 | 39 | Replay sparse supports and root replacements; check every relative pair of 1,281 dense sign orbits | Bounded integer arithmetic and complete Walsh enumeration |
 | 35 | Octad exchanges, reciprocal stars and roots | Python and NumPy |
