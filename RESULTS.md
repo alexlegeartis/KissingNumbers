@@ -1,5 +1,7 @@
 # Results
 
+27 December 2026 — [Two projective lines](verifications/improved/dim38-40-two-projective-lines/) give **710,012 in 38D**, **950,676 in 39D** and **1,351,600 in 40D**. Seven orbits yield 5,415 octads in 40D. Shortening at one or both points at infinity gives 4,332 and 3,477 octads. The gains over the preceding repository certificates are 14,212, 64,712 and 80,960.
+
 26 December 2026 — [Leech shell deformations and exchanges](verifications/improved/dim25-31-leech-recombinations/) match Ma’s 25D and Takhanov’s 26–31D lower bounds. The seven configurations differ from their inputs in the number of unpaired points. The 25D construction permits **77,239 independent height choices**. The 31D construction changes **62,030 directions** and raises our previous count by **3,210** to **255,152**.
 
 26 December 2026 — [Local exchanges and a larger rotation](verifications/improved/dim43-45-wider-exchanges/) give **2,921,672 in 43D**, **4,940,978 in 44D** and **7,656,159 in 45D**. The gains over the preceding constructions are 12, 9 and 16. The gains over the [26 December table](upper_bounds/cohn_20261226.json) are 45, 13 and 149.
@@ -397,9 +399,9 @@ The 28 October fill/correct continuation gives 13290553536 in 96D (+294912 over 
 | 35 | 415 308 | **456 468** | 1.10 | `codes` | [Projective extensions, half octads and reciprocal stars](verifications/improved/dim34-38-signed-support-extensions/) |
 | 36 | 484 760 | **538 136** | 1.11 | `codes` | [Rebuilt octads, signed families and reciprocal stars](verifications/improved/dim35-37-octad-rebuild/) |
 | 37 | 500 008 | **601 108** | 1.20 | `codes` | [Projective extensions, half octads and reciprocal stars](verifications/improved/dim34-38-signed-support-extensions/) |
-| 38 | 566 652 | **695 800** | 1.23 | `codes` | [Projective extensions, half octads and reciprocal stars](verifications/improved/dim34-38-signed-support-extensions/) |
-| 39 | 755 988 | **885 964** | 1.17 | `codes` | [Five-block orbits and stars](verifications/improved/dim39-40-five-block-orbits/) |
-| 40 | 1 092 000 | **1 270 640** | 1.16 | `codes` | [Five-block orbits and stars](verifications/improved/dim39-40-five-block-orbits/) |
+| 38 | 566 652 | **710 012** | 1.25 | `codes` | [Seven orbits on two projective lines and binary sign layers](verifications/improved/dim38-40-two-projective-lines/) |
+| 39 | 755 988 | **950 676** | 1.26 | `codes` | [Seven orbits on two projective lines and binary sign layers](verifications/improved/dim38-40-two-projective-lines/) |
+| 40 | 1 092 000 | **1 351 600** | 1.24 | `codes` | [Seven orbits on two projective lines and binary sign layers](verifications/improved/dim38-40-two-projective-lines/) |
 | 41 | 1 324 472 | **1 460 076** | 1.10 | `heads` | [Coupled exchanges in affine and D4 sections](verifications/improved/dim41-45-coupled-exchanges/) |
 | 42 | 1 792 386 | **1 991 475** | 1.11 | `heads` | [affine body shells with rational heads and fresh counts for every family](verifications/improved/dim41-43-affine-sections/) |
 | 43 | 2 553 792 | **2 921 672** | 1.14 | `heads` | [Local exchanges and a larger rotation](verifications/improved/dim43-45-wider-exchanges/) |
@@ -470,8 +472,9 @@ bound is known in any dimension here, so no value below is known to be optimal -
 | `codes` | 35 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | Lin support exchanges and 50 reciprocal star pairs (dim34-38-signed-support-extensions/verify.py) |
 | `codes` | 36 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | Three projective lines and nine signed families (dim35-37-octad-rebuild/verify.py) |
 | `codes` | 37 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | Three projective lines, a new tail pairing and nine half octads (dim34-38-signed-support-extensions/verify.py) |
-| `codes` | 38 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | Two extra axes on the projective code and nine half octads (dim34-38-signed-support-extensions/verify.py) |
-| `codes` | 39-40 (2) | larger input codes or different layer and section geometry can improve these explicit constructions | Five-block orbits and stars (dim39-40-five-block-orbits/verify.py) |
+| `codes` | 38 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | Two projective lines and 3,477 full octads (dim38-40-two-projective-lines/verify.py) |
+| `codes` | 39 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | Two projective lines and 4,332 full octads (dim38-40-two-projective-lines/verify.py) |
+| `codes` | 40 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | Two projective lines and 5,415 full octads (dim38-40-two-projective-lines/verify.py) |
 | `codes` | 61-62, 66 (3) | larger input codes or different layer and section geometry can improve these explicit constructions | affine sign-subcode reconstruction with exact affected geometry and independent replay (dim61-62-66-affine-reconstruction/verify.py) |
 | `codes` | 63-65 (3) | larger input codes or different layer and section geometry can improve these explicit constructions | affine sign-subcode reconstruction with exact affected geometry and independent replay (dim63-65-affine-reconstruction/verify.py) |
 | `codes` | 67 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | larger compatible support and sign families in shortened, compressed and extended code layers; exact finite replay; broader support and parity choices remain open (dim61-67-compatible-sign-families/verify.py) |
@@ -512,9 +515,9 @@ refreshed table, not more search.
 | 25-31 | `dim25-31-leech-recombinations` | verify.py: all pairs, height intervals and antipodal components |
 | 32 | `dim32-antipodal-orbits` | verify.py: all dense differences, signed supports, stars and roots |
 | 33 | `dim33-38-joint-sign-exchanges` | verify.py: all dense differences, signed supports, stars and roots |
-| 34-35, 37-38 | `dim34-38-signed-support-extensions` | verify.py: all dense differences, signed supports, stars and roots |
+| 34-35, 37 | `dim34-38-signed-support-extensions` | verify.py: all dense differences, signed supports, stars and roots |
 | 36 | `dim35-37-octad-rebuild` | verify.py: all dense differences, signed supports, stars and roots |
-| 39-40 | `dim39-40-five-block-orbits` | verify.py: all dense differences, signed supports, stars and roots |
+| 38-40 | `dim38-40-two-projective-lines` | verify.py: all dense differences, signed supports, stars and roots |
 | 41 | `dim41-45-coupled-exchanges` | verify.py: projection, coupled exchanges and exact rotation on inherited sections |
 | 42 | `dim41-43-affine-sections` | verify.py (fresh affine shell counts, exact ranks and integer angle checks) |
 | 43-45 | `dim43-45-wider-exchanges` | verify.py: local exchanges and a common rotation with exact displacement bounds |

@@ -44,6 +44,8 @@ registry offline. The historical baselines used by `floor_for` remain unchanged.
 
 ## Construction notes by dimension
 
+27 December 2026 — [Two projective lines](verifications/improved/dim38-40-two-projective-lines/) give **710,012 in 38D**, **950,676 in 39D** and **1,351,600 in 40D**. Seven orbits yield 5,415 octads in 40D. Shortening at one or both points at infinity gives 4,332 and 3,477 octads. The gains over the preceding repository certificates are 14,212, 64,712 and 80,960.
+
 26 December 2026 — [Leech shell deformations and exchanges](verifications/improved/dim25-31-leech-recombinations/) match Ma’s 25D and Takhanov’s 26–31D lower bounds. The seven configurations differ from their inputs in the number of unpaired points. The 25D construction permits **77,239 independent height choices**. The 31D construction changes **62,030 directions** and raises our previous count by **3,210** to **255,152**.
 
 The [25D circle check](research/25d-circle-replacements-20261226/) rules out the specified splits at all 194,162 equatorial sites and all 18,849,344,041 pairs, even with small perturbations. The [26–31D pole check](research/26-31-pole-layer-20261226/) rules out a gain from replacing the pole layer alone, even with arbitrary deletions elsewhere. Both results apply only to the changes described in the linked proofs.
@@ -216,7 +218,7 @@ and SHA-256 inventory, before being removed here. The unrestricted bound remains
 `40 <= tau(5) <= 44`.
 
 
-### `verifications/improved/` — 304 packages, 70 dimensions
+### `verifications/improved/` — 305 packages, 70 dimensions
 
 Every current claim is in this tier. The historical 96D ERS evaluation remains
 in `closed/dim96-ers-takeover/`; the new doubled-support construction is larger.
@@ -433,6 +435,8 @@ python common/check_cohn.py
 python verifications/improved/dim25-31-leech-recombinations/verify.py --workers 8
 python verifications/improved/dim41-45-coupled-exchanges/verify.py 41 --workers 8
 OPENBLAS_NUM_THREADS=1 python verifications/improved/dim43-45-wider-exchanges/verify.py --workers 8
+python verifications/improved/dim38-40-two-projective-lines/verify.py
+python verifications/improved/dim38-40-two-projective-lines/check_search.py
 python verifications/improved/dim34-38-signed-support-extensions/verify.py
 python verifications/improved/dim35-37-octad-rebuild/verify.py
 python verifications/improved/dim39-signed-octad-exchanges/verify.py
@@ -453,7 +457,7 @@ remain tied to its earlier registry scope until the deferred paper update.
 python run_all.py          # 274 scripts, including exact certificate replays
 python run_all.py --changed   # skip jobs whose inputs have not moved since they passed
 python run_all.py --only dim31 # just the jobs whose label or command matches
-python run_all.py --full   # 393 scripts: adds the all-pairs sweep, the
+python run_all.py --full   # 394 scripts: adds the all-pairs sweep, the
                            # negative controls, the class regeneration and the LP brackets
 python run_all.py --list   # what would run, and roughly how long each takes
 python run_all.py --only p48-heads  # October constructions: exact consistency replay
