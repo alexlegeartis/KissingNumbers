@@ -2,6 +2,8 @@
 
 27 December 2026 — [Three active octads in 31D](verifications/improved/dim31-three-octads/) give **256,516 points**, a gain of **1,364** over the previous 255,152. All three octads contribute groups of midpoint replacements. Python and C++ independently check all 32,900,100,870 pairs.
 
+27 December 2026 — [Three-root packets on four E8 blocks](verifications/improved/dim33-35-e8-packets/) give **439,490 in 33D**, **455,110 in 34D** and **481,100 in 35D**, gains of **8,960**, **22,274** and **24,628**. Each packet contributes 128 points. An independent coordinate check covers all 315,866,203,250 pairs across the three configurations.
+
 27 December 2026 — [Tournaments on four E8 blocks](verifications/improved/dim32-34-e8-tournaments/) raise 32D by 7,936 to **428,480**. The 1,600 representatives determine both the four-root words and the triangle orientations. A separate check shows that the 32D set admits no further point from its lattice shell. Orthogonal extensions give **430,530 in 33D** and **432,836 in 34D**.
 
 27 December 2026 — [A 37D exchange](verifications/improved/dim37-two-octad-extension/) replaces 57 octads by 59 and selects new stars. Two additional octads gain 256 points and two fewer reciprocal pairs cost eight. The result is **601,356 points**, up 248.
@@ -410,9 +412,9 @@ The 28 October fill/correct continuation gives 13290553536 in 96D (+294912 over 
 | 30 | 220 440 | **249 856** | 1.13 | `heads` | [Leech shell deformations and signed exchanges](verifications/improved/dim25-31-leech-recombinations/) |
 | 31 | 238 350 | **256 516** | 1.08 | `heads` | [Midpoint groups on three active octads](verifications/improved/dim31-three-octads/) |
 | 32 | 352 320 | **428 480** | 1.22 | `codes` | [Tournaments on four E8 blocks and orthogonal extensions](verifications/improved/dim32-34-e8-tournaments/) |
-| 33 | 370 240 | **430 530** | 1.16 | `codes` | [Tournaments on four E8 blocks and orthogonal extensions](verifications/improved/dim32-34-e8-tournaments/) |
-| 34 | 390 980 | **432 836** | 1.11 | `codes` | [Tournaments on four E8 blocks and orthogonal extensions](verifications/improved/dim32-34-e8-tournaments/) |
-| 35 | 415 308 | **456 472** | 1.10 | `codes` | [Joint octad exchange and 51 reciprocal star pairs](verifications/improved/dim35-reciprocal-star-exchange/) |
+| 33 | 370 240 | **439 490** | 1.19 | `codes` | [Three-root packets on four E8 blocks](verifications/improved/dim33-35-e8-packets/) |
+| 34 | 390 980 | **455 110** | 1.16 | `codes` | [Three-root packets on four E8 blocks](verifications/improved/dim33-35-e8-packets/) |
+| 35 | 415 308 | **481 100** | 1.16 | `codes` | [Three-root packets on four E8 blocks](verifications/improved/dim33-35-e8-packets/) |
 | 36 | 484 760 | **538 136** | 1.11 | `codes` | [Rebuilt octads, signed families and reciprocal stars](verifications/improved/dim35-37-octad-rebuild/) |
 | 37 | 500 008 | **601 356** | 1.20 | `codes` | [Exchange 57 octads for 59 and reselect the stars](verifications/improved/dim37-two-octad-extension/) |
 | 38 | 566 652 | **710 524** | 1.25 | `codes` | [Extra sign classes on the two projective lines](verifications/improved/dim38-40-projective-sign-layers/) |
@@ -483,9 +485,9 @@ bound is known in any dimension here, so no value below is known to be optimal -
 | `classes` | 49-59 (11) | larger class families or improved direction and pole codes can help | signed P48p class, isometry choices and collision-dependent insertions (dim49-59-p48-reassignment/verify.py) |
 | `classes` | 60 (1) | larger class families or improved direction and pole codes can help | signed P48 mother-class exchanges with individual ownership; complete finite class and tail checks, independent full seed proof, and published mother-shell inputs (dim49-60-p48-signed-refill/verify.py) |
 | `codes` | 32 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | Tournaments and 3,200 four-root words (dim32-34-e8-tournaments/verify.py) |
-| `codes` | 33 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | E8 tournaments and one extra axis (dim32-34-e8-tournaments/verify.py) |
-| `codes` | 34 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | E8 tournaments and two orthogonal axes (dim32-34-e8-tournaments/verify.py) |
-| `codes` | 35 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | Octad exchanges and 51 reciprocal star pairs (dim35-reciprocal-star-exchange/verify.py) |
+| `codes` | 33 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | Three-root E8 packets on one line (dim33-35-e8-packets/verify.py) |
+| `codes` | 34 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | Three-root E8 packets on three lines (dim33-35-e8-packets/verify.py) |
+| `codes` | 35 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | Three-root E8 packets on six lines (dim33-35-e8-packets/verify.py) |
 | `codes` | 36 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | Three projective lines and nine signed families (dim35-37-octad-rebuild/verify.py) |
 | `codes` | 37 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | Three projective lines, 2,624 octads and nine half octads (dim37-two-octad-extension/verify.py) |
 | `codes` | 38 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | Projective octads and 512 additional sign vectors (dim38-40-projective-sign-layers/verify.py) |
@@ -531,8 +533,8 @@ refreshed table, not more search.
 | 18 | `dim18-bent-hexagon` | verify18.py (exact: integers on the R^16 side, a + b sqrt3 on the R^2 side, every sign decided by squaring) |
 | 25-30 | `dim25-31-leech-recombinations` | verify.py: all pairs, height intervals and antipodal components |
 | 31 | `dim31-three-octads` | verify.py and check_pairs.cpp check all signed pairs of the integer construction |
-| 32-34 | `dim32-34-e8-tournaments` | verify.py: all lift sets, product pairs, orthogonal extensions and 32D shell saturation |
-| 35 | `dim35-reciprocal-star-exchange` | verify.py: all dense differences, signed supports, stars and roots |
+| 32 | `dim32-34-e8-tournaments` | verify.py: all lift sets, product pairs, orthogonal extensions and 32D shell saturation |
+| 33-35 | `dim33-35-e8-packets` | verify.py: all four-block lift products, packets and poles |
 | 36 | `dim35-37-octad-rebuild` | verify.py: all dense differences, signed supports, stars and roots |
 | 37 | `dim37-two-octad-extension` | verify.py: all dense differences, signed supports, stars and roots |
 | 38-40 | `dim38-40-projective-sign-layers` | verify.py: all dense differences, signed supports, stars and roots |

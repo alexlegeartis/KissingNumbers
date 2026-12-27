@@ -4,6 +4,8 @@ Dated milestones and comparison history retained from the main README. [Current 
 
 ## Recent updates
 
+27 December 2026 — [Three-root packets on four E8 blocks](verifications/improved/dim33-35-e8-packets/) give **439,490 in 33D**, **455,110 in 34D** and **481,100 in 35D**, gains of **8,960**, **22,274** and **24,628**. Each packet contributes 128 points. An independent coordinate check covers all 315,866,203,250 pairs across the three configurations.
+
 27 December 2026 — [Three active octads in 31D](verifications/improved/dim31-three-octads/) give **256,516 points**, a gain of **1,364** over the previous 255,152. All three octads contribute groups of midpoint replacements. Python and C++ independently check all 32,900,100,870 pairs.
 
 27 December 2026 — [Tournaments on four E8 blocks](verifications/improved/dim32-34-e8-tournaments/) raise 32D by 7,936 to **428,480**. The 1,600 representatives determine both the four-root words and the triangle orientations. A separate check shows that the 32D set admits no further point from its lattice shell. Orthogonal extensions give **430,530 in 33D** and **432,836 in 34D**.

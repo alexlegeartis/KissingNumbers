@@ -1,0 +1,39 @@
+[
+  {
+    "dimension": 33,
+    "comparison": 430530,
+    "lower_bound": 439490,
+    "gain": 8960,
+    "packets": [
+      86
+    ],
+    "poles": 2
+  },
+  {
+    "dimension": 34,
+    "comparison": 432836,
+    "lower_bound": 455110,
+    "gain": 22274,
+    "packets": [
+      83,
+      76,
+      49
+    ],
+    "poles": 6
+  },
+  {
+    "dimension": 35,
+    "comparison": 456472,
+    "lower_bound": 481100,
+    "gain": 24628,
+    "packets": [
+      49,
+      49,
+      81,
+      80,
+      76,
+      76
+    ],
+    "poles": 12
+  }
+]

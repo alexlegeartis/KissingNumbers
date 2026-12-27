@@ -2,7 +2,7 @@
 """Run every verification in this repository and report a single verdict.
 
     python run_all.py              # 274 scripts, including large exact certificate replays
-    python run_all.py --full       # 403 scripts
+    python run_all.py --full       # 404 scripts
     python run_all.py --list       # just list what would run
     python run_all.py --changed    # do not re-run a job whose inputs have not moved
     python run_all.py --only dim31 # just the jobs whose label or command matches
@@ -659,6 +659,7 @@ _CERTIFICATE_REPLAYS = [
     ('dim43-45-rebuilt-sections', [43], ('verify43.py',), 'Recount all 438 affine families and exclude short differences in 43D'),
     ('dim43-45-rebuilt-sections', [45], ('verify45.py',), 'Rebuild 16 groups and check 399,816 adjusted rays in 45D'),
     ('dim31-three-octads', [31], ('verify.py',), 'Three octads, cyclic exchanges and all signed point pairs'),
+    ('dim33-35-e8-packets', [33, 34, 35], ('verify.py',), 'Three-root packets on four E8 blocks, all lifts and all pairs of products'),
     ('dim32-34-e8-tournaments', [32, 33, 34], ('verify.py',), 'Four E8 blocks, tournaments, orthogonal extensions and saturation in the 32D lattice shell'),
     ('dim37-two-octad-extension', [37], ('verify.py',), 'Rebuild the 37D octad exchange and recheck all dense and sparse layers'),
     ('dim38-40-projective-sign-layers', [38, 39, 40], ('verify.py',), 'Sign layers on projective lines, parity checks and a rational rotation'),

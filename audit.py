@@ -1138,6 +1138,26 @@ for _r, _base in zip(_changes, [420544, 423042, 426054]):
         bad(_package + ': inconsistent tournament population ledger')
     add(_d, _size, _package, 'verify.py: all lift sets, product pairs, orthogonal extensions and 32D shell saturation')
 
+# A common section with three-root packets on one, three or six lines.
+_package = 'dim33-35-e8-packets'
+with io.open(os.path.join(IMP, _package, 'claims.json'), encoding='utf-8') as _file:
+    _changes = json.load(_file)
+_expected_packets = []
+for _d, _base, _lines in [(33, 430530, 1), (34, 432836, 3), (35, 456472, 6)]:
+    with io.open(os.path.join(IMP, _package, 'd%d.json' % _d), encoding='utf-8') as _file:
+        _counts = [len(_line) for _line in json.load(_file)]
+    if len(_counts) != _lines:
+        bad(_package + ': wrong number of packet lists')
+    _size = 428480 + 128*sum(_counts) + 2*_lines
+    _expected_packets.append(dict(dimension=_d, comparison=_base, lower_bound=_size,
+                                  gain=_size-_base, packets=_counts, poles=2*_lines))
+if _changes != _expected_packets:
+    bad(_package + ': inconsistent packet population ledger')
+else:
+    for _r in _changes:
+        add(_r['dimension'], _r['lower_bound'], _package,
+            'verify.py: all four-block lift products, packets and poles')
+
 # Replace the individual additions in the preceding 45D code with three full shells.
 _package = 'dim45-three-new-shells'
 with io.open(os.path.join(IMP, _package, 'claims.json'), encoding='utf-8') as _file:
@@ -3236,6 +3256,7 @@ if '--write-results' in sys.argv and not fail:
         'dim37-two-octad-extension': 'Exchange 57 octads for 59 and reselect the stars',
         'dim38-40-projective-sign-layers': 'Extra sign classes on the two projective lines',
         'dim31-three-octads': 'Midpoint groups on three active octads',
+        'dim33-35-e8-packets': 'Three-root packets on four E8 blocks',
         'dim32-34-e8-tournaments': 'Tournaments on four E8 blocks and orthogonal extensions',
         'dim32-34-four-e8-blocks': 'Four E8 blocks and antipodal extensions',
         'dim35-reciprocal-star-exchange': 'Joint octad exchange and 51 reciprocal star pairs',
@@ -3363,6 +3384,8 @@ if '--write-results' in sys.argv and not fail:
     out.append("# Results")
     out.append("")
     out.append('27 December 2026 — [Three active octads in 31D](verifications/improved/dim31-three-octads/) give **256,516 points**, a gain of **1,364** over the previous 255,152. All three octads contribute groups of midpoint replacements. Python and C++ independently check all 32,900,100,870 pairs.')
+    out.append("")
+    out.append('27 December 2026 — [Three-root packets on four E8 blocks](verifications/improved/dim33-35-e8-packets/) give **439,490 in 33D**, **455,110 in 34D** and **481,100 in 35D**, gains of **8,960**, **22,274** and **24,628**. Each packet contributes 128 points. An independent coordinate check covers all 315,866,203,250 pairs across the three configurations.')
     out.append("")
     out.append('27 December 2026 — [Tournaments on four E8 blocks](verifications/improved/dim32-34-e8-tournaments/) raise 32D by 7,936 to **428,480**. The 1,600 representatives determine both the four-root words and the triangle orientations. A separate check shows that the 32D set admits no further point from its lattice shell. Orthogonal extensions give **430,530 in 33D** and **432,836 in 34D**.')
     out.append("")
