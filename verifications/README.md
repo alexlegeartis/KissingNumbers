@@ -7,7 +7,7 @@ shows where the doors are shut.
 
 ## [`improved/`](improved/) — all 70 claims, including retained historical records
 
-322 packages, one per **construction idea** rather than one per dimension, because several
+324 packages, one per **construction idea** rather than one per dimension, because several
 ideas each cover a range. Each package reports its own construction. Earlier results are retained constructions.
 For the strongest registered bound in each dimension see [RESULTS.md](../RESULTS.md). The index also links
 to replay scripts and helpers omitted from those documents, including frozen proofs.
@@ -29,9 +29,11 @@ to replay scripts and helpers omitted from those documents, including frozen pro
 | [`dim38-40-two-projective-lines`](improved/dim38-40-two-projective-lines/) | 38–40 | Seven projective orbits, square and orthoplex lifts, with a separate orbit maximum check |
 | [`dim25-31-leech-recombinations`](improved/dim25-31-leech-recombinations/) | 25–31 | Reconstruct the Leech variants, check all signed products and distinguish families by antipodal components |
 | [`dim43-coupled-displacements`](improved/dim43-coupled-displacements/) | 43 | Insert ten families and 104 individual points by jointly optimizing 344,529 old directions |
+| [`dim45-nine-movable-groups`](improved/dim45-nine-movable-groups/) | 45 | Fit nine groups of 969,003 directions in total to accommodate three new groups without deletions |
 | [`dim43-45-rebuilt-sections`](improved/dim43-45-rebuilt-sections/) | 43, 45 | E₆ and A₃ sections with a full affine recount in 43D and 399,816 adjusted directions in 45D |
 | [`dim45-three-new-shells`](improved/dim45-three-new-shells/) | 45 | Add three 4,328-point shells and adjust every direction in three 89,596-point shells |
 | [`dim43-45-wider-exchanges`](improved/dim43-45-wider-exchanges/) | 43–45 | Move shared neighbors in 43D and 45D and rotate 17 new rays with the outer 44D families |
+| [`dim41-42-neighbor-exchanges`](improved/dim41-42-neighbor-exchanges/) | 41, 42 | Insert short bodies while refitting 1,920 and 21,009 neighbors in the two sections |
 | [`dim41-short-body-exchange`](improved/dim41-short-body-exchange/) | 41 | Exchange 114 bodies for 153 rays using two polar simplices and 27 additional short bodies |
 | [`dim41-45-coupled-exchanges`](improved/dim41-45-coupled-exchanges/) | 41, 43–45 | Two polar simplices, an exchange for a pure direction, a Cayley transform and 133 simultaneous insertions |
 | [`dim34-38-signed-support-extensions`](improved/dim34-38-signed-support-extensions/) | 34, 35, 37, 38 | Projective extensions, affine sign checks and joint octad and star exchanges |

@@ -1098,6 +1098,38 @@ for _r, _base, _words, _poles in zip(_changes, [353024, 375804, 404284], [0, 156
         bad(_package + ': inconsistent four-block population ledger')
     add(_r['dimension'], _size, _package, 'verify.py: all E8 lift distances, product pairs and extra coordinates')
 
+# Two larger exchanges from the projected and unprojected 42D families.
+_package = 'dim41-42-neighbor-exchanges'
+with io.open(os.path.join(IMP, _package, 'claims.json'), encoding='utf-8') as _file:
+    _changes = json.load(_file)
+_expected = []
+for _d, _base, _parent, _rm, _ins in [
+        (41, 1460103, 1460064, 1920, 2016),
+        (42, 1991475, 1991475, 21009, 22311)]:
+    _n = _parent - _rm + _ins
+    _expected.append(dict(dimension=_d, parent=_parent, removed=_rm, inserted=_ins,
+                          comparison=_base, lower_bound=_n, gain=_n-_base))
+if _changes != _expected:
+    bad(_package + ': inconsistent 41D or 42D exchange counts')
+else:
+    for _row in _changes:
+        add(_row['dimension'], _row['lower_bound'], _package,
+            'verify.py: exact exchanges on the 42D section and its projection')
+
+# Add three groups of 1,161 points to the 45D section.
+_package = 'dim45-nine-movable-groups'
+with io.open(os.path.join(IMP, _package, 'claims.json'), encoding='utf-8') as _file:
+    _changes = json.load(_file)
+_fixed = 6656040 + 1161 + 3*9072 + 256 + 216 + 3*6318
+_refitted = 3*(133272+188568)
+_added = 3*1161
+_total = _fixed+_refitted+_added
+if _changes != [dict(dimension=45, comparison=7669363, fixed=_fixed, refitted=_refitted,
+                     inserted=_added, removed=0, gain=_added, lower_bound=_total)]:
+    bad(_package + ': inconsistent 45D group counts')
+else:
+    add(45, _total, _package, 'verify.py: joint fit, angular bounds and integral contact tests')
+
 # Start from the 41D projection, before the earlier polar exchange.
 _package = 'dim41-short-body-exchange'
 with io.open(os.path.join(IMP, _package, 'claims.json'), encoding='utf-8') as _file:
@@ -3373,6 +3405,8 @@ if '--write-results' in sys.argv and not fail:
         'dim39-signed-octad-exchanges': 'Order-three symmetry and signed octad exchanges',
         'dim35-37-octad-rebuild': 'Rebuilt octads, signed families and reciprocal stars',
         'dim33-38-joint-sign-exchanges': 'Joint changes to signed octads, stars and roots',
+        'dim41-42-neighbor-exchanges': 'Joint exchange of short bodies and their neighbors on an affine section',
+        'dim45-nine-movable-groups': 'Joint fit of nine groups with 3,483 new points and no deletions',
         'dim41-short-body-exchange': 'Joint fit of 27 short bodies and 72 neighbors with the polar exchange',
         'dim43-coupled-displacements': 'Ten new families and 104 individual points with 344,529 coupled displacements',
         'dim43-45-rebuilt-sections': 'New sections with 438 affine families in 43D and 16 groups in 45D',
@@ -3519,6 +3553,10 @@ if '--write-results' in sys.argv and not fail:
     out.append('27 December 2026 — [Two projective lines](verifications/improved/dim38-40-two-projective-lines/) give **710,012 in 38D**, **950,676 in 39D** and **1,351,600 in 40D**. Seven orbits yield 5,415 octads in 40D. Shortening at one or both points at infinity gives 4,332 and 3,477 octads. The gains over the preceding repository certificates are 14,212, 64,712 and 80,960.')
     out.append("")
     out.append('26 December 2026 — [Leech shell deformations and exchanges](verifications/improved/dim25-31-leech-recombinations/) match Ma’s 25D and Takhanov’s 26–31D lower bounds. The seven configurations differ from their inputs in the number of unpaired points. The 25D construction permits **77,239 independent height choices**. The 31D construction changes **62,030 directions** and raises our previous count by **3,210** to **255,152**.')
+    out.append("")
+    out.append('27 December 2026 — [Joint exchanges in 41D and 42D](verifications/improved/dim41-42-neighbor-exchanges/) give **1,460,160 points in 41D** (+57) and **1,992,777 in 42D** (+1,302). We insert short bodies and refit the neighboring directions together.')
+    out.append("")
+    out.append('27 December 2026 — [Nine movable groups in 45D](verifications/improved/dim45-nine-movable-groups/) give **7,672,846 points** (+3,483). Jointly fitting 969,003 directions accommodates three new groups of 1,161 points each without any deletions.')
     out.append("")
     out.append('27 December 2026 — [A larger exchange in 41D](verifications/improved/dim41-short-body-exchange/) gives **1,460,103 points** (+27). We fit 27 more short bodies and 72 neighbors together with the polar exchange.')
     out.append("")

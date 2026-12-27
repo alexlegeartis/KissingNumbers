@@ -52,6 +52,8 @@ registry offline. The historical baselines used by `floor_for` remain unchanged.
 
 27 December 2026 — [Cycle matchings in 31D](verifications/improved/dim31-e7-hexagons/) give **275,726 points**, up **19,210** from 256,516. Trading 64 points for 80 raises the first E7 section result of 275,710 by 16. The coordinate check covers all 38,012,275,675 pairs. No further point from this lattice shell fits.
 
+27 December 2026 — In 32D, [a sharp completion bound](verifications/improved/dim32-e8-split-triangles/optimality.md) fixes 102,624 of the 431,824 points and proves that replacing the other 329,200 anywhere on the same lattice shell cannot give a gain. A separate exhaustive check excludes improvements by deleting up to 24 individual points anywhere in the configuration.
+
 27 December 2026 — [Split triangles on four E8 blocks](verifications/improved/dim32-e8-split-triangles/) raise 32D by 976 to **431,824**. Choosing orientations separately on the eight antipodal pairs of a heavy label admits 529 extra four-root words. Both orientations are necessary in 256 comparisons. A direct integer check covers all 93,235,767,576 pairs.
 
 27 December 2026 — [Two alternating forms on four E8 blocks](verifications/improved/dim32-e8-alternating-forms/) raise 32D by 2,368 to **430,848**. The two forms generate 2,880 four-root words. Allowing a different triangle orientation at each heavy position makes room for 468 more words. A direct integer check covers all 92,814,784,128 pairs.
@@ -75,6 +77,10 @@ registry offline. The historical baselines used by `floor_for` remain unchanged.
 26 December 2026 — [Leech shell deformations and exchanges](verifications/improved/dim25-31-leech-recombinations/) match Ma’s 25D and Takhanov’s 26–31D lower bounds. The seven configurations differ from their inputs in the number of unpaired points. The 25D construction permits **77,239 independent height choices**. The 31D construction changes **62,030 directions** and raises our previous count by **3,210** to **255,152**.
 
 The [25D circle check](research/25d-circle-replacements-20261226/) rules out the specified splits at all 194,162 equatorial sites and all 18,849,344,041 pairs, even with small perturbations. The [26–31D pole check](research/26-31-pole-layer-20261226/) rules out a gain from replacing the pole layer alone, even with arbitrary deletions elsewhere. Both results apply only to the changes described in the linked proofs.
+
+27 December 2026 — [Joint exchanges in 41D and 42D](verifications/improved/dim41-42-neighbor-exchanges/) give **1,460,160 points in 41D** (+57) and **1,992,777 in 42D** (+1,302). We insert short bodies and refit the neighboring directions together.
+
+27 December 2026 — [Nine movable groups in 45D](verifications/improved/dim45-nine-movable-groups/) give **7,672,846 points** (+3,483). Jointly fitting 969,003 directions accommodates three new groups of 1,161 points each without any deletions.
 
 27 December 2026 — [A larger exchange in 41D](verifications/improved/dim41-short-body-exchange/) gives **1,460,103 points** (+27). We fit 27 more short bodies and 72 neighbors together with the polar exchange.
 
@@ -252,7 +258,7 @@ and SHA-256 inventory, before being removed here. The unrestricted bound remains
 `40 <= tau(5) <= 44`.
 
 
-### `verifications/improved/` — 322 packages, 70 dimensions
+### `verifications/improved/` — 324 packages, 70 dimensions
 
 Every current claim is in this tier. The historical 96D ERS evaluation remains
 in `closed/dim96-ers-takeover/`; the new doubled-support construction is larger.
@@ -467,17 +473,18 @@ For the December gains, run these commands from the repository root with Python 
 ```bash
 python common/check_cohn.py
 python verifications/improved/dim25-31-leech-recombinations/verify.py --workers 8
-OPENBLAS_NUM_THREADS=1 python verifications/improved/dim41-short-body-exchange/verify.py --workers 8
+OPENBLAS_NUM_THREADS=1 python verifications/improved/dim41-42-neighbor-exchanges/verify.py --workers 8
 OPENBLAS_NUM_THREADS=1 python verifications/improved/dim43-45-wider-exchanges/verify.py 44 --workers 8
 OPENBLAS_NUM_THREADS=1 python verifications/improved/dim43-45-rebuilt-sections/verify43.py --workers 8
 OPENBLAS_NUM_THREADS=1 python verifications/improved/dim43-coupled-displacements/verify.py --workers 8
-OPENBLAS_NUM_THREADS=1 python verifications/improved/dim43-45-rebuilt-sections/verify45.py --workers 8
+OPENBLAS_NUM_THREADS=1 python verifications/improved/dim45-nine-movable-groups/verify.py --workers 8  # allow 45 GB scratch
 python verifications/improved/dim37-two-octad-extension/verify.py
 python verifications/improved/dim38-five-sign-cosets/verify.py
 python verifications/improved/dim49-59-p48-exchanges/verify.py
 python verifications/improved/dim38-40-projective-sign-layers/verify.py
 python verifications/improved/dim33-35-e8-packets/verify.py
 python verifications/improved/dim32-e8-split-triangles/verify.py
+python verifications/improved/dim32-e8-split-triangles/optimality.py
 python verifications/improved/dim32-e8-alternating-forms/verify.py
 python verifications/improved/dim32-34-e8-tournaments/verify.py
 python verifications/improved/dim32-34-four-e8-blocks/verify.py
@@ -504,7 +511,7 @@ remain tied to its earlier registry scope until the deferred paper update.
 python run_all.py          # 274 scripts, including exact certificate replays
 python run_all.py --changed   # skip jobs whose inputs have not moved since they passed
 python run_all.py --only dim31 # just the jobs whose label or command matches
-python run_all.py --full   # 412 scripts: adds the all-pairs sweep, the
+python run_all.py --full   # 414 scripts: adds the all-pairs sweep, the
                            # negative controls, the class regeneration and the LP brackets
 python run_all.py --list   # what would run, and roughly how long each takes
 python run_all.py --only p48-heads  # October constructions: exact consistency replay

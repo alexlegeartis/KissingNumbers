@@ -12,6 +12,8 @@ Dated milestones and comparison history retained from the main README. [Current 
 
 27 December 2026 — [Cycle matchings in 31D](verifications/improved/dim31-e7-hexagons/) give **275,726 points**, up **19,210** from 256,516. Trading 64 points for 80 raises the first E7 section result of 275,710 by 16. The coordinate check covers all 38,012,275,675 pairs. No further point from this lattice shell fits.
 
+27 December 2026 — In 32D, [a sharp completion bound](verifications/improved/dim32-e8-split-triangles/optimality.md) fixes 102,624 of the 431,824 points and proves that replacing the other 329,200 anywhere on the same lattice shell cannot give a gain. A separate exhaustive check excludes improvements by deleting up to 24 individual points anywhere in the configuration.
+
 27 December 2026 — [Split triangles on four E8 blocks](verifications/improved/dim32-e8-split-triangles/) raise 32D by 976 to **431,824**. Choosing orientations separately on the eight antipodal pairs of a heavy label admits 529 extra four-root words. Both orientations are necessary in 256 comparisons. A direct integer check covers all 93,235,767,576 pairs.
 
 27 December 2026 — [Two alternating forms on four E8 blocks](verifications/improved/dim32-e8-alternating-forms/) raise 32D by 2,368 to **430,848**. The two forms generate 2,880 four-root words. Allowing a different triangle orientation at each heavy position makes room for 468 more words. A direct integer check covers all 92,814,784,128 pairs.
@@ -33,6 +35,10 @@ Dated milestones and comparison history retained from the main README. [Current 
 27 December 2026 — [Two projective lines](verifications/improved/dim38-40-two-projective-lines/) give **710,012 in 38D**, **950,676 in 39D** and **1,351,600 in 40D**. Seven orbits yield 5,415 octads in 40D. Shortening at one or both points at infinity gives 4,332 and 3,477 octads. The gains over the preceding repository certificates are 14,212, 64,712 and 80,960.
 
 26 December 2026 — [Leech shell deformations and exchanges](verifications/improved/dim25-31-leech-recombinations/) match Ma’s 25D and Takhanov’s 26–31D lower bounds. The seven configurations differ from their inputs in the number of unpaired points. The 25D construction permits **77,239 independent height choices**. The 31D construction changes **62,030 directions** and raises our previous count by **3,210** to **255,152**.
+
+27 December 2026 — [Joint exchanges in 41D and 42D](verifications/improved/dim41-42-neighbor-exchanges/) give **1,460,160 points in 41D** (+57) and **1,992,777 in 42D** (+1,302). We insert short bodies and refit the neighboring directions together.
+
+27 December 2026 — [Nine movable groups in 45D](verifications/improved/dim45-nine-movable-groups/) give **7,672,846 points** (+3,483). Jointly fitting 969,003 directions accommodates three new groups of 1,161 points each without any deletions.
 
 27 December 2026 — [A larger exchange in 41D](verifications/improved/dim41-short-body-exchange/) gives **1,460,103 points** (+27). We fit 27 more short bodies and 72 neighbors together with the polar exchange.
 
@@ -781,7 +787,7 @@ The gap below is the registered construction minus the entry at retrieval. The [
 | 31 | 251,536 | 251,942 | +406 | This repository | 251,942 | 277,078 |
 | 35 | 415,382 | 415,384 | +2 | This repository | 415,384 | 456,472 |
 | 43 | 2,921,078 | 2,921,383 | +305 | This repository | 2,921,627 | 2,947,230 |
-| 45 | 7,655,897 | 7,655,929 | +32 | This repository | 7,656,010 | 7,669,363 |
+| 45 | 7,655,897 | 7,655,929 | +32 | This repository | 7,656,010 | 7,672,846 |
 
 The [contact-midpoint replay](research/26-30-midpoint-obstruction-20261212/) covers all 55,796,797 eligible Leech contact edges across the four Takhanov inputs in 26D, 27D, 29D and 30D. Keeping the input fixed, no single midpoint can be added even when its tail can point in any real direction. The [frame exchanges](verifications/improved/dim29-30-frame-exchanges/) improve 29D and 30D by moving multiple layers together.
 

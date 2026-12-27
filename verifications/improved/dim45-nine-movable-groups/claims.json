@@ -1,0 +1,12 @@
+[
+  {
+    "dimension": 45,
+    "comparison": 7669363,
+    "fixed": 6703843,
+    "refitted": 965520,
+    "inserted": 3483,
+    "removed": 0,
+    "gain": 3483,
+    "lower_bound": 7672846
+  }
+]

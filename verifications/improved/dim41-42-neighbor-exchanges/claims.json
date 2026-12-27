@@ -1,0 +1,20 @@
+[
+  {
+    "dimension": 41,
+    "parent": 1460064,
+    "removed": 1920,
+    "inserted": 2016,
+    "comparison": 1460103,
+    "lower_bound": 1460160,
+    "gain": 57
+  },
+  {
+    "dimension": 42,
+    "parent": 1991475,
+    "removed": 21009,
+    "inserted": 22311,
+    "comparison": 1991475,
+    "lower_bound": 1992777,
+    "gain": 1302
+  }
+]
