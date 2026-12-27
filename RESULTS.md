@@ -4,6 +4,8 @@
 
 27 December 2026 — [Sign layers on projective lines](verifications/improved/dim38-40-projective-sign-layers/) give **710,524 in 38D**, **951,700 in 39D** and **1,355,696 in 40D**. The new points use 18 or 19 axes of a single line. Parity checks and a rational rotation allow gains of 512, 1,024 and 4,096 over the preceding constructions.
 
+27 December 2026 — [Four E8 blocks](verifications/improved/dim32-34-four-e8-blocks/) give **420,544 in 32D**, up **67,520** from 353,024. The full 32D section extends to **423,042 in 33D** and **426,054 in 34D**. The certificate checks every product of lift sets. An independent coordinate check covers all unordered pairs in each dimension.
+
 27 December 2026 — [A 35D exchange](verifications/improved/dim35-reciprocal-star-exchange/) replaces 58 full octads and raises the number of reciprocal star pairs from 50 to 51. The new bound of **456,472** adds 4 points.
 
 27 December 2026 — [Two projective lines](verifications/improved/dim38-40-two-projective-lines/) give **710,012 in 38D**, **950,676 in 39D** and **1,351,600 in 40D**. Seven orbits yield 5,415 octads in 40D. Shortening at one or both points at infinity gives 4,332 and 3,477 octads. The gains over the preceding repository certificates are 14,212, 64,712 and 80,960.
@@ -401,9 +403,9 @@ The 28 October fill/correct continuation gives 13290553536 in 96D (+294912 over 
 | 29 | 209 496 | **232 932** | 1.11 | `heads` | [Leech shell deformations and signed exchanges](verifications/improved/dim25-31-leech-recombinations/) |
 | 30 | 220 440 | **249 856** | 1.13 | `heads` | [Leech shell deformations and signed exchanges](verifications/improved/dim25-31-leech-recombinations/) |
 | 31 | 238 350 | **255 152** | 1.07 | `heads` | [Leech shell deformations and signed exchanges](verifications/improved/dim25-31-leech-recombinations/) |
-| 32 | 352 320 | **353 024** | 1.00 | `codes` | [Antipodal octad orbits](verifications/improved/dim32-antipodal-orbits/) |
-| 33 | 370 240 | **375 804** | 1.02 | `codes` | [Joint changes to signed octads, stars and roots](verifications/improved/dim33-38-joint-sign-exchanges/) |
-| 34 | 390 980 | **404 284** | 1.03 | `codes` | [Projective extensions, half octads and reciprocal stars](verifications/improved/dim34-38-signed-support-extensions/) |
+| 32 | 352 320 | **420 544** | 1.19 | `codes` | [Four E8 blocks and antipodal extensions](verifications/improved/dim32-34-four-e8-blocks/) |
+| 33 | 370 240 | **423 042** | 1.14 | `codes` | [Four E8 blocks and antipodal extensions](verifications/improved/dim32-34-four-e8-blocks/) |
+| 34 | 390 980 | **426 054** | 1.09 | `codes` | [Four E8 blocks and antipodal extensions](verifications/improved/dim32-34-four-e8-blocks/) |
 | 35 | 415 308 | **456 472** | 1.10 | `codes` | [Joint octad exchange and 51 reciprocal star pairs](verifications/improved/dim35-reciprocal-star-exchange/) |
 | 36 | 484 760 | **538 136** | 1.11 | `codes` | [Rebuilt octads, signed families and reciprocal stars](verifications/improved/dim35-37-octad-rebuild/) |
 | 37 | 500 008 | **601 356** | 1.20 | `codes` | [Exchange 57 octads for 59 and reselect the stars](verifications/improved/dim37-two-octad-extension/) |
@@ -474,9 +476,9 @@ bound is known in any dimension here, so no value below is known to be optimal -
 |---|---|---|---|
 | `classes` | 49-59 (11) | larger class families or improved direction and pole codes can help | signed P48p class, isometry choices and collision-dependent insertions (dim49-59-p48-reassignment/verify.py) |
 | `classes` | 60 (1) | larger class families or improved direction and pole codes can help | signed P48 mother-class exchanges with individual ownership; complete finite class and tail checks, independent full seed proof, and published mother-shell inputs (dim49-60-p48-signed-refill/verify.py) |
-| `codes` | 32 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | Antipodal octad orbits and four 48-point families (dim32-antipodal-orbits/verify.py) |
-| `codes` | 33 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | Split-axis parity and a star exchange (dim33-38-joint-sign-exchanges/verify.py) |
-| `codes` | 34 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | Octad exchanges and 46 reciprocal star pairs (dim34-38-signed-support-extensions/verify.py) |
+| `codes` | 32 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | Four E8 blocks and a triangle code (dim32-34-four-e8-blocks/verify.py) |
+| `codes` | 33 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | Four E8 blocks and one extra line (dim32-34-four-e8-blocks/verify.py) |
+| `codes` | 34 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | Four E8 blocks and three extra lines (dim32-34-four-e8-blocks/verify.py) |
 | `codes` | 35 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | Octad exchanges and 51 reciprocal star pairs (dim35-reciprocal-star-exchange/verify.py) |
 | `codes` | 36 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | Three projective lines and nine signed families (dim35-37-octad-rebuild/verify.py) |
 | `codes` | 37 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | Three projective lines, 2,624 octads and nine half octads (dim37-two-octad-extension/verify.py) |
@@ -521,9 +523,7 @@ refreshed table, not more search.
 |---|---|---|
 | 18 | `dim18-bent-hexagon` | verify18.py (exact: integers on the R^16 side, a + b sqrt3 on the R^2 side, every sign decided by squaring) |
 | 25-31 | `dim25-31-leech-recombinations` | verify.py: all pairs, height intervals and antipodal components |
-| 32 | `dim32-antipodal-orbits` | verify.py: all dense differences, signed supports, stars and roots |
-| 33 | `dim33-38-joint-sign-exchanges` | verify.py: all dense differences, signed supports, stars and roots |
-| 34 | `dim34-38-signed-support-extensions` | verify.py: all dense differences, signed supports, stars and roots |
+| 32-34 | `dim32-34-four-e8-blocks` | verify.py: all E8 lift distances, product pairs and extra coordinates |
 | 35 | `dim35-reciprocal-star-exchange` | verify.py: all dense differences, signed supports, stars and roots |
 | 36 | `dim35-37-octad-rebuild` | verify.py: all dense differences, signed supports, stars and roots |
 | 37 | `dim37-two-octad-extension` | verify.py: all dense differences, signed supports, stars and roots |

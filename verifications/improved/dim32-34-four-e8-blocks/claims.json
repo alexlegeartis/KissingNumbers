@@ -1,0 +1,26 @@
+[
+  {
+    "dimension": 32,
+    "comparison": 353024,
+    "lower_bound": 420544,
+    "gain": 67520,
+    "tail_words": 0,
+    "poles": 0
+  },
+  {
+    "dimension": 33,
+    "comparison": 375804,
+    "lower_bound": 423042,
+    "gain": 47238,
+    "tail_words": 156,
+    "poles": 2
+  },
+  {
+    "dimension": 34,
+    "comparison": 404284,
+    "lower_bound": 426054,
+    "gain": 21770,
+    "tail_words": 344,
+    "poles": 6
+  }
+]

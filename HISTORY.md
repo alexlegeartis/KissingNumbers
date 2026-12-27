@@ -8,6 +8,8 @@ Dated milestones and comparison history retained from the main README. [Current 
 
 27 December 2026 — [Sign layers on projective lines](verifications/improved/dim38-40-projective-sign-layers/) give **710,524 in 38D**, **951,700 in 39D** and **1,355,696 in 40D**. The new points use 18 or 19 axes of a single line. Parity checks and a rational rotation allow gains of 512, 1,024 and 4,096 over the preceding constructions.
 
+27 December 2026 — [Four E8 blocks](verifications/improved/dim32-34-four-e8-blocks/) give **420,544 in 32D**, up **67,520** from 353,024. The full 32D section extends to **423,042 in 33D** and **426,054 in 34D**. The certificate checks every product of lift sets. An independent coordinate check covers all unordered pairs in each dimension.
+
 27 December 2026 — [A 35D exchange](verifications/improved/dim35-reciprocal-star-exchange/) replaces 58 full octads and raises the number of reciprocal star pairs from 50 to 51. The new bound of **456,472** adds 4 points.
 
 27 December 2026 — [Two projective lines](verifications/improved/dim38-40-two-projective-lines/) give **710,012 in 38D**, **950,676 in 39D** and **1,351,600 in 40D**. Seven orbits yield 5,415 octads in 40D. Shortening at one or both points at infinity gives 4,332 and 3,477 octads. The gains over the preceding repository certificates are 14,212, 64,712 and 80,960.

@@ -36,7 +36,7 @@ improvements. See
 
 The [25 December 2026 snapshot](common/cohn_20261225.json) covers all 48 rows of
 [Cohn’s table](https://cohn.mit.edu/kissing-numbers/). The three entries credited
-to this repository (18D, 42D and 46D) match our registered results. We also match 353,024 in 32D with an antipodal configuration. Our latest bounds in 33–41D and 43–45D exceed the dated entries. The [26 December table](upper_bounds/cohn_20261226.json) includes the gain in 33D. Our 34–41D and 43–45D results exceed both tables. [New variants in 25–31D](verifications/improved/dim25-31-leech-recombinations/) match the counts in both tables. For 49–59D we use
+to this repository (18D, 42D and 46D) match our registered results. Our bounds in 32–41D and 43–45D exceed both that snapshot and the [26 December table](upper_bounds/cohn_20261226.json). [Four E8 blocks](verifications/improved/dim32-34-four-e8-blocks/) improve all three dimensions from 32 to 34. [New variants in 25–31D](verifications/improved/dim25-31-leech-recombinations/) match the counts in both tables. For 49–59D we use
 [Ma’s LLMCoSolver witnesses](common/llmcosolver_20261225.json). The [new P48p class](verifications/improved/dim49-59-p48-reassignment/) exceeds each of those eleven counts. The last column also retains the source of this comparison. See the
 [chronology and sources](HISTORY.md#record-status-and-retained-results).
 Run `python common/check_cohn.py` to compare both snapshots with the README and
@@ -47,6 +47,8 @@ registry offline. The historical baselines used by `floor_for` remain unchanged.
 27 December 2026 — [A 37D exchange](verifications/improved/dim37-two-octad-extension/) replaces 57 octads by 59 and selects new stars. Two additional octads gain 256 points and two fewer reciprocal pairs cost eight. The result is **601,356 points**, up 248.
 
 27 December 2026 — [Sign layers on projective lines](verifications/improved/dim38-40-projective-sign-layers/) give **710,524 in 38D**, **951,700 in 39D** and **1,355,696 in 40D**. The new points use 18 or 19 axes of a single line. Parity checks and a rational rotation allow gains of 512, 1,024 and 4,096 over the preceding constructions.
+
+27 December 2026 — [Four E8 blocks](verifications/improved/dim32-34-four-e8-blocks/) give **420,544 in 32D**, up **67,520** from 353,024. The full 32D section extends to **423,042 in 33D** and **426,054 in 34D**. The certificate checks every product of lift sets. An independent coordinate check covers all unordered pairs in each dimension.
 
 27 December 2026 — [A 35D exchange](verifications/improved/dim35-reciprocal-star-exchange/) replaces 58 full octads and raises the number of reciprocal star pairs from 50 to 51. The new bound of **456,472** adds 4 points.
 
@@ -226,7 +228,7 @@ and SHA-256 inventory, before being removed here. The unrestricted bound remains
 `40 <= tau(5) <= 44`.
 
 
-### `verifications/improved/` — 309 packages, 70 dimensions
+### `verifications/improved/` — 310 packages, 70 dimensions
 
 Every current claim is in this tier. The historical 96D ERS evaluation remains
 in `closed/dim96-ers-takeover/`; the new doubled-support construction is larger.
@@ -446,6 +448,7 @@ OPENBLAS_NUM_THREADS=1 python verifications/improved/dim43-45-wider-exchanges/ve
 OPENBLAS_NUM_THREADS=1 python verifications/improved/dim45-three-new-shells/verify.py --workers 8
 python verifications/improved/dim37-two-octad-extension/verify.py
 python verifications/improved/dim38-40-projective-sign-layers/verify.py
+python verifications/improved/dim32-34-four-e8-blocks/verify.py
 python verifications/improved/dim35-reciprocal-star-exchange/verify.py
 python verifications/improved/dim38-40-two-projective-lines/verify.py
 python verifications/improved/dim38-40-two-projective-lines/check_search.py
@@ -469,7 +472,7 @@ remain tied to its earlier registry scope until the deferred paper update.
 python run_all.py          # 274 scripts, including exact certificate replays
 python run_all.py --changed   # skip jobs whose inputs have not moved since they passed
 python run_all.py --only dim31 # just the jobs whose label or command matches
-python run_all.py --full   # 398 scripts: adds the all-pairs sweep, the
+python run_all.py --full   # 399 scripts: adds the all-pairs sweep, the
                            # negative controls, the class regeneration and the LP brackets
 python run_all.py --list   # what would run, and roughly how long each takes
 python run_all.py --only p48-heads  # October constructions: exact consistency replay

@@ -53,9 +53,9 @@ Echols' 2026 constant-weight improvements, which Brouwer's page already carries:
 
 | dim | Cohn's table | Brouwer / correct | who | Current repo result |
 |---|---|---|---| --- |
-| 32 | 345 408 | **346 432** | Echols 2026 | **353 024** |
-| 33 | 360 640 | **362 048** | Echols 2026 | **375 804** |
-| 34 | 380 868 | **381 124** | Echols 2026 | **404 284** |
+| 32 | 345 408 | **346 432** | Echols 2026 | **420 544** |
+| 33 | 360 640 | **362 048** | Echols 2026 | **423 042** |
+| 34 | 380 868 | **381 124** | Echols 2026 | **426 054** |
 | 37 | 494 312 | **496 232** | Echols 2026 | **601 356** |
 
 The comparison and ERS counts above are historical. The 13 November 2026

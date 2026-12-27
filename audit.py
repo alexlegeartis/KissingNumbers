@@ -1070,6 +1070,20 @@ for _package, _dimensions, _comparisons in (
             bad(_package + ': inconsistent ledger for %dD' % _d)
         add(_d, _size, _package, 'verify.py: all dense differences, signed supports, stars and roots')
 
+# Count full products of the four E8 block alphabets and the two extensions.
+_package = 'dim32-34-four-e8-blocks'
+with io.open(os.path.join(IMP, _package, 'claims.json'), encoding='utf-8') as _file:
+    _changes = json.load(_file)
+_core = 4*240 + 90*16**2 + 5520*16*2**2 + 2*1352*2**4
+if [r['dimension'] for r in _changes] != [32, 33, 34]:
+    bad(_package + ': missing or repeated dimensions')
+for _r, _base, _words, _poles in zip(_changes, [353024, 375804, 404284], [0, 156, 344], [0, 2, 6]):
+    _size = _core + 16*_words + _poles
+    if (_r['comparison'] != _base or _r['lower_bound'] != _size or _r['gain'] != _size - _base
+            or _r['tail_words'] != _words or _r['poles'] != _poles):
+        bad(_package + ': inconsistent four-block population ledger')
+    add(_r['dimension'], _size, _package, 'verify.py: all E8 lift distances, product pairs and extra coordinates')
+
 # Replace the individual additions in the preceding 45D code with three full shells.
 _package = 'dim45-three-new-shells'
 with io.open(os.path.join(IMP, _package, 'claims.json'), encoding='utf-8') as _file:
@@ -3167,6 +3181,7 @@ if '--write-results' in sys.argv and not fail:
         'dim40-affine-centre-refill': 'alternate affine centre and thirteen individual short-shell points',
         'dim37-two-octad-extension': 'Exchange 57 octads for 59 and reselect the stars',
         'dim38-40-projective-sign-layers': 'Extra sign classes on the two projective lines',
+        'dim32-34-four-e8-blocks': 'Four E8 blocks and antipodal extensions',
         'dim35-reciprocal-star-exchange': 'Joint octad exchange and 51 reciprocal star pairs',
         'dim38-40-two-projective-lines': 'Seven orbits on two projective lines and binary sign layers',
         'dim34-38-signed-support-extensions': 'Projective extensions, half octads and reciprocal stars',
@@ -3293,6 +3308,8 @@ if '--write-results' in sys.argv and not fail:
     out.append('27 December 2026 — [A 37D exchange](verifications/improved/dim37-two-octad-extension/) replaces 57 octads by 59 and selects new stars. Two additional octads gain 256 points and two fewer reciprocal pairs cost eight. The result is **601,356 points**, up 248.')
     out.append("")
     out.append('27 December 2026 — [Sign layers on projective lines](verifications/improved/dim38-40-projective-sign-layers/) give **710,524 in 38D**, **951,700 in 39D** and **1,355,696 in 40D**. The new points use 18 or 19 axes of a single line. Parity checks and a rational rotation allow gains of 512, 1,024 and 4,096 over the preceding constructions.')
+    out.append("")
+    out.append('27 December 2026 — [Four E8 blocks](verifications/improved/dim32-34-four-e8-blocks/) give **420,544 in 32D**, up **67,520** from 353,024. The full 32D section extends to **423,042 in 33D** and **426,054 in 34D**. The certificate checks every product of lift sets. An independent coordinate check covers all unordered pairs in each dimension.')
     out.append("")
     out.append('27 December 2026 — [A 35D exchange](verifications/improved/dim35-reciprocal-star-exchange/) replaces 58 full octads and raises the number of reciprocal star pairs from 50 to 51. The new bound of **456,472** adds 4 points.')
     out.append("")

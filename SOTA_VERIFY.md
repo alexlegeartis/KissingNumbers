@@ -443,6 +443,8 @@ The 27 October [26–31D residual completion package](verifications/improved/dim
 
 27 December 2026 — [Sign layers on projective lines](verifications/improved/dim38-40-projective-sign-layers/) give **710,524 in 38D**, **951,700 in 39D** and **1,355,696 in 40D**. The new points use 18 or 19 axes of a single line. Parity checks and a rational rotation allow gains of 512, 1,024 and 4,096 over the preceding constructions. Run `python run_all.py --sota --quick --only dim38-40-projective-sign-layers` for all three bounds.
 
+27 December 2026 — [Four E8 blocks](verifications/improved/dim32-34-four-e8-blocks/) give **420,544 in 32D**, up **67,520** from 353,024. The full 32D section extends to **423,042 in 33D** and **426,054 in 34D**. The certificate checks every product of lift sets. An independent coordinate check covers all unordered pairs in each dimension.
+
 27 December 2026 — [A 35D exchange](verifications/improved/dim35-reciprocal-star-exchange/) replaces 58 full octads and raises the number of reciprocal star pairs from 50 to 51. The new bound of **456,472** adds 4 points. Run `python run_all.py --sota --quick --only dim35-reciprocal-star-exchange` to check both the starting configuration and its replacement.
 
 27 December 2026 — [Two projective lines](verifications/improved/dim38-40-two-projective-lines/) give **710,012 in 38D**, **950,676 in 39D** and **1,351,600 in 40D**. Seven orbits yield 5,415 octads in 40D. Shortening at one or both points at infinity gives 4,332 and 3,477 octads. The gains over the preceding repository certificates are 14,212, 64,712 and 80,960. Run `python run_all.py --sota --quick --only dim38-40-two-projective-lines` for the three bounds. The optional search check proves a maximum within the specified symmetry group.
@@ -506,9 +508,10 @@ not a new mathematical verification. All commands require assertions enabled.
 | 27–31 | Complete integer coordinates, all unordered point pairs and direct-int64 inserted-point checks; current 30D/31D modules also have independent exact reconstruction | NumPy; no baseline validity assumption. The retained earlier 31D package additionally provides an integer-only C++ full-pair replay |
 | 40 | Self-contained exact QR enumeration, octad/support and signed-star checks, root ledger, and radical daughter angles | Python 3, NumPy 2.0+ |
 | 26 | 27D section, exact rational kernel, and every unordered exterior pair with `--full` | NumPy |
-| 33–34, 38 | All dense sign differences, full and partial octads, stars, root edges and mixed products | Python 3.10+ and NumPy 2.0+ |
+| 32–34 | Rebuild all four E8 blocks, check all lift distances and both extensions | Python 3.10+ and NumPy. Optional C++17 coordinate replay |
+| 38 | All dense sign differences, full and partial octads, stars, root edges and mixed products | Python 3.10+ and NumPy 2.0+ |
 | 39 | Replay sparse supports and root replacements; check every relative pair of 1,281 dense sign orbits | Bounded integer arithmetic and complete Walsh enumeration |
-| 32, 35 | Historical signed support configurations and head/root replays | Python and NumPy |
+| 35 | Octad exchanges, reciprocal stars and roots | Python and NumPy |
 | 36–37 | Fresh exact source replay and independent reconstruction of all retained base switches; every added/retained phase and latitude interaction, plus malformed-proof controls | Python 3.9+, NumPy and SymPy; no unverified parent population |
 | 41 | Exact cutoff transfer for 150 projected families and direct checks of all changed pairs | 42D affine section |
 | 43 | 74 family deletions, 30 individual deletions and 116 rays checked against retained points and one another | Earlier 43D geometry and affine shell counts |
