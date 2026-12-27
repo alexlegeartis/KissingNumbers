@@ -72,7 +72,7 @@ def heavy_blocks(m, body, w, roots):
     return triples
 
 
-def four_roots(m, body, w, roots, triples):
+def root_candidates(m, w, roots, triples):
     # Forbid triples of root labels that meet a 2110 product too closely.
     # A sum above 16 needs an exact root match, since 4+4+8 = 16.
     a = m[roots]
@@ -97,9 +97,13 @@ def four_roots(m, body, w, roots, triples):
                 & allowed[2, i, :, None, :] & allowed[3, i, :, :, None])
         j, k, l = np.nonzero(mask)
         survivors.append(roots[np.column_stack((np.full_like(j, i), j, k, l))])
-    survivors = np.concatenate(survivors)
+    return np.concatenate(survivors)
+
+
+def four_roots(m, body, w, roots, triples, populations):
+    survivors = root_candidates(m, w, roots, triples)
     selected = np.array([row for row in body if all(w[x] == 1 for x in row)])
-    require(len(survivors) == 42000 and len(selected) == 3200, 'four-root populations')
+    require((len(survivors), len(selected)) == populations, 'four-root populations')
     for lo in range(0, len(survivors), 256):
         x = survivors[lo:lo+256]
         score = sum(m[x[:, j, None], selected[None, :, j]] for j in range(4))
@@ -107,14 +111,14 @@ def four_roots(m, body, w, roots, triples):
     return len(survivors)
 
 
-def check_shell(groups, body, weights, axis):
+def check_shell(groups, body, weights, axis, populations=(42000, 3200)):
     m = local_bounds(groups)
     roots = np.flatnonzero(weights == 1)
     require(all(tuple(axis if j == i else 0 for j in range(4)) in body
                 for i in range(4)), 'missing axial product')
     n24, n32 = long_blocks(groups, groups[axis])
     triples = heavy_blocks(m, body, weights, roots)
-    n = four_roots(m, body, weights, roots, triples)
+    n = four_roots(m, body, weights, roots, triples, populations)
     n8 = sum(len(groups[z]) for z in roots)
     n16 = sum(len(groups[z]) for z in np.flatnonzero(weights == 2))
     total = 4*n32 + 12*n24*n8 + 6*n16**2 + 12*n16*n8**2 + n8**4

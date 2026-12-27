@@ -1158,6 +1158,20 @@ else:
         add(_r['dimension'], _r['lower_bound'], _package,
             'verify.py: all four-block lift products, packets and poles')
 
+# A 32D frame from two alternating forms and a separate orientation per heavy position.
+_package = 'dim32-e8-alternating-forms'
+with io.open(os.path.join(IMP, _package, 'claims.json'), encoding='utf-8') as _file:
+    _claim = json.load(_file)
+with io.open(os.path.join(IMP, _package, 'extra.txt'), encoding='ascii') as _file:
+    _extras = _file.read().splitlines()
+_size = 4*240 + 90*256 + 4*(3*420+120)*64 + (2*(480+60*16) + len(_extras))*16
+if (len(_extras) != 468 or len(set(_extras)) != 468 or
+        _claim != dict(dimension=32, comparison=428480, equal_pairs=480, cycles=60,
+                       extras=468, lower_bound=_size, gain=_size-428480)):
+    bad(_package + ': inconsistent 32D word counts or population ledger')
+else:
+    add(32, _size, _package, 'verify.py: all lift sets, products and 32D shell saturation')
+
 # Replace the individual additions in the preceding 45D code with three full shells.
 _package = 'dim45-three-new-shells'
 with io.open(os.path.join(IMP, _package, 'claims.json'), encoding='utf-8') as _file:
@@ -3256,6 +3270,7 @@ if '--write-results' in sys.argv and not fail:
         'dim37-two-octad-extension': 'Exchange 57 octads for 59 and reselect the stars',
         'dim38-40-projective-sign-layers': 'Extra sign classes on the two projective lines',
         'dim31-three-octads': 'Midpoint groups on three active octads',
+        'dim32-e8-alternating-forms': 'Two alternating forms and position-dependent triangles on four E8 blocks',
         'dim33-35-e8-packets': 'Three-root packets on four E8 blocks',
         'dim32-34-e8-tournaments': 'Tournaments on four E8 blocks and orthogonal extensions',
         'dim32-34-four-e8-blocks': 'Four E8 blocks and antipodal extensions',
@@ -3382,6 +3397,8 @@ if '--write-results' in sys.argv and not fail:
     PKGTREE = {'dim96-ers-takeover': 'closed'}
     out = []
     out.append("# Results")
+    out.append("")
+    out.append('27 December 2026 — [Two alternating forms on four E8 blocks](verifications/improved/dim32-e8-alternating-forms/) raise 32D by 2,368 to **430,848**. The two forms generate 2,880 four-root words. Allowing a different triangle orientation at each heavy position makes room for 468 more words. A direct integer check covers all 92,814,784,128 pairs.')
     out.append("")
     out.append('27 December 2026 — [Three active octads in 31D](verifications/improved/dim31-three-octads/) give **256,516 points**, a gain of **1,364** over the previous 255,152. All three octads contribute groups of midpoint replacements. Python and C++ independently check all 32,900,100,870 pairs.')
     out.append("")

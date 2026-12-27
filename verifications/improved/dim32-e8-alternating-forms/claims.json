@@ -1,0 +1,9 @@
+{
+  "dimension": 32,
+  "comparison": 428480,
+  "equal_pairs": 480,
+  "cycles": 60,
+  "extras": 468,
+  "lower_bound": 430848,
+  "gain": 2368
+}

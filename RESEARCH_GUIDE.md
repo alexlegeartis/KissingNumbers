@@ -36,13 +36,15 @@ improvements. See
 
 The [25 December 2026 snapshot](common/cohn_20261225.json) covers all 48 rows of
 [Cohn’s table](https://cohn.mit.edu/kissing-numbers/). The three entries credited
-to this repository (18D, 42D and 46D) match our registered results. Our bounds in 31–41D and 43–45D exceed both that snapshot and the [26 December table](upper_bounds/cohn_20261226.json). [Tournaments on four E8 blocks](verifications/improved/dim32-34-e8-tournaments/) improve 32D. [Three-root packets on four E8 blocks](verifications/improved/dim33-35-e8-packets/) improve 33–35D. [The 25–30D variants](verifications/improved/dim25-31-leech-recombinations/) match the counts in both tables. For 49–59D we use
+to this repository (18D, 42D and 46D) match our registered results. Our bounds in 31–41D and 43–45D exceed both that snapshot and the [26 December table](upper_bounds/cohn_20261226.json). [Two alternating forms on four E8 blocks](verifications/improved/dim32-e8-alternating-forms/) improve 32D. [Three-root packets on four E8 blocks](verifications/improved/dim33-35-e8-packets/) improve 33–35D. [The 25–30D variants](verifications/improved/dim25-31-leech-recombinations/) match the counts in both tables. For 49–59D we use
 [Ma’s LLMCoSolver witnesses](common/llmcosolver_20261225.json). The [new P48p class](verifications/improved/dim49-59-p48-reassignment/) exceeds each of those eleven counts. The last column also retains the source of this comparison. See the
 [chronology and sources](HISTORY.md#record-status-and-retained-results).
 Run `python common/check_cohn.py` to compare both snapshots with the README and
 registry offline. The historical baselines used by `floor_for` remain unchanged.
 
 ## Construction notes by dimension
+
+27 December 2026 — [Two alternating forms on four E8 blocks](verifications/improved/dim32-e8-alternating-forms/) raise 32D by 2,368 to **430,848**. The two forms generate 2,880 four-root words. Allowing a different triangle orientation at each heavy position makes room for 468 more words. A direct integer check covers all 92,814,784,128 pairs.
 
 27 December 2026 — [Three-root packets on four E8 blocks](verifications/improved/dim33-35-e8-packets/) give **439,490 in 33D**, **455,110 in 34D** and **481,100 in 35D**, gains of **8,960**, **22,274** and **24,628**. Each packet contributes 128 points. An independent coordinate check covers all 315,866,203,250 pairs across the three configurations.
 
@@ -236,7 +238,7 @@ and SHA-256 inventory, before being removed here. The unrestricted bound remains
 `40 <= tau(5) <= 44`.
 
 
-### `verifications/improved/` — 314 packages, 70 dimensions
+### `verifications/improved/` — 315 packages, 70 dimensions
 
 Every current claim is in this tier. The historical 96D ERS evaluation remains
 in `closed/dim96-ers-takeover/`; the new doubled-support construction is larger.
@@ -458,6 +460,7 @@ OPENBLAS_NUM_THREADS=1 python verifications/improved/dim43-45-rebuilt-sections/v
 python verifications/improved/dim37-two-octad-extension/verify.py
 python verifications/improved/dim38-40-projective-sign-layers/verify.py
 python verifications/improved/dim33-35-e8-packets/verify.py
+python verifications/improved/dim32-e8-alternating-forms/verify.py
 python verifications/improved/dim32-34-e8-tournaments/verify.py
 python verifications/improved/dim32-34-four-e8-blocks/verify.py
 python verifications/improved/dim35-reciprocal-star-exchange/verify.py
@@ -483,7 +486,7 @@ remain tied to its earlier registry scope until the deferred paper update.
 python run_all.py          # 274 scripts, including exact certificate replays
 python run_all.py --changed   # skip jobs whose inputs have not moved since they passed
 python run_all.py --only dim31 # just the jobs whose label or command matches
-python run_all.py --full   # 404 scripts: adds the all-pairs sweep, the
+python run_all.py --full   # 405 scripts: adds the all-pairs sweep, the
                            # negative controls, the class regeneration and the LP brackets
 python run_all.py --list   # what would run, and roughly how long each takes
 python run_all.py --only p48-heads  # October constructions: exact consistency replay
