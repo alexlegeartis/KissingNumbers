@@ -31,12 +31,13 @@ the assigned slots. Results appear in the requested order.
   verifies nonnegative coefficients, $f_0>0$ and $f(1)=196560f_0$.
   Summing over ordered pairs gives the upper bound. This control is
   outside the improvement table.
-* **49–96D** use [projected neighborhoods](BANDS.md) and check the
-  pure two-point LP comparison over all degrees.
+* **49–96D** use [refined projected neighborhoods](PROJECTED.md) and
+  [check the pure two-point LP comparison over all degrees](BANDS.md).
 
-The 88-row replay with `--jobs 40` took **259.6 seconds** on a shared
-128-logical-CPU AMD EPYC 7543 host, including compilation. The 24 new rows alone took 58.7 seconds with the same
-thread budget. The previous 88-row release took 183.7 seconds in a separate run. Host load varied.
+The 88-row replay with `--jobs 40` took **304.4 seconds** on a shared
+128-logical-CPU AMD EPYC 7543 host, including compilation. The 48 refined
+49–96D rows alone took 7.4 seconds with 24 processes. The previous 88-row
+release took 259.6 seconds in a separate run. Host load varied.
 The standalone 10D, 23D and 25D full-degree controls visited 229,758,
 63,873 and 76,841 boxes. These figures measure replay of the saved
 certificates. Finding the coefficients takes additional time. The optional

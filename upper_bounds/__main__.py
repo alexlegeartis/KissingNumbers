@@ -31,16 +31,36 @@ ADDITIONAL_PRIORS = {
     "15": 4851, "17": 10951, "18": 16368,
 }
 BANDS_SHA256 = "63f2dcd191e055e7e8b7ae75a30867d70f2d5a389cb216451d1c62f91c7bf164"
+PROJECTED_SHA256 = "02071898f524e6870b06e15200cbf8a013a8ad123cda8a3fc632afaf3b390210"
 
 
-def read_bands():
-    raw = lzma.decompress((EXT / "bands_49_96.json.xz").read_bytes())
-    if hashlib.sha256(raw).hexdigest() != BANDS_SHA256:
+def band_archive(path, digest):
+    raw = lzma.decompress(path.read_bytes())
+    if hashlib.sha256(raw).hexdigest() != digest:
         raise ValueError("band archive hash mismatch")
     rows = json.loads(raw)
     if set(rows) != {str(n) for n in range(49, 97)}:
         raise ValueError("incomplete band archive")
     return rows
+
+
+def read_bands(earlier=False):
+    rows = band_archive(EXT / "bands_49_96.json.xz", BANDS_SHA256)
+    if earlier:
+        return rows
+    new = band_archive(ADAPTIVE / "projected_49_96.json.xz", PROJECTED_SHA256)
+    fields = {"upper", "f", "caps", "mass"}
+    for key, row in new.items():
+        old = rows[key]
+        if (
+            set(row) not in (fields, fields | {"band"})
+            or type(row["upper"]) is not int
+            or not 1 <= row["upper"] < old["upper"]
+        ):
+            raise ValueError("invalid projected certificate")
+        # Carry over only the independent two-point LP proof.
+        row.update({name: old[name] for name in ("lp", "dual", "nodes", "weights")})
+    return new
 
 
 def check_band(n, row):
@@ -425,6 +445,11 @@ def main():
         help="Replay the 25–48D bounds before the numerical refinement",
     )
     mode.add_argument(
+        "--before-projection",
+        action="store_true",
+        help="Replay the 49–96D bounds before the second projection and height sum",
+    )
+    mode.add_argument(
         "--previous",
         action="store_true",
         help="Replay the release before the coupled 48D improvement",
@@ -464,7 +489,8 @@ def main():
         raise ValueError("inconsistent dimension lists")
     table = refs if args.reference else certs
     if not (args.initial or args.previous or args.reference or args.legacy):
-        table = certs | read_edges(certs) | read_bisectors(certs) | read_bands()
+        earlier = args.before_transfer or args.before_refinement or args.before_projection
+        table = certs | read_edges(certs) | read_bisectors(certs) | read_bands(earlier)
         if not args.before_transfer:
             table.update(read_adaptive(table))
             if not args.before_refinement:

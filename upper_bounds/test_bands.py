@@ -12,6 +12,7 @@ from .__main__ import (
     EXT,
     NINE,
     RUN,
+    band_archive,
     check_band,
     check_direct,
     ADDITIONAL_PRIORS,
@@ -22,6 +23,7 @@ from .__main__ import (
     read_refined,
 )
 from .bands import SCALE, evaluate, ordinates, peak, stationary, upper
+from .bands import intersection_capacity, projected_capacity, residual_bound
 from .cap_polynomials import basis, capacity, kernel, value
 from .two_point import U, tail, verify
 
@@ -126,11 +128,65 @@ class ExtensionTests(unittest.TestCase):
                 )
             else:
                 self.assertEqual(bound, self.rows[key]["upper"])
-                self.assertEqual(row["evidence"], "bands_49_96.json.xz")
+                self.assertEqual(row["evidence"], "projected_49_96.json.xz")
                 prior = self.rows[key]["lp"]
                 self.assertEqual(row["comparison"], "optimal_two_point_LP_floor")
             self.assertEqual(int(row["previous_upper"]), prior)
             self.assertEqual(int(row["decrease"]), prior - bound)
+
+    def test_projected_archive(self):
+        old = read_bands(earlier=True)
+        self.assertEqual(self.rows.keys(), old.keys())
+        for key, row in self.rows.items():
+            self.assertLess(row["upper"], old[key]["upper"])
+            self.assertIn("mass", row)
+            for name in ("lp", "dual", "nodes", "weights"):
+                self.assertEqual(row[name], old[key][name])
+        self.assertEqual(check_band(72, old["72"])[0], 2545570257244)
+        with self.assertRaisesRegex(ValueError, "hash mismatch"):
+            band_archive(NINE / "projected_49_96.json.xz", "")
+        with self.assertRaisesRegex(ValueError, "squared-height"):
+            evaluate(90, dict(self.rows["90"], mass=-1))
+
+    def test_projection_limits(self):
+        # The strict rank bound fails at q=0 (orthoplex in dimension 48).
+        self.assertEqual(projected_capacity(49, R(1, 2)), 96)
+        self.assertEqual(projected_capacity(49, R(501, 1000)), 49)
+        self.assertEqual(projected_capacity(49, R(9, 16)), 8)
+        self.assertEqual(intersection_capacity(49, R(499, 1000), R(1, 2)), 47609)
+        self.assertEqual(intersection_capacity(49, R(49, 100), R(-1, 4)), 3)
+        # For a wide band keep the original projection.
+        a = R(451, 1000)
+        self.assertEqual(intersection_capacity(49, a, R(1, 2)), capacity(49, 4*a*a/3))
+
+    def test_global_allowance(self):
+        # Multiple tied breakpoints, an uncapped piece and an excess above 1.
+        pairs = [(R(1, 20), None), (R(1, 10), 80), (R(1, 10), 60),
+                 (R(1, 5), 10), (R(3, 2), 1)]
+        rows = [(0, 0, v, k) for v, k in pairs]
+
+        def direct(e):
+            excess = sum(k * (v - e) for v, k in pairs if v > e)
+            return (100 + excess - e) / (1 - e)
+
+        self.assertEqual(residual_bound(100, rows, False), direct(R(1, 20)))
+        self.assertEqual(residual_bound(100, rows, True), direct(R(1, 10)))
+        with self.assertRaisesRegex(ValueError, "residual"):
+            residual_bound(100, [(0, 0, R(1), None)], True)
+
+    def test_projection_table(self):
+        text = (RUN / "PROJECTED.md").read_text(encoding="utf-8")
+        old = read_bands(earlier=True)
+        table = []
+        for line in text.splitlines():
+            if line.startswith("| ") and line.split("|")[1].strip().isdigit():
+                table.append([int(x.replace(",", "")) for x in line.strip("|").split("|")])
+        expected = []
+        for n in range(49, 97):
+            a, b = old[str(n)]["upper"], self.rows[str(n)]["upper"]
+            expected.append([n, a, b, a - b])
+        self.assertEqual(table, expected)
+
 
     def test_bernstein(self):
         p = [R(5, 6), R(1, 7), R(-3, 5), R(1, 2)]
