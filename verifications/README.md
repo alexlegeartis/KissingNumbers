@@ -7,13 +7,14 @@ shows where the doors are shut.
 
 ## [`improved/`](improved/) — all 70 claims, including retained historical records
 
-319 packages, one per **construction idea** rather than one per dimension, because several
+320 packages, one per **construction idea** rather than one per dimension, because several
 ideas each cover a range. Each package reports its own construction. Earlier results are retained constructions.
 For the strongest registered bound in each dimension see [RESULTS.md](../RESULTS.md). The index also links
 to replay scripts and helpers omitted from those documents, including frozen proofs.
 
 | package | dims | status |
 |---|---|---|
+| [`dim32-e8-split-triangles`](improved/dim32-e8-split-triangles/) | 32 | Independent triangle orientations on heavy antipodal pairs, a conflict graph and a shell saturation check |
 | [`dim32-e8-alternating-forms`](improved/dim32-e8-alternating-forms/) | 32 | Two alternating forms, position-dependent triangle orientations, a conflict graph and a shell saturation check |
 | [`dim31-e7-hexagons`](improved/dim31-e7-hexagons/) | 31 | Matchings on 2,160 cycles, four-root products, shell saturation and an independent coordinate check |
 | [`dim31-three-octads`](improved/dim31-three-octads/) | 31 | Midpoint groups in three octads and two exact pair checks |

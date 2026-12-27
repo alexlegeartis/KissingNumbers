@@ -1,10 +1,16 @@
 """Reproduce the candidate pool and conflict graph for the fixed 32D frame."""
 import argparse
 from pathlib import Path
+from runpy import run_path
 
 import numpy as np
 
-from verify import block, choices, conflicts, extras, frame, require, saturation, weight
+# Resolve this certificate's verifier even when a later package reuses
+# the combinatorial exchange check from a different directory.
+forms = run_path(str(Path(__file__).with_name('verify.py')))
+block, choices, conflicts = forms['block'], forms['choices'], forms['conflicts']
+extras, frame, require = forms['extras'], forms['frame'], forms['require']
+saturation, weight = forms['saturation'], forms['weight']
 
 
 def candidates():

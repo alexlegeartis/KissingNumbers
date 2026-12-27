@@ -1202,6 +1202,21 @@ else:
         add(_r['dimension'], _r['lower_bound'], _package,
             'verify.py: all four-block lift products, packets and poles')
 
+# Orient the triangles independently for the eight pairs of each heavy label.
+_package = 'dim32-e8-split-triangles'
+with io.open(os.path.join(IMP, _package, 'claims.json'), encoding='utf-8') as _file:
+    _claim = json.load(_file)
+with io.open(os.path.join(IMP, _package, 'extra.txt'), encoding='ascii') as _file:
+    _extras = _file.read().splitlines()
+_size = 4*240 + 90*256 + 480*64 + 1680*8*3*8 + (2880 + len(_extras))*16
+if (len(_extras) != 529 or len(set(_extras)) != 529 or
+        any(not re.fullmatch('[0-9a-f]{8}', s) for s in _extras) or
+        _claim != dict(dimension=32, comparison=430848, frame=2880, removed=0,
+                       extras=529, split=256, lower_bound=_size, gain=_size-430848)):
+    bad(_package + ': inconsistent 32D split triangle ledger')
+else:
+    add(32, _size, _package, 'verify.py: all antipodal pairs, products and 32D shell saturation')
+
 # A 32D frame from two alternating forms and a separate orientation per heavy position.
 _package = 'dim32-e8-alternating-forms'
 with io.open(os.path.join(IMP, _package, 'claims.json'), encoding='utf-8') as _file:
@@ -3316,6 +3331,7 @@ if '--write-results' in sys.argv and not fail:
         'dim38-40-projective-sign-layers': 'Extra sign classes on the two projective lines',
         'dim31-e7-hexagons': 'Cycle matchings in three E8 blocks and an E7 section',
         'dim31-three-octads': 'Midpoint groups on three active octads',
+        'dim32-e8-split-triangles': 'Split triangles on heavy antipodal pairs in four E8 blocks',
         'dim32-e8-alternating-forms': 'Two alternating forms and position-dependent triangles on four E8 blocks',
         'dim33-35-e8-packets': 'Three-root packets on four E8 blocks',
         'dim32-34-e8-tournaments': 'Tournaments on four E8 blocks and orthogonal extensions',
@@ -3447,6 +3463,8 @@ if '--write-results' in sys.argv and not fail:
     out.append("# Results")
     out.append("")
     out.append('27 December 2026 — [Cycle matchings in 31D](verifications/improved/dim31-e7-hexagons/) give **275,726 points**, up **19,210** from 256,516. Trading 64 points for 80 raises the first E7 section result of 275,710 by 16. The coordinate check covers all 38,012,275,675 pairs. No further point from this lattice shell fits.')
+    out.append("")
+    out.append('27 December 2026 — [Split triangles on four E8 blocks](verifications/improved/dim32-e8-split-triangles/) raise 32D by 976 to **431,824**. Choosing orientations separately on the eight antipodal pairs of a heavy label admits 529 extra four-root words. Both orientations are necessary in 256 comparisons. A direct integer check covers all 93,235,767,576 pairs.')
     out.append("")
     out.append('27 December 2026 — [Two alternating forms on four E8 blocks](verifications/improved/dim32-e8-alternating-forms/) raise 32D by 2,368 to **430,848**. The two forms generate 2,880 four-root words. Allowing a different triangle orientation at each heavy position makes room for 468 more words. A direct integer check covers all 92,814,784,128 pairs.')
     out.append("")
