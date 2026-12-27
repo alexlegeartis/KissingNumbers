@@ -463,6 +463,8 @@ The 27 October [26–31D residual completion package](verifications/improved/dim
 
 26 December 2026 — [Leech shell deformations and exchanges](verifications/improved/dim25-31-leech-recombinations/) match Ma’s 25D and Takhanov’s 26–31D lower bounds. The seven configurations differ from their inputs in the number of unpaired points. The 25D construction permits **77,239 independent height choices**. The 31D construction changes **62,030 directions** and raises our previous count by **3,210** to **255,152**. The verifier checks every pair and replays the bounds on the number of inequivalent configurations.
 
+27 December 2026 — [A larger exchange in 41D](verifications/improved/dim41-short-body-exchange/) gives **1,460,103 points** (+27). We fit 27 more short bodies and 72 neighbors together with the polar exchange.
+
 27 December 2026 — [Coupled displacements in 43D](verifications/improved/dim43-coupled-displacements/) give **2,947,230 points** (+4,017). We jointly optimize 344,529 directions and replace 1,037 old points with ten families of 495 points each and 104 individual points.
 
 27 December 2026 — [New sections in 43D and 45D](verifications/improved/dim43-45-rebuilt-sections/) give **2,943,213 in 43D** (+21,541) and **7,669,363 in 45D** (+484). The 43D construction has 103 families at squared body length 12. In 45D three groups of 133,272 directions move individually.
@@ -530,7 +532,7 @@ not a new mathematical verification. All commands require assertions enabled.
 | 39 | Replay sparse supports and root replacements; check every relative pair of 1,281 dense sign orbits | Bounded integer arithmetic and complete Walsh enumeration |
 | 33–35 | Rebuild all packets on one, three and six lines. Check local lifts and every pair of products | Python 3.10+ and NumPy. Optional C++17 coordinate replay |
 | 36–37 | Fresh exact source replay and independent reconstruction of all retained base switches; every added/retained phase and latitude interaction, plus malformed-proof controls | Python 3.9+, NumPy and SymPy; no unverified parent population |
-| 41 | Exact cutoff transfer for 150 projected families and direct checks of all changed pairs | 42D affine section |
+| 41 | Transfer 150 family cutoffs, delete 114 bodies and check 153 new rays against one another and the retained points | 42D affine section |
 | 43 | Verify the exchange of 1,037 for 5,054 points, then check 344,529 normalized displacements and all remaining close pairs exactly | Shell counts and separation of the 438 parent families from `dim43-45-rebuilt-sections/verify43.py` |
 | 42 | Fresh counts, head ranks and integer angle checks | Gram matrix and explicit head coordinates supplied |
 | 44 | Exact Cayley transform, residual pairs after displacement bounds and 17 rays against every family | Parent minimum, moment counts and family angles |

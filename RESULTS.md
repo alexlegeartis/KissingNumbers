@@ -24,6 +24,8 @@
 
 26 December 2026 — [Leech shell deformations and exchanges](verifications/improved/dim25-31-leech-recombinations/) match Ma’s 25D and Takhanov’s 26–31D lower bounds. The seven configurations differ from their inputs in the number of unpaired points. The 25D construction permits **77,239 independent height choices**. The 31D construction changes **62,030 directions** and raises our previous count by **3,210** to **255,152**.
 
+27 December 2026 — [A larger exchange in 41D](verifications/improved/dim41-short-body-exchange/) gives **1,460,103 points** (+27). We fit 27 more short bodies and 72 neighbors together with the polar exchange.
+
 27 December 2026 — [Coupled displacements in 43D](verifications/improved/dim43-coupled-displacements/) give **2,947,230 points** (+4,017). We jointly optimize 344,529 directions and replace 1,037 old points with ten families of 495 points each and 104 individual points.
 
 27 December 2026 — [New sections in 43D and 45D](verifications/improved/dim43-45-rebuilt-sections/) give **2,943,213 in 43D** (+21,541) and **7,669,363 in 45D** (+484). The 43D construction has 103 families at squared body length 12. In 45D three groups of 133,272 directions move individually.
@@ -428,7 +430,7 @@ The 28 October fill/correct continuation gives 13290553536 in 96D (+294912 over 
 | 38 | 566 652 | **710 652** | 1.25 | `codes` | [Five cosets of 128 signs on a projective line](verifications/improved/dim38-five-sign-cosets/) |
 | 39 | 755 988 | **951 700** | 1.26 | `codes` | [Extra sign classes on the two projective lines](verifications/improved/dim38-40-projective-sign-layers/) |
 | 40 | 1 092 000 | **1 355 696** | 1.24 | `codes` | [Extra sign classes on the two projective lines](verifications/improved/dim38-40-projective-sign-layers/) |
-| 41 | 1 324 472 | **1 460 076** | 1.10 | `heads` | [Coupled exchanges in affine and D4 sections](verifications/improved/dim41-45-coupled-exchanges/) |
+| 41 | 1 324 472 | **1 460 103** | 1.10 | `heads` | [Joint fit of 27 short bodies and 72 neighbors with the polar exchange](verifications/improved/dim41-short-body-exchange/) |
 | 42 | 1 792 386 | **1 991 475** | 1.11 | `heads` | [affine body shells with rational heads and fresh counts for every family](verifications/improved/dim41-43-affine-sections/) |
 | 43 | 2 553 792 | **2 947 230** | 1.15 | `heads` | [Ten new families and 104 individual points with 344,529 coupled displacements](verifications/improved/dim43-coupled-displacements/) |
 | 44 | 4 153 600 | **4 940 978** | 1.19 | `heads` | [Local exchanges and a larger rotation](verifications/improved/dim43-45-wider-exchanges/) |
@@ -518,7 +520,7 @@ bound is known in any dimension here, so no value below is known to be optimal -
 | `heads` | 28 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | Signed exchanges and eight movable points (dim25-31-leech-recombinations/verify.py) |
 | `heads` | 29 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | Signed exchanges on the midpoint layers (dim25-31-leech-recombinations/verify.py) |
 | `heads` | 30 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | Signed exchanges and balanced components (dim25-31-leech-recombinations/verify.py) |
-| `heads` | 41 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | Two six-point polar simplices (dim41-45-coupled-exchanges/verify.py) |
+| `heads` | 41 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | Short bodies and two polar simplices (dim41-short-body-exchange/verify.py) |
 | `heads` | 42 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | all selected affine shells are freshly enumerated and all angles checked by short differences or direct products (dim41-43-affine-sections/verify.py) |
 | `heads` | 43 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | Coupled displacements of 344,529 directions (dim43-coupled-displacements/verify.py) |
 | `heads` | 44 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | 17 rays and a common rotation (dim43-45-wider-exchanges/verify.py) |
@@ -547,7 +549,7 @@ refreshed table, not more search.
 | 37 | `dim37-two-octad-extension` | verify.py: all dense differences, signed supports, stars and roots |
 | 38 | `dim38-five-sign-cosets` | verify.py: all dense differences, signed supports, stars and roots |
 | 39-40 | `dim38-40-projective-sign-layers` | verify.py: all dense differences, signed supports, stars and roots |
-| 41 | `dim41-45-coupled-exchanges` | verify.py: projection, coupled exchanges and exact rotation on inherited sections |
+| 41 | `dim41-short-body-exchange` | verify.py: projection cutoffs, deletions and exact ray tests |
 | 42 | `dim41-43-affine-sections` | verify.py (fresh affine shell counts, exact ranks and integer angle checks) |
 | 43 | `dim43-coupled-displacements` | verify.py: joint displacement bounds and integral contact tests |
 | 44 | `dim43-45-wider-exchanges` | verify.py: local exchanges and a common rotation with exact displacement bounds |

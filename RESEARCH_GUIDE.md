@@ -70,6 +70,8 @@ registry offline. The historical baselines used by `floor_for` remain unchanged.
 
 The [25D circle check](research/25d-circle-replacements-20261226/) rules out the specified splits at all 194,162 equatorial sites and all 18,849,344,041 pairs, even with small perturbations. The [26–31D pole check](research/26-31-pole-layer-20261226/) rules out a gain from replacing the pole layer alone, even with arbitrary deletions elsewhere. Both results apply only to the changes described in the linked proofs.
 
+27 December 2026 — [A larger exchange in 41D](verifications/improved/dim41-short-body-exchange/) gives **1,460,103 points** (+27). We fit 27 more short bodies and 72 neighbors together with the polar exchange.
+
 27 December 2026 — [Coupled displacements in 43D](verifications/improved/dim43-coupled-displacements/) give **2,947,230 points** (+4,017). We jointly optimize 344,529 directions and replace 1,037 old points with ten families of 495 points each and 104 individual points.
 
 27 December 2026 — [New sections in 43D and 45D](verifications/improved/dim43-45-rebuilt-sections/) give **2,943,213 in 43D** (+21,541) and **7,669,363 in 45D** (+484). The 43D construction has 103 families at squared body length 12. In 45D three groups of 133,272 directions move individually.
@@ -244,7 +246,7 @@ and SHA-256 inventory, before being removed here. The unrestricted bound remains
 `40 <= tau(5) <= 44`.
 
 
-### `verifications/improved/` — 318 packages, 70 dimensions
+### `verifications/improved/` — 319 packages, 70 dimensions
 
 Every current claim is in this tier. The historical 96D ERS evaluation remains
 in `closed/dim96-ers-takeover/`; the new doubled-support construction is larger.
@@ -459,7 +461,7 @@ For the December gains, run these commands from the repository root with Python 
 ```bash
 python common/check_cohn.py
 python verifications/improved/dim25-31-leech-recombinations/verify.py --workers 8
-python verifications/improved/dim41-45-coupled-exchanges/verify.py 41 --workers 8
+OPENBLAS_NUM_THREADS=1 python verifications/improved/dim41-short-body-exchange/verify.py --workers 8
 OPENBLAS_NUM_THREADS=1 python verifications/improved/dim43-45-wider-exchanges/verify.py 44 --workers 8
 OPENBLAS_NUM_THREADS=1 python verifications/improved/dim43-45-rebuilt-sections/verify43.py --workers 8
 OPENBLAS_NUM_THREADS=1 python verifications/improved/dim43-coupled-displacements/verify.py --workers 8
@@ -494,7 +496,7 @@ remain tied to its earlier registry scope until the deferred paper update.
 python run_all.py          # 274 scripts, including exact certificate replays
 python run_all.py --changed   # skip jobs whose inputs have not moved since they passed
 python run_all.py --only dim31 # just the jobs whose label or command matches
-python run_all.py --full   # 408 scripts: adds the all-pairs sweep, the
+python run_all.py --full   # 409 scripts: adds the all-pairs sweep, the
                            # negative controls, the class regeneration and the LP brackets
 python run_all.py --list   # what would run, and roughly how long each takes
 python run_all.py --only p48-heads  # October constructions: exact consistency replay
