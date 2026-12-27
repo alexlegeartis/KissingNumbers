@@ -22,23 +22,49 @@ bool read() {
   return true;
 }
 
-void add(const Box& box, Edge& x, Edge& y, Edge& z) {
+// One extra near-contact slope per knot. The two exterior knots
+// remain zero, including their costs.
+I adaptive[74]{}, slope[74]{}, allowance[74]{};
+bool read_adaptive() {
+  for (int i = 1; i <= 72; ++i) {
+    int64_t p;
+    if (!(std::cin >> p) || p < 0 || p > (int64_t(1) << 40)) return false;
+    adaptive[i] = p;
+  }
+  for (int i = 1; i <= 72; ++i) {
+    int e, count;
+    if (!(std::cin >> e >> count) || e < 1 || e > 256 || count < 0 || count > 9)
+      return false;
+    slope[i] = e;
+    allowance[i] = count * adaptive[i];
+  }
+  return true;
+}
+
+template <int mesh, int first, int last>
+void add_mesh(const Box& box, Edge& x, Edge& y, Edge& z) {
   using bisectors::ceil_div;
   using bisectors::floor_div;
   Edge* edge[3] = {&x, &y, &z};
-  constexpr I step = unit / 64;
+  constexpr I step = unit / mesh;
   for (int k = 0; k < 3; ++k) {
     auto [a, b] = box[k];
-    if (b <= -31 * step || a >= 23 * step) continue;
+    if (b <= first * step || a >= last * step) continue;
     int j = (k + 1) % 3, l = (k + 2) % 3;
     I wj = box[j].b - box[j].a, wl = box[l].b - box[l].a;
     I s0 = box[j].a + box[l].a, w = wj + wl;
     // Each positive part is at least either zero or its linear branch.
     auto vertex = [&](I t, I s) {
-      if (t <= -31 * step || t >= 23 * step) return I(0);
-      int i = int((t + 31 * step) / step);
-      I u = t + (31 - i) * step;
+      if (t <= first * step || t >= last * step) return I(0);
+      int i = int((t - first * step) / step);
+      I u = t - (first + i) * step;
       auto value = [&](int p) {
+        if constexpr (mesh == 128) {
+          I v = allowance[p] * unit, e = slope[p];
+          if (2 * unit + e * (2 * s0 + w - 2 * unit) > 0)
+            v -= adaptive[p] * bisectors::others * (unit + e * (s - unit));
+          return v;
+        }
         I v = cost[p] * unit;
         for (int r = 0; r < 3; ++r) {
           I e = 16 << (2 * r);
@@ -63,5 +89,12 @@ void add(const Box& box, Edge& x, Edge& y, Edge& z) {
       (*edge[l])[i] += ceil_div(ds * i * wl, d * w);
     }
   }
+}
+
+void add(const Box& box, Edge& x, Edge& y, Edge& z) {
+  add_mesh<64, -31, 23>(box, x, y, z);
+}
+void add_adaptive(const Box& box, Edge& x, Edge& y, Edge& z) {
+  add_mesh<128, -76, -3>(box, x, y, z);
 }
 }  // namespace common9

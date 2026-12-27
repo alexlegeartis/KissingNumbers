@@ -19,8 +19,8 @@ rows, there are $p=\min(J,m)$ processes with up to $\lfloor J/p\rfloor$
 checker threads each. A process waits for its own checker to finish.
 The output order follows the requested dimensions.
 
-* **9D** uses [common-neighbor counts](COMMON.md) in addition to the
-  [bisector inequalities](BISECTORS.md) used through 16D.
+* **9D** combines [projected 8D inequalities](NEIGHBORS.md),
+  [common-neighbor counts](COMMON.md) and [bisector inequalities](BISECTORS.md).
 * **17–48D**, except 24D, use [coupled edges](EXTENDED.md#verifying-the-coupled-certificates).
 * **24D** uses the polynomial
   $(t+1)(t-1/2)[(t+1/2)(t+1/4)t(t-1/4)]^2$.
@@ -31,12 +31,12 @@ The output order follows the requested dimensions.
 * **49–96D** use [projected neighborhoods](BANDS.md) and check the
   pure two-point LP comparison over all degrees.
 
-On the 128-logical-CPU AMD EPYC 7543 host, the public 88-row command
-took 92.6 seconds with 40 workers, including compilation. A separate
-87-row run in the research repository took 139.3 seconds on the same
-shared host. Both matched all 87 CSV entries. The two measurements had
-different background loads. The commands replay stored witnesses. The optional [9D optimizer](COMMON.md#repeating-the-numerical-search)
-generates and certifies a new witness from an earlier numerical iterate.
+On a 128-logical-CPU AMD EPYC 7543 host, the public 88-row command
+took 74.5 seconds with 40 workers, including compilation. The standalone
+9D command took 20.4 seconds with 12 workers. These timings on a shared
+host cover exact replay of the saved certificates. The optional
+[9D optimizer](COMMON.md#repeating-the-numerical-search) reproduces the
+earlier bound of 361 from a numerical iterate.
 
 ## A local upper polynomial
 

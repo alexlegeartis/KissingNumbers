@@ -35,8 +35,8 @@
     "sha256": "d5de020d7278d939a03cbabc2f396e403ca056ec2db53e9e8f9fcb1ca55e8c79"
   },
   "9": {
-    "N": 362,
-    "blocks": "bisectors_9.json.xz",
-    "sha256": "a29ecd8eb3628b4bbec1934d36ebca9aa58b9e8e8d7679d7e33532e92eaa67e4"
+    "N": 361,
+    "blocks": "neighbors_9.json.xz",
+    "sha256": "276317b693066c7cbfd12f2affe3b633d94a649e3dd63c5e4885ae013bd74844"
   }
 }

@@ -12,7 +12,7 @@ from fractions import Fraction as Q
 from functools import lru_cache
 from pathlib import Path
 
-from . import bands, two_point
+from . import bands, neighbors, two_point
 from .bounds import capacity, combine, pair_poly, pairbound, root, root_power
 from .common import capacities
 from .coupled import coupled
@@ -70,11 +70,10 @@ def read_bisectors(certs):
     rows = json.loads((EXT / "bisectors.json").read_text())
     if set(rows) != {str(n) for n in range(9, 17)}:
         raise ValueError("incomplete bisector certificates")
-    # The independent 9D proof matches the comparison upper.
-    prior = ADDITIONAL_PRIORS | {"9": ADDITIONAL_PRIORS["9"] + 1, "16": certs["16"]["N"] - 1}
+    prior = ADDITIONAL_PRIORS | {"16": certs["16"]["N"] - 1}
     for key, row in rows.items():
         if (
-            row["blocks"] != f"bisectors_{key}.json.xz"
+            row["blocks"] != ("neighbors_9.json.xz" if key == "9" else f"bisectors_{key}.json.xz")
             or type(row["N"]) is not int
             or not 3 <= row["N"] <= prior[key]
         ):
@@ -128,7 +127,10 @@ def compile_checker(exe):
     )
 
 
-def triple(exe, d, ordinates, rules=(), bits=0, *, edge=None, bisectors=None, threads=1):
+def triple(
+    exe, d, ordinates, rules=(), bits=0, *, edge=None, bisectors=None, threads=1,
+    local_cutoff=None, neighborhood=None,
+):
     if len(ordinates) != (d + 1) ** 3:
         raise ValueError("wrong number of ordinates")
     data = str(d) + "\n" + " ".join(map(str, ordinates)) + "\n"
@@ -146,7 +148,17 @@ def triple(exe, d, ordinates, rules=(), bits=0, *, edge=None, bisectors=None, th
         elif len(bisectors) == 388:
             command[-1] = "--common"
         data += " ".join(map(str, bisectors)) + "\n"
+    if neighborhood is not None:
+        if bisectors is None or len(bisectors) != 388:
+            raise ValueError("neighborhood needs common-neighbor prices")
+        command[-1] = "--neighbors"
+        data += " ".join(map(str, neighborhood)) + "\n"
     data += str(len(rules)) + "\n"
+    if local_cutoff is not None:
+        if rules or edge is not None:
+            raise ValueError("unexpected extra terms in the projected check")
+        command.append("--projected")
+        data += str(local_cutoff) + "\n"
     for a, b, c, t in rules:
         # Round allowances down on the same lattice as the upper ordinates.
         value = (t * 2**bits) // 1
@@ -209,10 +221,11 @@ def check(n, seed, reference, cert, exe):
 def check_direct(n, reference, cert, exe, threads=1):
     """Independent dyadic certificate. The comparison matrices are unnecessary here."""
     N = cert["N"]
-    limit = reference["upper"] + (n == 9)
+    limit = reference["upper"] + (n == 9 and cert["blocks"] == "bisectors_9.json.xz")
     if type(N) is not int or not 3 <= N <= limit or not 4 <= n <= 48:
         raise ValueError("bad dimension or cardinality")
-    priced = cert["blocks"] == f"bisectors_{n}.json.xz"
+    projected = n == 9 and cert["blocks"] == "neighbors_9.json.xz"
+    priced = projected or cert["blocks"] == f"bisectors_{n}.json.xz"
     joint = priced or cert["blocks"] in (f"coupled_{n}.json.xz", f"edges_{n}.json.xz")
     directory = NINE if n == 9 else EXT
     path = directory / cert["blocks"] if joint else RUN / f"blocks_{n}.json.xz"
@@ -223,10 +236,26 @@ def check_direct(n, reference, cert, exe, threads=1):
     d = len(data["Y"]) - 1
     if joint:
         volume, axis, bits, margin = coupled(n, N, data)
-        terms = None
+        terms = neighborhood = None
+        local = []
+        if projected:
+            def check_local(degree, values, cutoff):
+                local.append(triple(exe, degree, values, local_cutoff=cutoff, threads=threads))
+
+            prices = data["prices"]
+            if type(prices) is not list or any(
+                type(x) is not int or not 0 <= x <= 1 << 40 for x in prices
+            ):
+                raise ValueError("invalid neighborhood prices")
+            neighborhood = neighbors.corrections(data, check_local)
+            data = dict(data, prices=prices[:227])
         if priced:
             volume, axis, terms = bisector_grid(data, bits, volume, axis)
-        status = triple(exe, d, volume, edge=axis, bisectors=terms, threads=threads)
+        status = triple(
+            exe, d, volume, edge=axis, bisectors=terms, threads=threads, neighborhood=neighborhood
+        )
+        if local:
+            status += " projected=[" + ", ".join(local) + "]"
         return N - 1, margin, status
     if (data["n"], data["N"], data["bits"]) != (n, N, 90) or not 2 <= d <= 32:
         raise ValueError("block certificate parameters")
@@ -358,6 +387,12 @@ def main():
     table = refs if args.reference else certs
     if not (args.initial or args.previous or args.reference or args.legacy):
         table = certs | read_edges(certs) | read_bisectors(certs) | read_bands()
+    if args.initial and 9 in args.dimension:
+        table["9"] = {
+            "N": 362,
+            "blocks": "bisectors_9.json.xz",
+            "sha256": "a29ecd8eb3628b4bbec1934d36ebca9aa58b9e8e8d7679d7e33532e92eaa67e4",
+        }
     dims = args.dimension or sorted(map(int, table))
     if 24 in dims and "9" in table:
         table["24"] = None

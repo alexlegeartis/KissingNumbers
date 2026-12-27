@@ -28,14 +28,19 @@ using Box = std::array<Range, 3>;
 thread_local int d, h;
 thread_local bool reduced = false;
 bool allow_reduction = true;
+bool neighbors = false;
+// Only the degree-11 projected check uses a different dyadic unit.
+// All bisector and projection envelopes use the original 2^32.
+I gram_unit = unit;
 #include "subtrees.hpp"
 Subtrees work;
 std::atomic<long> visits{0}, multipliers{0};
 bool separated(const Poly& p, const Box& box) {
   // Bernstein coefficients of Delta = 1 + 2uvw - u^2 - v^2 - w^2,
   // multiplied by (d-1)*(unit*d)^3. All fit signed 128 bits, d<=52.
-  // With L < 2^38, even 10*d*L^3 < 2^124.
-  I L = d * unit, x[3][max_degree + 1], sq[3][max_degree + 1];
+  // With L < 2^38, even 10*d*L^3 < 2^124. The local check
+  // has d=11 and L < 2^39, so 10*d*L^3 < 2^124 there too.
+  I L = d * gram_unit, x[3][max_degree + 1], sq[3][max_degree + 1];
   for (int k = 0; k < 3; k++) {
     auto [a, b] = box[k];
     for (int i = 0; i <= d; i++) {
@@ -99,6 +104,7 @@ using Edges = std::array<Edge, 3>;
 bool coupled = false, bisector_mode = false, common_mode = false;
 #include "bisectors.hpp"
 #include "common9.hpp"
+#include "projected9.hpp"
 
 // Upper polynomial of degree d for an edge of Bernstein degree 2d.
 // r[i+j] <= (r[2i]+r[2j]+D*(i-j)^2)/2 by discrete convexity.
@@ -173,6 +179,11 @@ bool check(std::vector<Word>& p, Box box, int depth, const Edges& e) {
       // expression is positive. Only test after adding every envelope.
       bisectors::add(box, a, b, c);
       if (common_mode) common9::add(box, a, b, c);
+      if (neighbors) {
+        common9::add_adaptive(box, a, b, c);
+        bisectors::add_dense(box, a, b, c);
+        projected9::add(box, a, b, c);
+      }
       I bound = top;
       for (const Edge* r : {&a, &b, &c})
         bound += *std::max_element(r->begin(), r->begin() + h);
@@ -269,12 +280,14 @@ bool check(std::vector<Word>& p, Box box, int depth, const Edges& e) {
   return child(lo, {r.a, m}, left) && child(hi, {m, r.b}, right);
 }
 int main(int argc, char** argv) {
-  common_mode = argc == 2 && std::string(argv[1]) == "--common";
+  bool local = argc == 2 && std::string(argv[1]) == "--projected";
+  neighbors = argc == 2 && std::string(argv[1]) == "--neighbors";
+  common_mode = neighbors || (argc == 2 && std::string(argv[1]) == "--common");
   bool finite = common_mode || (argc == 2 && std::string(argv[1]) == "--finite-caps");
   if (argc == 2 && std::string(argv[1]) == "--coupled") coupled = true;
   else if (finite || (argc == 2 && std::string(argv[1]) == "--bisectors"))
     coupled = bisector_mode = true;
-  else if (argc != 1) return 2;
+  else if (!local && argc != 1) return 2;
   if (!(std::cin >> d) || d < 2 || d > max_degree || ((I(-3) >> 1) != -2)) return 2;
   h = d + 1;
   Poly p(h * h * h + (coupled ? 2 * d + 1 : 0));
@@ -306,6 +319,8 @@ int main(int argc, char** argv) {
   }
   if (bisector_mode && !bisectors::read(finite)) return 2;
   if (common_mode && !common9::read()) return 2;
+  if (neighbors && (bisectors::others != 359 || !common9::read_adaptive() ||
+                    !bisectors::read_dense() || !projected9::read())) return 2;
   int size;
   if (!(std::cin >> size) || size < 0 || size > 200 || (bisector_mode && size)) return 2;
   for (int j = 0; j < size; j++) {
@@ -315,6 +330,13 @@ int main(int argc, char** argv) {
     rules.push_back({a, b, c, (I(hi) << 64) + lo});
   }
   Range r = {-unit, unit / 2};
+  if (local) {
+    int cutoff;
+    if (size || d != 11 || !(std::cin >> cutoff) || cutoff <= 0 || cutoff >= (1 << 20))
+      return 2;
+    gram_unit = I(1) << 35;
+    r = {-gram_unit, cutoff * (gram_unit >> 21)};
+  }
   allow_reduction = !std::getenv("KISSING_FULL_DEGREE");
   int threads = 1;
   if (const char* value = std::getenv("KISSING_THREADS")) {

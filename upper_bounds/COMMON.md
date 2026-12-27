@@ -5,7 +5,8 @@ $\mathbb R^9$ with all distinct inner products at most $1/2$. Subsets
 then exclude every larger cardinality. This matches the integer bound in
 [Chance Kremer’s Wave 5](https://github.com/calistra-labs/calistra-math-proofs/tree/ed6b6ad2b93a44d1bd4b8960de01589a9558e0ce/kissing-upper-bounds/wave5).
 The two arguments have separate inputs. No symmetry, integrality of
-inner products or extremal selection is assumed. The case $N=361$ is open.
+inner products or extremal selection is assumed. The [newer certificate](NEIGHBORS.md)
+excludes $N=361$ as well. This page preserves the first proof.
 
 ## A bound for the other points near both endpoints
 
@@ -93,8 +94,8 @@ Run from the repository root with Python 3.10+ and a C++17 compiler
 supporting `__int128`. The proof uses the standard library only.
 
 ```sh
-python -B -S -m upper_bounds --jobs 12 9
-KISSING_FULL_DEGREE=1 python -B -S -m upper_bounds --jobs 12 9
+python -B -S -m upper_bounds --initial --jobs 12 9
+KISSING_FULL_DEGREE=1 python -B -S -m upper_bounds --initial --jobs 12 9
 ```
 
 The first command uses [local degree reduction](FAST.md). The second

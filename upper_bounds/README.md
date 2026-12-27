@@ -1,8 +1,8 @@
 # Unrestricted kissing bounds in 9–96D except 24D
 
-The [comparison table](../README.md#unrestricted-records) gives 38 strict decreases. The comparison uses Gu in 11D and 12D and Kremer in 10D and 13–48D, excluding 24D.
+The [comparison table](../README.md#unrestricted-records) gives 39 strict decreases. The comparison uses Gu in 11D and 12D and Kremer in 9–10D and 13–48D, excluding 24D.
 The [extension](EXTENDED.md) lists 87 verified bounds, including the
-[9D match at 361](COMMON.md),
+[9D upper bound of 360](NEIGHBORS.md),
 [bisector bounds in 10–16D](BISECTORS.md),
 [coupled certificates](EXTENDED.md#verifying-the-coupled-certificates) and
 [projected neighbor proof](BANDS.md) for 49–96D.
@@ -29,7 +29,8 @@ For 49–96D the checker uses Python alone and certifies the two-point LP floor 
 
 The [fast replay guide](FAST.md) explains the CPU budget, the optional
 24D control, and how to repeat the checks at full degree. The
-[9D search](COMMON.md#repeating-the-numerical-search) has a separate command.
+[earlier 9D search](COMMON.md#repeating-the-numerical-search) targets 361.
+Use `--initial 9` for that certificate and `9` for the new bound of 360.
 
 The proofs and comparison below describe the **earlier 30 bounds** (`--legacy`).
 Use `--initial` for the first certificate of that release.

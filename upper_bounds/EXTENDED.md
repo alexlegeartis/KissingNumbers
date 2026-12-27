@@ -8,8 +8,8 @@ It uses Kremer in 9D and 10D, Gu in 11D and 12D, the 25 December bounds from 13D
 48D and the pure two-point LP floor thereafter. The first table below
 also isolates the changes since the first coupled 48D release at 834,580,000.
 
-- **9D**. The [common-neighbor certificate](COMMON.md) excludes 362 and
-  matches Kremer’s 361 independently.
+- **9D**. The [projected neighborhood certificate](NEIGHBORS.md) excludes
+  361 and lowers the [earlier upper bound](COMMON.md) to 360.
 - **10–16D**. The [bisector certificates](BISECTORS.md) improve Gu’s bounds in 11–12D, Kremer’s
   bounds in 10D and 13–15D and our earlier 7,311 in 16D.
 - **17–48D**. We exclude 24D throughout. All 31 other rows improve the
@@ -29,7 +29,7 @@ decompressed bytes. Taking subsets gives $\tau(n)\le N-1$.
 
 | n | Starting upper | Current upper | Decrease |
 |---:|---:|---:|---:|
-| 9 | 361 | 361 | 0 |
+| 9 | 361 | 360 | 1 |
 | 10 | 550 | 548 | 2 |
 | 11 | 865 | 859 | 6 |
 | 12 | 1,347 | 1,346 | 1 |

@@ -42,9 +42,8 @@ class HarmonicTests(unittest.TestCase):
         extension = read_edges(certs)
         bisectors = read_bisectors(certs)
         certs.update(extension | bisectors)
-        # The independent 9D certificate is a tie, outside the records table.
-        self.assertEqual(certs.pop("9")["N"] - 1, 361)
-        self.assertEqual(set(certs), {str(n) for n in range(10, 49) if n != 24})
+        self.assertEqual(certs["9"]["N"] - 1, 360)
+        self.assertEqual(set(certs), {str(n) for n in range(9, 49) if n != 24})
         readme = (HERE.parent / "README.md").read_text(encoding="utf-8")
         snapshot = json.loads((HERE.parent / "common/cohn_20261225.json").read_text())
         cohn = {x["dimension"]: x for x in snapshot["bounds"]}
@@ -72,16 +71,16 @@ class HarmonicTests(unittest.TestCase):
             if L > current[n]["lower"]:
                 self.assertIn("](verifications/improved/", low)
                 self.assertTrue((HERE.parent / low.split("](")[1][:-1]).is_dir())
-            if n in (10, 11, 12):
-                U = {10: 550, 11: 865, 12: 1347}[n]
+            if n in (9, 10, 11, 12):
+                U = {9: 361, 10: 550, 11: 865, 12: 1347}[n]
             self.assertLessEqual(L, B)
             self.assertLess(B, U)
-            if n not in (10, 11, 12):
+            if n not in (9, 10, 11, 12):
                 self.assertEqual(U, cohn[n]["upper_bound"])
             self.assertTrue(low.startswith(f"[{L:,}]("))
-            if n == 10:
+            if n in (9, 10):
                 self.assertTrue(old.endswith("/kissing-upper-bounds/wave5)"))
-                self.assertTrue(old.startswith("550<br>[Chance Kremer]("))
+                self.assertTrue(old.startswith(f"{U}<br>[Chance Kremer]("))
             elif n in (11, 12):
                 self.assertEqual(old, f"{U:,}<br>[Qiyuan Gu](https://doi.org/10.5281/zenodo.25225801)")
             else:
@@ -106,7 +105,7 @@ class HarmonicTests(unittest.TestCase):
             if "blocks" in row:
                 expected = "Coupled edges" if dim in extension else "Full blocks"
                 if dim in bisectors:
-                    expected = "Bisectors"
+                    expected = "Projected neighborhoods" if n == 9 else "Bisectors"
                 self.assertEqual(label, expected)
                 self.assertTrue((HERE / row["blocks"]).is_file())
             else:

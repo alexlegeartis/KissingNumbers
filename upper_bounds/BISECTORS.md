@@ -16,8 +16,8 @@ in dimensions 11 and 12 and our earlier 7,311 in dimension 16.
 | 15 | 4,851 | 4,816 | **4,815** | 36 | [Data](bisectors_15.json.xz) |
 | 16 | 7,311 | 7,273 | **7,272** | 39 | [Data](bisectors_16.json.xz) |
 
-The [9D extension](COMMON.md) uses additional restrictions on common
-neighbors of each pair. It matches the earlier bound of 361.
+The [9D extension](NEIGHBORS.md) combines [common-neighbor counts](COMMON.md)
+with two projected 8D inequalities and gives 360.
 
 Run this from the repository root with Python 3.10+ and a C++17 compiler
 supporting `__int128`. No solver or external certificate is needed.
@@ -141,8 +141,9 @@ $[-9,-5],[-6,-3],[-5,-3],[-4,-2],[-3,-2],[-3,-2],[-2,-1]$.
 The verifier gets $n$ from the dimension already checked in the kernel.
 All other knots from $-16$ to $8$ are zero in each group. Interpolate
 linearly between consecutive knots. In 13–16D the last group vanishes.
-All entries are nonnegative. The [9D proof](COMMON.md) adds 159
-further entries for common neighbors.
+All entries are nonnegative. The [first 9D proof](COMMON.md) adds 159
+further entries for common neighbors. The [new proof](NEIGHBORS.md)
+uses another 211 prices.
 Round the upper Bernstein coefficients of $F+2^{-30}$ upward again onto
 the $2^{-g}$ grid. No rounding of the stored weights is needed.
 
