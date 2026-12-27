@@ -16,11 +16,14 @@ in dimensions 11 and 12 and our earlier 7,311 in dimension 16.
 | 15 | 4,851 | 4,816 | **4,815** | 36 | [Data](bisectors_15.json.xz) |
 | 16 | 7,311 | 7,273 | **7,272** | 39 | [Data](bisectors_16.json.xz) |
 
+The [9D extension](COMMON.md) uses additional restrictions on common
+neighbors of each pair. It matches the earlier bound of 361.
+
 Run this from the repository root with Python 3.10+ and a C++17 compiler
 supporting `__int128`. No solver or external certificate is needed.
 
 ```sh
-python -B -S -m upper_bounds 10 11 12 13 14 15 16
+python -B -S -m upper_bounds --jobs 12 9 10 11 12 13 14 15 16
 ```
 
 ## A cap inequality on every ordered edge
@@ -50,7 +53,7 @@ and imposes no symmetry or condition on how many points the cap contains.
 
 ## Two stronger bounds on the positive bisector
 
-The 10D and 11D certificates also exploit the **number** of contributing
+The 9D, 10D and 11D certificates also exploit the **number** of contributing
 points. Here $n$ is the ambient dimension, $L=1+t$,
 $s=(x+y)\cdot z$ and
 $s_+=\max(0,s)$. In particular $s\le1$. If $L=0$, then $s=0$ and all
@@ -93,7 +96,7 @@ $$
  \left[1+\delta t-(N-2)H(\epsilon(u+\delta v),1+\delta t)\right].
 $$
 
-For 10D and 11D, replace the allowance $1+t$ for $x+y$ by the
+For 9D through 11D, replace the allowance $1+t$ for $x+y$ by the
 smaller bound above on its price support $t<0$. Also add to $C$
 the seven terms $\mu_r(t)[B_r-(N-2)H_r]$, with $\mu_r\ge0$.
 For fixed $x,y$ the mean of $C$ over the $N-2$ other points is nonnegative.
@@ -132,13 +135,14 @@ $2^g\lambda_{\delta,\epsilon}/3$ at $t=i/16$. Read these groups in order.
 * For $-(x+y)$ use $i=-15,\ldots,8$.
 * For both $x-y$ and $y-x$ use $i=1,\ldots,8$.
 
-In 10D and 11D exactly 21 more integers encode $2^g\mu_r/3$.
+In 9D through 11D exactly 21 more integers encode $2^g\mu_r/3$.
 For $r=1,\ldots,7$ the inclusive index intervals, in that order, are
 $[-9,-5],[-6,-3],[-5,-3],[-4,-2],[-3,-2],[-3,-2],[-2,-1]$.
 The verifier gets $n$ from the dimension already checked in the kernel.
 All other knots from $-16$ to $8$ are zero in each group. Interpolate
 linearly between consecutive knots. In 13–16D the last group vanishes.
-All entries are nonnegative.
+All entries are nonnegative. The [9D proof](COMMON.md) adds 159
+further entries for common neighbors.
 Round the upper Bernstein coefficients of $F+2^{-30}$ upward again onto
 the $2^{-g}$ grid. No rounding of the stored weights is needed.
 

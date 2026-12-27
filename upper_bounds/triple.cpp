@@ -1,9 +1,10 @@
 // Upper Bernstein ordinates for a symmetric polynomial in three variables.
 // All ordinates are rounded up to a common dyadic lattice by the caller.
-// No floating-point arithmetic. Compile with c++ -O3 -std=c++17.
+// No floating-point arithmetic. Compile with c++ -O3 -pthread -std=c++17.
 #include <algorithm>
 #include <array>
 #include <cstdint>
+#include <cstdlib>
 #include <iostream>
 #include <string>
 #include <type_traits>
@@ -24,8 +25,12 @@ struct Range {
   I a, b;
 };
 using Box = std::array<Range, 3>;
-int d, h;
-long visits = 0, multipliers = 0;
+thread_local int d, h;
+thread_local bool reduced = false;
+bool allow_reduction = true;
+#include "subtrees.hpp"
+Subtrees work;
+std::atomic<long> visits{0}, multipliers{0};
 bool separated(const Poly& p, const Box& box) {
   // Bernstein coefficients of Delta = 1 + 2uvw - u^2 - v^2 - w^2,
   // multiplied by (d-1)*(unit*d)^3. All fit signed 128 bits, d<=52.
@@ -91,8 +96,9 @@ bool covered(I top, const Box& box) {
 
 using Edge = std::array<I, 2 * max_degree + 1>;
 using Edges = std::array<Edge, 3>;
-bool coupled = false, bisector_mode = false;
+bool coupled = false, bisector_mode = false, common_mode = false;
 #include "bisectors.hpp"
+#include "common9.hpp"
 
 // Upper polynomial of degree d for an edge of Bernstein degree 2d.
 // r[i+j] <= (r[2i]+r[2j]+D*(i-j)^2)/2 by discrete convexity.
@@ -108,9 +114,11 @@ Edge major(const Edge& r) {
   return w;
 }
 
+#include "quintic.hpp"
+
 template <typename Word>
 bool check(std::vector<Word>& p, Box box, int depth, const Edges& e) {
-  if (depth > 90) return false;
+  if (depth > 90 || (reduced && depth >= 60)) return false;
   I top = *std::max_element(p.begin(), p.end());
   if constexpr (std::is_same_v<Word, I>) {
     // All subsequent tensor entries are rounded midpoints. Once they
@@ -122,7 +130,34 @@ bool check(std::vector<Word>& p, Box box, int depth, const Edges& e) {
       return check(small, box, depth, e);
     }
   }
-  if (++visits > (bisectors::dimension ? 3000000 : 1000000)) return false;
+  if (work.cancelled() || ++visits > (bisectors::dimension ? 3000000 : 1000000)) return false;
+  // Local reduction is optional. Only accept it after the entire smaller
+  // tree passes. Otherwise keep the original tensor and split as usual.
+  if (allow_reduction && coupled && depth == (bisector_mode ? 24 : 18)
+      && d >= 16 && top < (I(1) << 61)
+      && *std::min_element(p.begin(), p.end()) > -(I(1) << 61)) {
+    bool fits = true;
+    for (const auto& side : e)
+      for (I v : side)
+        if (v <= -(I(1) << 75) || v >= (I(1) << 75)) fits = false;
+    if (fits) {
+      Poly q = reduce_axis(reduce_axis(reduce_axis(p, d), d), d);
+      Edges sides{};
+      for (int i = 0; i < 3; ++i) {
+        auto v = quintic(e[i].data(), 2 * d);
+        std::copy(v.begin(), v.end(), sides[i].begin());
+      }
+      int original = d;
+      d = 5;
+      h = 6;
+      reduced = true;  // A reduced subtree stays on this worker.
+      bool ok = check(q, box, depth, sides);
+      reduced = false;
+      d = original;
+      h = d + 1;
+      if (ok) return true;
+    }
+  }
   if (coupled) {
     if (!bisector_mode) {
       I bound = top;
@@ -130,11 +165,14 @@ bool check(std::vector<Word>& p, Box box, int depth, const Edges& e) {
         bound += *std::max_element(r.begin(), r.begin() + 2 * d + 1);
       if (bound <= 0 || covered(bound, box)) return true;
     }
-    Edge a = major(e[0]), b = major(e[1]), c = major(e[2]);
+    Edge a = reduced ? e[0] : major(e[0]);
+    Edge b = reduced ? e[1] : major(e[1]);
+    Edge c = reduced ? e[2] : major(e[2]);
     if (bisector_mode) {
       // The unadjusted polynomial can be negative even where the full
       // expression is positive. Only test after adding every envelope.
       bisectors::add(box, a, b, c);
+      if (common_mode) common9::add(box, a, b, c);
       I bound = top;
       for (const Edge* r : {&a, &b, &c})
         bound += *std::max_element(r->begin(), r->begin() + h);
@@ -162,7 +200,8 @@ bool check(std::vector<Word>& p, Box box, int depth, const Edges& e) {
         if (high <= 0) return true;
       }
     }
-    static Poly v(p.size());  // Reused only before descending into children.
+    static thread_local Poly v;
+    v.resize(p.size());  // Reused only before descending into children.
     int l = 0;
     for (int i = 0; i < h; ++i)
       for (int j = 0; j < h; ++j)
@@ -186,7 +225,7 @@ bool check(std::vector<Word>& p, Box box, int depth, const Edges& e) {
   if (m <= r.a || m >= r.b || m * 2 != r.a + r.b) return false;
   // One pair of child buffers per depth. No descendant writes its
   // parent's buffers except for the polynomial passed down to it.
-  static std::array<std::vector<Word>, 90> lower, upper;
+  static thread_local std::array<std::vector<Word>, 90> lower, upper;
   auto& lo = lower[depth];
   auto& hi = upper[depth];
   lo.resize(p.size());
@@ -205,8 +244,9 @@ bool check(std::vector<Word>& p, Box box, int depth, const Edges& e) {
   Edge left{}, right{};
   if (coupled) {
     Edge v = e[0];
-    for (int k = 2 * d; k >= 0; --k) {
-      left[2 * d - k] = v[0];
+    int n = reduced ? d : 2 * d;
+    for (int k = n; k >= 0; --k) {
+      left[n - k] = v[0];
       right[k] = v[k];
       for (int i = 0; i < k; ++i)
         v[i] = (v[i] + v[i + 1] + 1) >> 1;
@@ -216,12 +256,21 @@ bool check(std::vector<Word>& p, Box box, int depth, const Edges& e) {
     Box B = {box[1], box[2], t};
     int i = (2 - depth % 3), j = (i + 1) % 3, k = (j + 1) % 3;
     if (B[i].a > B[j].b || B[j].a > B[k].b || B[i].a > B[k].b) return true;
-    return check(a, B, depth + 1, {e[1], e[2], edge});
+    Edges next = {e[1], e[2], edge};
+    if (!reduced && depth % 3 == 2 && work.idle() && &a == &lo) {
+      if (work.submit([copy = a, B, depth, next, degree = d]() mutable {
+        d = degree;
+        h = d + 1;
+        return check(copy, B, depth + 1, next);
+      })) return true;
+    }
+    return check(a, B, depth + 1, next);
   };
   return child(lo, {r.a, m}, left) && child(hi, {m, r.b}, right);
 }
 int main(int argc, char** argv) {
-  bool finite = argc == 2 && std::string(argv[1]) == "--finite-caps";
+  common_mode = argc == 2 && std::string(argv[1]) == "--common";
+  bool finite = common_mode || (argc == 2 && std::string(argv[1]) == "--finite-caps");
   if (argc == 2 && std::string(argv[1]) == "--coupled") coupled = true;
   else if (finite || (argc == 2 && std::string(argv[1]) == "--bisectors"))
     coupled = bisector_mode = true;
@@ -256,6 +305,7 @@ int main(int argc, char** argv) {
     p.resize(h * h * h);
   }
   if (bisector_mode && !bisectors::read(finite)) return 2;
+  if (common_mode && !common9::read()) return 2;
   int size;
   if (!(std::cin >> size) || size < 0 || size > 200 || (bisector_mode && size)) return 2;
   for (int j = 0; j < size; j++) {
@@ -265,7 +315,20 @@ int main(int argc, char** argv) {
     rules.push_back({a, b, c, (I(hi) << 64) + lo});
   }
   Range r = {-unit, unit / 2};
-  bool ok = check(p, {r, r, r}, 0, {edge, edge, edge});
+  allow_reduction = !std::getenv("KISSING_FULL_DEGREE");
+  int threads = 1;
+  if (const char* value = std::getenv("KISSING_THREADS")) {
+    std::string s(value);
+    if (s.empty() || s.size() > 3 || s.find_first_not_of("0123456789") != std::string::npos)
+      return 2;
+    threads = std::stoi(s);
+    if (threads < 1 || threads > 127) return 2;
+  }
+  bool ok = work.run(threads, [&, degree = d] {
+    d = degree;
+    h = d + 1;
+    return check(p, {r, r, r}, 0, {edge, edge, edge});
+  });
   std::cout << (ok ? "PASS" : "FAIL") << " boxes=" << visits << " multipliers=" << multipliers
             << "\n";
   return ok ? 0 : 1;

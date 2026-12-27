@@ -1,7 +1,8 @@
-# Unrestricted kissing bounds in 10–96D except 24D
+# Unrestricted kissing bounds in 9–96D except 24D
 
 The [comparison table](../README.md#unrestricted-records) gives 38 strict decreases. The comparison uses Gu in 11D and 12D and Kremer in 10D and 13–48D, excluding 24D.
-The [extension](EXTENDED.md) lists all 86 verified bounds and covers the new
+The [extension](EXTENDED.md) lists 87 verified bounds, including the
+[9D match at 361](COMMON.md),
 [bisector bounds in 10–16D](BISECTORS.md),
 [coupled certificates](EXTENDED.md#verifying-the-coupled-certificates) and
 [projected neighbor proof](BANDS.md) for 49–96D.
@@ -13,10 +14,10 @@ From the repository root, these commands verify the full matrices, the complete
 results table, the 30 comparison certificates and small positive and negative controls.
 
 ```sh
-python -B -S -m upper_bounds 10 11 12 13 14 15 16
+python -B -S -m upper_bounds --jobs 12 9 10 11 12 13 14 15 16
 python -B -S -m upper_bounds 17 18 48 72 96
 python -B -S -m upper_bounds --initial 40 41 42 43 44 45 46 47 48
-python -B -S -m upper_bounds
+python -B -S -m upper_bounds --jobs 40
 python -B -S -m upper_bounds --reference
 python -B -S -m unittest upper_bounds.test_certificates upper_bounds.test_bands upper_bounds.test_bisectors
 ```
@@ -25,6 +26,10 @@ The [reader](__main__.py) uses the Python standard library and compiles
 one temporary executable with `CXX` (default `c++`).
 All proof inputs are [local](#sources).
 For 49–96D the checker uses Python alone and certifies the two-point LP floor too.
+
+The [fast replay guide](FAST.md) explains the CPU budget, the optional
+24D control, and how to repeat the checks at full degree. The
+[9D search](COMMON.md#repeating-the-numerical-search) has a separate command.
 
 The proofs and comparison below describe the **earlier 30 bounds** (`--legacy`).
 Use `--initial` for the first certificate of that release.

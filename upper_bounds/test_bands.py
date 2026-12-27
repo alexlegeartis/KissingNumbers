@@ -9,6 +9,7 @@ from math import comb
 
 from .__main__ import (
     EXT,
+    NINE,
     RUN,
     check_band,
     check_direct,
@@ -39,14 +40,14 @@ class ExtensionTests(unittest.TestCase):
                 rows[nums[0]] = nums[1:]
         certs = json.loads((RUN / "certificates.json").read_text())
         edges = read_edges(certs) | read_bisectors(certs)
-        self.assertEqual(set(rows), set(range(10, 97)) - {24})
+        self.assertEqual(set(rows), set(range(9, 97)) - {24})
         for key, row in (certs | edges).items():
             n = int(key)
             prior = (certs[key]["N"] - 1 if key in certs else ADDITIONAL_PRIORS[key])
             bound = row["N"] - 1
             self.assertEqual(rows[n], [prior, bound, prior - bound])
             if key in edges:
-                data = json.loads(lzma.decompress((EXT / row["blocks"]).read_bytes()))
+                data = json.loads(lzma.decompress(((NINE if n == 9 else EXT) / row["blocks"]).read_bytes()))
                 self.assertEqual((data["n"], data["N"]), (n, bound + 1))
         for key, row in self.rows.items():
             n = int(key)
@@ -66,20 +67,13 @@ class ExtensionTests(unittest.TestCase):
             key = row["dimension"]
             n = int(key)
             bound = int(row["upper"])
-            if n == 9:
-                self.assertEqual(bound, 361)
-                self.assertTrue(row["evidence"].startswith("reference_"))
-                self.assertFalse(
-                    row["decrease"] or row["comparison"] or row["previous_upper"]
-                )
-                continue
             if n <= 48:
                 self.assertEqual(bound, certs[key]["N"] - 1)
                 self.assertEqual(row["evidence"], certs[key]["blocks"])
                 prior = refs[key]["upper"] if key in refs else ADDITIONAL_PRIORS[key]
                 self.assertEqual(
                     row["comparison"],
-                    {10: "Kremer_Wave_5", 11: "Gu_2026", 12: "Gu_2026"}.get(
+                    {9: "Kremer_Wave_5", 10: "Kremer_Wave_5", 11: "Gu_2026", 12: "Gu_2026"}.get(
                         n, "Cohn_2026_12_25"
                     ),
                 )

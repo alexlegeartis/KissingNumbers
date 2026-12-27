@@ -1,15 +1,15 @@
 # Unrestricted upper bounds through 96 dimensions
 
-**27 December 2026.** The checker verifies 86 upper bounds. It assumes
+**27 December 2026.** The checker verifies 87 upper bounds. It assumes
 unit vectors and inner products at most $1/2$ between distinct vectors.
 Every number below is an integer upper bound, with no symmetry assumption.
 The [CSV file](bounds_9_96.csv) includes all 87 requested dimensions.
-It uses Kremer in 10D, Gu in 11D and 12D, the 25 December bounds from 13D through
+It uses Kremer in 9D and 10D, Gu in 11D and 12D, the 25 December bounds from 13D through
 48D and the pure two-point LP floor thereafter. The first table below
 also isolates the changes since the first coupled 48D release at 834,580,000.
 
-- **9D**. The best upper bound in our [reviewed sources](https://github.com/alexlegeartis/KissingUpperBounds/blob/main/research/signed_harmonic/BOUNDS.md#sources) remains
-  361. We have no new 9D certificate.
+- **9D**. The [common-neighbor certificate](COMMON.md) excludes 362 and
+  matches Kremer’s 361 independently.
 - **10–16D**. The [bisector certificates](BISECTORS.md) improve Gu’s bounds in 11–12D, Kremer’s
   bounds in 10D and 13–15D and our earlier 7,311 in 16D.
 - **17–48D**. We exclude 24D throughout. All 31 other rows improve the
@@ -18,10 +18,10 @@ also isolates the changes since the first coupled 48D release at 834,580,000.
   over all degrees. The [MIT comparison table](https://dspace.mit.edu/entities/product/ad2b4535-57ab-43dc-8b6e-6a18c4001c0d)
   ends at 48. We make no claim of an exhaustive priority comparison.
 
-## Dimensions 10–48
+## Dimensions 9–48
 
 The starting column uses our [previous certificates](certificates.json)
-where available, [Kremer](https://github.com/calistra-labs/calistra-math-proofs/tree/ed6b6ad2b93a44d1bd4b8960de01589a9558e0ce/kissing-upper-bounds/wave5) in 10D,
+where available, [Kremer](https://github.com/calistra-labs/calistra-math-proofs/tree/ed6b6ad2b93a44d1bd4b8960de01589a9558e0ce/kissing-upper-bounds/wave5) in 9–10D,
 [Gu](https://doi.org/10.5281/zenodo.25225801) in 11–12D and the dated comparison for 13–15D, 17D and 18D.
 Each entry in the [bisector index](bisectors.json) or [coupled index](extension.json)
 gives the **excluded cardinality** $N$, the file and a SHA-256 digest of its
@@ -29,6 +29,7 @@ decompressed bytes. Taking subsets gives $\tau(n)\le N-1$.
 
 | n | Starting upper | Current upper | Decrease |
 |---:|---:|---:|---:|
+| 9 | 361 | 361 | 0 |
 | 10 | 550 | 548 | 2 |
 | 11 | 865 | 859 | 6 |
 | 12 | 1,347 | 1,346 | 1 |
@@ -166,12 +167,14 @@ of 2,545,610,861,876 by **40,604,632**.
 ## Replay
 
 From the repository root, the first command verifies three selected
-dimensions, the second checks all 80. The last reproduces the previous
-30 results. High dimensions require only the Python standard library.
+dimensions, the second checks all 87 entries in the CSV. The last
+reproduces the previous 30 results. High dimensions require only the Python standard library.
 The other rows use a temporary C++17 executable with signed 128-bit integers.
+The [fast replay guide](FAST.md) gives the full 9–96D command with the
+optional 24D control and explains the exact degree reduction.
 
 ```sh
 python -B -S -m upper_bounds 18 48 72
-python -B -S -m upper_bounds
+python -B -S -m upper_bounds --jobs 40
 python -B -S -m upper_bounds --legacy
 ```

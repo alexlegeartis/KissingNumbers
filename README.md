@@ -1,6 +1,6 @@
-# Kissing numbers in dimensions 10–96
+# Kissing numbers in dimensions 9–96
 
-A kissing configuration is a set of unit vectors with every pairwise inner product at most 1/2. This repository gives verified lower bounds in **70 dimensions** and verified upper bounds in **86 dimensions from 10 to 96**, excluding 24D.
+A kissing configuration is a set of unit vectors with every pairwise inner product at most 1/2. This repository gives verified lower bounds in **70 dimensions** and verified upper bounds in **87 dimensions from 9 to 96**, excluding 24D.
 
 [Lower bounds](#results-and-construction-history) · [Upper bounds](#unrestricted-records) · [Recent highlights](#recent-updates) · [History](HISTORY.md) · [Verification guide](RESEARCH_GUIDE.md) · [Verification coverage](SOTA_VERIFY.md) · [Sphere-packing companion](https://github.com/alexlegeartis/SpherePackings)
 
@@ -93,6 +93,8 @@ A kissing configuration is a set of unit vectors with every pairwise inner produ
 
 **27 December 2026.** We lowered the previous upper bounds in **38 dimensions**, covering 10–48D except 24D. In **48D** the upper bound fell from **846,960,383** to **834,573,813**, a decrease of **12,386,570 (1.462473%)**.
 
+In **9D** our [common-neighbor proof](upper_bounds/COMMON.md) gives **361**, matching [Kremer’s Wave 5](https://github.com/calistra-labs/calistra-math-proofs/tree/ed6b6ad2b93a44d1bd4b8960de01589a9558e0ce/kissing-upper-bounds/wave5). The 38 decreases above exclude this tie. The [parallel checker](upper_bounds/FAST.md) covers every dimension from 9 to 96, including the known sharp 24D bound on request.
+
 In **[49–96D](upper_bounds/EXTENDED.md#dimensions-4996)** all 48 upper bounds beat the certified optimum of the [two-point polynomial method](upper_bounds/BANDS.md#sharp-integer-comparison-for-the-two-point-lp) after rounding down. The largest relative gain is **3.252831% in 89D**. [Download all bounds in 9–96D except 24D as CSV](upper_bounds/bounds_9_96.csv).
 
 [Henry Cohn’s table](https://cohn.mit.edu/kissing-numbers/#data) credits A. Kravatskiy and this repository for **32 upper bounds** in **16–23D and 25–48D**. The [26 December snapshot at 21:21 UTC](upper_bounds/cohn_20261226_2121.json) matches our current bounds in **17–23D and 25–48D**. In **16D** it lists our earlier 7,311. Our [new certificates](upper_bounds/BISECTORS.md) improve the listed values in **10–16D**, including **7,272 in 16D**. The [replay guide](upper_bounds/README.md#replay) compares the releases.
@@ -103,7 +105,7 @@ The lower bounds $L$ use the [26 December snapshot](upper_bounds/cohn_20261226.j
 
 The [coupled certificates](upper_bounds/EXTENDED.md#verifying-the-coupled-certificates) check each triangle with its three edge contributions. In 10–16D, the [bisector inequality](upper_bounds/BISECTORS.md) also bounds how much the remaining points can contribute along each pair’s bisector. Each method links to its certificate.
 
-[Proof](upper_bounds/README.md#a-fixed-cardinality-inequality) · [Reproduce the 86 bounds](upper_bounds/README.md#replay) · [Earlier certificates](upper_bounds/README.md#sources)
+[Proof](upper_bounds/README.md#a-fixed-cardinality-inequality) · [Reproduce the 87 bounds](upper_bounds/README.md#replay) · [Earlier certificates](upper_bounds/README.md#sources)
 
 | n | Lower | Prior / source | Our upper | Decrease | Gain | Gap closed | Method |
 |---:|---:|---:|---:|---:|---:|---:|---|
@@ -187,8 +189,8 @@ The [coupled certificates](upper_bounds/EXTENDED.md#verifying-the-coupled-certif
 For the [unrestricted upper bounds](#unrestricted-records), run these commands from the repository root with Python 3.10+ and a C++17 compiler supporting `__int128`. All [proof inputs](upper_bounds/README.md#sources) are included.
 
 ```sh
-python -B -S -m upper_bounds 10 11 12 13 14 15 16  # bisectors
-python -B -S -m upper_bounds              # all 86 upper bounds
+python -B -S -m upper_bounds --jobs 12 9 10 11 12 13 14 15 16
+python -B -S -m upper_bounds --jobs 40    # all 87 bounds in the CSV
 python -B -S -m upper_bounds 16 23        # two examples
 python -B -S -m upper_bounds --reference  # 30 comparison certificates
 ```

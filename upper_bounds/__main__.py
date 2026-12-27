@@ -7,11 +7,14 @@ import lzma
 import os
 import subprocess
 import tempfile
+from concurrent.futures import ProcessPoolExecutor
 from fractions import Fraction as Q
+from functools import lru_cache
 from pathlib import Path
 
 from . import bands, two_point
 from .bounds import capacity, combine, pair_poly, pairbound, root, root_power
+from .common import capacities
 from .coupled import coupled
 from .kernel import build, cube, direct, dy, extra, increment
 from .wedges import price
@@ -21,8 +24,9 @@ RUN = HERE
 ARCHIVE = HERE / "calistra.json.xz"
 
 EXT = HERE
+NINE = EXT
 ADDITIONAL_PRIORS = {
-    "10": 550, "11": 865, "12": 1347, "13": 2062, "14": 3172,
+    "9": 361, "10": 550, "11": 865, "12": 1347, "13": 2062, "14": 3172,
     "15": 4851, "17": 10951, "18": 16368,
 }
 BANDS_SHA256 = "63f2dcd191e055e7e8b7ae75a30867d70f2d5a389cb216451d1c62f91c7bf164"
@@ -64,9 +68,10 @@ def read_edges(certs):
 
 def read_bisectors(certs):
     rows = json.loads((EXT / "bisectors.json").read_text())
-    if set(rows) != {str(n) for n in range(10, 17)}:
+    if set(rows) != {str(n) for n in range(9, 17)}:
         raise ValueError("incomplete bisector certificates")
-    prior = ADDITIONAL_PRIORS | {"16": certs["16"]["N"] - 1}
+    # The independent 9D proof matches the comparison upper.
+    prior = ADDITIONAL_PRIORS | {"9": ADDITIONAL_PRIORS["9"] + 1, "16": certs["16"]["N"] - 1}
     for key, row in rows.items():
         if (
             row["blocks"] != f"bisectors_{key}.json.xz"
@@ -85,7 +90,7 @@ def bisector_grid(data, bits, volume, axis):
         type(grid) is not int
         or not 0 <= grid <= bits
         or type(prices) is not list
-        or len(prices) not in (47, 68)
+        or len(prices) not in (47, 68, 227)
         or any(type(x) is not int or not 0 <= x <= 1 << 40 for x in prices)
     ):
         raise ValueError("invalid bisector parameters")
@@ -94,12 +99,16 @@ def bisector_grid(data, bits, volume, axis):
         return [-((-v) >> (bits - grid)) for v in values]
 
     prefix = (data["N"] - 2,)
-    if len(prices) == 68:
+    if len(prices) >= 68:
         # coupled() checks this dimension against the requested row.
         n = data.get("n")
         if type(n) is not int or not 4 <= n <= 48:
             raise ValueError("invalid finite-cap dimension")
         prefix += (n,)
+    if len(prices) == 227:
+        if n != 9 or not 3 <= data["N"] <= 362:
+            raise ValueError("invalid common-neighbor parameters")
+        prices = [*prices, *capacities()]
     return rescale(volume), rescale(axis), (*prefix, *prices)
 
 
@@ -109,6 +118,7 @@ def compile_checker(exe):
             os.getenv("CXX", "c++"),
             "-std=c++17",
             "-O3",
+            "-pthread",
             "-fno-strict-overflow",
             str(HERE / "triple.cpp"),
             "-o",
@@ -118,7 +128,7 @@ def compile_checker(exe):
     )
 
 
-def triple(exe, d, ordinates, rules=(), bits=0, *, edge=None, bisectors=None):
+def triple(exe, d, ordinates, rules=(), bits=0, *, edge=None, bisectors=None, threads=1):
     if len(ordinates) != (d + 1) ** 3:
         raise ValueError("wrong number of ordinates")
     data = str(d) + "\n" + " ".join(map(str, ordinates)) + "\n"
@@ -129,10 +139,12 @@ def triple(exe, d, ordinates, rules=(), bits=0, *, edge=None, bisectors=None):
         command.append("--bisectors" if bisectors is not None else "--coupled")
         data += " ".join(map(str, edge)) + "\n"
     if bisectors is not None:
-        if edge is None or rules or len(bisectors) not in (48, 70):
+        if edge is None or rules or len(bisectors) not in (48, 70, 388):
             raise ValueError("incompatible bisector arguments")
         if len(bisectors) == 70:
             command[-1] = "--finite-caps"
+        elif len(bisectors) == 388:
+            command[-1] = "--common"
         data += " ".join(map(str, bisectors)) + "\n"
     data += str(len(rules)) + "\n"
     for a, b, c, t in rules:
@@ -140,7 +152,8 @@ def triple(exe, d, ordinates, rules=(), bits=0, *, edge=None, bisectors=None):
         value = (t * 2**bits) // 1
         data += " ".join(map(str, (a, b, c, *divmod(value, 1 << 64)))) + "\n"
     result = subprocess.run(
-        command, input=data, text=True, capture_output=True, check=False
+        command, input=data, text=True, capture_output=True, check=False,
+        env=dict(os.environ, KISSING_THREADS=str(threads)),
     )
     if result.returncode or not result.stdout.startswith("PASS "):
         raise ValueError("triple check failed " + result.stderr + result.stdout)
@@ -193,14 +206,16 @@ def check(n, seed, reference, cert, exe):
     return N - 1, gap, status
 
 
-def check_direct(n, reference, cert, exe):
+def check_direct(n, reference, cert, exe, threads=1):
     """Independent dyadic certificate. The comparison matrices are unnecessary here."""
     N = cert["N"]
-    if type(N) is not int or not 3 <= N <= reference["upper"] or not 4 <= n <= 48:
+    limit = reference["upper"] + (n == 9)
+    if type(N) is not int or not 3 <= N <= limit or not 4 <= n <= 48:
         raise ValueError("bad dimension or cardinality")
     priced = cert["blocks"] == f"bisectors_{n}.json.xz"
     joint = priced or cert["blocks"] in (f"coupled_{n}.json.xz", f"edges_{n}.json.xz")
-    path = EXT / cert["blocks"] if joint else RUN / f"blocks_{n}.json.xz"
+    directory = NINE if n == 9 else EXT
+    path = directory / cert["blocks"] if joint else RUN / f"blocks_{n}.json.xz"
     raw = lzma.decompress(path.read_bytes())
     if cert["blocks"] != path.name or hashlib.sha256(raw).hexdigest() != cert["sha256"]:
         raise ValueError("block certificate hash mismatch")
@@ -211,7 +226,7 @@ def check_direct(n, reference, cert, exe):
         terms = None
         if priced:
             volume, axis, terms = bisector_grid(data, bits, volume, axis)
-        status = triple(exe, d, volume, edge=axis, bisectors=terms)
+        status = triple(exe, d, volume, edge=axis, bisectors=terms, threads=threads)
         return N - 1, margin, status
     if (data["n"], data["N"], data["bits"]) != (n, N, 90) or not 2 <= d <= 32:
         raise ValueError("block certificate parameters")
@@ -248,6 +263,49 @@ def check_direct(n, reference, cert, exe):
     return N - 1, gap, status
 
 
+@lru_cache(maxsize=1)
+def comparison_archive():
+    return json.loads(lzma.decompress(ARCHIVE.read_bytes()))
+
+
+def sharp24():
+    """The sign is manifest from the factors on [-1, 1/2]."""
+    from .cap_polynomials import coefficients, times
+
+    p = [Q(1)]
+    for root in (-1, Q(1, 2)):
+        p = times(p, [-root, 1])
+    for root in (Q(-1, 2), Q(-1, 4), 0, Q(1, 4)):
+        p = times(p, times([-root, 1], [-root, 1]))
+    f = coefficients(p, 24)
+    if min(f) < 0 or f[0] <= 0 or sum(f) != 196560 * f[0]:
+        raise ValueError("invalid 24D LP polynomial")
+    return 196560
+
+
+def verify_row(task):
+    n, data, refs, exe, threads = task
+    if n == 24:
+        return f"PASS tau(24) <= {sharp24()} two-point LP"
+    if n >= 49:
+        upper, lp = check_band(n, data)
+        return f"PASS tau({n}) <= {upper} two-point LP floor={lp}"
+    key = str(n)
+    ref = refs[key] if key in refs else {"upper": ADDITIONAL_PRIORS[key]}
+    if data is not None and "blocks" in data:
+        upper, gap, status = check_direct(n, ref, data, exe, threads)
+    else:
+        archive = comparison_archive()
+        if set(archive) != set(refs):
+            raise ValueError("inconsistent comparison archive")
+        raw = archive[key]
+        if hashlib.sha256(raw.encode()).hexdigest() != ref["sha256"]:
+            raise ValueError("seed hash mismatch")
+        upper, gap, status = check(n, json.loads(raw), ref, data, exe)
+    # The displayed decimal only describes the exact positive margin.
+    return f"{status} tau({n}) <= {upper} margin={float(gap):.8g}"
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -274,14 +332,19 @@ def main():
         action="store_true",
         help="Replay the 30 bounds before the extension to 96D",
     )
+    parser.add_argument(
+        "--jobs", type=int, default=1, metavar="J",
+        help="Total CPU budget for independent rows and C++ subdivision (default 1)",
+    )
     args = parser.parse_args()
+    if not 1 <= args.jobs <= 127:
+        parser.error("--jobs must be between 1 and 127")
     refs = json.loads((HERE / "reference.json").read_text())
     certs = json.loads((HERE / "certificates.json").read_text())
     if args.initial:
         certs = {key: row.get("initial", row) for key, row in certs.items()}
     if args.previous:
         certs = {key: row.get("previous", row) for key, row in certs.items()}
-    archive = None
     if set(refs) != set(certs) or set(certs) != {
         "16",
         "19",
@@ -296,38 +359,30 @@ def main():
     if not (args.initial or args.previous or args.reference or args.legacy):
         table = certs | read_edges(certs) | read_bisectors(certs) | read_bands()
     dims = args.dimension or sorted(map(int, table))
+    if 24 in dims and "9" in table:
+        table["24"] = None
     for n in dims:
         if str(n) not in table:
             parser.error(f"no certificate for dimension {n} in this run")
     with tempfile.TemporaryDirectory() as tmp:
         exe = Path(tmp) / "check"
-        if any(n <= 48 for n in dims):
+        if any(n <= 48 and n != 24 for n in dims):
             compile_checker(exe)
-        for n in dims:
-            key = str(n)
-            if n >= 49:
-                upper, lp = check_band(n, table[key])
-                print(f"PASS tau({n}) <= {upper} two-point LP floor={lp}", flush=True)
-                continue
-            data = None if args.reference else table[key]
-            if key not in refs:
-                # The public release only bundles 30 older comparison seeds.
-                ref = {"upper": ADDITIONAL_PRIORS[key]}
-            else:
-                ref = refs[key]
-            if data is not None and "blocks" in data:
-                upper, gap, status = check_direct(n, ref, data, exe)
-            else:
-                if archive is None:
-                    archive = json.loads(lzma.decompress(ARCHIVE.read_bytes()))
-                    if set(archive) != set(refs):
-                        raise ValueError("inconsistent comparison archive")
-                raw = archive[key]
-                if hashlib.sha256(raw.encode()).hexdigest() != ref["sha256"]:
-                    raise ValueError("seed hash mismatch")
-                upper, gap, status = check(n, json.loads(raw), ref, data, exe)
-            # The displayed decimal only describes the exact positive margin.
-            print(f"{status} tau({n}) <= {upper} margin={float(gap):.8g}", flush=True)
+        # One process per concurrent row. Extra threads are used only by
+        # the C++ checker, while its parent waits. Keep the sum within J.
+        workers = min(args.jobs, len(dims))
+        threads = args.jobs // workers
+        tasks = [
+            (n, None if args.reference else table[str(n)], refs, exe, threads)
+            for n in dims
+        ]
+        if workers == 1:
+            for task in tasks:
+                print(verify_row(task), flush=True)
+        else:
+            with ProcessPoolExecutor(max_workers=workers) as pool:
+                for line in pool.map(verify_row, tasks):
+                    print(line, flush=True)
     print(f"PASS {len(dims)} unrestricted bounds")
 
 

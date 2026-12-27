@@ -146,12 +146,14 @@ def bern_map(d):
     return scale(
         [
             [
-                sum(
-                    Q(
-                        (-1) ** (p - i) * comb(r, i) * comb(d - r, p - i),
-                        2**i * comb(d, p),
-                    )
-                    for i in range(p + 1)
+                # Clear 2^p inside the integer convolution. Construct just
+                # one rational per matrix entry, even for an edge of degree 104.
+                Q(
+                    sum(
+                        (-2) ** (p - i) * comb(r, i) * comb(d - r, p - i)
+                        for i in range(max(0, p - d + r), min(r, p) + 1)
+                    ),
+                    2**p * comb(d, p),
                 )
                 for p in range(d + 1)
             ]

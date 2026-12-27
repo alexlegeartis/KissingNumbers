@@ -42,6 +42,8 @@ class HarmonicTests(unittest.TestCase):
         extension = read_edges(certs)
         bisectors = read_bisectors(certs)
         certs.update(extension | bisectors)
+        # The independent 9D certificate is a tie, outside the records table.
+        self.assertEqual(certs.pop("9")["N"] - 1, 361)
         self.assertEqual(set(certs), {str(n) for n in range(10, 49) if n != 24})
         readme = (HERE.parent / "README.md").read_text(encoding="utf-8")
         snapshot = json.loads((HERE.parent / "common/cohn_20261225.json").read_text())
