@@ -4,6 +4,8 @@ Dated milestones and comparison history retained from the main README. [Current 
 
 ## Recent updates
 
+27 December 2026 — [A class of 16,500 signed P48p heads](verifications/improved/dim49-59-p48-exchanges/) and exchanges between tail lines improve all eleven bounds in 49–59D. In 56D we reach **54,382,653**, up **20,626** from [Joshua Smandych’s PR #6](https://github.com/alexlegeartis/KissingNumbers/pull/6). In 59D we reach **57,311,506**, up **135,388** from the previous repository result.
+
 27 December 2026 — [Five sign cosets](verifications/improved/dim38-five-sign-cosets/) raise the 38D lower bound to **710,652**. Puncturing a binary code of distance six gives 640 sign rows on a projective line, up from 512. A separate coordinate check covers all 252,512,777,226 pairs.
 
 27 December 2026 — [Cycle matchings in 31D](verifications/improved/dim31-e7-hexagons/) give **275,726 points**, up **19,210** from 256,516. Trading 64 points for 80 raises the first E7 section result of 275,710 by 16. The coordinate check covers all 38,012,275,675 pairs. No further point from this lattice shell fits.

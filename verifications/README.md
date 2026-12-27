@@ -7,7 +7,7 @@ shows where the doors are shut.
 
 ## [`improved/`](improved/) — all 70 claims, including retained historical records
 
-320 packages, one per **construction idea** rather than one per dimension, because several
+321 packages, one per **construction idea** rather than one per dimension, because several
 ideas each cover a range. Each package reports its own construction. Earlier results are retained constructions.
 For the strongest registered bound in each dimension see [RESULTS.md](../RESULTS.md). The index also links
 to replay scripts and helpers omitted from those documents, including frozen proofs.
@@ -40,6 +40,7 @@ to replay scripts and helpers omitted from those documents, including frozen pro
 | [`dim35-37-octad-rebuild`](improved/dim35-37-octad-rebuild/) | 35, 36, 37 | Rebuilt octads from Lin and projective codes, signed families and reciprocal stars |
 | [`dim33-38-joint-sign-exchanges`](improved/dim33-38-joint-sign-exchanges/) | 33, 34, 38 | Joint support and sign exchanges with an offline proof of all layers |
 | [`dim41-45-tilted-exchanges`](improved/dim41-45-tilted-exchanges/) | 41, 43–45 | Local exchanges of tilted rays and an exact rotation in the 44D section |
+| [`dim49-59-p48-exchanges`](improved/dim49-59-p48-exchanges/) | 49–59 | A class of 16,500 signed P48p heads and exchanges between tail lines |
 | [`dim49-59-p48-reassignment`](improved/dim49-59-p48-reassignment/) | 49–59 | A signed class of 16,462 P48p heads, disjoint assignments and exact tail checks |
 | [`dim89-96-heads-and-rows`](improved/dim89-96-heads-and-rows/) | 89–96 | Signed triality heads, multiple ternary phases and six-row replacements |
 | [`dim28-31-quaternary-frames`](improved/dim28-31-quaternary-frames/) | 28, 31 | Quaternary frames with 224,656 and 251,942 points and complete pair checks |
@@ -323,7 +324,7 @@ to replay scripts and helpers omitted from those documents, including frozen pro
 | [`dim38-leech-large-codimension`](improved/dim38-leech-large-codimension/) | 38 | apparently new |
 | [`dim39-ers-constant-weight`](improved/dim39-ers-constant-weight/) | 39 | apparently new — but check Sun–Wang's latest revision |
 | [`dim41-46-p48-heads`](improved/dim41-46-p48-heads/) | 41–46 | earlier 41–44D configurations and current 45–46D configurations, including coordinated 45D motion, with exact head geometry and inherited body populations |
-| [`dim49-63-p48-caps`](improved/dim49-63-p48-caps/) | 49–63 | current in 49–59D; retained 60D and cap counts in 61–63D are superseded by October code constructions |
+| [`dim49-63-p48-caps`](improved/dim49-63-p48-caps/) | 49–63 | Earlier P48p cap construction and automorphism generators |
 | [`dim62-63-ers-chain`](improved/dim62-63-ers-chain/) | 62, 63 | retained chain, superseded by the October central sections |
 | [`dim68-69-gamma72-cross-sections`](improved/dim68-69-gamma72-cross-sections/) | 68, 69 | retained central and affine Gamma72 proofs; current bounds use the extended D7 moment package |
 | [`dim70-71-gamma72-cross-sections`](improved/dim70-71-gamma72-cross-sections/) | 70, 71 | apparently new — **the claim most in need of a literature check** |

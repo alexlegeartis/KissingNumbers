@@ -3,17 +3,17 @@
 | n | Historical tau(n) >= | Historical source | Current registry |
 |---|---|---|---:|
 | 48 | 52 416 000 | Cohn's table: Leech-Sloane 1971 (P_48) | — |
-| 49 | 52 431 600 | **this work** -- pointwise P48 refill with ownership rerouting; two exact head proofs, exact tails and poles, complete-coordinate disjointness | 52 432 464 |
-| 50 | 52 462 800 | **this work** -- pointwise P48 refill with ownership rerouting; two exact head proofs, exact tails and poles, complete-coordinate disjointness | 52 465 392 |
-| 51 | 52 509 596 | **this work** -- pointwise P48 refill with ownership rerouting; two exact head proofs, exact tails and poles, complete-coordinate disjointness | 52 514 771 |
-| 52 | 52 603 116 | **this work** -- pointwise P48 refill with ownership rerouting; two exact head proofs, exact tails and poles, complete-coordinate disjointness | 52 613 424 |
-| 53 | 52 727 584 | **this work** -- pointwise P48 refill with ownership rerouting; two exact head proofs, exact tails and poles, complete-coordinate disjointness | 52 744 707 |
-| 54 | 52 975 804 | **this work** -- pointwise P48 refill with ownership rerouting; two exact head proofs, exact tails and poles, complete-coordinate disjointness | 53 006 555 |
-| 55 | 53 392 162 | **this work** -- pointwise P48 refill with ownership rerouting; two exact head proofs, exact tails and poles, complete-coordinate disjointness | 53 445 426 |
-| 56 | 54 260 992 | **this work** -- pointwise P48 refill with ownership rerouting; two exact head proofs, exact tails and poles, complete-coordinate disjointness | 54 359 819 |
-| 57 | 54 757 822 | **this work** -- pointwise P48 refill with ownership rerouting; two exact head proofs, exact tails and poles, complete-coordinate disjointness | 54 882 208 |
-| 58 | 56 266 316 | **this work** -- pointwise P48 refill with ownership rerouting; two exact head proofs, exact tails and poles, complete-coordinate disjointness | 56 462 761 |
-| 59 | 56 948 468 | **this work** -- pointwise P48 refill with ownership rerouting; two exact head proofs, exact tails and poles, complete-coordinate disjointness | 57 176 118 |
+| 49 | 52 431 600 | **this work** -- pointwise P48 refill with ownership rerouting; two exact head proofs, exact tails and poles, complete-coordinate disjointness | 52 432 502 |
+| 50 | 52 462 800 | **this work** -- pointwise P48 refill with ownership rerouting; two exact head proofs, exact tails and poles, complete-coordinate disjointness | 52 465 506 |
+| 51 | 52 509 596 | **this work** -- pointwise P48 refill with ownership rerouting; two exact head proofs, exact tails and poles, complete-coordinate disjointness | 52 515 008 |
+| 52 | 52 603 116 | **this work** -- pointwise P48 refill with ownership rerouting; two exact head proofs, exact tails and poles, complete-coordinate disjointness | 52 613 938 |
+| 53 | 52 727 584 | **this work** -- pointwise P48 refill with ownership rerouting; two exact head proofs, exact tails and poles, complete-coordinate disjointness | 52 745 725 |
+| 54 | 52 975 804 | **this work** -- pointwise P48 refill with ownership rerouting; two exact head proofs, exact tails and poles, complete-coordinate disjointness | 53 009 079 |
+| 55 | 53 392 162 | **this work** -- pointwise P48 refill with ownership rerouting; two exact head proofs, exact tails and poles, complete-coordinate disjointness | 53 452 223 |
+| 56 | 54 260 992 | **this work** -- pointwise P48 refill with ownership rerouting; two exact head proofs, exact tails and poles, complete-coordinate disjointness | 54 382 653 |
+| 57 | 54 757 822 | **this work** -- pointwise P48 refill with ownership rerouting; two exact head proofs, exact tails and poles, complete-coordinate disjointness | 54 918 662 |
+| 58 | 56 266 316 | **this work** -- pointwise P48 refill with ownership rerouting; two exact head proofs, exact tails and poles, complete-coordinate disjointness | 56 560 369 |
+| 59 | 56 948 468 | **this work** -- pointwise P48 refill with ownership rerouting; two exact head proofs, exact tails and poles, complete-coordinate disjointness | 57 311 506 |
 | 60 | 58 627 711 | **this work** -- pointwise P48 refill with ownership rerouting; two exact head proofs, exact tails and poles, complete-coordinate disjointness | 86 423 592 |
 | 61 | 88 260 394 | **this work** -- shared parity-compatible Hamming layers, binary compression and central sections; exact code and geometry replay | 122 604 210 |
 | 62 | 121 824 268 | **this work** -- shared parity-compatible Hamming layers, binary compression and central sections; exact code and geometry replay | 173 733 268 |

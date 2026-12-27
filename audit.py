@@ -1004,9 +1004,13 @@ for _package, _script, _fields in (
     for _d, _field in _fields.items():
         add(_d, _values[_field], _package, _script + ': exact layer and angle checks')
 
-# The two new packages record both the construction ledger and its comparator.
+# Check the construction ledgers against their respective comparators.
+_p48_previous = {}
+_p48_pr6 = {51: 52514772, 52: 52613431, 53: 52744740,
+            54: 53006672, 55: 53445925, 56: 54362027}
 for _package, _dimensions in (
         ('dim49-59-p48-reassignment', range(49, 60)),
+        ('dim49-59-p48-exchanges', range(49, 60)),
         ('dim89-96-heads-and-rows', range(89, 97))):
     with io.open(os.path.join(IMP, _package, 'claims.json'), encoding='utf-8') as _file:
         _records = json.load(_file)
@@ -1016,6 +1020,11 @@ for _package, _dimensions in (
         _d = _r['dimension']
         if _d <= 59:
             _size = 52416000 + _r['retained'] + _r['refill'] + _r['pure'] + _r['exceptional'] - _r['retired']
+            if _package == 'dim49-59-p48-reassignment':
+                _p48_previous[_d] = _size
+            elif (_r['previous'] != _p48_previous[_d] or _r['local'] != 16500
+                  or _r['comparison'] != _p48_pr6.get(_d, _p48_previous[_d])):
+                bad(_package + ': incorrect P48p class size or comparator for %dD' % _d)
         else:
             _size = _r['base'] + _r['added'] - _r['removed']
         if _size != _r['lower_bound'] or _size - _r['comparison'] != _r['gain'] or _r['gain'] <= 0:
@@ -3191,6 +3200,7 @@ if '--write-results' in sys.argv and not fail:
         'dim39-binary-orthoplex-cosets-834460': 'Orthoplex of affine binary cosets',
         'dim40-joint-octad-star-rebuild': 'Joint octad and star rebuild',
         'dim49-59-p48-reassignment': 'Signed class of 16,462 P48p heads and disjoint ownership',
+        'dim49-59-p48-exchanges': 'P48p class of 16,500 and exchanges between tail lines',
         'dim89-96-heads-and-rows': 'Signed heads, multiple ternary phases and six-row replacements',
         'dim59-p48-signed103': 'Eight-for-six pure-tail exchange',
         'dim60-joint-parity-banks': 'Joint parity rephasing on the D4 fold',
@@ -3475,6 +3485,8 @@ if '--write-results' in sys.argv and not fail:
     out.append('27 December 2026 — [Tournaments on four E8 blocks](verifications/improved/dim32-34-e8-tournaments/) raise 32D by 7,936 to **428,480**. The 1,600 representatives determine both the four-root words and the triangle orientations. A separate check shows that the 32D set admits no further point from its lattice shell. Orthogonal extensions give **430,530 in 33D** and **432,836 in 34D**.')
     out.append("")
     out.append('27 December 2026 — [A 37D exchange](verifications/improved/dim37-two-octad-extension/) replaces 57 octads by 59 and selects new stars. Two additional octads gain 256 points and two fewer reciprocal pairs cost eight. The result is **601,356 points**, up 248.')
+    out.append("")
+    out.append('27 December 2026 — [A class of 16,500 signed P48p heads](verifications/improved/dim49-59-p48-exchanges/) and exchanges between tail lines improve all eleven bounds in 49–59D. In 56D we reach **54,382,653**, up **20,626** from [Joshua Smandych’s PR #6](https://github.com/alexlegeartis/KissingNumbers/pull/6). In 59D we reach **57,311,506**, up **135,388** from the previous repository result.')
     out.append("")
     out.append('27 December 2026 — [Five sign cosets](verifications/improved/dim38-five-sign-cosets/) raise the 38D lower bound to **710,652**. Puncturing a binary code of distance six gives 640 sign rows on a projective line, up from 512. A separate coordinate check covers all 252,512,777,226 pairs.')
     out.append("")

@@ -14,6 +14,8 @@
 
 27 December 2026 — [A 37D exchange](verifications/improved/dim37-two-octad-extension/) replaces 57 octads by 59 and selects new stars. Two additional octads gain 256 points and two fewer reciprocal pairs cost eight. The result is **601,356 points**, up 248.
 
+27 December 2026 — [A class of 16,500 signed P48p heads](verifications/improved/dim49-59-p48-exchanges/) and exchanges between tail lines improve all eleven bounds in 49–59D. In 56D we reach **54,382,653**, up **20,626** from [Joshua Smandych’s PR #6](https://github.com/alexlegeartis/KissingNumbers/pull/6). In 59D we reach **57,311,506**, up **135,388** from the previous repository result.
+
 27 December 2026 — [Five sign cosets](verifications/improved/dim38-five-sign-cosets/) raise the 38D lower bound to **710,652**. Puncturing a binary code of distance six gives 640 sign rows on a projective line, up from 512. A separate coordinate check covers all 252,512,777,226 pairs.
 
 27 December 2026 — [Sign layers on projective lines](verifications/improved/dim38-40-projective-sign-layers/) give **710,524 in 38D**, **951,700 in 39D** and **1,355,696 in 40D**. The new points use 18 or 19 axes of a single line. Parity checks and a rational rotation allow gains of 512, 1,024 and 4,096 over the preceding constructions.
@@ -438,17 +440,17 @@ The 28 October fill/correct continuation gives 13290553536 in 96D (+294912 over 
 | 44 | 4 153 600 | **4 940 978** | 1.19 | `heads` | [Local exchanges and a larger rotation](verifications/improved/dim43-45-wider-exchanges/) |
 | 45 | 7 380 090 | **7 669 363** | 1.04 | `heads` | [New sections with 438 affine families in 43D and 16 groups in 45D](verifications/improved/dim43-45-rebuilt-sections/) |
 | 46 | 12 309 600 | **13 387 797** | 1.09 | `heads` | [independently normalized P48n body families with rational heads, partial-family 43D points and coordinated 45D motion; angles and exact ranks replay using inherited body populations](verifications/improved/dim41-46-p48-heads/) |
-| 49 | 52 416 002 | **52 432 464** | 1.00 | `classes` | [Signed class of 16,462 P48p heads and disjoint ownership](verifications/improved/dim49-59-p48-reassignment/) |
-| 50 | 52 416 006 | **52 465 392** | 1.00 | `classes` | [Signed class of 16,462 P48p heads and disjoint ownership](verifications/improved/dim49-59-p48-reassignment/) |
-| 51 | 52 416 012 | **52 514 771** | 1.00 | `classes` | [Signed class of 16,462 P48p heads and disjoint ownership](verifications/improved/dim49-59-p48-reassignment/) |
-| 52 | 52 416 024 | **52 613 424** | 1.00 | `classes` | [Signed class of 16,462 P48p heads and disjoint ownership](verifications/improved/dim49-59-p48-reassignment/) |
-| 53 | 52 416 040 | **52 744 707** | 1.01 | `classes` | [Signed class of 16,462 P48p heads and disjoint ownership](verifications/improved/dim49-59-p48-reassignment/) |
-| 54 | 52 416 072 | **53 006 555** | 1.01 | `classes` | [Signed class of 16,462 P48p heads and disjoint ownership](verifications/improved/dim49-59-p48-reassignment/) |
-| 55 | 52 416 126 | **53 445 426** | 1.02 | `classes` | [Signed class of 16,462 P48p heads and disjoint ownership](verifications/improved/dim49-59-p48-reassignment/) |
-| 56 | 52 416 240 | **54 359 819** | 1.04 | `classes` | [Signed class of 16,462 P48p heads and disjoint ownership](verifications/improved/dim49-59-p48-reassignment/) |
-| 57 | 52 416 306 | **54 882 208** | 1.05 | `classes` | [Signed class of 16,462 P48p heads and disjoint ownership](verifications/improved/dim49-59-p48-reassignment/) |
-| 58 | 52 416 510 | **56 462 761** | 1.08 | `classes` | [Signed class of 16,462 P48p heads and disjoint ownership](verifications/improved/dim49-59-p48-reassignment/) |
-| 59 | 52 416 604 | **57 176 118** | 1.09 | `classes` | [Signed class of 16,462 P48p heads and disjoint ownership](verifications/improved/dim49-59-p48-reassignment/) |
+| 49 | 52 416 002 | **52 432 502** | 1.00 | `classes` | [P48p class of 16,500 and exchanges between tail lines](verifications/improved/dim49-59-p48-exchanges/) |
+| 50 | 52 416 006 | **52 465 506** | 1.00 | `classes` | [P48p class of 16,500 and exchanges between tail lines](verifications/improved/dim49-59-p48-exchanges/) |
+| 51 | 52 416 012 | **52 515 008** | 1.00 | `classes` | [P48p class of 16,500 and exchanges between tail lines](verifications/improved/dim49-59-p48-exchanges/) |
+| 52 | 52 416 024 | **52 613 938** | 1.00 | `classes` | [P48p class of 16,500 and exchanges between tail lines](verifications/improved/dim49-59-p48-exchanges/) |
+| 53 | 52 416 040 | **52 745 725** | 1.01 | `classes` | [P48p class of 16,500 and exchanges between tail lines](verifications/improved/dim49-59-p48-exchanges/) |
+| 54 | 52 416 072 | **53 009 079** | 1.01 | `classes` | [P48p class of 16,500 and exchanges between tail lines](verifications/improved/dim49-59-p48-exchanges/) |
+| 55 | 52 416 126 | **53 452 223** | 1.02 | `classes` | [P48p class of 16,500 and exchanges between tail lines](verifications/improved/dim49-59-p48-exchanges/) |
+| 56 | 52 416 240 | **54 382 653** | 1.04 | `classes` | [P48p class of 16,500 and exchanges between tail lines](verifications/improved/dim49-59-p48-exchanges/) |
+| 57 | 52 416 306 | **54 918 662** | 1.05 | `classes` | [P48p class of 16,500 and exchanges between tail lines](verifications/improved/dim49-59-p48-exchanges/) |
+| 58 | 52 416 510 | **56 560 369** | 1.08 | `classes` | [P48p class of 16,500 and exchanges between tail lines](verifications/improved/dim49-59-p48-exchanges/) |
+| 59 | 52 416 604 | **57 311 506** | 1.09 | `classes` | [P48p class of 16,500 and exchanges between tail lines](verifications/improved/dim49-59-p48-exchanges/) |
 | 60 | 52 416 841 | **86 423 592** | 1.65 | `classes` | [Joint parity rephasing on the D4 fold](verifications/improved/dim60-joint-parity-banks/) |
 | 61 | 52 417 154 | **122 604 210** | 2.34 | `codes` | [Joint Hamming-bank transfer](verifications/improved/dim61-joint-hamming-transfer/) |
 | 62 | 52 417 932 | **173 733 268** | 3.31 | `codes` | [Four spike prefixes with a Kerdock subcode](verifications/improved/dim62-dg-fourth-kerdock/) |
@@ -494,7 +496,7 @@ bound is known in any dimension here, so no value below is known to be optimal -
 
 | status | dims | what it means | why |
 |---|---|---|---|
-| `classes` | 49-59 (11) | larger class families or improved direction and pole codes can help | signed P48p class, isometry choices and collision-dependent insertions (dim49-59-p48-reassignment/verify.py) |
+| `classes` | 49-59 (11) | larger class families or improved direction and pole codes can help | P48p class of 16,500 and exchanges between tail lines (dim49-59-p48-exchanges/verify.py) |
 | `classes` | 60 (1) | larger class families or improved direction and pole codes can help | signed P48 mother-class exchanges with individual ownership; complete finite class and tail checks, independent full seed proof, and published mother-shell inputs (dim49-60-p48-signed-refill/verify.py) |
 | `codes` | 31 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | Cycle matchings in three E8 blocks and an E7 section (dim31-e7-hexagons/verify.py) |
 | `codes` | 32 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | Split triangles on heavy antipodal pairs in four E8 blocks (dim32-e8-split-triangles/verify.py) |
@@ -557,7 +559,7 @@ refreshed table, not more search.
 | 44 | `dim43-45-wider-exchanges` | verify.py: local exchanges and a common rotation with exact displacement bounds |
 | 45 | `dim43-45-rebuilt-sections` | verify45.py: 16 groups and exact displacement and contact checks |
 | 46 | `dim41-46-p48-heads` | verify.py (integer angles and exact ranks; inherited population tables, not a fresh body enumeration) |
-| 49-59 | `dim49-59-p48-reassignment` | verify.py: changed layers and exact population ledger |
+| 49-59 | `dim49-59-p48-exchanges` | verify.py: changed layers and exact population ledger |
 | 60 | `dim60-joint-parity-banks` | verify.py: exact incremental certificate replay |
 | 61 | `dim61-joint-hamming-transfer` | verify.py: exact incremental certificate replay |
 | 62 | `dim62-dg-fourth-kerdock` | verify.py: exact incremental certificate replay |
