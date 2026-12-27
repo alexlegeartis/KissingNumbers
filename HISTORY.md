@@ -34,6 +34,8 @@ Dated milestones and comparison history retained from the main README. [Current 
 
 26 December 2026 — [Leech shell deformations and exchanges](verifications/improved/dim25-31-leech-recombinations/) match Ma’s 25D and Takhanov’s 26–31D lower bounds. The seven configurations differ from their inputs in the number of unpaired points. The 25D construction permits **77,239 independent height choices**. The 31D construction changes **62,030 directions** and raises our previous count by **3,210** to **255,152**.
 
+27 December 2026 — [Joint exchanges in 41D and 42D](verifications/improved/dim41-42-neighbor-exchanges/) give **1,460,160 points in 41D** (+57) and **1,992,777 in 42D** (+1,302). We insert short bodies and refit the neighboring directions together.
+
 27 December 2026 — [Nine movable groups in 45D](verifications/improved/dim45-nine-movable-groups/) give **7,672,846 points** (+3,483). Jointly fitting 969,003 directions accommodates three new groups of 1,161 points each without any deletions.
 
 27 December 2026 — [A larger exchange in 41D](verifications/improved/dim41-short-body-exchange/) gives **1,460,103 points** (+27). We fit 27 more short bodies and 72 neighbors together with the polar exchange.

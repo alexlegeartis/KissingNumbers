@@ -696,7 +696,8 @@ STATUS[90] = ('codes', 'simultaneous phase choices on marked QR words (dim89-96-
 for _d in range(94, 97):
     STATUS[_d] = ('codes', 'mixed row selection followed by a six-site packing (dim89-96-heads-and-rows/verify.py)')
 
-STATUS[41] = ('heads', 'Short bodies and two polar simplices (dim41-short-body-exchange/verify.py)')
+STATUS[41] = ('heads', 'Joint exchange of 1,920 neighbors (dim41-42-neighbor-exchanges/verify.py)')
+STATUS[42] = ('heads', 'Movable neighbors of short bodies (dim41-42-neighbor-exchanges/verify.py)')
 STATUS[43] = ('heads', 'Coupled displacements of 344,529 directions (dim43-coupled-displacements/verify.py)')
 STATUS[44] = ('heads', '17 rays and a common rotation (dim43-45-wider-exchanges/verify.py)')
 STATUS[45] = ('heads', 'A₃ section with nine jointly fitted groups (dim45-nine-movable-groups/verify.py)')
