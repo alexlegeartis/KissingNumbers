@@ -1,0 +1,7 @@
+Dimension 25
+Directions 197601
+Unordered pairs 19522978800
+Near pairs checked by integer squares 6733322
+Pairs at 60 degrees 435574658
+Pairs below 60 degrees 0
+PASS  K(25) >= 197601

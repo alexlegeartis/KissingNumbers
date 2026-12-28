@@ -1,0 +1,6 @@
+Directions 197601
+Unordered pairs 19522978800
+Arbitrary-precision comparisons 10088149
+Pairs at 60 degrees 435574658
+Pairs below 60 degrees 0
+PASS  K(25) >= 197601

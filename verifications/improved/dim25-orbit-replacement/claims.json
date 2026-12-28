@@ -1,0 +1,20 @@
+{
+  "dimension": 25,
+  "comparison": 197600,
+  "gain": 1,
+  "lower_bound": 197601,
+  "pairs": 19522978800,
+  "contacts": 435574658,
+  "shell": 196560,
+  "unchanged": 192671,
+  "circles": 971,
+  "split": 66,
+  "extra": 4,
+  "displaced": 1881,
+  "replaced_split_sites": 55,
+  "source_sha256": "d4bf78a9bc98162fca3d28fe5691f61fefde996fbb82fe2b301e10e6b31fb912",
+  "points_sha256": "c40120471f3f202eef5774034881c383c581b92d539077bd7b0de015b9db8b83",
+  "directions_sha256": "b8f912debcb9c64a9aa0df64f0fe9a4a88cca197db563c7c2532b448faf0b45a",
+  "shell_indices_sha256": "e4e96f7c275b721d7266e38a382b4822b3876d8125b001898acf40163a865640",
+  "layout_sha256": "b9eea7b016d696a1405fc5d7d7b4521c2b75c876839cf81ce4c06eab31d49cb9"
+}

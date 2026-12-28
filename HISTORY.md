@@ -4,6 +4,8 @@ Dated milestones and comparison history retained from the main README. [Current 
 
 ## Recent updates
 
+28 December 2026 — [Orbit replacement on the Leech shell](verifications/improved/dim25-orbit-replacement/) raises **25D to 197,601** (+1 over Ma). Replacing 55 of 66 split sites gives 11 triangles and 11 paths. Two exact checks of all 19,522,978,800 pairs count 435,574,658 contacts at 60 degrees.
+
 28 December 2026 — [Sign orbits in a 13-dimensional section](verifications/improved/dim29-sign-orbits/) raise **29D to 232,936** (+4). Replacing 436 points by 440 gives an antipodal configuration. A separate indexed family has at least $2^{411}$ pairwise noncongruent configurations of this size.
 
 28 December 2026 — [Order-seven orbits and independent matchings](verifications/improved/dim31-sevenfold-rematching/) give **277,590 in 31D** (+512). [An antipodal exchange](verifications/improved/dim30-antipodal-exchange/) gives **249,860 in 30D** (+4). Both coordinate checks cover every pair. [Independent exchanges in 29D](research/29-independent-switches-20261228/) give at least $2^{321}$ pairwise noncongruent configurations of **232,932** points.
@@ -784,16 +786,16 @@ The dates below explain when the larger bounds first appeared in the sources rev
 
 The gap below is the registered construction minus the entry at retrieval. The [27D research matches](research/takhanov_26_27_20261203/families/) reproduce the published construction and are listed separately from our independent bound.
 
-| Dimension | Cohn | Registered on 12 December | Gap | Source in Cohn | Registered on 25 December | Registered on 26 December |
+| Dimension | Cohn | Registered on 12 December | Gap | Source in Cohn | Registered on 25 December | Registered on 28 December |
 |---:|---:|---:|---:|---|---:|---:|
-| 25 | 197,595 | 197,586 | −9 | Takhanov | 197,586 | 197,600 |
+| 25 | 197,595 | 197,586 | −9 | Takhanov | 197,586 | 197,601 |
 | 26 | 201,236 | 201,214 | −22 | Takhanov | 201,214 | 201,236 |
 | 27 | 210,108 | 209,884 | −224 | Takhanov | 209,884 | 210,108 |
 | 28 | 223,528 | 224,656 | +1,128 | This repository | 224,656 | 225,072 |
 | 29 | 232,392 | 232,515 | +123 | Takhanov | 232,515 | 232,936 |
 | 30 | 249,300 | 249,336 | +36 | Takhanov | 249,336 | 249,860 |
 | 31 | 251,536 | 251,942 | +406 | This repository | 251,942 | 277,590 |
-| 35 | 415,382 | 415,384 | +2 | This repository | 415,384 | 456,472 |
+| 35 | 415,382 | 415,384 | +2 | This repository | 415,384 | 481,100 |
 | 43 | 2,921,078 | 2,921,383 | +305 | This repository | 2,921,627 | 2,947,230 |
 | 45 | 7,655,897 | 7,655,929 | +32 | This repository | 7,656,010 | 7,672,846 |
 
@@ -853,9 +855,9 @@ this repository. The later values below are from
 (28 September 2026). Cohn's table covers dimensions through 48; the higher-dimensional
 comparison is given separately by its source.
 
-| dim | earlier result | intervening result | source | repository result on 12 December 2026 | repository result on 26 December 2026 |
+| dim | earlier result | intervening result | source | repository result on 12 December 2026 | repository result on 28 December 2026 |
 |---|---:|---:|---|---:|---:|
-| 25 | 197 579 | 197 583 | [Takhanov–Yun](https://github.com/k-nic/kissing_d25-31) | 197 586 | 197 600 |
+| 25 | 197 579 | 197 583 | [Takhanov–Yun](https://github.com/k-nic/kissing_d25-31) | 197 586 | 197 601 |
 | 29 | 209 968 | 210 495 | [K. Li](https://github.com/Felpix-Studios/kissing-number/tree/main/preprints/leech-lift-d28-d31) | 232 515 | 232 936 |
 | 30 | 221 012 | 222 073 | [K. Li](https://github.com/Felpix-Studios/kissing-number/tree/main/preprints/leech-lift-d28-d31) | 249 336 | 249 860 |
 | 31 | 238 662 | 241 079 | [K. Li](https://github.com/Felpix-Studios/kissing-number/tree/main/preprints/leech-lift-d28-d31) | 251 942 | 277 590 |

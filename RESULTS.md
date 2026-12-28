@@ -1,5 +1,7 @@
 # Results
 
+28 December 2026 — [Orbit replacement on the Leech shell](verifications/improved/dim25-orbit-replacement/) raises **25D to 197,601** (+1 over Ma). Replacing 55 of 66 split sites gives 11 triangles and 11 paths. Two exact checks of all 19,522,978,800 pairs count 435,574,658 contacts at 60 degrees.
+
 28 December 2026 — [Sign orbits in a 13-dimensional section](verifications/improved/dim29-sign-orbits/) raise **29D to 232,936** (+4). Replacing 436 points by 440 gives an antipodal configuration. A separate indexed family has at least $2^{411}$ pairwise noncongruent configurations of this size.
 
 28 December 2026 — [Order-seven orbits and independent matchings](verifications/improved/dim31-sevenfold-rematching/) give **277,590 in 31D** (+512). [An antipodal exchange](verifications/improved/dim30-antipodal-exchange/) gives **249,860 in 30D** (+4). Both coordinate checks cover every pair. [Independent exchanges in 29D](research/29-independent-switches-20261228/) give at least $2^{321}$ pairwise noncongruent configurations of **232,932** points.
@@ -432,7 +434,7 @@ The 28 October fill/correct continuation gives 13290553536 in 96D (+294912 over 
 | dim | previously published | **this work** | factor | status | construction |
 |---|---|---|---|---|---|
 | 18 | 7 654 | **8 358** | 1.09 | `exhausted` | [odd BW16 in R^16 plus a hexagon of tiers in R^2 whose three six-set families are bent cosets of RM(1,4) with pairwise-bent sums not summing to zero; tier B rises from 256 to 960](verifications/improved/dim18-bent-hexagon/) |
-| 25 | 197 056 | **197 600** | 1.00 | `heads` | [Leech shell deformations and signed exchanges](verifications/improved/dim25-31-leech-recombinations/) |
+| 25 | 197 056 | **197 601** | 1.00 | `heads` | [Orbit replacement on the Leech shell](verifications/improved/dim25-orbit-replacement/) |
 | 26 | 199 868 | **201 236** | 1.01 | `heads` | [Leech shell deformations and signed exchanges](verifications/improved/dim25-31-leech-recombinations/) |
 | 27 | 201 589 | **210 108** | 1.04 | `heads` | [Leech shell deformations and signed exchanges](verifications/improved/dim25-31-leech-recombinations/) |
 | 28 | 205 172 | **225 072** | 1.10 | `heads` | [Leech shell deformations and signed exchanges](verifications/improved/dim25-31-leech-recombinations/) |
@@ -532,7 +534,7 @@ bound is known in any dimension here, so no value below is known to be optimal -
 | `cosets` | 73-76 (4) | larger phase codes, nearest subsets or improved compatible tail assignments remain open | nearest Gamma72 subsets and repaired group images; exact geometry and the inherited nearestness certificates are replayed (dim73-88-gamma72-cosets/verify.py) |
 | `cosets` | 77-78 (2) | larger phase codes, nearest subsets or improved compatible tail assignments remain open | exact norm-ten moments, mixed tails and weighted-priority existence bounds; different tail sets and stronger independence bounds remain open (dim73-88-gamma72-cosets/verify_norm10.py) |
 | `exhausted` | 18 (1) | the mechanism cannot give more; a different construction is needed | the bent-coset hexagon over odd BW16 is exactly at its ceiling: tier B <= 6*M6 and M6 = 160 (the 512-word slot graph is isomorphic to the girth-5 graph whose independence number 160 is CP-SAT-certified), so 8358 is the scheme maximum; poles, family size and vector shapes are all pinned (verifications/improved/dim18-bent-hexagon/README.md) |
-| `heads` | 25 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | Independent heights on the Leech shell (dim25-31-leech-recombinations/verify.py) |
+| `heads` | 25 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | Orbit replacement on the Leech shell (dim25-orbit-replacement/verify.py) |
 | `heads` | 26 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | Guard exchanges and independent heights (dim25-31-leech-recombinations/verify.py) |
 | `heads` | 27 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | Head exchanges and signed components (dim25-31-leech-recombinations/verify.py) |
 | `heads` | 28 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | Signed exchanges and eight movable points (dim25-31-leech-recombinations/verify.py) |
@@ -559,7 +561,8 @@ refreshed table, not more search.
 | dim(s) | package | in this audit |
 |---|---|---|
 | 18 | `dim18-bent-hexagon` | verify18.py (exact: integers on the R^16 side, a + b sqrt3 on the R^2 side, every sign decided by squaring) |
-| 25-28 | `dim25-31-leech-recombinations` | verify.py: all pairs, height intervals and antipodal components |
+| 25 | `dim25-orbit-replacement` | verify.py checks all integer directions and check_pairs.cpp verifies all pairs independently |
+| 26-28 | `dim25-31-leech-recombinations` | verify.py: all pairs, height intervals and antipodal components |
 | 29 | `dim29-sign-orbits` | verify.py --family checks the section, every pair and the independent choices, check_pairs.cpp verifies the antipodal example |
 | 30 | `dim30-antipodal-exchange` | verify.py reconstructs the exchanges and verifies all pairs, check_pairs.cpp checks the coordinates independently |
 | 31 | `dim31-sevenfold-rematching` | verify_orbits.py checks line matchings and shell saturation, check_pairs.cpp checks all coordinate pairs |

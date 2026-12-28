@@ -1245,6 +1245,18 @@ for _package, _base, _script in (
         bad(_package + ': inconsistent heavy-line count')
     add(31, _size, _package, _script + ' checks line matchings and shell saturation, check_pairs.cpp checks all coordinate pairs')
 
+_package = 'dim25-orbit-replacement'
+with io.open(os.path.join(IMP, _package, 'claims.json'), encoding='utf-8') as _file:
+    _r = json.load(_file)
+_size = _r['shell'] + _r['circles'] + _r['split'] + _r['extra']
+if (_r['dimension'] != 25 or _r['comparison'] != 197600 or _r['gain'] != 1
+        or _r['shell'] != 196560 or _r['circles'] != 971 or _r['split'] != 66 or _r['extra'] != 4
+        or _r['unchanged'] + _r['displaced'] + 2*_r['circles'] + _r['split'] != _r['shell']
+        or _r['lower_bound'] != _size or _size != _r['comparison'] + _r['gain']
+        or _r['pairs'] != _size*(_size-1)//2 or _r['contacts'] != 435574658):
+    bad(_package + ': inconsistent 25D orbit replacement')
+add(25, _size, _package, 'verify.py checks all integer directions and check_pairs.cpp verifies all pairs independently')
+
 _package = 'dim29-sign-orbits'
 with io.open(os.path.join(IMP, _package, 'claims.json'), encoding='utf-8') as _file:
     _r = json.load(_file)
@@ -3430,6 +3442,7 @@ if '--write-results' in sys.argv and not fail:
         'dim38-projected-line': 'A 17-coordinate projection and 1,024 signs on a projective line',
         'dim38-five-sign-cosets': 'Five cosets of 128 signs on a projective line',
         'dim38-40-projective-sign-layers': 'Extra sign classes on the two projective lines',
+        'dim25-orbit-replacement': 'Orbit replacement on the Leech shell',
         'dim29-sign-orbits': 'Sign orbits in a 13-dimensional section',
         'dim30-antipodal-exchange': 'Joint block exchanges and antipodal completion of seven four-cycles',
         'dim31-sevenfold-rematching': 'Order-seven orbits and independent matchings on heavy lines',
@@ -3569,6 +3582,8 @@ if '--write-results' in sys.argv and not fail:
     PKGTREE = {'dim96-ers-takeover': 'closed'}
     out = []
     out.append("# Results")
+    out.append("")
+    out.append('28 December 2026 — [Orbit replacement on the Leech shell](verifications/improved/dim25-orbit-replacement/) raises **25D to 197,601** (+1 over Ma). Replacing 55 of 66 split sites gives 11 triangles and 11 paths. Two exact checks of all 19,522,978,800 pairs count 435,574,658 contacts at 60 degrees.')
     out.append("")
     out.append('28 December 2026 — [Sign orbits in a 13-dimensional section](verifications/improved/dim29-sign-orbits/) raise **29D to 232,936** (+4). Replacing 436 points by 440 gives an antipodal configuration. A separate indexed family has at least $2^{411}$ pairwise noncongruent configurations of this size.')
     out.append("")

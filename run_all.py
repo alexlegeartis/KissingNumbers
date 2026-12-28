@@ -2,7 +2,7 @@
 """Run every verification in this repository and report a single verdict.
 
     python run_all.py              # 274 scripts, including large exact certificate replays
-    python run_all.py --full       # 419 scripts
+    python run_all.py --full       # 420 scripts
     python run_all.py --list       # just list what would run
     python run_all.py --changed    # do not re-run a job whose inputs have not moved
     python run_all.py --only dim31 # just the jobs whose label or command matches
@@ -666,6 +666,7 @@ _CERTIFICATE_REPLAYS = [
     ('dim43-coupled-displacements', [43], ('verify.py',), 'Check 344,529 displacement bounds and the 43D exchange'),
     ('dim43-45-rebuilt-sections', [43], ('verify43.py',), 'Recount all 438 affine families and exclude short differences in 43D'),
     ('dim43-45-rebuilt-sections', [45], ('verify45.py',), 'Rebuild 16 groups and check 399,816 adjusted rays in 45D'),
+    ('dim25-orbit-replacement', [25], ('verify.py',), 'Check all 25D integer directions after the orbit replacement'),
     ('dim29-sign-orbits', [29], ('verify.py', '--family'), 'Check the 29D sign orbits, all pairs and a family of inequivalent configurations'),
     ('dim30-antipodal-exchange', [30], ('verify.py',), 'Rebuild the 30D exchange and check all scalar products by antipodal pairs'),
     ('dim31-sevenfold-rematching', [31], ('verify_orbits.py',), 'Check order-seven seed orbits, final matchings and 31D shell saturation'),
