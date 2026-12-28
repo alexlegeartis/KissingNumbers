@@ -1,0 +1,15 @@
+{
+  "dimension": 31,
+  "comparison": 277078,
+  "lower_bound": 277590,
+  "gain": 512,
+  "four": 1682,
+  "edges": 29285,
+  "losses": {
+    "0": 14333,
+    "1": 139
+  },
+  "products": 7069,
+  "pairs": 38527965255,
+  "sha256": "224c779f37cf894bb9487cefcb3b9d3c01bd10018293724c35a149448186dca3"
+}

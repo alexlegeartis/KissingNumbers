@@ -439,6 +439,8 @@ The 27 October [26–31D residual completion package](verifications/improved/dim
 
 ## Current verification scope
 
+28 December 2026 — [Order-seven orbits and independent matchings](verifications/improved/dim31-sevenfold-rematching/) give **277,590 in 31D** (+512). [An antipodal exchange](verifications/improved/dim30-antipodal-exchange/) gives **249,860 in 30D** (+4). Both coordinate checks cover every pair. [Independent exchanges in 29D](research/29-independent-switches-20261228/) give at least $2^{321}$ pairwise noncongruent configurations of **232,932** points.
+
 27 December 2026 — [A 17-coordinate projection](verifications/improved/dim38-projected-line/) raises the 38D lower bound to **711,036**, up **384**. New square offsets and four parity equations allow 1,024 sign vectors on one projective line. The coordinate check covers all 252,785,741,130 pairs. Run `python run_all.py --sota --quick --only dim38-projected-line` to replay the proof.
 
 27 December 2026 — [A class of 16,500 signed P48p heads](verifications/improved/dim49-59-p48-exchanges/) and exchanges between tail lines improve all eleven bounds in 49–59D. In 56D we reach **54,382,653**, up **20,626** from [Joshua Smandych’s PR #6](https://github.com/alexlegeartis/KissingNumbers/pull/6). In 59D we reach **57,311,506**, up **135,388** from the previous repository result. Run `python run_all.py --sota --only dim49-59-p48-exchanges` to verify the eleven configurations.
@@ -537,8 +539,9 @@ not a new mathematical verification. All commands require assertions enabled.
 |---|---|---|
 | 18 | Reconstruct all 8,358 points and check every pair exactly | None beyond the stated mathematical construction |
 | 25 | Independent Leech rebuild, all 971 circles and 102 moved points; exact biquadratic comparisons | Standard Leech shell kissing property |
-| 27–30 | Complete integer coordinates, all unordered point pairs and direct-int64 inserted-point checks. The current 30D module also has independent exact reconstruction | NumPy |
-| 31 | Choose separate matchings for each heavy line, reconstruct the products, verify their local scalar products and check saturation of the lattice shell. The independent C++ check reads the 31 integer coefficients with the last coefficient weighted by 2 in the scalar product | Python 3.10+ and NumPy. Optional C++17 coordinate replay |
+| 27–29 | Complete integer coordinates, all unordered point pairs and direct-int64 inserted-point checks | NumPy |
+| 30 | Rebuild three sets of sign choices, verify the exchange and check every pair using antipodal symmetry | Python 3.10+ and NumPy. Optional C++17 coordinate replay |
+| 31 | Check the order-seven seed, choose separate matchings for each heavy line, reconstruct the products, verify their local scalar products and check saturation of the lattice shell. The independent C++ check reads the 31 integer coefficients with the last coefficient weighted by 2 in the scalar product | Python 3.10+ and NumPy. Optional C++17 coordinate replay |
 | 40 | Self-contained exact QR enumeration, octad/support and signed-star checks, root ledger, and radical daughter angles | Python 3, NumPy 2.0+ |
 | 26 | 27D section, exact rational kernel, and every unordered exterior pair with `--full` | NumPy |
 | 32 | Rebuild the frame and the split triangles, check all lift products and 32D shell saturation. Optional [completion and exchange checks](verifications/improved/dim32-e8-split-triangles/optimality.md) | Python 3.10+ and NumPy. Optional C++17 coordinate replay and OpenMP exchange search |

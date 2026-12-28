@@ -84,12 +84,12 @@ def rematch(four, blocks):
     return chosen, losses
 
 
-def rebuild():
+def rebuild(four_path=HERE/'four.txt'):
     full = alphabet()
     blocks = [full]*3 + [section(full)]
     sizes = np.array([[len(g) for g in block] for block in blocks], dtype=np.int32)
     four = np.array([list(bytes.fromhex(t)) for t in
-                     (HERE/'four.txt').read_text(encoding='ascii').splitlines()], dtype=np.int16)
+                     four_path.read_text(encoding='ascii').splitlines()], dtype=np.int16)
     require(four.ndim == 2 and four.shape[1] == 4, 'Word format')
     require(all(weight(int(i)) == 1 for i in np.unique(four)) and
             np.all(populations(four, sizes) == 16), 'Invalid four-root product')
@@ -116,7 +116,7 @@ def rebuild():
     return words, groups, losses, sum(map(len, chosen.values())), len(four)
 
 
-def check_shell(words, groups, tables):
+def check_shell(words, groups, tables, expected_remaining):
     """Exclude single vectors of norm squared 32 in the same product lattice."""
     full = groups[0][:257]
     short = [g[g @ NORMAL == 0] for g in full]
@@ -166,11 +166,11 @@ def check_shell(words, groups, tables):
             blocked(a, words, mixed)
 
     remaining = four_roots(roots, words, triples, tables)
-    require(total == 2670280398 and remaining == 10220, 'Shell counts')
+    require(total == 2670280398 and remaining == expected_remaining, 'Shell counts')
     print(f'PASS  No further point among {total:,} vectors in the product lattice shell')
 
 
-def verify(words, groups):
+def check_products(words, groups):
     tables = [lift_table(g, m) for g, m in zip(groups, METRICS)]
     largest = 0
     for start in range(0, len(words), 256):
@@ -178,7 +178,12 @@ def verify(words, groups):
         np.fill_diagonal(gram, 0)
         largest = max(largest, int(gram.max()))
     require(largest == 16, 'Separation of different products')
-    check_shell(words, groups, tables)
+    return tables
+
+
+def verify(words, groups, expected_remaining=10220):
+    tables = check_products(words, groups)
+    check_shell(words, groups, tables, expected_remaining)
     return expand(words, groups)
 
 

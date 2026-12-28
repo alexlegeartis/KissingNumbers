@@ -1226,22 +1226,34 @@ if (len(_words) != len(set(_words)) or len(_words) != _r['four'] or
     bad(_package + ': inconsistent E7 section count')
 add(31, _size, _package, 'verify.py checks all products and shell saturation, check_pairs.cpp checks all coordinate pairs')
 
-# Count the 31D products after separating the heavy lines of each cycle.
-_package = 'dim31-e7-line-matchings'
+# Two successive 31D lists use the same local matching rules.
+for _package, _base, _script in (
+        ('dim31-e7-line-matchings', 275726, 'verify.py'),
+        ('dim31-sevenfold-rematching', 277078, 'verify_orbits.py')):
+    with io.open(os.path.join(IMP, _package, 'claims.json'), encoding='utf-8') as _file:
+        _r = json.load(_file)
+    with io.open(os.path.join(IMP, _package, 'four.txt'), encoding='ascii') as _file:
+        _words = _file.read().splitlines()
+    _lost = sum(int(k)*v for k, v in _r['losses'].items())
+    _edges = 29424 - _lost
+    _size = 3*240 + 126 + 45*256 + 21*192 + 8*_edges + 16*len(_words)
+    if (len(_words) != len(set(_words)) or len(_words) != _r['four'] or
+            not all(re.fullmatch(r'[0-9a-f]{8}', w) for w in _words) or
+            sum(_r['losses'].values()) != 14472 or _r['edges'] != _edges or
+            _r['dimension'] != 31 or _r['comparison'] != _base or _r['lower_bound'] != _size or
+            _r['gain'] != _size - _base or _r['gain'] <= 0 or _r['pairs'] != _size*(_size-1)//2):
+        bad(_package + ': inconsistent heavy-line count')
+    add(31, _size, _package, _script + ' checks line matchings and shell saturation, check_pairs.cpp checks all coordinate pairs')
+
+_package = 'dim30-antipodal-exchange'
 with io.open(os.path.join(IMP, _package, 'claims.json'), encoding='utf-8') as _file:
     _r = json.load(_file)
-with io.open(os.path.join(IMP, _package, 'four.txt'), encoding='ascii') as _file:
-    _words = _file.read().splitlines()
-_lost = sum(int(k)*v for k, v in _r['losses'].items())
-_edges = 29424 - _lost
-_size = 3*240 + 126 + 45*256 + 21*192 + 8*_edges + 16*len(_words)
-if (len(_words) != len(set(_words)) or len(_words) != _r['four'] or
-        not all(re.fullmatch(r'[0-9a-f]{8}', w) for w in _words) or
-        sum(_r['losses'].values()) != 14472 or _r['edges'] != _edges or
-        _r['dimension'] != 31 or _r['comparison'] != 275726 or _r['lower_bound'] != _size or
-        _r['gain'] != _size - 275726 or _r['pairs'] != _size*(_size-1)//2):
-    bad(_package + ': inconsistent heavy-line count')
-add(31, _size, _package, 'verify.py checks line matchings and shell saturation, check_pairs.cpp checks all coordinate pairs')
+_size = 249856 - _r['removed'] + _r['added']
+if (_r['dimension'] != 30 or _r['comparison'] != 249856 or _r['gain'] != _size - 249856 or
+        _size != _r['lower_bound'] or _size != 249860 or _r['pairs'] != _size*(_size-1)//2 or
+        2*_r['antipodal_pairs'] != _size or _r['contacts'] != 381002944):
+    bad(_package + ': inconsistent 30D exchange')
+add(30, _size, _package, 'verify.py reconstructs the exchanges and verifies all pairs, check_pairs.cpp checks the coordinates independently')
 
 # New triangle orientations and 1,600 pairs of four-root products.
 _package = 'dim32-34-e8-tournaments'
@@ -3408,6 +3420,8 @@ if '--write-results' in sys.argv and not fail:
         'dim38-projected-line': 'A 17-coordinate projection and 1,024 signs on a projective line',
         'dim38-five-sign-cosets': 'Five cosets of 128 signs on a projective line',
         'dim38-40-projective-sign-layers': 'Extra sign classes on the two projective lines',
+        'dim30-antipodal-exchange': 'Joint block exchanges and antipodal completion of seven four-cycles',
+        'dim31-sevenfold-rematching': 'Order-seven orbits and independent matchings on heavy lines',
         'dim31-e7-line-matchings': 'Independent matchings on heavy lines in three E8 blocks and an E7 section',
         'dim31-e7-hexagons': 'Cycle matchings in three E8 blocks and an E7 section',
         'dim31-three-octads': 'Midpoint groups on three active octads',
@@ -3544,6 +3558,8 @@ if '--write-results' in sys.argv and not fail:
     PKGTREE = {'dim96-ers-takeover': 'closed'}
     out = []
     out.append("# Results")
+    out.append("")
+    out.append('28 December 2026 — [Order-seven orbits and independent matchings](verifications/improved/dim31-sevenfold-rematching/) give **277,590 in 31D** (+512). [An antipodal exchange](verifications/improved/dim30-antipodal-exchange/) gives **249,860 in 30D** (+4). Both coordinate checks cover every pair. [Independent exchanges in 29D](research/29-independent-switches-20261228/) give at least $2^{321}$ pairwise noncongruent configurations of **232,932** points.')
     out.append("")
     out.append('27 December 2026 — [Independent matchings on heavy lines](verifications/improved/dim31-e7-line-matchings/) give **277,078 points in 31D**, up **1,352** from 275,726. Each heavy line can keep its own compatible edges. The coordinate check covers all 38,385,970,503 pairs, and the shell test rules out further single insertions.')
     out.append("")

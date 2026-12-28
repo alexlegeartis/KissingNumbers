@@ -36,13 +36,15 @@ improvements. See
 
 The [25 December 2026 snapshot](common/cohn_20261225.json) covers all 48 rows of
 [Cohn’s table](https://cohn.mit.edu/kissing-numbers/). The table credits this repository
-in 18D, 42D and 46D. The 18D and 46D counts still match. Our bounds in 31–45D exceed both that snapshot and the [26 December table](upper_bounds/cohn_20261226.json). [Independent matchings on heavy lines](verifications/improved/dim31-e7-line-matchings/) improve 31D. [Split triangles on four E8 blocks](verifications/improved/dim32-e8-split-triangles/) improve 32D. [Three-root packets on four E8 blocks](verifications/improved/dim33-35-e8-packets/) improve 33–35D. [The 25–30D variants](verifications/improved/dim25-31-leech-recombinations/) match the counts in both tables. For 49–59D we use
+in 18D, 42D and 46D. The 18D and 46D counts still match. Our bounds in 30–45D exceed both that snapshot and the [26 December table](upper_bounds/cohn_20261226.json). [An antipodal exchange](verifications/improved/dim30-antipodal-exchange/) improves 30D. [Order-seven orbits and independent matchings](verifications/improved/dim31-sevenfold-rematching/) improve 31D. [Split triangles on four E8 blocks](verifications/improved/dim32-e8-split-triangles/) improve 32D. [Three-root packets on four E8 blocks](verifications/improved/dim33-35-e8-packets/) improve 33–35D. [The 25–29D variants](verifications/improved/dim25-31-leech-recombinations/) match the counts in both tables. For 49–59D we use
 [Ma’s LLMCoSolver witnesses](common/llmcosolver_20261225.json). [Exchanges of signed P48p heads](verifications/improved/dim49-59-p48-exchanges/) improve all eleven bounds and exceed [Joshua Smandych’s PR #6](https://github.com/alexlegeartis/KissingNumbers/pull/6) in 51–56D. Both comparisons appear in the last column. See the
 [chronology and sources](HISTORY.md#record-status-and-retained-results).
 Run `python common/check_cohn.py` to compare both snapshots with the README and
 registry offline. The historical baselines used by `floor_for` remain unchanged.
 
 ## Construction notes by dimension
+
+28 December 2026 — [Order-seven orbits and independent matchings](verifications/improved/dim31-sevenfold-rematching/) give **277,590 in 31D** (+512). [An antipodal exchange](verifications/improved/dim30-antipodal-exchange/) gives **249,860 in 30D** (+4). Both coordinate checks cover every pair. [Independent exchanges in 29D](research/29-independent-switches-20261228/) give at least $2^{321}$ pairwise noncongruent configurations of **232,932** points.
 
 27 December 2026 — [A 17-coordinate projection](verifications/improved/dim38-projected-line/) raises the 38D lower bound to **711,036**, up **384**. New square offsets and four parity equations allow 1,024 sign vectors on one projective line. The coordinate check covers all 252,785,741,130 pairs.
 
@@ -262,7 +264,7 @@ and SHA-256 inventory, before being removed here. The unrestricted bound remains
 `40 <= tau(5) <= 44`.
 
 
-### `verifications/improved/` — 326 packages, 70 dimensions
+### `verifications/improved/` — 328 packages, 70 dimensions
 
 Every current claim is in this tier. The historical 96D ERS evaluation remains
 in `closed/dim96-ers-takeover/`; the new doubled-support construction is larger.
@@ -517,7 +519,7 @@ remain tied to its earlier registry scope until the deferred paper update.
 python run_all.py          # 274 scripts, including exact certificate replays
 python run_all.py --changed   # skip jobs whose inputs have not moved since they passed
 python run_all.py --only dim31 # just the jobs whose label or command matches
-python run_all.py --full   # 416 scripts: adds the all-pairs sweep, the
+python run_all.py --full   # 418 scripts: adds the all-pairs sweep, the
                            # negative controls, the class regeneration and the LP brackets
 python run_all.py --list   # what would run, and roughly how long each takes
 python run_all.py --only p48-heads  # October constructions: exact consistency replay

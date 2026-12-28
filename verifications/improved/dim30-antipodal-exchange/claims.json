@@ -1,0 +1,14 @@
+{
+  "dimension": 30,
+  "comparison": 249856,
+  "lower_bound": 249860,
+  "gain": 4,
+  "removed": 1112,
+  "added": 1116,
+  "pairs": 31214884870,
+  "contacts": 381002944,
+  "antipodal_pairs": 124930,
+  "source_sha256": "3a247d1c4590e5f5500a9df27b17292f67482d149b42c43a32d0f88e7c888f3a",
+  "previous_sha256": "1a609e78ede56c9434bd83f0294d539b1481d1eba24df068c931c47d78a93ddd",
+  "sha256": "046d841745fc2eef773452bb811a54bf54722bbf6eef16fe72476e6d6405ec0f"
+}
