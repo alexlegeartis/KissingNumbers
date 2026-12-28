@@ -1,5 +1,9 @@
 # Research campaigns
 
+## Independent triangle orientations in 32D
+
+[The 431,824-point family](dim32-independent-triangles/) contains $2^{1056}$ noncongruent antipodal examples and over $2^{2107}$ noncongruent examples with trivial symmetry group. For each member, [keeping 98,328 specified points](dim32-independent-triangles/completion.md) rules out any gain by replacing the other 333,496 on a refined shell of 5,202,169,910,043,264,960 vectors.
+
 ## A three-block bound in 32D
 
 [An E8 block and two Coxeter–Todd blocks](dim32-e8-ct-bound/) allow at most 430,562 points on the squared-norm-12 shell at minimum squared norm 4 in each block. This falls 1,262 short of the four-block construction. The direct ternary quotient rule gives an upper bound of 237,624.
