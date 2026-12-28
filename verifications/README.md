@@ -7,7 +7,7 @@ shows where the doors are shut.
 
 ## [`improved/`](improved/) — all 70 claims, including retained historical records
 
-328 packages, one per **construction idea** rather than one per dimension, because several
+329 packages, one per **construction idea** rather than one per dimension, because several
 ideas each cover a range. Each package reports its own construction. Earlier results are retained constructions.
 For the strongest registered bound in each dimension see [RESULTS.md](../RESULTS.md). The index also links
 to replay scripts and helpers omitted from those documents, including frozen proofs.
@@ -16,6 +16,7 @@ to replay scripts and helpers omitted from those documents, including frozen pro
 |---|---|---|
 | [`dim32-e8-split-triangles`](improved/dim32-e8-split-triangles/) | 32 | Independent triangle orientations on heavy antipodal pairs, a conflict graph and a shell saturation check |
 | [`dim32-e8-alternating-forms`](improved/dim32-e8-alternating-forms/) | 32 | Two alternating forms, position-dependent triangle orientations, a conflict graph and a shell saturation check |
+| [`dim29-sign-orbits`](improved/dim29-sign-orbits/) | 29 | Orbits of eight signed points, a 436-for-440 exchange and independent choices |
 | [`dim30-antipodal-exchange`](improved/dim30-antipodal-exchange/) | 30 | Joint exchange, completion to opposite pairs and two coordinate checks |
 | [`dim31-sevenfold-rematching`](improved/dim31-sevenfold-rematching/) | 31 | Order-seven seed, unrestricted four-root words, separate line matchings and shell saturation |
 | [`dim31-e7-line-matchings`](improved/dim31-e7-line-matchings/) | 31 | Independent matchings for opposite lifts, shell saturation and an independent coordinate check |

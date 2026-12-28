@@ -4,6 +4,8 @@ Dated milestones and comparison history retained from the main README. [Current 
 
 ## Recent updates
 
+28 December 2026 — [Sign orbits in a 13-dimensional section](verifications/improved/dim29-sign-orbits/) raise **29D to 232,936** (+4). Replacing 436 points by 440 gives an antipodal configuration. A separate indexed family has at least $2^{411}$ pairwise noncongruent configurations of this size.
+
 28 December 2026 — [Order-seven orbits and independent matchings](verifications/improved/dim31-sevenfold-rematching/) give **277,590 in 31D** (+512). [An antipodal exchange](verifications/improved/dim30-antipodal-exchange/) gives **249,860 in 30D** (+4). Both coordinate checks cover every pair. [Independent exchanges in 29D](research/29-independent-switches-20261228/) give at least $2^{321}$ pairwise noncongruent configurations of **232,932** points.
 
 27 December 2026 — [A 17-coordinate projection](verifications/improved/dim38-projected-line/) raises the 38D lower bound to **711,036**, up **384**. New square offsets and four parity equations allow 1,024 sign vectors on one projective line. The coordinate check covers all 252,785,741,130 pairs.
@@ -788,7 +790,7 @@ The gap below is the registered construction minus the entry at retrieval. The [
 | 26 | 201,236 | 201,214 | −22 | Takhanov | 201,214 | 201,236 |
 | 27 | 210,108 | 209,884 | −224 | Takhanov | 209,884 | 210,108 |
 | 28 | 223,528 | 224,656 | +1,128 | This repository | 224,656 | 225,072 |
-| 29 | 232,392 | 232,515 | +123 | Takhanov | 232,515 | 232,932 |
+| 29 | 232,392 | 232,515 | +123 | Takhanov | 232,515 | 232,936 |
 | 30 | 249,300 | 249,336 | +36 | Takhanov | 249,336 | 249,860 |
 | 31 | 251,536 | 251,942 | +406 | This repository | 251,942 | 277,590 |
 | 35 | 415,382 | 415,384 | +2 | This repository | 415,384 | 456,472 |
@@ -854,7 +856,7 @@ comparison is given separately by its source.
 | dim | earlier result | intervening result | source | repository result on 12 December 2026 | repository result on 26 December 2026 |
 |---|---:|---:|---|---:|---:|
 | 25 | 197 579 | 197 583 | [Takhanov–Yun](https://github.com/k-nic/kissing_d25-31) | 197 586 | 197 600 |
-| 29 | 209 968 | 210 495 | [K. Li](https://github.com/Felpix-Studios/kissing-number/tree/main/preprints/leech-lift-d28-d31) | 232 515 | 232 932 |
+| 29 | 209 968 | 210 495 | [K. Li](https://github.com/Felpix-Studios/kissing-number/tree/main/preprints/leech-lift-d28-d31) | 232 515 | 232 936 |
 | 30 | 221 012 | 222 073 | [K. Li](https://github.com/Felpix-Studios/kissing-number/tree/main/preprints/leech-lift-d28-d31) | 249 336 | 249 860 |
 | 31 | 238 662 | 241 079 | [K. Li](https://github.com/Felpix-Studios/kissing-number/tree/main/preprints/leech-lift-d28-d31) | 251 942 | 277 590 |
 | 38 | 591 612 | 605 322 | [Q. Lin](https://github.com/QH-Lin/kissing-numbers-33-39) | 662 556 | 711 036 |

@@ -1,5 +1,7 @@
 # Results
 
+28 December 2026 — [Sign orbits in a 13-dimensional section](verifications/improved/dim29-sign-orbits/) raise **29D to 232,936** (+4). Replacing 436 points by 440 gives an antipodal configuration. A separate indexed family has at least $2^{411}$ pairwise noncongruent configurations of this size.
+
 28 December 2026 — [Order-seven orbits and independent matchings](verifications/improved/dim31-sevenfold-rematching/) give **277,590 in 31D** (+512). [An antipodal exchange](verifications/improved/dim30-antipodal-exchange/) gives **249,860 in 30D** (+4). Both coordinate checks cover every pair. [Independent exchanges in 29D](research/29-independent-switches-20261228/) give at least $2^{321}$ pairwise noncongruent configurations of **232,932** points.
 
 27 December 2026 — [Independent matchings on heavy lines](verifications/improved/dim31-e7-line-matchings/) give **277,078 points in 31D**, up **1,352** from 275,726. Each heavy line can keep its own compatible edges. The coordinate check covers all 38,385,970,503 pairs, and the shell test rules out further single insertions.
@@ -434,7 +436,7 @@ The 28 October fill/correct continuation gives 13290553536 in 96D (+294912 over 
 | 26 | 199 868 | **201 236** | 1.01 | `heads` | [Leech shell deformations and signed exchanges](verifications/improved/dim25-31-leech-recombinations/) |
 | 27 | 201 589 | **210 108** | 1.04 | `heads` | [Leech shell deformations and signed exchanges](verifications/improved/dim25-31-leech-recombinations/) |
 | 28 | 205 172 | **225 072** | 1.10 | `heads` | [Leech shell deformations and signed exchanges](verifications/improved/dim25-31-leech-recombinations/) |
-| 29 | 209 496 | **232 932** | 1.11 | `heads` | [Leech shell deformations and signed exchanges](verifications/improved/dim25-31-leech-recombinations/) |
+| 29 | 209 496 | **232 936** | 1.11 | `heads` | [Sign orbits in a 13-dimensional section](verifications/improved/dim29-sign-orbits/) |
 | 30 | 220 440 | **249 860** | 1.13 | `heads` | [Joint block exchanges and antipodal completion of seven four-cycles](verifications/improved/dim30-antipodal-exchange/) |
 | 31 | 238 350 | **277 590** | 1.16 | `codes` | [Order-seven orbits and independent matchings on heavy lines](verifications/improved/dim31-sevenfold-rematching/) |
 | 32 | 352 320 | **431 824** | 1.23 | `codes` | [Split triangles on heavy antipodal pairs in four E8 blocks](verifications/improved/dim32-e8-split-triangles/) |
@@ -534,7 +536,7 @@ bound is known in any dimension here, so no value below is known to be optimal -
 | `heads` | 26 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | Guard exchanges and independent heights (dim25-31-leech-recombinations/verify.py) |
 | `heads` | 27 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | Head exchanges and signed components (dim25-31-leech-recombinations/verify.py) |
 | `heads` | 28 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | Signed exchanges and eight movable points (dim25-31-leech-recombinations/verify.py) |
-| `heads` | 29 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | Signed exchanges on the midpoint layers (dim25-31-leech-recombinations/verify.py) |
+| `heads` | 29 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | Sign orbits in a 13-dimensional section (dim29-sign-orbits/verify.py) |
 | `heads` | 30 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | Joint block exchanges and antipodal completion of seven four-cycles (dim30-antipodal-exchange/verify.py) |
 | `heads` | 41 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | Joint exchange of 1,920 neighbors (dim41-42-neighbor-exchanges/verify.py) |
 | `heads` | 42 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | Joint fit of 18 short-body families (dim42-eighteen-families/verify.py) |
@@ -557,7 +559,8 @@ refreshed table, not more search.
 | dim(s) | package | in this audit |
 |---|---|---|
 | 18 | `dim18-bent-hexagon` | verify18.py (exact: integers on the R^16 side, a + b sqrt3 on the R^2 side, every sign decided by squaring) |
-| 25-29 | `dim25-31-leech-recombinations` | verify.py: all pairs, height intervals and antipodal components |
+| 25-28 | `dim25-31-leech-recombinations` | verify.py: all pairs, height intervals and antipodal components |
+| 29 | `dim29-sign-orbits` | verify.py --family checks the section, every pair and the independent choices, check_pairs.cpp verifies the antipodal example |
 | 30 | `dim30-antipodal-exchange` | verify.py reconstructs the exchanges and verifies all pairs, check_pairs.cpp checks the coordinates independently |
 | 31 | `dim31-sevenfold-rematching` | verify_orbits.py checks line matchings and shell saturation, check_pairs.cpp checks all coordinate pairs |
 | 32 | `dim32-e8-split-triangles` | verify.py: all antipodal pairs, products and 32D shell saturation |

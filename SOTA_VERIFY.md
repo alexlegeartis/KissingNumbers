@@ -439,6 +439,8 @@ The 27 October [26–31D residual completion package](verifications/improved/dim
 
 ## Current verification scope
 
+28 December 2026 — [Sign orbits in a 13-dimensional section](verifications/improved/dim29-sign-orbits/) raise **29D to 232,936** (+4). Replacing 436 points by 440 gives an antipodal configuration. A separate indexed family has at least $2^{411}$ pairwise noncongruent configurations of this size.
+
 28 December 2026 — [Order-seven orbits and independent matchings](verifications/improved/dim31-sevenfold-rematching/) give **277,590 in 31D** (+512). [An antipodal exchange](verifications/improved/dim30-antipodal-exchange/) gives **249,860 in 30D** (+4). Both coordinate checks cover every pair. [Independent exchanges in 29D](research/29-independent-switches-20261228/) give at least $2^{321}$ pairwise noncongruent configurations of **232,932** points.
 
 27 December 2026 — [A 17-coordinate projection](verifications/improved/dim38-projected-line/) raises the 38D lower bound to **711,036**, up **384**. New square offsets and four parity equations allow 1,024 sign vectors on one projective line. The coordinate check covers all 252,785,741,130 pairs. Run `python run_all.py --sota --quick --only dim38-projected-line` to replay the proof.
@@ -539,7 +541,8 @@ not a new mathematical verification. All commands require assertions enabled.
 |---|---|---|
 | 18 | Reconstruct all 8,358 points and check every pair exactly | None beyond the stated mathematical construction |
 | 25 | Independent Leech rebuild, all 971 circles and 102 moved points; exact biquadratic comparisons | Standard Leech shell kissing property |
-| 27–29 | Complete integer coordinates, all unordered point pairs and direct-int64 inserted-point checks | NumPy |
+| 27–28 | Complete integer coordinates, all unordered point pairs and direct-int64 inserted-point checks | NumPy |
+| 29 | Rebuild the 13-dimensional section, check all pairs and distinguish the indexed variants up to orthogonal transformations | Python 3.10+ and NumPy. Optional C++17 coordinate replay |
 | 30 | Rebuild three sets of sign choices, verify the exchange and check every pair using antipodal symmetry | Python 3.10+ and NumPy. Optional C++17 coordinate replay |
 | 31 | Check the order-seven seed, choose separate matchings for each heavy line, reconstruct the products, verify their local scalar products and check saturation of the lattice shell. The independent C++ check reads the 31 integer coefficients with the last coefficient weighted by 2 in the scalar product | Python 3.10+ and NumPy. Optional C++17 coordinate replay |
 | 40 | Self-contained exact QR enumeration, octad/support and signed-star checks, root ledger, and radical daughter angles | Python 3, NumPy 2.0+ |

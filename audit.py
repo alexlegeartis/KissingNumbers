@@ -1245,6 +1245,16 @@ for _package, _base, _script in (
         bad(_package + ': inconsistent heavy-line count')
     add(31, _size, _package, _script + ' checks line matchings and shell saturation, check_pairs.cpp checks all coordinate pairs')
 
+_package = 'dim29-sign-orbits'
+with io.open(os.path.join(IMP, _package, 'claims.json'), encoding='utf-8') as _file:
+    _r = json.load(_file)
+_size = 232932 - _r['removed'] + _r['added']
+if (_r['dimension'] != 29 or _r['comparison'] != 232932 or _r['gain'] != _size - 232932 or
+        _size != _r['lower_bound'] or _size != 232936 or _r['pairs'] != _size*(_size-1)//2 or
+        2*_r['antipodal_pairs'] != _size or _r['contacts'] != 395142688 or _r['family_size'] < 2**411):
+    bad(_package + ': inconsistent 29D exchange')
+add(29, _size, _package, 'verify.py --family checks the section, every pair and the independent choices, check_pairs.cpp verifies the antipodal example')
+
 _package = 'dim30-antipodal-exchange'
 with io.open(os.path.join(IMP, _package, 'claims.json'), encoding='utf-8') as _file:
     _r = json.load(_file)
@@ -3420,6 +3430,7 @@ if '--write-results' in sys.argv and not fail:
         'dim38-projected-line': 'A 17-coordinate projection and 1,024 signs on a projective line',
         'dim38-five-sign-cosets': 'Five cosets of 128 signs on a projective line',
         'dim38-40-projective-sign-layers': 'Extra sign classes on the two projective lines',
+        'dim29-sign-orbits': 'Sign orbits in a 13-dimensional section',
         'dim30-antipodal-exchange': 'Joint block exchanges and antipodal completion of seven four-cycles',
         'dim31-sevenfold-rematching': 'Order-seven orbits and independent matchings on heavy lines',
         'dim31-e7-line-matchings': 'Independent matchings on heavy lines in three E8 blocks and an E7 section',
@@ -3558,6 +3569,8 @@ if '--write-results' in sys.argv and not fail:
     PKGTREE = {'dim96-ers-takeover': 'closed'}
     out = []
     out.append("# Results")
+    out.append("")
+    out.append('28 December 2026 — [Sign orbits in a 13-dimensional section](verifications/improved/dim29-sign-orbits/) raise **29D to 232,936** (+4). Replacing 436 points by 440 gives an antipodal configuration. A separate indexed family has at least $2^{411}$ pairwise noncongruent configurations of this size.')
     out.append("")
     out.append('28 December 2026 — [Order-seven orbits and independent matchings](verifications/improved/dim31-sevenfold-rematching/) give **277,590 in 31D** (+512). [An antipodal exchange](verifications/improved/dim30-antipodal-exchange/) gives **249,860 in 30D** (+4). Both coordinate checks cover every pair. [Independent exchanges in 29D](research/29-independent-switches-20261228/) give at least $2^{321}$ pairwise noncongruent configurations of **232,932** points.')
     out.append("")
