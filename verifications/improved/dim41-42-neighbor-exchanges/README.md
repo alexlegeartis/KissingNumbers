@@ -1,21 +1,23 @@
 # Joint exchanges in two P48q sections
 
-| Dimension | Starting section | Removed | Inserted | New lower bound | Gain over the preceding result |
+| Dimension | Starting section | Removed | Inserted | New lower bound | Gain over the reference bound |
 |---:|---:|---:|---:|---:|---:|
-| 41 | 1,460,064 | 1,920 | 2,016 | **1,460,160** | +57 |
+| 41 | 1,460,064 | 2,923 | 3,031 | **1,460,172** | +69 |
 | 42 | 1,991,475 | 21,009 | 22,311 | **1,992,777** | +1,302 |
 
 ## How to reconstruct the points
 
 Start with the [42D affine section](../dim41-43-affine-sections/configuration_42.npz). Its 184 families use a rank-40 body metric G. A body x has residue c modulo 3 and xᵀGx = 3r, where r is its squared length in the body metric G/3. Write the eight head coordinates as (a,a,b,−b,a,a,a,−a). The corresponding ray is (24x,a,b) in the metric diag(G,18,6). Keep the six pure heads, with zero body.
 
-For 41D use the [projection](../dim41-45-coupled-exchanges/verify.py) before its polar exchange. Keep the 150 selected families, using rays (24x,b) in the metric diag(G,6). Also include the 495 bodies of family 38 with zero head. This gives 1,460,064 points. The [preceding result](../dim41-short-body-exchange/) had 1,460,103 points.
+For 41D use the [projection](../dim41-45-coupled-exchanges/verify.py) before its polar exchange. Keep the 150 selected families, using rays (24x,b) in the metric diag(G,6). Also include the 495 bodies of family 38 with zero head. This gives 1,460,064 points. The [reference bound](../dim41-short-body-exchange/) had 1,460,103 points.
 
 In [delta41.npz](delta41.npz) and [delta42.npz](delta42.npz) each row of `remove` specifies a body x in the corresponding zero-based family in `groups`. Delete these points and insert the rows of `rays` in the same metric. Normalize each direction separately. The [counts](claims.json) include the retained pure heads in 42D.
 
 ## Search
 
-In 41D we kept the polar simplices and extended the search at both signs of the height. Moving 1,681 old points at r = 14 and 239 at r = 12 made room for 96 extra points relative to the projection. These include the 39 gained in the preceding exchange.
+The [earlier 41D fit](https://github.com/alexlegeartis/KissingNumbers/tree/5ed2f0f85867aaf47ecc3217db86ed385e8af351/verifications/improved/dim41-42-neighbor-exchanges) gained 96 points over the projection and reached 1,460,160. The new fit adds 12 more. We revisited rejected directions and expanded each set of movable neighbors. For the first six directions we also allowed larger shells to move temporarily, then restored them and fitted the shorter layers again. For the other six, we fitted the short layers directly. Combining the twelve separate fits produced nine conflicting pairs. A joint adjustment of the 3,031 rays resolved them.
+
+The final 41D exchange removes 2,598 directions at r = 14, 320 at r = 12 and five at r = 10. All families with r ≥ 16 stay fixed. Inserting 3,031 directions gives 108 more points than the projection and 69 more than the 1,460,103 reference bound in the table.
 
 In 42D we tested 3,642 short bodies at r = 12 using three initial head directions separated by 120 degrees. Each candidate initially conflicted with 8 to 28 points at r = 14. There were 66,900 conflicts with 46,278 distinct neighbors. We first fitted a candidate and its neighbors individually, then built a graph recording shared neighbors and new conflicts between fits. We fitted groups of up to seven candidates together. A final joint adjustment resolved 105 conflicts between the resulting groups.
 

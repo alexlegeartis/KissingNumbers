@@ -1166,7 +1166,7 @@ with io.open(os.path.join(IMP, _package, 'claims.json'), encoding='utf-8') as _f
     _changes = json.load(_file)
 _expected = []
 for _d, _base, _parent, _rm, _ins in [
-        (41, 1460103, 1460064, 1920, 2016),
+        (41, 1460103, 1460064, 2923, 3031),
         (42, 1991475, 1991475, 21009, 22311)]:
     _n = _parent - _rm + _ins
     _expected.append(dict(dimension=_d, parent=_parent, removed=_rm, inserted=_ins,
@@ -3812,6 +3812,8 @@ if '--write-results' in sys.argv and not fail:
     out.append("")
     out.append('29 December 2026 — [A class of 16,505 signed P48p heads](verifications/improved/dim49-59-p48-shell/) and new assignments improve all eleven bounds in 49–59D. The largest gains are **+1,864 in 58D** and **+2,503 in 59D**, giving **56,562,233** and **57,314,009** respectively.')
     out.append("")
+    out.append('29 December 2026 — [A wider exchange in the projected P48q section](verifications/improved/dim41-42-neighbor-exchanges/) raises **41D to 1,460,172** (+12). The fit now moves 2,923 neighbors across three body radii.')
+    out.append('')
     out.append('29 December 2026 — [Moving equal roots on four E8 blocks](verifications/improved/dim33-35-e8-flexible-triangles/) raises the bounds to **442,754 in 33D**, **457,038 in 34D** and **486,564 in 35D**. The gains over [Yu’s updated LoopOPT bounds](https://github.com/YUYING07/LoopOPT/blob/8ef4d20c1408b97438bc57200bfe24f7c7425047/assets/kissing-numbers/comparison.md) are **224, 504 and 4,424** points.')
     out.append("")
     out.append('29 December 2026 — [Partial triangles on four E8 blocks](verifications/improved/dim33-35-e8-partial-triangles/) give **442,594 in 33D**, **456,590 in 34D** and **482,228 in 35D**, improving [Yu’s updated LoopOPT bounds](https://github.com/YUYING07/LoopOPT/blob/8ef4d20c1408b97438bc57200bfe24f7c7425047/assets/kissing-numbers/comparison.md) by **64, 56 and 88** points.')

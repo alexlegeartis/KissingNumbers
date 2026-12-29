@@ -4,6 +4,8 @@
 
 29 December 2026 — [A class of 16,505 signed P48p heads](verifications/improved/dim49-59-p48-shell/) and new assignments improve all eleven bounds in 49–59D. The largest gains are **+1,864 in 58D** and **+2,503 in 59D**, giving **56,562,233** and **57,314,009** respectively.
 
+29 December 2026 — [A wider exchange in the projected P48q section](verifications/improved/dim41-42-neighbor-exchanges/) raises **41D to 1,460,172** (+12). The fit now moves 2,923 neighbors across three body radii.
+
 29 December 2026 — [Moving equal roots on four E8 blocks](verifications/improved/dim33-35-e8-flexible-triangles/) raises the bounds to **442,754 in 33D**, **457,038 in 34D** and **486,564 in 35D**. The gains over [Yu’s updated LoopOPT bounds](https://github.com/YUYING07/LoopOPT/blob/8ef4d20c1408b97438bc57200bfe24f7c7425047/assets/kissing-numbers/comparison.md) are **224, 504 and 4,424** points.
 
 29 December 2026 — [Partial triangles on four E8 blocks](verifications/improved/dim33-35-e8-partial-triangles/) give **442,594 in 33D**, **456,590 in 34D** and **482,228 in 35D**, improving [Yu’s updated LoopOPT bounds](https://github.com/YUYING07/LoopOPT/blob/8ef4d20c1408b97438bc57200bfe24f7c7425047/assets/kissing-numbers/comparison.md) by **64, 56 and 88** points.
@@ -466,7 +468,7 @@ The 28 October fill/correct continuation gives 13290553536 in 96D (+294912 over 
 | 38 | 566 652 | **711 036** | 1.25 | `codes` | [A 17-coordinate projection and 1,024 signs on a projective line](verifications/improved/dim38-projected-line/) |
 | 39 | 755 988 | **951 700** | 1.26 | `codes` | [Extra sign classes on the two projective lines](verifications/improved/dim38-40-projective-sign-layers/) |
 | 40 | 1 092 000 | **1 355 696** | 1.24 | `codes` | [Extra sign classes on the two projective lines](verifications/improved/dim38-40-projective-sign-layers/) |
-| 41 | 1 324 472 | **1 460 160** | 1.10 | `heads` | [Joint exchange of short bodies and their neighbors on an affine section](verifications/improved/dim41-42-neighbor-exchanges/) |
+| 41 | 1 324 472 | **1 460 172** | 1.10 | `heads` | [Joint exchange of short bodies and their neighbors on an affine section](verifications/improved/dim41-42-neighbor-exchanges/) |
 | 42 | 1 792 386 | **1 994 382** | 1.11 | `heads` | [Joint fit of 18 short-body families in the P48q section](verifications/improved/dim42-eighteen-families/) |
 | 43 | 2 553 792 | **2 947 230** | 1.15 | `heads` | [Ten new families and 104 individual points with 344,529 coupled displacements](verifications/improved/dim43-coupled-displacements/) |
 | 44 | 4 153 600 | **4 940 980** | 1.19 | `heads` | [Local exchanges and a larger rotation](verifications/improved/dim43-45-wider-exchanges/) |
@@ -557,7 +559,7 @@ bound is known in any dimension here, so no value below is known to be optimal -
 | `heads` | 28 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | Signed exchanges and eight movable points (dim25-31-leech-recombinations/verify.py) |
 | `heads` | 29 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | Sign orbits in a 13-dimensional section (dim29-sign-orbits/verify.py) |
 | `heads` | 30 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | Joint block exchanges and antipodal completion of seven four-cycles (dim30-antipodal-exchange/verify.py) |
-| `heads` | 41 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | Joint exchange of 1,920 neighbors (dim41-42-neighbor-exchanges/verify.py) |
+| `heads` | 41 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | Joint exchange of 2,923 neighbors (dim41-42-neighbor-exchanges/verify.py) |
 | `heads` | 42 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | Joint fit of 18 short-body families (dim42-eighteen-families/verify.py) |
 | `heads` | 43 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | Coupled displacements of 344,529 directions (dim43-coupled-displacements/verify.py) |
 | `heads` | 44 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | 19 rays and a common rotation (dim43-45-wider-exchanges/verify.py) |

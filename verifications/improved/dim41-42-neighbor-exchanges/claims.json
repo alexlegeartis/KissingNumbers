@@ -2,11 +2,11 @@
   {
     "dimension": 41,
     "parent": 1460064,
-    "removed": 1920,
-    "inserted": 2016,
+    "removed": 2923,
+    "inserted": 3031,
     "comparison": 1460103,
-    "lower_bound": 1460160,
-    "gain": 57
+    "lower_bound": 1460172,
+    "gain": 69
   },
   {
     "dimension": 42,
