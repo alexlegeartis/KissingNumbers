@@ -4,7 +4,7 @@
 
 | Dimension | What varies | Result |
 | ---: | --- | --- |
-| 37 | All pairs of tail axes and all four missing body blocks | Exactly the eight existing profiles pass the magnitude test |
+| 37 | Any 24 signed body axes and five real coordinates | 131,072 points at most by magnitudes, 132,032 using signs with the main code fixed |
 | 38 | Square offsets and the two free body axes on the first line | No extra 18- or 19-sign word fits the second line |
 | 39 | All six offsets, both common parity checks and all three free axes | At most 1,024 sign words on the two lines together |
 | 40 | All signs and all six choices of the two extra positions on each line | At most 2,048 sign words per line |
@@ -13,7 +13,68 @@ The 39D and 40D [existing sign layers](../../verifications/improved/dim38-40-pro
 
 ## 37D
 
-Keep the 2,624 full octads of the [two-octad exchange](../../verifications/improved/dim37-two-octad-extension/). Consider dense rows with unit magnitudes on 24 of the first 32 axes, omitting one of the four consecutive blocks of eight. Two of the last five magnitudes are two. For every octad require the sum of the eight selected magnitudes to be at most eight, as in the original sufficient test. There are forty profiles to try. The eight survivors coincide with the eight used by the dense banks. This test leaves open other partitions, changes of the octads and rules using the signs themselves.
+Consider replacing all 32 banks of 4,096 points in the [601,356-point construction](../../verifications/improved/dim37-two-octad-extension/). Each replacement point has 24 entries of magnitude one on **any** of the first 32 axes, eight zeros on the other body axes and **any real tail** of squared norm eight on the last five axes. Supports, signs and tails can vary from point to point. The main code consists of the other 131,072 dense points with 32 unit entries and zero tails.
+
+* The absolute magnitude test against the 2,624 full octads gives an exact maximum of **131,072** replacement points. This holds even after discarding any eleven full octads.
+* Using actual even sign parity and retaining the main code and all full octads gives an upper bound of **132,032**, leaving room for at most 960 extra points in this layer. Keeping all current banks precludes any single insertion of the specified form.
+
+Run the additional check from this directory. [project37.cpp](project37.cpp) enumerates the 10,518,300 supports. [tails37.py](tails37.py) supplies the input from the original construction, verifies the thresholds and solves the sign equations.
+
+```sh
+c++ -O3 -std=c++17 project37.cpp -o project37
+python tails37.py ./project37
+python ../../verifications/improved/dim37-two-octad-extension/verify.py
+```
+
+### How many full octads obstruct a change?
+
+Let $B$ be the eight omitted axes and $x_i$ the five absolute tail entries. For each octad write $J$ for its tail positions and $c$ for eight minus its number of active body positions. Thus $c\ge |J|$. The magnitude test requires $\sum_{i\in J}x_i\le c$. An old profile is one of the eight existing choices of $B$ and a pair of tail entries equal to two, with the other entries zero.
+
+| Change to one point | Minimum full octads failing the magnitude test | Example omitted mask | Tail magnitudes |
+| --- | ---: | --- | --- |
+| New profile | 12 | `0xbf04` | 2, 0, 2, 0, 0 |
+| New profile compatible with the main code | 15 | `0xff0000` | 2, 2, 0, 0, 0 |
+| New omitted set compatible with the main code | 28 | `0x2e0035` | 2, 1, 1, 1, 1 |
+
+The examples attain the indicated costs for the stated tests. They do not establish an increase in the number of points.
+
+Here are the finite tests that cover all real tails. Call $x_i>1$ large. At least one entry is large.
+
+1. An entry above two violates every octad containing it with $c\le2$. If all entries are at most two and just one is large, the norm forces a permutation of $(2,1,1,1,1)$.
+2. With three or more large entries choose any three. Every octad with $c$ equal to the positive number of selected entries in it fails.
+3. For exactly two large entries $m\ge n>1$ we have $m+n>3$. Otherwise $m^2+n^2\le(3-n)^2+n^2<5$ and the other three squares sum to at most three. Every octad meeting the pair once with $c=1$ or twice with $c\le3$ fails.
+4. If the pair and $B$ belong to an old profile, consider each of the other three entries $y$. If each satisfies $y+n\le2$, the squared norm is at most $4+n^2+3(2-n)^2=8+4(n-1)(n-2)$. Equality at eight forces the old profile. Otherwise for some $y$ both pair sums with $y$ exceed two. All octads containing $y$ and one of the pair with $c=2$ fail.
+
+The C++ loop checks case 1 for the threshold 12 and counts the $c=1$ singleton violations for each axis. Only 400 omitted sets can have two large entries for fewer than 12 deletions. The Python check applies cases 2–4 to them. It runs all cases again with the larger thresholds on the 88 supports compatible with the main code.
+
+For each of the eight old profiles there are four signed tails. With the same body support and signed tail, two words need Hamming distance at least eight. Puncturing one position leaves minimum distance at least seven. The disjoint radius-three balls have size $1+23+253+1771=2048$, giving at most $2^{23}/2048=4096$ words per signed tail. The existing banks attain $8\cdot4\cdot4096$.
+
+### Using the sign parity of the octads
+
+A body must have Hamming distance at least four from every projection of the main code onto its 24 positions, since a match at distance $d$ gives product $24-2d$. Starting with the 15-bit syndrome of the main code, quotient by the columns indexed by $B$. A syndrome at distance at least four is missing from the sums of up to three remaining columns. The exhaustive loop finds the following possibilities. The Python check independently recomputes the quotient distances for each surviving support.
+
+| Syndrome bits after projection | Syndromes at distance at least four | Supports |
+| ---: | ---: | ---: |
+| 7 | 1 | 48 |
+| 8 | 2 | 24 |
+| 8 | 6 | 12 |
+| 8 | 13 | 4 |
+
+For each such support and each tail axis there is a singleton octad with $c=2$. Its omitted body coordinate permits either parity, so $x_i\le2$. For any violation forced by cases 1–4, a zero on the octad would allow its signs to match the point and correct parity at the zero, producing a conflict. In particular $c>|J|$ rules out the case. Otherwise the negative sign mask must have **odd** intersection with that octad. Solve these necessary linear equations over the binary field together with each allowed main syndrome. Free signs, including any on zero tail coordinates, are allowed in this upper bound.
+
+For profiles outside the original eight, only the following body sign masks survive these necessary tests, counting distinct masks on each support.
+
+| Omitted mask | Number of body sign masks |
+| --- | ---: |
+| `0xff` | 96 |
+| `0xff00` | 92 |
+| `0xff0000` | 74 |
+| `0xff000000` | 216 |
+| `0x2e2e00` | 2 |
+
+A fixed signed body contributes 24 to its product with itself. Two points with that body must have opposite tails, so there are at most two points per exceptional body. This gives $131072+2\cdot480=132032$.
+
+Finally retain all current banks. For any of the original four supports each of its eight banks has binary covering radius four. The candidate tail must therefore have nonpositive product with every bank tail. They form four perpendicular antipodal pairs, forcing the candidate onto the fifth axis, contrary to $x_i\le2$. For `0x2e2e00` the only surviving magnitudes are $(1,1,1,2,1)$ with full negative masks `0x17d8d191d2` and `0x82700402d`. Both pass all full octads and the main code. Each conflicts with eight existing banks by direct projected distance checks.
 
 ## Binary projection test
 
