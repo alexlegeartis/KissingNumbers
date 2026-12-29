@@ -1,12 +1,12 @@
 # Joint exchanges on four E8 blocks in 33–35 dimensions
 
-The largest gain is in **35D**. Replacing 33,224 points with 33,496 raises the lower bound by **272** to **486,836**. The table compares all three constructions with the [preceding certificates](../dim33-35-e8-flexible-triangles/) and [Y. Yu’s December 29 LoopOPT table](https://github.com/YUYING07/LoopOPT/blob/8ef4d20c1408b97438bc57200bfe24f7c7425047/assets/kissing-numbers/comparison.md).
+The largest gain is in **35D**. Replacing 33,224 points with 33,496 raises the lower bound by **272** to **486,836**. The table compares all three constructions with the [preceding certificates](../dim33-35-e8-flexible-triangles/) and [Y. Yu’s December 29 LoopOPT table](https://github.com/YUYING07/LoopOPT/blob/2b988c1d7127a49767b2a64466d7b45f3e04d2b1/assets/kissing-numbers/comparison.md).
 
 | Dimension | Previous here | LoopOPT | Here | Gain here | Gain over Yu |
 | ---: | ---: | ---: | ---: | ---: | ---: |
 | 33 | 442,754 | 442,530 | **442,810** | +56 | +280 |
 | 34 | 457,038 | 456,534 | **457,070** | +32 | +536 |
-| 35 | 486,564 | 482,140 | **486,836** | +272 | +4,696 |
+| 35 | 486,564 | 482,204 | **486,836** | +272 | +4,632 |
 
 ## Reproduce the bounds
 
