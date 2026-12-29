@@ -2,7 +2,7 @@
 """Run every verification in this repository and report a single verdict.
 
     python run_all.py              # 274 scripts, including large exact certificate replays
-    python run_all.py --full       # 422 scripts
+    python run_all.py --full       # 423 scripts
     python run_all.py --list       # just list what would run
     python run_all.py --changed    # do not re-run a job whose inputs have not moved
     python run_all.py --only dim31 # just the jobs whose label or command matches
@@ -669,6 +669,7 @@ _CERTIFICATE_REPLAYS = [
     ('dim25-orbit-replacement', [25], ('verify.py',), 'Check all 25D integer directions after the orbit replacement'),
     ('dim29-sign-orbits', [29], ('verify.py', '--family'), 'Check the 29D sign orbits, all pairs and a family of inequivalent configurations'),
     ('dim30-antipodal-exchange', [30], ('verify.py',), 'Rebuild the 30D exchange and check all scalar products by antipodal pairs'),
+    ('dim32-e8-trimmed-triangle', [32], ('verify.py',), 'Rebuild the 32D code with one trimmed edge and check all product distances'),
     ('dim36-e8-reoriented-triangles', [36], ('verify.py',), 'Rebuild the four E8 blocks and D4 tails and check all products and lifts'),
     ('dim31-35-e8-exchanges', [31, 32, 33, 34, 35], ('verify.py',), 'Rebuild the 31D matchings and all 32–35D root products, then check every product pair'),
     ('dim31-sevenfold-rematching', [31], ('verify_orbits.py',), 'Check order-seven seed orbits, final matchings and 31D shell saturation'),

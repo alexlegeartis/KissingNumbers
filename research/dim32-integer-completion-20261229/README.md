@@ -4,6 +4,8 @@ Keep the **99,020 specified points** from the [431,840-point code](../../verific
 
 The ambient shell contains **2,601,123,015,997,179,840** vectors, the coefficient of $t^{32}$ in $(1+2t+2t^4+2t^9+2t^{16}+2t^{25})^{32}$. New points may have any signs and need no product structure. The result leaves open larger configurations that omit even one of the specified points, or use other coordinates.
 
+The [431,848-point configuration](../../verifications/improved/dim32-e8-trimmed-triangle/) omits 5,432 of these fixed points. Its verifier reproduces the comparison with `--compare`.
+
 ## Reproduce the result
 
 Run the following command here on Linux with Python 3.10+, NumPy and a C++17 compiler with OpenMP. Adjust the thread count to suit the machine. The optional export writes zero-based row indices into the original signed-byte file in a new text file.

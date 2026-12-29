@@ -4,6 +4,8 @@ Dated milestones and comparison history retained from the main README. [Current 
 
 ## Recent updates
 
+29 December 2026 — [Trimming one triangle on a single heavy line](verifications/improved/dim32-e8-trimmed-triangle/) raises **32D to 431,848**, eight above [Yu’s LoopOPT result](https://github.com/YUYING07/LoopOPT/blob/main/assets/kissing-numbers/comparison.md). The four-root layer gains 16 points and the triangle layer loses eight.
+
 29 December 2026 — [Reoriented triangles on four E8 blocks](verifications/improved/dim36-e8-reoriented-triangles/) raise **36D to 547,288** (+9,152). The new section supports 7,568 three-root products on twelve lines. The coordinate check covers all 149,761,803,828 pairs.
 
 29 December 2026 — [Exchanges of E8 root products](verifications/improved/dim31-35-e8-exchanges/) give **277,606 in 31D**, **442,386 in 33D**, **456,470 in 34D** and **482,028 in 35D**, beating [Yu’s LoopOPT bounds](https://github.com/YUYING07/LoopOPT/blob/main/assets/kissing-numbers/comparison.md) by **8, 16, 16 and 32** points. A noncongruent **32D** code matches Yu’s **431,840**.

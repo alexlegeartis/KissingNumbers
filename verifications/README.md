@@ -7,13 +7,14 @@ shows where the doors are shut.
 
 ## [`improved/`](improved/) — all 70 claims, including retained historical records
 
-332 packages, one per **construction idea** rather than one per dimension, because several
+333 packages, one per **construction idea** rather than one per dimension, because several
 ideas each cover a range. Each package reports its own construction. Earlier results are retained constructions.
 For the strongest registered bound in each dimension see [RESULTS.md](../RESULTS.md). The index also links
 to replay scripts and helpers omitted from those documents, including frozen proofs.
 
 | package | dims | status |
 |---|---|---|
+| [`dim32-e8-trimmed-triangle`](improved/dim32-e8-trimmed-triangle/) | 32 | 531 extra four-root words and one trimmed triangle, exact product distances and independent coordinate check |
 | [`dim36-e8-reoriented-triangles`](improved/dim36-e8-reoriented-triangles/) | 36 | Reorient equal-root triangles, rebuild the D4 layers and verify every product pair |
 | [`dim31-35-e8-exchanges`](improved/dim31-35-e8-exchanges/) | 31–35 | Exchanges of E8 root products, heavy-line matchings, tail directions and independent all-pairs verification |
 | [`dim32-e8-split-triangles`](improved/dim32-e8-split-triangles/) | 32 | Independent triangle orientations on heavy antipodal pairs, a conflict graph and a shell saturation check |

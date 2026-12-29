@@ -12,6 +12,8 @@ The five antipodal codes below improve the preceding repository counts in every 
 
 The earlier codes are [the sevenfold construction](../dim31-sevenfold-rematching/), [split triangles](../dim32-e8-split-triangles/) and [three-root packets](../dim33-35-e8-packets/). The search used Yu’s public certificates as starting data. All five final lists and their verification are independent of access to the archive.
 
+The [later 32D construction](../dim32-e8-trimmed-triangle/) raises the count to **431,848**. It replaces 154 of the 530 extra words and changes the triangle layer.
+
 ## Replay
 
 From this directory run `python verify.py` with Python 3.10+ and NumPy. Use `--dimension 35` to check just 35D. The verifier uses the reconstruction routines in the adjoining directories. [The ledger](claims.json) includes a SHA-256 digest of every coordinate file. To regenerate all files in a new directory, verify the digests and run a separate coordinate-only check, use

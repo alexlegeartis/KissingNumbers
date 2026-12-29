@@ -1,0 +1,12 @@
+$ python verify.py --compare --export points
+265 split comparisons, 1 trimmed edge, 8 points removed
+PASS  32D  431,848 points  9,820 products  norm^2 32  min distance^2 >= 32
+PASS  d32.bin  SHA-256 3be510bdde13b07905e5ef9c5b045cb5f76712fe785e9a319eeeba189dbb7ab8
+280 of 1,680 comparisons require both orientations
+280 of 1,680 comparisons require both orientations
+280 of 1,680 comparisons require both orientations
+PASS  26,832 points replaced by 26,840, 5,432 of 99,020 fixed points omitted
+
+$ c++ -O3 -march=native -std=c++17 -fopenmp ../dim31-35-e8-exchanges/check_pairs.cpp -o check_pairs
+$ OMP_NUM_THREADS=84 ./check_pairs 32 431848 points/d32.bin
+PASS  32D  431848 points  93246131628 pairs  maximum dot 16  704308456 contacts  215924 antipodes

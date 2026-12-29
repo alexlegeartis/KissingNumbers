@@ -1313,6 +1313,22 @@ else:
         add(_r['dimension'], _r['lower_bound'], _package,
             'verify.py: all four-block lift products, packets and poles')
 
+# Keep two edges on the one heavy line that loses both complete orientations.
+_package = 'dim32-e8-trimmed-triangle'
+with io.open(os.path.join(IMP, _package, 'claims.json'), encoding='ascii') as _file:
+    _r = json.load(_file)
+with io.open(os.path.join(IMP, _package, 'extra.txt'), encoding='ascii') as _file:
+    _words = _file.read().splitlines()
+_size = 4*240 + 90*256 + 480*64 + (1680*8*3 - 1)*8 + (2880 + len(_words))*16
+_products = 4 + 90 + 480 + 3*(1680 + 265) + 2880 + len(_words)
+if (_words != sorted(set(_words)) or any(not re.fullmatch('[0-9a-f]{8}', w) for w in _words)
+        or len(_words) != 531 or not re.fullmatch('[0-9a-f]{64}', _r['sha256'])
+        or _r != dict(dimension=32, comparison=431840, frame=2880, extras=len(_words),
+                      split=265, removed=8, products=_products, lower_bound=_size,
+                      gain=_size-431840, pairs=_size*(_size-1)//2, sha256=_r['sha256'])):
+    bad(_package + ': inconsistent 32D word list or population')
+add(32, _size, _package, 'verify.py checks all lift products and the coordinate digest')
+
 # Count the 36D products on the twelve D4 lines.
 _package = 'dim36-e8-reoriented-triangles'
 with io.open(os.path.join(IMP, _package, 'claims.json'), encoding='utf-8') as _file:
@@ -3508,6 +3524,7 @@ if '--write-results' in sys.argv and not fail:
         'dim25-orbit-replacement': 'Orbit replacement on the Leech shell',
         'dim29-sign-orbits': 'Sign orbits in a 13-dimensional section',
         'dim30-antipodal-exchange': 'Joint block exchanges and antipodal completion of seven four-cycles',
+        'dim32-e8-trimmed-triangle': '531 extra four-root words and one trimmed triangle',
         'dim36-e8-reoriented-triangles': 'Reoriented triangles on four E8 blocks and twelve D4 lines',
         'dim31-35-e8-exchanges': 'Exchanges of E8 root products and independent line matchings',
         'dim31-sevenfold-rematching': 'Order-seven orbits and independent matchings on heavy lines',
@@ -3647,6 +3664,8 @@ if '--write-results' in sys.argv and not fail:
     PKGTREE = {'dim96-ers-takeover': 'closed'}
     out = []
     out.append("# Results")
+    out.append("")
+    out.append('29 December 2026 — [Trimming one triangle on a single heavy line](verifications/improved/dim32-e8-trimmed-triangle/) raises **32D to 431,848**, eight above [Yu’s LoopOPT result](https://github.com/YUYING07/LoopOPT/blob/main/assets/kissing-numbers/comparison.md). The four-root layer gains 16 points and the triangle layer loses eight.')
     out.append("")
     out.append('29 December 2026 — [Reoriented triangles on four E8 blocks](verifications/improved/dim36-e8-reoriented-triangles/) raise **36D to 547,288** (+9,152). The new section supports 7,568 three-root products on twelve lines. The coordinate check covers all 149,761,803,828 pairs.')
     out.append('')

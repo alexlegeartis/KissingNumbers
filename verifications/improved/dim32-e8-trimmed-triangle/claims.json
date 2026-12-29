@@ -1,0 +1,13 @@
+{
+  "dimension": 32,
+  "comparison": 431840,
+  "frame": 2880,
+  "extras": 531,
+  "split": 265,
+  "removed": 8,
+  "products": 9820,
+  "lower_bound": 431848,
+  "gain": 8,
+  "pairs": 93246131628,
+  "sha256": "3be510bdde13b07905e5ef9c5b045cb5f76712fe785e9a319eeeba189dbb7ab8"
+}
