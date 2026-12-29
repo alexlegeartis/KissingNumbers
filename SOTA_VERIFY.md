@@ -447,6 +447,8 @@ The 27 October [26–31D residual completion package](verifications/improved/dim
 
 29 December 2026 — [A wider exchange in the projected P48q section](verifications/improved/dim41-42-neighbor-exchanges/) raises **41D to 1,460,172** (+12). The fit now moves 2,923 neighbors across three body radii.
 
+29 December 2026 — [Joint exchanges on four E8 blocks](verifications/improved/dim33-35-e8-joint-exchanges/) raise the bounds to **442,810 in 33D**, **457,070 in 34D** and **486,836 in 35D**. The gains over [Yu’s updated LoopOPT bounds](https://github.com/YUYING07/LoopOPT/blob/8ef4d20c1408b97438bc57200bfe24f7c7425047/assets/kissing-numbers/comparison.md) are **280, 536 and 4,696** points.
+
 29 December 2026 — [Moving equal roots on four E8 blocks](verifications/improved/dim33-35-e8-flexible-triangles/) raises the bounds to **442,754 in 33D**, **457,038 in 34D** and **486,564 in 35D**. The gains over [Yu’s updated LoopOPT bounds](https://github.com/YUYING07/LoopOPT/blob/8ef4d20c1408b97438bc57200bfe24f7c7425047/assets/kissing-numbers/comparison.md) are **224, 504 and 4,424** points.
 
 29 December 2026 — [Partial triangles on four E8 blocks](verifications/improved/dim33-35-e8-partial-triangles/) give **442,594 in 33D**, **456,590 in 34D** and **482,228 in 35D**, improving [Yu’s updated LoopOPT bounds](https://github.com/YUYING07/LoopOPT/blob/8ef4d20c1408b97438bc57200bfe24f7c7425047/assets/kissing-numbers/comparison.md) by **64, 56 and 88** points.
@@ -572,7 +574,7 @@ not a new mathematical verification. All commands require assertions enabled.
 | 32 | Rebuild the frame, 531 extra words and the split triangles. Remove eight points from a single edge and check all product pairs. [Compare with the earlier code](verifications/improved/dim32-e8-trimmed-triangle/) using `--compare` | Python 3.10+ and NumPy. Optional C++17 coordinate replay |
 | 38 | Reconstruct the dense banks, projective octads, roots and 1,024 signs using four parity equations | Python 3.10+ |
 | 39 | Replay sparse supports and root replacements; check every relative pair of 1,281 dense sign orbits | Bounded integer arithmetic and complete Walsh enumeration |
-| 33–35 | Reposition equal roots, reconstruct surviving edges and verify the full four-root and tail layers | Python 3.10+ and NumPy. Optional C++17 coordinate replay |
+| 33–35 | Reconstruct the joint exchanges of four-root words and tail triples and verify all product distances | Python 3.10+ and NumPy. Optional C++17 coordinate replay |
 | 36 | Rebuild the reoriented triangles and all twelve tail lines. Check every lift and product pair | Python 3.10+ and NumPy. Optional C++17 coordinate replay |
 | 36–37 | Fresh exact source replay and independent reconstruction of all retained base switches; every added/retained phase and latitude interaction, plus malformed-proof controls | Python 3.9+, NumPy and SymPy; no unverified parent population |
 | 41 | Transfer 150 family cutoffs and verify the replacement of 2,923 directions by 3,031 rays | 42D affine section |

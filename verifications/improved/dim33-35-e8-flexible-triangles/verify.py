@@ -18,8 +18,8 @@ REFERENCE = {33: 442594, 34: 456590, 35: 482228}
 ALL = 255
 
 
-def read_words(d):
-    blocks = (HERE / f'd{d}.txt').read_text(encoding='ascii').strip().split('\n\n')
+def read_words(d, here=HERE):
+    blocks = (here / f'd{d}.txt').read_text(encoding='ascii').strip().split('\n\n')
     four = OLD['labels'](blocks[0], 4)
     triples = [OLD['labels'](s, 3) for s in blocks[1:]]
     require(len(triples) == len(PACKETS['LINES'][d]), 'wrong number of tail lines')
@@ -104,8 +104,8 @@ def triangles(groups, requests):
     return rows, stats
 
 
-def verify(d, export=None):
-    roots, triples = read_words(d)
+def verify(d, export=None, *, here=HERE, reference=REFERENCE):
+    roots, triples = read_words(d, here)
     requests = np.array(roots + [w for line in triples for w in line], dtype=np.uint8)
     groups = BLOCK['alphabet']()
     partial, stats = triangles(groups, requests)
@@ -125,8 +125,8 @@ def verify(d, export=None):
     counts = list(map(len, triples))
     expected = 377280 + 16*(len(roots) + sum(counts)) + 2*len(counts) + 384*(d == 35)
     lost = stats['equal_loss'] + stats['distinct_loss']
-    require(n == expected - 8*lost and n > REFERENCE[d], 'population')
-    result = dict(dimension=d, comparison=REFERENCE[d], lower_bound=n, gain=n-REFERENCE[d],
+    require(n == expected - 8*lost and n > reference[d], 'population')
+    result = dict(dimension=d, comparison=reference[d], lower_bound=n, gain=n-reference[d],
                   four=len(roots), lines=counts, **stats, products=len(rows), pairs=n*(n-1)//2)
     if export:
         BLOCK['export'](export, d, rows, groups)
@@ -136,20 +136,20 @@ def verify(d, export=None):
     return result
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--dimension', type=int, choices=REFERENCE)
+def main(here=HERE, reference=REFERENCE, description=__doc__):
+    parser = argparse.ArgumentParser(description=description)
+    parser.add_argument('--dimension', type=int, choices=reference)
     parser.add_argument('--export', type=Path, help='new directory for signed-byte files')
     args = parser.parse_args()
     if args.export:
         args.export.mkdir(parents=True)
-    claims = json.loads((HERE / 'claims.json').read_text(encoding='ascii'))
-    require([c['dimension'] for c in claims] == list(REFERENCE), 'ledger dimensions')
+    claims = json.loads((here / 'claims.json').read_text(encoding='ascii'))
+    require([c['dimension'] for c in claims] == list(reference), 'ledger dimensions')
     for claim in claims:
         d = claim['dimension']
         if args.dimension and args.dimension != d:
             continue
-        result = verify(d, args.export)
+        result = verify(d, args.export, here=here, reference=reference)
         if not args.export:
             claim.pop('sha256')
         require(result == claim, f'ledger in {d}D')

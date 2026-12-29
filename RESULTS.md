@@ -8,6 +8,8 @@
 
 29 December 2026 — [A wider exchange in the projected P48q section](verifications/improved/dim41-42-neighbor-exchanges/) raises **41D to 1,460,172** (+12). The fit now moves 2,923 neighbors across three body radii.
 
+29 December 2026 — [Joint exchanges on four E8 blocks](verifications/improved/dim33-35-e8-joint-exchanges/) raise the bounds to **442,810 in 33D**, **457,070 in 34D** and **486,836 in 35D**. The gains over [Yu’s updated LoopOPT bounds](https://github.com/YUYING07/LoopOPT/blob/8ef4d20c1408b97438bc57200bfe24f7c7425047/assets/kissing-numbers/comparison.md) are **280, 536 and 4,696** points.
+
 29 December 2026 — [Moving equal roots on four E8 blocks](verifications/improved/dim33-35-e8-flexible-triangles/) raises the bounds to **442,754 in 33D**, **457,038 in 34D** and **486,564 in 35D**. The gains over [Yu’s updated LoopOPT bounds](https://github.com/YUYING07/LoopOPT/blob/8ef4d20c1408b97438bc57200bfe24f7c7425047/assets/kissing-numbers/comparison.md) are **224, 504 and 4,424** points.
 
 29 December 2026 — [Partial triangles on four E8 blocks](verifications/improved/dim33-35-e8-partial-triangles/) give **442,594 in 33D**, **456,590 in 34D** and **482,228 in 35D**, improving [Yu’s updated LoopOPT bounds](https://github.com/YUYING07/LoopOPT/blob/8ef4d20c1408b97438bc57200bfe24f7c7425047/assets/kissing-numbers/comparison.md) by **64, 56 and 88** points.
@@ -462,9 +464,9 @@ The 28 October fill/correct continuation gives 13290553536 in 96D (+294912 over 
 | 30 | 220 440 | **249 860** | 1.13 | `heads` | [Joint block exchanges and antipodal completion of seven four-cycles](verifications/improved/dim30-antipodal-exchange/) |
 | 31 | 238 350 | **277 606** | 1.16 | `codes` | [Exchanges of E8 root products and independent line matchings](verifications/improved/dim31-35-e8-exchanges/) |
 | 32 | 352 320 | **431 848** | 1.23 | `codes` | [531 extra four-root words and one trimmed triangle](verifications/improved/dim32-e8-trimmed-triangle/) |
-| 33 | 370 240 | **442 754** | 1.20 | `codes` | [Movable equal roots, partial triangles and full four-root lists on four E8 blocks](verifications/improved/dim33-35-e8-flexible-triangles/) |
-| 34 | 390 980 | **457 038** | 1.17 | `codes` | [Movable equal roots, partial triangles and full four-root lists on four E8 blocks](verifications/improved/dim33-35-e8-flexible-triangles/) |
-| 35 | 415 308 | **486 564** | 1.17 | `codes` | [Movable equal roots, partial triangles and full four-root lists on four E8 blocks](verifications/improved/dim33-35-e8-flexible-triangles/) |
+| 33 | 370 240 | **442 810** | 1.20 | `codes` | [Joint exchanges of four-root words, tail triples and triangle edges on four E8 blocks](verifications/improved/dim33-35-e8-joint-exchanges/) |
+| 34 | 390 980 | **457 070** | 1.17 | `codes` | [Joint exchanges of four-root words, tail triples and triangle edges on four E8 blocks](verifications/improved/dim33-35-e8-joint-exchanges/) |
+| 35 | 415 308 | **486 836** | 1.17 | `codes` | [Joint exchanges of four-root words, tail triples and triangle edges on four E8 blocks](verifications/improved/dim33-35-e8-joint-exchanges/) |
 | 36 | 484 760 | **547 416** | 1.13 | `codes` | [Reoriented triangles on four E8 blocks and twelve D4 lines](verifications/improved/dim36-e8-reoriented-triangles/) |
 | 37 | 500 008 | **601 356** | 1.20 | `codes` | [Exchange 57 octads for 59 and reselect the stars](verifications/improved/dim37-two-octad-extension/) |
 | 38 | 566 652 | **711 036** | 1.25 | `codes` | [A 17-coordinate projection and 1,024 signs on a projective line](verifications/improved/dim38-projected-line/) |
@@ -536,9 +538,9 @@ bound is known in any dimension here, so no value below is known to be optimal -
 | `classes` | 60 (1) | larger class families or improved direction and pole codes can help | signed P48 mother-class exchanges with individual ownership; complete finite class and tail checks, independent full seed proof, and published mother-shell inputs (dim49-60-p48-signed-refill/verify.py) |
 | `codes` | 31 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | Four-root exchange and heavy-line matchings (dim31-35-e8-exchanges/verify.py) |
 | `codes` | 32 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | 531 extra four-root words and one trimmed triangle (dim32-e8-trimmed-triangle/verify.py) |
-| `codes` | 33 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | Movable equal roots and one tail line (dim33-35-e8-flexible-triangles/verify.py) |
-| `codes` | 34 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | Movable equal roots and three tail lines (dim33-35-e8-flexible-triangles/verify.py) |
-| `codes` | 35 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | Movable equal roots and six tail lines (dim33-35-e8-flexible-triangles/verify.py) |
+| `codes` | 33 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | Joint exchanges with one tail line (dim33-35-e8-joint-exchanges/verify.py) |
+| `codes` | 34 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | Joint exchanges with three tail lines (dim33-35-e8-joint-exchanges/verify.py) |
+| `codes` | 35 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | Joint exchanges with six tail lines (dim33-35-e8-joint-exchanges/verify.py) |
 | `codes` | 36 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | Reoriented equal-root triangles and D4 tails (dim36-e8-reoriented-triangles/verify.py) |
 | `codes` | 37 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | Three projective lines, 2,624 octads and nine half octads (dim37-two-octad-extension/verify.py) |
 | `codes` | 38 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | A 17-coordinate projection and 1,024 signs on a projective line (dim38-projected-line/verify.py) |
@@ -588,7 +590,7 @@ refreshed table, not more search.
 | 30 | `dim30-antipodal-exchange` | verify.py reconstructs the exchanges and verifies all pairs, check_pairs.cpp checks the coordinates independently |
 | 31 | `dim31-35-e8-exchanges` | verify.py checks all lift products and check_pairs.cpp checks all coordinate pairs |
 | 32 | `dim32-e8-trimmed-triangle` | verify.py checks all lift products and the coordinate digest |
-| 33-35 | `dim33-35-e8-flexible-triangles` | verify.py moves equal roots independently and checks every pair of lift products |
+| 33-35 | `dim33-35-e8-joint-exchanges` | verify.py moves equal roots independently and checks every pair of lift products |
 | 36 | `dim36-e8-reoriented-triangles` | verify.py checks all lift products and check_pairs.cpp checks all coordinate pairs |
 | 37 | `dim37-two-octad-extension` | verify.py: all dense differences, signed supports, stars and roots |
 | 38 | `dim38-projected-line` | verify.py: dense differences, signed octads, roots and the projected line code |
