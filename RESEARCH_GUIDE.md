@@ -50,6 +50,8 @@ registry offline. The historical baselines used by `floor_for` remain unchanged.
 
 29 December 2026 — A [sharp 46D completion bound](research/dim46-p48n-completion-20261229/) shows that **13,387,797** is best under the P48n family inequalities when 343 specified classes remain occupied. The proof allows real heads, multiple copies per body and simultaneous linear relabeling. It covers the 1,501,047 points outside those classes.
 
+29 December 2026 — [A joint rotation of 19 new rays and the outer families](verifications/improved/dim43-45-wider-exchanges/#44d) raises **44D to 4,940,980** (+2). An optional integer GPU filter accelerates the exact pair checks.
+
 29 December 2026 — [Reoriented triangles on four E8 blocks](verifications/improved/dim36-e8-reoriented-triangles/) raise **36D to 547,416** (+9,280). Trimming four triangle products admits 16 more words, giving 7,584 three-root products on twelve lines. The coordinate check covers all 149,831,864,820 pairs. The [signed-layer tests](research/dim37-40-sign-limits-20261229/) treat 37–40D. A [relabeling test](research/dim41-46-class-relabeling-20261229/) covers the global E8 action on six P48n family lists in 41–46D.
 
 > **77–85D correction, 29 December 2026.** [The original lifts](research/gamma72-distance-20261229/) contained pairs at 5/8. [Extra signed Γ72 triples](verifications/improved/dim77-84-gamma72-extra-triples/) in 77–84D and the [first correction](verifications/improved/dim77-85-gamma72-rebuilt/) in 85D now exceed all nine withdrawn figures. **85D reaches 6,300,121,943**.

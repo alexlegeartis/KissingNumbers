@@ -10,10 +10,10 @@
   {
     "dimension": 44,
     "retained": 4940961,
-    "added": 17,
-    "lower_bound": 4940978,
+    "added": 19,
+    "lower_bound": 4940980,
     "comparison": 4940969,
-    "gain": 9
+    "gain": 11
   },
   {
     "dimension": 45,

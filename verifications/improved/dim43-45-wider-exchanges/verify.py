@@ -4,6 +4,9 @@ from concurrent.futures import ThreadPoolExecutor
 from hashlib import sha256
 from importlib.util import module_from_spec, spec_from_file_location
 import json
+from math import isqrt
+import subprocess
+import tempfile
 from pathlib import Path
 
 import numpy as np
@@ -94,25 +97,93 @@ def exceptional(x, form, r):
     return np.vstack(parts)
 
 
-def compare(x, y, matrix, d, r, pool):
+def integer_filter(x, y, b, d, metric, r):
+    """Integer vectors and a cutoff that retains every possible violation."""
+    scale, step = 10**9, 400000000
+    # Cholesky only proposes an integer factor. Its error, including the
+    # rounding of the rotated factor, is bounded by an exact matrix residual.
+    right = np.rint(scale*np.linalg.cholesky(metric)).astype(object)
+    right = np.array([[int(v) for v in row] for row in right], dtype=object)
+    left = (b @ right + d//2) // d
+    residual = d*(left @ right.T) - scale**2*(b @ metric.astype(object))
+    error = int(abs(residual).max())
+
+    def compress(rows, factor):
+        u = int(abs(rows).sum(1).max())
+        assert u*int(abs(factor).max()) + step < 2**63
+        chunks = []
+        for lo in range(0, len(rows), 32768):
+            a = (rows[lo:lo+32768] @ factor.astype(np.int64) + step//2) // step
+            assert int(abs(a).max()) <= 2000
+            chunks.append(a.astype(np.int16))
+        a = np.vstack(chunks)
+        return a, u, int(abs(a).sum(1).max())
+
+    a, u, s = compress(x, left)
+    c, v, t = compress(y, right)
+    limit = isqrt(scale**4 * 8748**2 * r * 72) // 2
+    rounding = step**2 * (2*(s+t) + 44) // 4
+    cutoff = (limit - (u*v*error + d-1)//d - rounding) // step**2
+    assert 0 < cutoff < 2**31
+    return a, c, cutoff
+
+
+def filtered_pairs(a, c, cutoff, executable):
+    with tempfile.TemporaryDirectory() as tmp:
+        source = Path(tmp)/'vectors'
+        target = Path(tmp)/'pairs'
+        with source.open('wb') as stream:
+            np.array([len(a), len(c), cutoff], dtype=np.int32).tofile(stream)
+            a.tofile(stream)
+            c.tofile(stream)
+        subprocess.run([executable, source, target], check=True)
+        result = np.fromfile(target, np.int32)
+    assert len(result) == 1 + 2*int(result[0])
+    pairs = result[1:].reshape(-1, 2)
+    assert (pairs >= 0).all() and (pairs < [len(a), len(c)]).all()
+    return pairs
+
+
+def check_filter(executable):
+    # Exercise multiple groups of tiles, row padding, signed arithmetic,
+    # strict threshold comparisons and the final short column tile.
+    rng = np.random.default_rng(44)
+    a = rng.integers(-2000, 2001, (271, 44), dtype=np.int16)
+    c = rng.integers(-2000, 2001, (517, 44), dtype=np.int16)
+    dots = a.astype(np.int64) @ c.T
+    cutoff = int(dots[dots > 0][0])
+    got = filtered_pairs(a, c, cutoff, executable)
+    assert sorted(map(tuple, got.tolist())) == list(zip(*np.where(dots > cutoff)))
+
+
+def compare(x, y, b, d, metric, r, pool, executable):
     if not len(x) or not len(y):
         return
     # Use two integer divisions to enclose x R M. All roundoff in the
     # enclosure is charged with the least favorable signs.
     scale, div = 10**7, 10**4
-    p = matrix*(scale*div) // d
+    p = (b @ metric)*(scale*div) // d
     u = int(abs(x).sum(1).max())
     v = int(abs(y).sum(1).max())
     assert int(abs(p).max())*u < 2**63
     forms = (x @ p.astype(np.int64)) // div
-    # Every product and every partial sum is an exactly representable integer
-    # in binary64, even if the dot products are evaluated in a different order.
     assert int(abs(forms).max())*v < 2**53
-    a = forms.astype(np.float64)
-    b = y.astype(np.float64)
-    def block(i):
-        return max((a[i:i+256] @ b[j:j+8192].T).max() for j in range(0, len(y), 8192))
-    peak = int(max(pool.map(block, range(0, len(x), 256))))
+    if executable:
+        small_x, small_y, cutoff = integer_filter(x, y, b, d, metric, r)
+        pairs = filtered_pairs(small_x, small_y, cutoff, executable)
+        print(f'Integer filter leaves {len(pairs):,} pairs', flush=True)
+        peak = 0
+        for lo in range(0, len(pairs), 32768):
+            i, j = pairs[lo:lo+32768].T
+            peak = max(peak, int((forms[i]*y[j]).sum(1).max()))
+    else:
+        # Products and partial sums are exact integers in binary64.
+        a = forms.astype(np.float64)
+        c = y.astype(np.float64)
+
+        def block(i):
+            return max((a[i:i+256] @ c[j:j+8192].T).max() for j in range(0, len(y), 8192))
+        peak = int(max(pool.map(block, range(0, len(x), 256))))
     upper = div*peak + (u+div-1)*v
     assert old.le(2*upper, (8748*scale*div)**2*r*72), (r, peak)
 
@@ -135,7 +206,7 @@ def section44(patch, args, pool):
     for r, parts in outer.items():
         x = np.vstack(parts)
         print(f'Checking {len(x):,} × {len(core):,} residual pairs at radius {r}', flush=True)
-        compare(x, core, b @ metric, d, r, pool)
+        compare(x, core, b, d, metric, r, pool, args.filter44)
     return sum(w for _, _, w in jobs.values())
 
 
@@ -147,7 +218,10 @@ def main():
     parser.add_argument('--cache', help='Directory for reusable enumeration files')
     parser.add_argument('--workers', type=int, default=3)
     parser.add_argument('--cxx', default='g++')
+    parser.add_argument('--filter44', help='path to the optional compiled integer CUDA filter')
     args = parser.parse_args()
+    if args.filter44:
+        check_filter(args.filter44)
     assert args.workers > 0
     for path, digest in PINS.items():
         assert sha256(path.read_bytes()).hexdigest() == digest, path

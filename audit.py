@@ -1516,7 +1516,7 @@ if [r['dimension'] for r in _changes] != [43, 44, 45]:
     bad(_package + ': missing or repeated dimensions')
 for _r, _base, _keep, _extra in zip(_changes, [2921660, 4940969, 7656143],
                                      [2921660-104, 4940961, 7656010-1897],
-                                     [116, 17, 2046]):
+                                     [116, 19, 2046]):
     _d = _r['dimension']
     _size = _keep + _extra
     if (_r['comparison'] != _base or _r['retained'] != _keep or _r['added'] != _extra
@@ -3792,6 +3792,8 @@ if '--write-results' in sys.argv and not fail:
     out.append("")
     out.append('29 December 2026 — [Trimming one triangle on a single heavy line](verifications/improved/dim32-e8-trimmed-triangle/) raises **32D to 431,848**, eight above [Yu’s LoopOPT result](https://github.com/YUYING07/LoopOPT/blob/main/assets/kissing-numbers/comparison.md). The four-root layer gains 16 points and the triangle layer loses eight.')
     out.append("")
+    out.append('29 December 2026 — [A joint rotation of 19 new rays and the outer families](verifications/improved/dim43-45-wider-exchanges/#44d) raises **44D to 4,940,980** (+2). An optional integer GPU filter accelerates the exact pair checks.')
+    out.append('')
     out.append('29 December 2026 — [Reoriented triangles on four E8 blocks](verifications/improved/dim36-e8-reoriented-triangles/) raise **36D to 547,416** (+9,280). Trimming four triangle products admits 16 more words, giving 7,584 three-root products on twelve lines. The coordinate check covers all 149,831,864,820 pairs.')
     out.append('')
     out.append('29 December 2026 — [Exchanges of E8 root products](verifications/improved/dim31-35-e8-exchanges/) give **277,606 in 31D**, **442,386 in 33D**, **456,470 in 34D** and **482,028 in 35D**, beating [Yu’s LoopOPT bounds](https://github.com/YUYING07/LoopOPT/blob/main/assets/kissing-numbers/comparison.md) by **8, 16, 16 and 32** points. A noncongruent **32D** code matches Yu’s **431,840**.')

@@ -699,7 +699,7 @@ for _d in range(94, 97):
 STATUS[41] = ('heads', 'Joint exchange of 1,920 neighbors (dim41-42-neighbor-exchanges/verify.py)')
 STATUS[42] = ('heads', 'Joint fit of 18 short-body families (dim42-eighteen-families/verify.py)')
 STATUS[43] = ('heads', 'Coupled displacements of 344,529 directions (dim43-coupled-displacements/verify.py)')
-STATUS[44] = ('heads', '17 rays and a common rotation (dim43-45-wider-exchanges/verify.py)')
+STATUS[44] = ('heads', '19 rays and a common rotation (dim43-45-wider-exchanges/verify.py)')
 STATUS[45] = ('heads', 'A₃ section with nine jointly fitted groups (dim45-nine-movable-groups/verify.py)')
 
 STATUS[25] = ('heads', 'Orbit replacement on the Leech shell (dim25-orbit-replacement/verify.py)')
