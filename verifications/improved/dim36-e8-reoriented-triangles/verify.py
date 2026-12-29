@@ -133,6 +133,44 @@ def build(seed=False):
     return rows, counts
 
 
+def extend(rows, counts, groups, largest, lengths):
+    """Check all new products and their exact maxima against the trimmed code."""
+    data = json.loads((HERE / "d36.json").read_text())
+    extra = []
+    for j, (u, words) in enumerate(zip(lines(), data["add"], strict=True)):
+        for text in words:
+            w = tuple(bytes.fromhex(text))
+            require(len(w) == 4 and sorted(WEIGHT[list(w)]) == [0, 1, 1, 1], "added word")
+            extra.extend(w + tuple(s*x for x in u) for s in (-1, 1))
+        counts[j] += len(words)
+    require(len(extra) == 32 and len(data["trim"]) == 4, "trade size")
+    gain = packets["check"](36, extra, largest, lengths)
+
+    # Each edited row remains a subset of a previously checked product.
+    # Extend the local maximum table on the old side of the comparison only.
+    old = list(rows)
+    columns = [largest]
+    for text, indices in data["trim"].items():
+        w = tuple(bytes.fromhex(text)) + (0,)*4
+        j = old.index(w)
+        i = w.index(205)
+        require(sorted(WEIGHT[list(w[:4])]) == [0, 1, 1, 2], "trimmed triangle")
+        keep = [int(x, 16) for x in indices]
+        require(len(set(keep)) == len(keep) == 8, "eight heavy lifts")
+        subset = groups[205][keep]
+        columns.append(np.array([int((g @ subset.T).max()) for g in groups[:257]])[:, None])
+        old[j] = w[:i] + (len(groups),) + w[i+1:]
+        groups.append(subset)
+        gain -= (16 - len(keep)) * 2 * 2
+    table = np.hstack(columns)
+    a, b = np.array(extra), np.array(old)
+    dots = a[:, 4:] @ b[:, 4:].T
+    for i in range(4):
+        dots += table[a[:, i, None], b[:, i]]
+    require(dots.max() <= 16 and gain == 128, "trade compatibility")
+    return old + extra, gain
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--export", type=Path, help="write d36.bin as rows of 36 signed bytes")
@@ -144,16 +182,18 @@ def main():
     packets["METRIC"][36] = np.eye(4, dtype=np.int32)
     n = packets["check"](36, rows, largest, lengths)
     require(n == 424640 + 16 * sum(counts) + 24 + 1536, "total size")
-    previous = 538136
-    claim = dict(dimension=36, comparison=previous, lower_bound=n, gain=n-previous,
-                 triples=counts, products=len(rows))
-    require([claim] == json.loads((HERE / "claims.json").read_text()), "population ledger")
     if args.seed:
         initial, _ = build(seed=True)
         require(packets["check"](36, initial, largest, lengths) == 546008, "seed population")
         old, new = set(initial), set(rows)
         require(len(old - new) == 2 * 960 and len(new - old) == 2 * 1040, "word exchange")
         print("PASS  546,008 points before replacing 960 words by 1040")
+    rows, gain = extend(rows, counts, groups, largest, lengths)
+    n += gain
+    previous = 538136
+    claim = dict(dimension=36, comparison=previous, lower_bound=n, gain=n-previous,
+                 triples=counts, products=len(rows))
+    require([claim] == json.loads((HERE / "claims.json").read_text()), "population ledger")
     if args.export:
         args.export.mkdir(parents=True, exist_ok=True)
         packets["E8"]["export"](args.export, 36, rows, groups)

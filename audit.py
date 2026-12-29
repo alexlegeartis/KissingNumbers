@@ -1415,7 +1415,14 @@ for _j, _line in enumerate(_section36['seed']):
 for _j, _line in enumerate(_section36['templates']):
     for _start in (2, 4, 6, 8):
         _counts[_start+_j] += len(_line)
-_size = 4*240 + 90*256 + 5520*64 + 2960*16 + sum(_counts)*16 + 24 + 24*4*16
+_trim36 = _section36['trim']
+if (len(_section36['add']) != 12 or sum(map(len, _section36['add'])) != 16 or
+        len(_trim36) != 4 or any(len(set(v)) != 8 or len(v) != 8 for v in _trim36.values())):
+    bad(_package + ': inconsistent partial triangle exchange')
+for _j, _line in enumerate(_section36['add']):
+    _counts[_j] += len(_line)
+_lost36 = sum((16 - len(v))*4 for v in _trim36.values())
+_size = 4*240 + 90*256 + 5520*64 - _lost36 + 2960*16 + sum(_counts)*16 + 24 + 24*4*16
 _products = 4 + 90 + 5520 + 2960 + 2*sum(_counts) + 24 + 24*4
 if (len(_counts) != 12 or len(set(bytes.fromhex(_section36['flip']))) != 60 or
         _size <= 538136 or _entries != [dict(dimension=36, comparison=538136,
@@ -3785,7 +3792,7 @@ if '--write-results' in sys.argv and not fail:
     out.append("")
     out.append('29 December 2026 — [Trimming one triangle on a single heavy line](verifications/improved/dim32-e8-trimmed-triangle/) raises **32D to 431,848**, eight above [Yu’s LoopOPT result](https://github.com/YUYING07/LoopOPT/blob/main/assets/kissing-numbers/comparison.md). The four-root layer gains 16 points and the triangle layer loses eight.')
     out.append("")
-    out.append('29 December 2026 — [Reoriented triangles on four E8 blocks](verifications/improved/dim36-e8-reoriented-triangles/) raise **36D to 547,288** (+9,152). The new section supports 7,568 three-root products on twelve lines. The coordinate check covers all 149,761,803,828 pairs.')
+    out.append('29 December 2026 — [Reoriented triangles on four E8 blocks](verifications/improved/dim36-e8-reoriented-triangles/) raise **36D to 547,416** (+9,280). Trimming four triangle products admits 16 more words, giving 7,584 three-root products on twelve lines. The coordinate check covers all 149,831,864,820 pairs.')
     out.append('')
     out.append('29 December 2026 — [Exchanges of E8 root products](verifications/improved/dim31-35-e8-exchanges/) give **277,606 in 31D**, **442,386 in 33D**, **456,470 in 34D** and **482,028 in 35D**, beating [Yu’s LoopOPT bounds](https://github.com/YUYING07/LoopOPT/blob/main/assets/kissing-numbers/comparison.md) by **8, 16, 16 and 32** points. A noncongruent **32D** code matches Yu’s **431,840**.')
     out.append("")

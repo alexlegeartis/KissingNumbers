@@ -1,16 +1,16 @@
-# 547,288 kissing points in dimension 36
+# 547,416 kissing points in dimension 36
 
-Changing the placement of equal roots in four E8 blocks gives a new 32-dimensional section with 424,640 points. It admits 7,568 products of three roots on the twelve lines of D4. With two more layers the construction improves the [previous 36D lower bound](../dim35-37-octad-rebuild/) of 538,136 by **9,152**.
+Changing the placement of equal roots in four E8 blocks and trimming four triangle products gives a 32-dimensional section with 424,512 points. It admits 7,584 products of three roots on the twelve lines of D4. With two more layers the construction improves the [previous 36D lower bound](../dim35-37-octad-rebuild/) of 538,136 by **9,280**.
 
 | Part | Multiplicity | Points |
 | --- | ---: | ---: |
 | Axes and matched pairs of heavy labels | 4 × 240 + 90 × 256 | 24,000 |
-| Triangles | 5,520 × 64 | 353,280 |
+| Triangles | 5,516 × 64 + 4 × 32 | 353,152 |
 | Four roots | 2,960 × 16 | 47,360 |
-| Three roots with both signs of a tail | 7,568 × 16 | 121,088 |
+| Three roots with both signs of a tail | 7,584 × 16 | 121,344 |
 | One heavy label with a longer tail | 24 × 4 × 16 | 1,536 |
 | Poles | 12 × 2 | 24 |
-| **Total** | | **547,288** |
+| **Total** | | **547,416** |
 
 ## Verification
 
@@ -23,15 +23,15 @@ c++ -O3 -march=native -std=c++17 -fopenmp check_pairs.cpp -o check_pairs
 OMP_NUM_THREADS=8 ./check_pairs points/d36.bin
 ```
 
-[verify.py](verify.py) reconstructs the products from [d36.json](d36.json) and the [32D section parameters](../dim33-35-e8-packets/section.json). It uses the [packet verifier](../dim33-35-e8-packets/verify.py) for the local lift sets and their maxima. Within one product, changing a lift reduces the scalar product by at least 16. Between products the exact maximum is the sum of the four independent maxima and the actual tail product. The check covers all 23,830 products, including pairs with different tails. The [ledger](claims.json) records the counts.
+[verify.py](verify.py) reconstructs the products from [d36.json](d36.json) and the [32D section parameters](../dim33-35-e8-packets/section.json). It uses the [packet verifier](../dim33-35-e8-packets/verify.py) for the local lift sets and their maxima. Within one product, changing a lift reduces the scalar product by at least 16. Between products the exact maximum is the sum of the four independent maxima and the actual tail product. The check covers all 23,862 final products, including pairs with different tails. It first verifies the 23,830 original products. Four are restricted to subsets. It checks all 32 added products against each other and uses the restricted local maxima for their comparisons with the original products. The [ledger](claims.json) records the counts.
 
-[check_pairs.cpp](check_pairs.cpp) reads 547,288 consecutive rows of 36 signed bytes, with no header. Every row has squared norm 32. The maximum over **149,761,803,828** unordered pairs is 16. Exactly 803,086,944 pairs attain 16 and 273,644 are antipodal. Divide each row by the square root of 32 for unit vectors. OpenMP is optional. The SHA-256 digest of the exported file is `73db3c109e17f47db021682d5475104cfded703e8f016d6f3011c4c7960e75cc`.
+[check_pairs.cpp](check_pairs.cpp) reads 547,416 consecutive rows of 36 signed bytes, with no header. Every row has squared norm 32. The maximum over **149,831,864,820** unordered pairs is 16. Exactly 802,959,648 pairs attain 16 and 273,708 are antipodal. Divide each row by the square root of 32 for unit vectors. OpenMP is optional. The SHA-256 digest of the exported file is `d88ad05cf4ae38a4423571296c0ea4b82737ca6ca2acdbf4cad77e8a25375f63`.
 
 ## Changing the section
 
 Use the [four-block alphabet](../dim32-34-four-e8-blocks/) with labels encoded as bytes. A root label $a=x+16s$ has $x\cdot s=1$ over the binary field. It supplies two opposite lifts of squared norm eight. A nonzero heavy label has $x\cdot s=0$ and supplies sixteen lifts of squared norm sixteen. Each product uses all independent lifts. Number the four positions from zero and write $\oplus$ for bitwise XOR.
 
-Start with the [packet section](../dim33-35-e8-packets/). Leave the axes, the matched heavy labels and all triangles with distinct roots unchanged. Color the 120 root labels by the bit $f(a)$, one on the sixty bytes in `flip` and zero elsewhere. For each root $a$ and each position $i$, place the heavy label $x=a\bmod16$ at $i$. Place zero at $i\oplus1$ if $\lfloor i/2\rfloor=f(a)$ and at $i\oplus2$ otherwise. Both remaining positions receive $a$.
+Start with the [packet section](../dim33-35-e8-packets/). Initially leave the axes, the matched heavy labels and all triangles with distinct roots unchanged. Color the 120 root labels by the bit $f(a)$, one on the sixty bytes in `flip` and zero elsewhere. For each root $a$ and each position $i$, place the heavy label $x=a\bmod16$ at $i$. Place zero at $i\oplus1$ if $\lfloor i/2\rfloor=f(a)$ and at $i\oplus2$ otherwise. Both remaining positions receive $a$.
 
 The coloring comes from a graph on root labels. Each old four-root word $(a,a,c,c)$ gives an edge between $a$ and $c$. The graph is bipartite. Of these 480 words keep the 240 with $f(a)=0$ and $f(c)=1$. All other four-root words remain. This moves 240 triangles, preserves their entire population and costs 3,840 points in the four-root layer.
 
@@ -41,7 +41,7 @@ Use tails $u=2(e_j\pm e_i)$ in increasing order of $(i,j)$ with $0\le j<i<4$, pl
 
 * For a packet $(p,h,b)$ with $h\ge16$, apply the [original arrow rule](../dim33-35-e8-packets/#the-new-layers), including the half-turn.
 * For $0<h<16$, take all eight root labels $a$ over $h$. Start from $(0,a,b,a)$ for $p=0$ or $(a,b,a,0)$ for $p=3$. Rotate the word by two positions exactly when $f(a)$ equals $p/3$. Use just that placement for each $a$. The change to the equal-root triangles makes these choices possible.
-* Each template records four labels. The final lists contain 768 complete packets and 1,424 words obtained from 356 templates.
+* Each template records four labels. Before the final exchange there are 768 complete packets and 1,424 words obtained from 356 templates.
 
 The last layer uses the [three frames of D4](../../../research/dim36-40-block-rebuild-20261227/). For frame one take the eight signed coordinate vectors of length four. Frames two and three use all four entries of magnitude two with even and odd numbers of minus signs, respectively. For each tail in frame $k$ put heavy label $16k$ in one of the four blocks and zeros elsewhere.
 
@@ -70,4 +70,17 @@ The constant 192 adds the high nibble 12. It is perpendicular over the binary fi
 
 For discovery, take all allowed outer pairs in each of the three fibers, with the packet orientation and equal-pair rule. Test middle roots with low nibbles in $\{1,3,12,13,14\}$ and with $b$ and $b\oplus h$ both roots, where $h=(a\bmod16)\oplus a\oplus c$. For a fixed missing block use a graph with one vertex per candidate on line 2 or 3. Compare the candidate and its copy with changed middle root against both copies of every other candidate. Join vertices whenever the maximum body product plus the absolute tail product exceeds 16. A search exchanging conflicting vertices found independent sets of sizes 192 and 164 for missing blocks 0 and 2. The two sets put 96 and 82 words, respectively, on each of lines 2 and 3.
 
-The four copies give $4(192+164)=1424$ words. Lines 0, 1, 10 and 11 each carry 512 words and the other eight lines each carry 690. Against the 546,008-point seed the final exchange removes 960 words and adds 1,040. Against the preceding 546,904-point code it removes 956 and adds 980, gaining $24\cdot16=384$ points. This is a lower bound. The limit on the packet count applies only to complete packets.
+In the [547,288-point construction](https://github.com/alexlegeartis/KissingNumbers/tree/762e5f310f1e78264a707dfb2569b141d9c0a32d/verifications/improved/dim36-e8-reoriented-triangles), the four copies give $4(192+164)=1424$ words. Lines 0, 1, 10 and 11 each carry 512 words and the other eight lines each carry 690. Against the 546,008-point seed this exchange removes 960 words and adds 1,040. Against the preceding 546,904-point code it removes 956 and adds 980, gaining $24\cdot16=384$ points. This is a lower bound. The limit on the packet count applies only to complete packets.
+
+### Trimming four triangle products
+
+Apply the [partial triangle idea](../dim33-35-e8-partial-triangles/) to the 547,288-point code. In each of the following four products keep all root signs and just eight of the sixteen lifts of heavy label `cd` (205). Indices are hexadecimal digits starting at zero in the [existing alphabet order](../dim32-34-four-e8-blocks/verify.py). Each list is closed under negation.
+
+| Products | Heavy indices retained |
+| --- | --- |
+| `cddd001d`, `1dcddd00` | `036789cf` |
+| `cd8d004d`, `4dcd8d00` | `1245abde` |
+
+For discovery, keep all current triples and four-root words. Test new triples against them and against the equal-root triangles. For each survivor record which heavy lifts of the remaining triangle products would violate the product bound. Several candidates on different tail lines exclude the same antipodal pairs. Taking them together makes the exchange profitable.
+
+Read the sixteen words in `add` by line, using both signs of each tail. Lines 2 through 9 now have 692 words each. The four restrictions cost $4\cdot8\cdot2^2=128$ points, while the new words give $16\cdot2^4=256$. This brings the total to **547,416**.
