@@ -129,8 +129,8 @@ def main():
         initial, _ = build(seed=True)
         require(packets["check"](36, initial, largest, lengths) == 546008, "seed population")
         old, new = set(initial), set(rows)
-        require(len(old - new) == 2 * 176 and len(new - old) == 2 * 204, "word exchange")
-        print("PASS  546,008 points before replacing 176 words by 204")
+        require(len(old - new) == 2 * 368 and len(new - old) == 2 * 424, "word exchange")
+        print("PASS  546,008 points before replacing 368 words by 424")
     if args.export:
         args.export.mkdir(parents=True, exist_ok=True)
         packets["E8"]["export"](args.export, 36, rows, groups)

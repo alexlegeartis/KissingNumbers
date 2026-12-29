@@ -1,16 +1,16 @@
-# 546,456 kissing points in dimension 36
+# 546,904 kissing points in dimension 36
 
-Changing the placement of equal roots in four E8 blocks gives a new 32-dimensional section with 424,640 points. It admits 7,516 products of three roots on the twelve lines of D4. With two more layers the construction improves the [previous 36D lower bound](../dim35-37-octad-rebuild/) of 538,136 by **8,320**.
+Changing the placement of equal roots in four E8 blocks gives a new 32-dimensional section with 424,640 points. It admits 7,544 products of three roots on the twelve lines of D4. With two more layers the construction improves the [previous 36D lower bound](../dim35-37-octad-rebuild/) of 538,136 by **8,768**.
 
 | Part | Multiplicity | Points |
 | --- | ---: | ---: |
 | Axes and matched pairs of heavy labels | 4 × 240 + 90 × 256 | 24,000 |
 | Triangles | 5,520 × 64 | 353,280 |
 | Four roots | 2,960 × 16 | 47,360 |
-| Three roots with both signs of a tail | 7,516 × 16 | 120,256 |
+| Three roots with both signs of a tail | 7,544 × 16 | 120,704 |
 | One heavy label with a longer tail | 24 × 4 × 16 | 1,536 |
 | Poles | 12 × 2 | 24 |
-| **Total** | | **546,456** |
+| **Total** | | **546,904** |
 
 ## Verification
 
@@ -23,9 +23,9 @@ c++ -O3 -march=native -std=c++17 -fopenmp check_pairs.cpp -o check_pairs
 OMP_NUM_THREADS=8 ./check_pairs points/d36.bin
 ```
 
-[verify.py](verify.py) reconstructs the products from [d36.json](d36.json) and the [32D section parameters](../dim33-35-e8-packets/section.json). It uses the [packet verifier](../dim33-35-e8-packets/verify.py) for the local lift sets and their maxima. Within one product, changing a lift reduces the scalar product by at least 16. Between products the exact maximum is the sum of the four independent maxima and the actual tail product. The check covers all 23,726 products, including pairs with different tails. The [ledger](claims.json) records the counts.
+[verify.py](verify.py) reconstructs the products from [d36.json](d36.json) and the [32D section parameters](../dim33-35-e8-packets/section.json). It uses the [packet verifier](../dim33-35-e8-packets/verify.py) for the local lift sets and their maxima. Within one product, changing a lift reduces the scalar product by at least 16. Between products the exact maximum is the sum of the four independent maxima and the actual tail product. The check covers all 23,782 products, including pairs with different tails. The [ledger](claims.json) records the counts.
 
-[check_pairs.cpp](check_pairs.cpp) reads 546,456 consecutive rows of 36 signed bytes, with no header. Every row has squared norm 32. The maximum over **149,306,806,740** unordered pairs is 16. Exactly 802,096,512 pairs attain 16 and 273,228 are antipodal. Divide each row by the square root of 32 for unit vectors. OpenMP is optional. The SHA-256 digest of the exported file is `b1141d8fe31b02a699cb792d2a4e2c9efde51cffae7b472a9fab5e0869d1d9d8`.
+[check_pairs.cpp](check_pairs.cpp) reads 546,904 consecutive rows of 36 signed bytes, with no header. Every row has squared norm 32. The maximum over **149,551,719,156** unordered pairs is 16. Exactly 802,648,800 pairs attain 16 and 273,452 are antipodal. Divide each row by the square root of 32 for unit vectors. OpenMP is optional. The SHA-256 digest of the exported file is `3edc3b529ed1a6ddd99913f614b5b005a1cc533fffeea86eb8337363c1afb93c`.
 
 ## Changing the section
 
@@ -41,7 +41,7 @@ Use tails $u=2(e_j\pm e_i)$ in increasing order of $(i,j)$ with $0\le j<i<4$, pl
 
 * For a packet $(p,h,b)$ with $h\ge16$, apply the [original arrow rule](../dim33-35-e8-packets/#the-new-layers), including the half-turn.
 * For $0<h<16$, take all eight root labels $a$ over $h$. Start from $(0,a,b,a)$ for $p=0$ or $(a,b,a,0)$ for $p=3$. Rotate the word by two positions exactly when $f(a)$ equals $p/3$. Use just that placement for each $a$. The change to the equal-root triangles makes these choices possible.
-* Each individual word records four labels directly. The final lists contain 871 complete packets and 548 individual words.
+* Each individual word records four labels directly. The final lists contain 864 complete packets and 632 individual words.
 
 The last layer uses the [three frames of D4](../../../research/dim36-40-block-rebuild-20261227/). For frame one take the eight signed coordinate vectors of length four. Frames two and three use all four entries of magnitude two with even and odd numbers of minus signs, respectively. For each tail in frame $k$ put heavy label $16k$ in one of the four blocks and zeros elsewhere.
 
@@ -49,4 +49,21 @@ The last layer uses the [three frames of D4](../../../research/dim36-40-block-re
 
 The [earlier 36D experiment](../../../research/dim36-40-block-rebuild-20261227/) used 808 packets and eight individual words. The old rule allows at most 840 complete packets. Admitting the new packets raises the count of parameter pairs $(p,h)$ from 210 to 240. For fixed parameters the two outer roots can be identical across packets, so using both signs of every tail still requires mutually perpendicular lines. This gives a limit of 960 for complete packets under the new rule.
 
-The search split the twelve lines into three sets of four mutually perpendicular lines. It found 468 packets with $p=3$. To obtain the other side, switch to $p=0$, interchange the line sets numbered $\{2,3,8,9\}$ and $\{4,5,6,7\}$ in the displayed order, and keep $\{0,1,10,11\}$ fixed. On the low nibbles of $h,b$ apply the binary linear map with images $(1,2,5,9)$ of $(1,2,4,8)$. On the high nibbles use its inverse transpose. Test compatibility of the two sides. This gave 936 packets, or 7,488 words. Run `python verify.py --seed` to reconstruct this intermediate 546,008-point code from the 468 entries in `seed` and check both configurations. A final search on individual words over outer low nibbles 2, 13 and 15 replaced 176 words by 204. Neither the search nor the packet limit establishes optimality for the resulting configuration.
+The search split the twelve lines into three sets of four mutually perpendicular lines. It found 468 packets with $p=3$. To obtain the other side, switch to $p=0$, interchange the line sets numbered $\{2,3,8,9\}$ and $\{4,5,6,7\}$ in the displayed order, and keep $\{0,1,10,11\}$ fixed. On the low nibbles of $h,b$ apply the binary linear map with images $(1,2,5,9)$ of $(1,2,4,8)$. On the high nibbles use its inverse transpose. Test compatibility of the two sides. This gave 936 packets, or 7,488 words. Run `python verify.py --seed` to reconstruct this intermediate 546,008-point code from the 468 entries in `seed` and check both configurations.
+
+### Reassigning individual words
+
+The [first version](https://github.com/alexlegeartis/KissingNumbers/tree/5d00e76e6b9d9dabf4166b4abba1a95277558376/verifications/improved/dim36-e8-reoriented-triangles) reached 546,456 points. Changing the coloring on two connected components and reassigning the three-root words adds another **448**. The flip set changes on 16 root labels. The verifier uses the final coloring for both the seed and the result.
+
+To identify the part to rebuild, write a word cyclically from its missing block $m$ as $(0,a,b,c)$, with $x=a\bmod16=c\bmod16$. Use the cycle $(2,13,15)$ of low nibbles. For $x$ on this cycle, let $x'$ be its successor and put $\alpha(a)=\lfloor a/16\rfloor\cdot x'$ over the binary field. Remove exactly the packets with $x$ on the cycle and $\alpha(a)=\alpha(c)$. This leaves 864 packets, or 6,912 words. Of the 11 connected components of the coloring graph, seven meet these three fibers. We tested all 128 ways to reverse the colors on these seven components.
+
+For each choice, group the removed words by $(m,\alpha(a))$. For each of these eight groups allow middle roots with low nibble in $\{1,3,12,13,14\}$ and use the packet placement rule for individual outer pairs. Require compatibility with the fixed words. Use lines 2, 3, 8, 9 for even $m$ and 4, 5, 6, 7 for odd $m$, numbered from zero. On these candidates put an edge whenever the maximum body product plus the absolute tail product exceeds 16. The search used independent sets, cyclically moving solutions to other missing blocks and interchanging the two sets of lines when needed. The final verifier checks all interactions across groups as well.
+
+| Missing block | $\alpha=0$ | $\alpha=1$ |
+| ---: | ---: | ---: |
+| 0 | 96 | 92 |
+| 1 | 96 | 92 |
+| 2 | 72 | 56 |
+| 3 | 72 | 56 |
+
+The 632 selected words include 208 of the 576 removed words. The net exchange from the 546,008-point seed replaces 368 words by 424, gaining $56\cdot16=896$ points. This is a lower bound. The packet count limit above applies only to complete packets.
