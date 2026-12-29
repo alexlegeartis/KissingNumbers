@@ -1,0 +1,11 @@
+Coordinate checks for the files identified by claims.json
+
+PASS  31D  277606 points  38532406815 pairs  maximum dot 16  380519352 contacts  138803 antipodes
+PASS  32D  431840 points  93242676880 pairs  maximum dot 16  704278608 contacts  215920 antipodes
+PASS  33D  442386 points  97852465305 pairs  maximum dot 16  712045072 contacts  221193 antipodes
+PASS  34D  456470 points  104182202215 pairs  maximum dot 16  722176358 contacts  228235 antipodes
+PASS  35D  482028 points  116175255378 pairs  maximum dot 16  743214936 contacts  241014 antipodes
+
+LoopOPT archive, original 32D coordinates from compare.py --save32
+
+PASS  32D  431840 points  93242676880 pairs  maximum dot 16  704262032 contacts  215920 antipodes

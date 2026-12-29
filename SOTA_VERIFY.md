@@ -439,6 +439,8 @@ The 27 October [26–31D residual completion package](verifications/improved/dim
 
 ## Current verification scope
 
+29 December 2026 — [Exchanges of E8 root products](verifications/improved/dim31-35-e8-exchanges/) give **277,606 in 31D**, **442,386 in 33D**, **456,470 in 34D** and **482,028 in 35D**, beating [Yu’s LoopOPT bounds](https://github.com/YUYING07/LoopOPT/blob/main/assets/kissing-numbers/comparison.md) by **8, 16, 16 and 32** points. A noncongruent **32D** code matches Yu’s **431,840**.
+
 28 December 2026 — [Orbit replacement on the Leech shell](verifications/improved/dim25-orbit-replacement/) raises **25D to 197,601** (+1 over Ma). Replacing 55 of 66 split sites gives 11 triangles and 11 paths. Two exact checks of all 19,522,978,800 pairs count 435,574,658 contacts at 60 degrees.
 
 28 December 2026 — [Sign orbits in a 13-dimensional section](verifications/improved/dim29-sign-orbits/) raise **29D to 232,936** (+4). Replacing 436 points by 440 gives an antipodal configuration. A separate indexed family has at least $2^{411}$ pairwise noncongruent configurations of this size.
@@ -546,10 +548,10 @@ not a new mathematical verification. All commands require assertions enabled.
 | 27–28 | Complete integer coordinates, all unordered point pairs and direct-int64 inserted-point checks | NumPy |
 | 29 | Rebuild the 13-dimensional section, check all pairs and distinguish the indexed variants up to orthogonal transformations | Python 3.10+ and NumPy. Optional C++17 coordinate replay |
 | 30 | Rebuild three sets of sign choices, verify the exchange and check every pair using antipodal symmetry | Python 3.10+ and NumPy. Optional C++17 coordinate replay |
-| 31 | Check the order-seven seed, choose separate matchings for each heavy line, reconstruct the products, verify their local scalar products and check saturation of the lattice shell. The independent C++ check reads the 31 integer coefficients with the last coefficient weighted by 2 in the scalar product | Python 3.10+ and NumPy. Optional C++17 coordinate replay |
+| 31 | Recompute matchings on each heavy line and verify all product pairs in the E7 section. The last coefficient has weight 2 | Python 3.10+ and NumPy. Optional C++17 coordinate replay |
 | 40 | Self-contained exact QR enumeration, octad/support and signed-star checks, root ledger, and radical daughter angles | Python 3, NumPy 2.0+ |
 | 26 | 27D section, exact rational kernel, and every unordered exterior pair with `--full` | NumPy |
-| 32 | Rebuild the frame and the split triangles, check all lift products and 32D shell saturation. Optional [completion and exchange checks](verifications/improved/dim32-e8-split-triangles/optimality.md) | Python 3.10+ and NumPy. Optional C++17 coordinate replay and OpenMP exchange search |
+| 32 | Rebuild the frame, 530 extra words and the split triangles. Verify all pairs of products. The [earlier completion bound](verifications/improved/dim32-e8-split-triangles/optimality.md) applies to the 431,824-point code | Python 3.10+ and NumPy. Optional C++17 coordinate replay |
 | 38 | Reconstruct the dense banks, projective octads, roots and 1,024 signs using four parity equations | Python 3.10+ |
 | 39 | Replay sparse supports and root replacements; check every relative pair of 1,281 dense sign orbits | Bounded integer arithmetic and complete Walsh enumeration |
 | 33–35 | Rebuild all packets on one, three and six lines. Check local lifts and every pair of products | Python 3.10+ and NumPy. Optional C++17 coordinate replay |

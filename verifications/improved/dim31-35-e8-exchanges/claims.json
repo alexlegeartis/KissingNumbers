@@ -1,0 +1,74 @@
+[
+  {
+    "dimension": 31,
+    "comparison": 277598,
+    "lower_bound": 277606,
+    "gain": 8,
+    "pairs": 38532406815,
+    "four": 1658,
+    "edges": 29335,
+    "products": 7030,
+    "sha256": "c641fa915bbb09c803e306df723303f329c71bdbda8b7365a5d8823fad851d27"
+  },
+  {
+    "dimension": 32,
+    "comparison": 431840,
+    "lower_bound": 431840,
+    "gain": 0,
+    "pairs": 93242676880,
+    "extras": 530,
+    "split": 280,
+    "lines": [],
+    "products": 9864,
+    "sha256": "8eb366b6eb8840a468dc48e36c3bbd6d112a88d10c7de02d0b5f7e832107aad8"
+  },
+  {
+    "dimension": 33,
+    "comparison": 442370,
+    "lower_bound": 442386,
+    "gain": 16,
+    "pairs": 97852465305,
+    "extras": 481,
+    "split": 240,
+    "lines": [
+      708
+    ],
+    "products": 11113,
+    "sha256": "0c3a91a919f6538c1472441a752e14582a77b4f402da5b2c4a658672b13b8878"
+  },
+  {
+    "dimension": 34,
+    "comparison": 456454,
+    "lower_bound": 456470,
+    "gain": 16,
+    "pairs": 104182202215,
+    "extras": 448,
+    "split": 183,
+    "lines": [
+      638,
+      323,
+      660
+    ],
+    "products": 12739,
+    "sha256": "7b7a3d4cc06bfcdd1ebcda0443e4cf9e6f603ef6d5c447c95581853326a70269"
+  },
+  {
+    "dimension": 35,
+    "comparison": 481996,
+    "lower_bound": 482028,
+    "gain": 32,
+    "pairs": 116175255378,
+    "extras": 407,
+    "split": 215,
+    "lines": [
+      672,
+      669,
+      641,
+      642,
+      310,
+      301
+    ],
+    "products": 16052,
+    "sha256": "2f342f126cd5f06b8b498f6dee37d8a5d499004c4546f8370f9d5a71ea6b9d2a"
+  }
+]

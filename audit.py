@@ -1313,6 +1313,39 @@ else:
         add(_r['dimension'], _r['lower_bound'], _package,
             'verify.py: all four-block lift products, packets and poles')
 
+# Count the 31D matchings and the 32–35D root products in the new certificates.
+_package = 'dim31-35-e8-exchanges'
+with io.open(os.path.join(IMP, _package, 'claims.json'), encoding='utf-8') as _file:
+    _entries = json.load(_file)
+if [r['dimension'] for r in _entries] != list(range(31, 36)):
+    bad(_package + ': missing or repeated dimension')
+for _r, _base in zip(_entries, (277598, 431840, 442370, 456454, 481996)):
+    _d = _r['dimension']
+    with io.open(os.path.join(IMP, _package, 'd%d.txt' % _d), encoding='ascii') as _file:
+        _words = _file.read().splitlines()
+    _lines = []
+    if _d > 32:
+        with io.open(os.path.join(IMP, _package, 'lines%d.txt' % _d), encoding='ascii') as _file:
+            _lines = [part.splitlines() for part in _file.read().strip().split('\n\n')]
+    if (len(_lines) != {31: 0, 32: 0, 33: 1, 34: 3, 35: 6}[_d] or
+            any(not block or block != sorted(set(block)) or
+                any(not re.fullmatch('[0-9a-f]{8}', w) for w in block)
+                for block in [_words] + _lines)):
+        bad(_package + ': malformed word list in %dD' % _d)
+    if _d == 31:
+        _size = 16398 + 8*_r['edges'] + 16*len(_words)
+        _ok = len(_words) == _r['four'] and 0 <= _r['edges'] <= 29424
+    else:
+        _counts = list(map(len, _lines))
+        _size = 423360 + 16*(len(_words) + sum(_counts)) + 2*len(_lines) + 384*(_d == 35)
+        _ok = len(_words) == _r['extras'] and _r['lines'] == _counts and 0 <= _r['split'] <= 1680
+    if (not _ok or _size != _r['lower_bound'] or _r['pairs'] != _size*(_size-1)//2 or
+            _r['comparison'] != _base or _r['gain'] != _size - _base or
+            _size < _base or (_size == _base and _d != 32) or
+            not re.fullmatch('[0-9a-f]{64}', _r['sha256'])):
+        bad(_package + ': inconsistent population in %dD' % _d)
+    add(_d, _size, _package, 'verify.py checks all lift products and check_pairs.cpp checks all coordinate pairs')
+
 # Orient the triangles independently for the eight pairs of each heavy label.
 _package = 'dim32-e8-split-triangles'
 with io.open(os.path.join(IMP, _package, 'claims.json'), encoding='utf-8') as _file:
@@ -3445,6 +3478,7 @@ if '--write-results' in sys.argv and not fail:
         'dim25-orbit-replacement': 'Orbit replacement on the Leech shell',
         'dim29-sign-orbits': 'Sign orbits in a 13-dimensional section',
         'dim30-antipodal-exchange': 'Joint block exchanges and antipodal completion of seven four-cycles',
+        'dim31-35-e8-exchanges': 'Exchanges of E8 root products and independent line matchings',
         'dim31-sevenfold-rematching': 'Order-seven orbits and independent matchings on heavy lines',
         'dim31-e7-line-matchings': 'Independent matchings on heavy lines in three E8 blocks and an E7 section',
         'dim31-e7-hexagons': 'Cycle matchings in three E8 blocks and an E7 section',
@@ -3582,6 +3616,8 @@ if '--write-results' in sys.argv and not fail:
     PKGTREE = {'dim96-ers-takeover': 'closed'}
     out = []
     out.append("# Results")
+    out.append("")
+    out.append('29 December 2026 — [Exchanges of E8 root products](verifications/improved/dim31-35-e8-exchanges/) give **277,606 in 31D**, **442,386 in 33D**, **456,470 in 34D** and **482,028 in 35D**, beating [Yu’s LoopOPT bounds](https://github.com/YUYING07/LoopOPT/blob/main/assets/kissing-numbers/comparison.md) by **8, 16, 16 and 32** points. A noncongruent **32D** code matches Yu’s **431,840**.')
     out.append("")
     out.append('28 December 2026 — [Orbit replacement on the Leech shell](verifications/improved/dim25-orbit-replacement/) raises **25D to 197,601** (+1 over Ma). Replacing 55 of 66 split sites gives 11 triangles and 11 paths. Two exact checks of all 19,522,978,800 pairs count 435,574,658 contacts at 60 degrees.')
     out.append("")

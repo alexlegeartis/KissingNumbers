@@ -36,13 +36,15 @@ improvements. See
 
 The [25 December 2026 snapshot](common/cohn_20261225.json) covers all 48 rows of
 [Cohn’s table](https://cohn.mit.edu/kissing-numbers/). The table credits this repository
-in 18D, 42D and 46D. The 18D and 46D counts still match. Our bounds in 25D and 29–45D exceed both that snapshot and the [26 December table](upper_bounds/cohn_20261226.json). [Sign orbits in a 13-dimensional section](verifications/improved/dim29-sign-orbits/) improve 29D. [An antipodal exchange](verifications/improved/dim30-antipodal-exchange/) improves 30D. [Order-seven orbits and independent matchings](verifications/improved/dim31-sevenfold-rematching/) improve 31D. [Split triangles on four E8 blocks](verifications/improved/dim32-e8-split-triangles/) improve 32D. [Three-root packets on four E8 blocks](verifications/improved/dim33-35-e8-packets/) improve 33–35D. [The 25–28D variants](verifications/improved/dim25-31-leech-recombinations/) match the counts in both tables. For 49–59D we use
+in 18D, 42D and 46D. The 18D and 46D counts still match. Our bounds in 25D and 29–45D exceed both that snapshot and the [26 December table](upper_bounds/cohn_20261226.json). [Sign orbits in a 13-dimensional section](verifications/improved/dim29-sign-orbits/) improve 29D. [An antipodal exchange](verifications/improved/dim30-antipodal-exchange/) improves 30D. [Exchanges of E8 root products](verifications/improved/dim31-35-e8-exchanges/) improve 31–35D. [The 25–28D variants](verifications/improved/dim25-31-leech-recombinations/) match the counts in both tables. For 49–59D we use
 [Ma’s LLMCoSolver witnesses](common/llmcosolver_20261225.json). [Exchanges of signed P48p heads](verifications/improved/dim49-59-p48-exchanges/) improve all eleven bounds and exceed [Joshua Smandych’s PR #6](https://github.com/alexlegeartis/KissingNumbers/pull/6) in 51–56D. Both comparisons appear in the last column. See the
 [chronology and sources](HISTORY.md#record-status-and-retained-results).
 Run `python common/check_cohn.py` to compare both snapshots with the README and
 registry offline. The historical baselines used by `floor_for` remain unchanged.
 
 ## Construction notes by dimension
+
+29 December 2026 — [Exchanges of E8 root products](verifications/improved/dim31-35-e8-exchanges/) give **277,606 in 31D**, **442,386 in 33D**, **456,470 in 34D** and **482,028 in 35D**, beating [Yu’s LoopOPT bounds](https://github.com/YUYING07/LoopOPT/blob/main/assets/kissing-numbers/comparison.md) by **8, 16, 16 and 32** points. A noncongruent **32D** code matches Yu’s **431,840**.
 
 28 December 2026 — [Orbit replacement on the Leech shell](verifications/improved/dim25-orbit-replacement/) raises **25D to 197,601** (+1 over Ma). Replacing 55 of 66 split sites gives 11 triangles and 11 paths. Two exact checks of all 19,522,978,800 pairs count 435,574,658 contacts at 60 degrees.
 
@@ -268,7 +270,7 @@ and SHA-256 inventory, before being removed here. The unrestricted bound remains
 `40 <= tau(5) <= 44`.
 
 
-### `verifications/improved/` — 330 packages, 70 dimensions
+### `verifications/improved/` — 331 packages, 70 dimensions
 
 Every current claim is in this tier. The historical 96D ERS evaluation remains
 in `closed/dim96-ers-takeover/`; the new doubled-support construction is larger.
@@ -495,6 +497,7 @@ python verifications/improved/dim38-projected-line/verify.py
 python verifications/improved/dim38-five-sign-cosets/verify.py
 python verifications/improved/dim49-59-p48-exchanges/verify.py
 python verifications/improved/dim38-40-projective-sign-layers/verify.py
+python verifications/improved/dim31-35-e8-exchanges/verify.py
 python verifications/improved/dim33-35-e8-packets/verify.py
 python verifications/improved/dim32-e8-split-triangles/verify.py
 python verifications/improved/dim32-e8-split-triangles/optimality.py
@@ -524,7 +527,7 @@ remain tied to its earlier registry scope until the deferred paper update.
 python run_all.py          # 274 scripts, including exact certificate replays
 python run_all.py --changed   # skip jobs whose inputs have not moved since they passed
 python run_all.py --only dim31 # just the jobs whose label or command matches
-python run_all.py --full   # 420 scripts: adds the all-pairs sweep, the
+python run_all.py --full   # 421 scripts: adds the all-pairs sweep, the
                            # negative controls, the class regeneration and the LP brackets
 python run_all.py --list   # what would run, and roughly how long each takes
 python run_all.py --only p48-heads  # October constructions: exact consistency replay

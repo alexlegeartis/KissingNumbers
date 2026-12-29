@@ -1,5 +1,7 @@
 # Results
 
+29 December 2026 — [Exchanges of E8 root products](verifications/improved/dim31-35-e8-exchanges/) give **277,606 in 31D**, **442,386 in 33D**, **456,470 in 34D** and **482,028 in 35D**, beating [Yu’s LoopOPT bounds](https://github.com/YUYING07/LoopOPT/blob/main/assets/kissing-numbers/comparison.md) by **8, 16, 16 and 32** points. A noncongruent **32D** code matches Yu’s **431,840**.
+
 28 December 2026 — [Orbit replacement on the Leech shell](verifications/improved/dim25-orbit-replacement/) raises **25D to 197,601** (+1 over Ma). Replacing 55 of 66 split sites gives 11 triangles and 11 paths. Two exact checks of all 19,522,978,800 pairs count 435,574,658 contacts at 60 degrees.
 
 28 December 2026 — [Sign orbits in a 13-dimensional section](verifications/improved/dim29-sign-orbits/) raise **29D to 232,936** (+4). Replacing 436 points by 440 gives an antipodal configuration. A separate indexed family has at least $2^{411}$ pairwise noncongruent configurations of this size.
@@ -440,11 +442,11 @@ The 28 October fill/correct continuation gives 13290553536 in 96D (+294912 over 
 | 28 | 205 172 | **225 072** | 1.10 | `heads` | [Leech shell deformations and signed exchanges](verifications/improved/dim25-31-leech-recombinations/) |
 | 29 | 209 496 | **232 936** | 1.11 | `heads` | [Sign orbits in a 13-dimensional section](verifications/improved/dim29-sign-orbits/) |
 | 30 | 220 440 | **249 860** | 1.13 | `heads` | [Joint block exchanges and antipodal completion of seven four-cycles](verifications/improved/dim30-antipodal-exchange/) |
-| 31 | 238 350 | **277 590** | 1.16 | `codes` | [Order-seven orbits and independent matchings on heavy lines](verifications/improved/dim31-sevenfold-rematching/) |
-| 32 | 352 320 | **431 824** | 1.23 | `codes` | [Split triangles on heavy antipodal pairs in four E8 blocks](verifications/improved/dim32-e8-split-triangles/) |
-| 33 | 370 240 | **439 490** | 1.19 | `codes` | [Three-root packets on four E8 blocks](verifications/improved/dim33-35-e8-packets/) |
-| 34 | 390 980 | **455 110** | 1.16 | `codes` | [Three-root packets on four E8 blocks](verifications/improved/dim33-35-e8-packets/) |
-| 35 | 415 308 | **481 100** | 1.16 | `codes` | [Three-root packets on four E8 blocks](verifications/improved/dim33-35-e8-packets/) |
+| 31 | 238 350 | **277 606** | 1.16 | `codes` | [Exchanges of E8 root products and independent line matchings](verifications/improved/dim31-35-e8-exchanges/) |
+| 32 | 352 320 | **431 840** | 1.23 | `codes` | [Exchanges of E8 root products and independent line matchings](verifications/improved/dim31-35-e8-exchanges/) |
+| 33 | 370 240 | **442 386** | 1.19 | `codes` | [Exchanges of E8 root products and independent line matchings](verifications/improved/dim31-35-e8-exchanges/) |
+| 34 | 390 980 | **456 470** | 1.17 | `codes` | [Exchanges of E8 root products and independent line matchings](verifications/improved/dim31-35-e8-exchanges/) |
+| 35 | 415 308 | **482 028** | 1.16 | `codes` | [Exchanges of E8 root products and independent line matchings](verifications/improved/dim31-35-e8-exchanges/) |
 | 36 | 484 760 | **538 136** | 1.11 | `codes` | [Rebuilt octads, signed families and reciprocal stars](verifications/improved/dim35-37-octad-rebuild/) |
 | 37 | 500 008 | **601 356** | 1.20 | `codes` | [Exchange 57 octads for 59 and reselect the stars](verifications/improved/dim37-two-octad-extension/) |
 | 38 | 566 652 | **711 036** | 1.25 | `codes` | [A 17-coordinate projection and 1,024 signs on a projective line](verifications/improved/dim38-projected-line/) |
@@ -514,11 +516,11 @@ bound is known in any dimension here, so no value below is known to be optimal -
 |---|---|---|---|
 | `classes` | 49-59 (11) | larger class families or improved direction and pole codes can help | P48p class of 16,500 and exchanges between tail lines (dim49-59-p48-exchanges/verify.py) |
 | `classes` | 60 (1) | larger class families or improved direction and pole codes can help | signed P48 mother-class exchanges with individual ownership; complete finite class and tail checks, independent full seed proof, and published mother-shell inputs (dim49-60-p48-signed-refill/verify.py) |
-| `codes` | 31 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | Order-seven orbits and independent matchings on heavy lines (dim31-sevenfold-rematching/verify_orbits.py) |
-| `codes` | 32 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | Split triangles on heavy antipodal pairs in four E8 blocks (dim32-e8-split-triangles/verify.py) |
-| `codes` | 33 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | Three-root E8 packets on one line (dim33-35-e8-packets/verify.py) |
-| `codes` | 34 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | Three-root E8 packets on three lines (dim33-35-e8-packets/verify.py) |
-| `codes` | 35 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | Three-root E8 packets on six lines (dim33-35-e8-packets/verify.py) |
+| `codes` | 31 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | Four-root exchange and heavy-line matchings (dim31-35-e8-exchanges/verify.py) |
+| `codes` | 32 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | A noncongruent code with 530 extra words (dim31-35-e8-exchanges/verify.py) |
+| `codes` | 33 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | Root products on one tail line (dim31-35-e8-exchanges/verify.py) |
+| `codes` | 34 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | Root products on three tail lines (dim31-35-e8-exchanges/verify.py) |
+| `codes` | 35 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | Root products on six tail lines (dim31-35-e8-exchanges/verify.py) |
 | `codes` | 36 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | Three projective lines and nine signed families (dim35-37-octad-rebuild/verify.py) |
 | `codes` | 37 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | Three projective lines, 2,624 octads and nine half octads (dim37-two-octad-extension/verify.py) |
 | `codes` | 38 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | A 17-coordinate projection and 1,024 signs on a projective line (dim38-projected-line/verify.py) |
@@ -565,9 +567,7 @@ refreshed table, not more search.
 | 26-28 | `dim25-31-leech-recombinations` | verify.py: all pairs, height intervals and antipodal components |
 | 29 | `dim29-sign-orbits` | verify.py --family checks the section, every pair and the independent choices, check_pairs.cpp verifies the antipodal example |
 | 30 | `dim30-antipodal-exchange` | verify.py reconstructs the exchanges and verifies all pairs, check_pairs.cpp checks the coordinates independently |
-| 31 | `dim31-sevenfold-rematching` | verify_orbits.py checks line matchings and shell saturation, check_pairs.cpp checks all coordinate pairs |
-| 32 | `dim32-e8-split-triangles` | verify.py: all antipodal pairs, products and 32D shell saturation |
-| 33-35 | `dim33-35-e8-packets` | verify.py: all four-block lift products, packets and poles |
+| 31-35 | `dim31-35-e8-exchanges` | verify.py checks all lift products and check_pairs.cpp checks all coordinate pairs |
 | 36 | `dim35-37-octad-rebuild` | verify.py: all dense differences, signed supports, stars and roots |
 | 37 | `dim37-two-octad-extension` | verify.py: all dense differences, signed supports, stars and roots |
 | 38 | `dim38-projected-line` | verify.py: dense differences, signed octads, roots and the projected line code |
