@@ -443,6 +443,8 @@ The 27 October [26–31D residual completion package](verifications/improved/dim
 
 ## Current verification scope
 
+29 December 2026 — [Partial triangles on four E8 blocks](verifications/improved/dim33-35-e8-partial-triangles/) give **442,594 in 33D**, **456,590 in 34D** and **482,228 in 35D**, improving [Yu’s updated LoopOPT bounds](https://github.com/YUYING07/LoopOPT/blob/8ef4d20c1408b97438bc57200bfe24f7c7425047/assets/kissing-numbers/comparison.md) by **64, 56 and 88** points.
+
 29 December 2026 — [Trimming one triangle on a single heavy line](verifications/improved/dim32-e8-trimmed-triangle/) raises **32D to 431,848**, eight above [Yu’s LoopOPT result](https://github.com/YUYING07/LoopOPT/blob/main/assets/kissing-numbers/comparison.md). The four-root layer gains 16 points and the triangle layer loses eight.
 
 29 December 2026 — [Reoriented triangles on four E8 blocks](verifications/improved/dim36-e8-reoriented-triangles/) raise **36D to 547,288** (+9,152). The new section supports 7,568 three-root products on twelve lines. The coordinate check covers all 149,761,803,828 pairs. Run `python run_all.py --sota --quick --only dim36-e8-reoriented-triangles` for the integer product proof.
@@ -562,7 +564,7 @@ not a new mathematical verification. All commands require assertions enabled.
 | 32 | Rebuild the frame, 531 extra words and the split triangles. Remove eight points from a single edge and check all product pairs. [Compare with the earlier code](verifications/improved/dim32-e8-trimmed-triangle/) using `--compare` | Python 3.10+ and NumPy. Optional C++17 coordinate replay |
 | 38 | Reconstruct the dense banks, projective octads, roots and 1,024 signs using four parity equations | Python 3.10+ |
 | 39 | Replay sparse supports and root replacements; check every relative pair of 1,281 dense sign orbits | Bounded integer arithmetic and complete Walsh enumeration |
-| 33–35 | Rebuild all packets on one, three and six lines. Check local lifts and every pair of products | Python 3.10+ and NumPy. Optional C++17 coordinate replay |
+| 33–35 | Rebuild partial triangles on each heavy antipodal pair and verify all products on one, three or six tail lines | Python 3.10+ and NumPy. Optional C++17 coordinate replay |
 | 36 | Rebuild the reoriented triangles and all twelve tail lines. Check every lift and product pair | Python 3.10+ and NumPy. Optional C++17 coordinate replay |
 | 36–37 | Fresh exact source replay and independent reconstruction of all retained base switches; every added/retained phase and latitude interaction, plus malformed-proof controls | Python 3.9+, NumPy and SymPy; no unverified parent population |
 | 41 | Transfer 150 family cutoffs and verify the replacement of 1,920 directions by 2,016 rays | 42D affine section |

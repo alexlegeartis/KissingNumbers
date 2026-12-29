@@ -1,6 +1,6 @@
 # Exchanges of root products in dimensions 31–35
 
-The five antipodal codes below improve the preceding repository counts in every dimension. Four also improve [Y. Yu’s LoopOPT results](https://github.com/YUYING07/LoopOPT/blob/main/assets/kissing-numbers/comparison.md) listed in [Henry Cohn’s table](https://cohn.mit.edu/kissing-numbers/) on 29 December 2026. **32D is a tie** with a different contact count. Each result is a constructive lower bound.
+The five antipodal codes below improve the preceding repository counts in every dimension. Four also improve [Y. Yu’s first LoopOPT results](https://github.com/YUYING07/LoopOPT/blob/main/assets/kissing-numbers/comparison.md) listed in [Henry Cohn’s table](https://cohn.mit.edu/kissing-numbers/) on 29 December 2026. **32D is a tie** with a different contact count. See [partial triangles](../dim33-35-e8-partial-triangles/) for the response to Yu’s subsequent 33–35D update. Each result is a constructive lower bound.
 
 | Dimension | Earlier here | Yu | Here | Change from Yu | Unordered pairs checked | Pairs at 60° |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: |

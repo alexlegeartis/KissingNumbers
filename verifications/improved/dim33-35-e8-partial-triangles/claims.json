@@ -1,0 +1,54 @@
+[
+  {
+    "dimension": 33,
+    "comparison": 442530,
+    "lower_bound": 442594,
+    "gain": 64,
+    "extras": 501,
+    "lines": [
+      712
+    ],
+    "missing_edges": 22,
+    "reversed_pairs": 0,
+    "products": 11272,
+    "pairs": 97944503121,
+    "sha256": "c4ee422de1c8c89e874af38d205ca4a4672f2be2dc974e42765c0b66ab2dfc53"
+  },
+  {
+    "dimension": 34,
+    "comparison": 456534,
+    "lower_bound": 456590,
+    "gain": 56,
+    "extras": 467,
+    "lines": [
+      638,
+      327,
+      653
+    ],
+    "missing_edges": 17,
+    "reversed_pairs": 0,
+    "products": 12860,
+    "pairs": 104236985755,
+    "sha256": "6014c20c5fb32d3b901e45616d6829337a725c86fd097ef252d54549c421e25f"
+  },
+  {
+    "dimension": 35,
+    "comparison": 482140,
+    "lower_bound": 482228,
+    "gain": 88,
+    "extras": 422,
+    "lines": [
+      672,
+      672,
+      640,
+      642,
+      318,
+      297
+    ],
+    "missing_edges": 17,
+    "reversed_pairs": 3,
+    "products": 16153,
+    "pairs": 116271680878,
+    "sha256": "f84a6c4d739fbb40ad12c04354eed5e59d20b7e617e4e908b1600d99f5733c21"
+  }
+]
