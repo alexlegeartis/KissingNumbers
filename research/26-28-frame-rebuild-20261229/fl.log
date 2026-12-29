@@ -1,0 +1,15 @@
+1024 sites, 128 parts, 2368 edges
+13861 search nodes, 64 solutions
+Possible extra frames [1, 17]
+Choices 64 lifting overlap 0 deleted overlap 0
+26 before [46] after [2]
+Fixed rows changed 12288
+Extended core (200912, 26)
+Choices 4096 lifting overlap 0 deleted overlap 0
+27 before [34 47 46] after [7 3 2]
+Fixed rows changed 36864
+Extended core (209232, 27)
+Choices 163584 lifting overlap 0 deleted overlap 0
+28 before [36 32  1 22 12 27] after [41 45  4 19  9 30]
+Fixed rows changed 73728
+Extended core (221904, 28)
