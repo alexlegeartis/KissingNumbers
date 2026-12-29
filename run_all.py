@@ -2,7 +2,7 @@
 """Run every verification in this repository and report a single verdict.
 
     python run_all.py              # 276 scripts, including large exact certificate replays
-    python run_all.py --full       # 417 scripts
+    python run_all.py --full       # 418 scripts
     python run_all.py --list       # just list what would run
     python run_all.py --changed    # do not re-run a job whose inputs have not moved
     python run_all.py --only dim31 # just the jobs whose label or command matches
@@ -650,6 +650,7 @@ JOBS.append(('dim77-84-gamma72-extra-triples: integer thresholds and tail regres
              os.path.join(V, 'improved', 'dim77-84-gamma72-extra-triples'), ['test_verify.py'], 0.01, True))
 
 _CERTIFICATE_REPLAYS = [
+    ('dim38-39-dodecad', [38, 39], ('verify.py',), 'Rebuild the QR48 dodecad, square and octahedron in 38D and 39D'),
     ('dim77-84-gamma72-extra-triples', list(range(77, 85)), ('verify.py',), 'Extra signed triples on nearby tails'),
     ('dim77-85-gamma72-rebuilt', list(range(77, 86)), ('verify.py',), 'Signed Γ72 layers and cross-color root products'),
     ('dim42-eighteen-families', [42], ('verify.py',), 'Check the enlarged 42D exchange with 18 short-body families'),

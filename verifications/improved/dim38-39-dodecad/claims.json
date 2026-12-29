@@ -1,0 +1,22 @@
+[
+  {
+    "dimension": 38,
+    "translates": 40,
+    "dense": 327680,
+    "octads": 3477,
+    "roots": 2812,
+    "comparison": 711036,
+    "lower_bound": 775548,
+    "gain": 64512
+  },
+  {
+    "dimension": 39,
+    "translates": 56,
+    "dense": 458752,
+    "octads": 4332,
+    "roots": 2964,
+    "comparison": 951700,
+    "lower_bound": 1016212,
+    "gain": 64512
+  }
+]

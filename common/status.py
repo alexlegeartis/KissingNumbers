@@ -715,8 +715,8 @@ STATUS[34] = ('codes', 'Joint exchanges with three tail lines (dim33-35-e8-joint
 STATUS[35] = ('codes', 'Joint exchanges with six tail lines (dim33-35-e8-joint-exchanges/verify.py)')
 STATUS[36] = ('codes', 'Reoriented equal-root triangles and D4 tails (dim36-e8-reoriented-triangles/verify.py)')
 STATUS[37] = ('codes', 'Three projective lines, 2,624 octads and nine half octads (dim37-two-octad-extension/verify.py)')
-STATUS[38] = ('codes', 'A 17-coordinate projection and 1,024 signs on a projective line (dim38-projected-line/verify.py)')
-STATUS[39] = ('codes', 'Projective octads and 1,024 additional sign vectors (dim38-40-projective-sign-layers/verify.py)')
+STATUS[38] = ('codes', '40 translates of a shortened QR48 code (dim38-39-dodecad/verify.py)')
+STATUS[39] = ('codes', '56 translates of a shortened QR48 code (dim38-39-dodecad/verify.py)')
 
 for _d in range(77, 86):
     STATUS[_d] = ('cosets', 'Reassign the 338 shifts and optimize signs of Leech blocks (dim77-85-gamma72-rebuilt/verify.py)')

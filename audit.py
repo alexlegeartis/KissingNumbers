@@ -1091,6 +1091,25 @@ for _r, _base, _target in zip(_changes, [197586, 201214, 209884, 224656, 232515,
         bad(_package + ': inconsistent ledger for %dD' % _d)
     add(_d, _size, _package, 'verify.py: all pairs, height intervals and antipodal components')
 
+# Shortening QR48 on a weight-twelve word leaves 13 free binary signs.
+_package = 'dim38-39-dodecad'
+with io.open(os.path.join(IMP, _package, 'claims.json'), encoding='utf-8') as _file:
+    _changes = json.load(_file)
+_expected = []
+for _d, _oct, _prev in [(38, 3477, 711036), (39, 4332, 951700)]:
+    _translates = 16*(_d-36) + 8
+    _dense = _translates * 8192
+    _roots = 2*_d*(_d-1)
+    _n = _dense + 128*_oct + _roots
+    _expected.append(dict(dimension=_d, translates=_translates, dense=_dense, octads=_oct,
+                          roots=_roots, comparison=_prev, lower_bound=_n, gain=_n-_prev))
+if _changes != _expected:
+    bad(_package + ': inconsistent QR48 translate counts')
+else:
+    for _row in _changes:
+        add(_row['dimension'], _row['lower_bound'], _package,
+            'verify.py: shortened code, all translate differences, signed octads and roots')
+
 # Check each signed construction against its own dated or preceding repository count.
 for _package, _dimensions, _comparisons in (
         ('dim37-two-octad-extension', [37], [601108]),
@@ -3659,6 +3678,7 @@ if '--write-results' in sys.argv and not fail:
         'dim40-affine-shells': 'affine lattice shells and eight minimum-shell vectors, verified by exact integer products',
         'dim40-affine-centre-refill': 'alternate affine centre and thirteen individual short-shell points',
         'dim37-two-octad-extension': 'Exchange 57 octads for 59 and reselect the stars',
+        'dim38-39-dodecad': 'QR48 shortened at a dodecad with square and octahedral heads',
         'dim38-projected-line': 'A 17-coordinate projection and 1,024 signs on a projective line',
         'dim38-five-sign-cosets': 'Five cosets of 128 signs on a projective line',
         'dim38-40-projective-sign-layers': 'Extra sign classes on the two projective lines',
@@ -3814,6 +3834,8 @@ if '--write-results' in sys.argv and not fail:
     out.append('> **77–85D correction, 29 December 2026.** [The original lifts](research/gamma72-distance-20261229/) contained pairs at 5/8. [Extra signed Γ72 triples](verifications/improved/dim77-84-gamma72-extra-triples/) in 77–84D and the [first correction](verifications/improved/dim77-85-gamma72-rebuilt/) in 85D now exceed all nine withdrawn figures. **85D reaches 6,300,121,943**.')
     out.append("")
     out.append('29 December 2026 — [A class of 16,505 signed P48p heads](verifications/improved/dim49-59-p48-shell/) and new assignments improve all eleven bounds in 49–59D. The largest gains are **+1,864 in 58D** and **+2,503 in 59D**, giving **56,562,233** and **57,314,009** respectively.')
+    out.append("")
+    out.append('29 December 2026 — [Shortening QR48 on a dodecad](verifications/improved/dim38-39-dodecad/) gives **775,548 in 38D** and **1,016,212 in 39D**. A square and an octahedron carry 40 and 56 translates of a 36-bit code with 8,192 words. Each bound rises by **64,512 points**.')
     out.append("")
     out.append('29 December 2026 — [A second fit of the 18 short-body families](verifications/improved/dim42-eighteen-families/) raises **42D to 1,994,419** (+37). The exact CPU checks for both 41D and 42D now use AVX2 when available.')
     out.append('')

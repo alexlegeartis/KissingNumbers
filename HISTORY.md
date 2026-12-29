@@ -4,6 +4,8 @@ Dated milestones and comparison history retained from the main README. [Current 
 
 ## Recent updates
 
+29 December 2026 — [Shortening QR48 on a dodecad](verifications/improved/dim38-39-dodecad/) gives **775,548 in 38D** and **1,016,212 in 39D**. A square and an octahedron carry 40 and 56 translates of a 36-bit code with 8,192 words. Each bound rises by **64,512 points**.
+
 29 December 2026 — [A second fit of the 18 short-body families](verifications/improved/dim42-eighteen-families/) raises **42D to 1,994,419** (+37). The exact CPU checks for both 41D and 42D now use AVX2 when available.
 
 29 December 2026 — [A wider exchange in the projected P48q section](verifications/improved/dim41-42-neighbor-exchanges/) raises **41D to 1,460,172** (+12). The fit now moves 2,923 neighbors across three body radii.

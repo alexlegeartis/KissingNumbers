@@ -4,6 +4,8 @@
 
 29 December 2026 — [A class of 16,505 signed P48p heads](verifications/improved/dim49-59-p48-shell/) and new assignments improve all eleven bounds in 49–59D. The largest gains are **+1,864 in 58D** and **+2,503 in 59D**, giving **56,562,233** and **57,314,009** respectively.
 
+29 December 2026 — [Shortening QR48 on a dodecad](verifications/improved/dim38-39-dodecad/) gives **775,548 in 38D** and **1,016,212 in 39D**. A square and an octahedron carry 40 and 56 translates of a 36-bit code with 8,192 words. Each bound rises by **64,512 points**.
+
 29 December 2026 — [A second fit of the 18 short-body families](verifications/improved/dim42-eighteen-families/) raises **42D to 1,994,419** (+37). The exact CPU checks for both 41D and 42D now use AVX2 when available.
 
 29 December 2026 — [A wider exchange in the projected P48q section](verifications/improved/dim41-42-neighbor-exchanges/) raises **41D to 1,460,172** (+12). The fit now moves 2,923 neighbors across three body radii.
@@ -469,8 +471,8 @@ The 28 October fill/correct continuation gives 13290553536 in 96D (+294912 over 
 | 35 | 415 308 | **486 836** | 1.17 | `codes` | [Joint exchanges of four-root words, tail triples and triangle edges on four E8 blocks](verifications/improved/dim33-35-e8-joint-exchanges/) |
 | 36 | 484 760 | **547 416** | 1.13 | `codes` | [Reoriented triangles on four E8 blocks and twelve D4 lines](verifications/improved/dim36-e8-reoriented-triangles/) |
 | 37 | 500 008 | **601 356** | 1.20 | `codes` | [Exchange 57 octads for 59 and reselect the stars](verifications/improved/dim37-two-octad-extension/) |
-| 38 | 566 652 | **711 036** | 1.25 | `codes` | [A 17-coordinate projection and 1,024 signs on a projective line](verifications/improved/dim38-projected-line/) |
-| 39 | 755 988 | **951 700** | 1.26 | `codes` | [Extra sign classes on the two projective lines](verifications/improved/dim38-40-projective-sign-layers/) |
+| 38 | 566 652 | **775 548** | 1.37 | `codes` | [QR48 shortened at a dodecad with square and octahedral heads](verifications/improved/dim38-39-dodecad/) |
+| 39 | 755 988 | **1 016 212** | 1.34 | `codes` | [QR48 shortened at a dodecad with square and octahedral heads](verifications/improved/dim38-39-dodecad/) |
 | 40 | 1 092 000 | **1 355 696** | 1.24 | `codes` | [Extra sign classes on the two projective lines](verifications/improved/dim38-40-projective-sign-layers/) |
 | 41 | 1 324 472 | **1 460 172** | 1.10 | `heads` | [Joint exchange of short bodies and their neighbors on an affine section](verifications/improved/dim41-42-neighbor-exchanges/) |
 | 42 | 1 792 386 | **1 994 419** | 1.11 | `heads` | [Joint fit of 18 short-body families in the P48q section](verifications/improved/dim42-eighteen-families/) |
@@ -543,8 +545,8 @@ bound is known in any dimension here, so no value below is known to be optimal -
 | `codes` | 35 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | Joint exchanges with six tail lines (dim33-35-e8-joint-exchanges/verify.py) |
 | `codes` | 36 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | Reoriented equal-root triangles and D4 tails (dim36-e8-reoriented-triangles/verify.py) |
 | `codes` | 37 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | Three projective lines, 2,624 octads and nine half octads (dim37-two-octad-extension/verify.py) |
-| `codes` | 38 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | A 17-coordinate projection and 1,024 signs on a projective line (dim38-projected-line/verify.py) |
-| `codes` | 39 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | Projective octads and 1,024 additional sign vectors (dim38-40-projective-sign-layers/verify.py) |
+| `codes` | 38 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | 40 translates of a shortened QR48 code (dim38-39-dodecad/verify.py) |
+| `codes` | 39 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | 56 translates of a shortened QR48 code (dim38-39-dodecad/verify.py) |
 | `codes` | 40 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | Projective octads and 4,096 additional sign vectors (dim38-40-projective-sign-layers/verify.py) |
 | `codes` | 61-62, 66 (3) | larger input codes or different layer and section geometry can improve these explicit constructions | affine sign-subcode reconstruction with exact affected geometry and independent replay (dim61-62-66-affine-reconstruction/verify.py) |
 | `codes` | 63-65 (3) | larger input codes or different layer and section geometry can improve these explicit constructions | affine sign-subcode reconstruction with exact affected geometry and independent replay (dim63-65-affine-reconstruction/verify.py) |
@@ -593,8 +595,8 @@ refreshed table, not more search.
 | 33-35 | `dim33-35-e8-joint-exchanges` | verify.py moves equal roots independently and checks every pair of lift products |
 | 36 | `dim36-e8-reoriented-triangles` | verify.py checks all lift products and check_pairs.cpp checks all coordinate pairs |
 | 37 | `dim37-two-octad-extension` | verify.py: all dense differences, signed supports, stars and roots |
-| 38 | `dim38-projected-line` | verify.py: dense differences, signed octads, roots and the projected line code |
-| 39-40 | `dim38-40-projective-sign-layers` | verify.py: all dense differences, signed supports, stars and roots |
+| 38-39 | `dim38-39-dodecad` | verify.py: shortened code, all translate differences, signed octads and roots |
+| 40 | `dim38-40-projective-sign-layers` | verify.py: all dense differences, signed supports, stars and roots |
 | 41 | `dim41-42-neighbor-exchanges` | verify.py: exact exchanges on the 42D section and its projection |
 | 42 | `dim42-eighteen-families` | verify.py: joint fit of 18 short-body families and their neighbors |
 | 43 | `dim43-coupled-displacements` | verify.py: joint displacement bounds and integral contact tests |
