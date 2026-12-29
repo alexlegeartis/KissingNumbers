@@ -1,0 +1,60 @@
+[
+  {
+    "dimension": 33,
+    "comparison": 442594,
+    "lower_bound": 442754,
+    "gain": 160,
+    "four": 3358,
+    "lines": [
+      763
+    ],
+    "moved": 580,
+    "equal_loss": 42,
+    "distinct_loss": 16,
+    "reversed_pairs": 0,
+    "products": 11564,
+    "pairs": 98015330881,
+    "sha256": "aa01f75831db8e657b6bf1db8db50711b20f45dab132cb194a0734b78cb65c88"
+  },
+  {
+    "dimension": 34,
+    "comparison": 456590,
+    "lower_bound": 457038,
+    "gain": 448,
+    "four": 3268,
+    "lines": [
+      701,
+      332,
+      721
+    ],
+    "moved": 797,
+    "equal_loss": 59,
+    "distinct_loss": 16,
+    "reversed_pairs": 1,
+    "products": 13362,
+    "pairs": 104441638203,
+    "sha256": "1791b170c7a5950c3f5780fed4b1edd5fcff5b95d87eb8aa9fc64dbf181f02e6"
+  },
+  {
+    "dimension": 35,
+    "comparison": 482228,
+    "lower_bound": 486564,
+    "gain": 4336,
+    "four": 3032,
+    "lines": [
+      510,
+      512,
+      694,
+      693,
+      694,
+      694
+    ],
+    "moved": 1013,
+    "equal_loss": 17,
+    "distinct_loss": 30,
+    "reversed_pairs": 0,
+    "products": 17003,
+    "pairs": 118372019766,
+    "sha256": "d555b6854a40942435f7d54e47ea709af877bc3631cf7c9e179757c64d13780e"
+  }
+]

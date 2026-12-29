@@ -74,8 +74,8 @@ scratch as exact inequalities.
 | n | best chain | N(n) | August Cohn snapshot | historical reference | comparison | Current repo result |
 |---|---|---|---|---|---| --- |
 | 32 | (32,8,2) | **346 432** | 345 408 | 346 432 | at the value — **table stale** | **431 848** |
-| 33 | (32,8,2) | **362 048** | 360 640 | 362 048 | at the value — **table stale** | **442 594** |
-| 34 | (32,8,2) | **381 124** | 380 868 | 381 124 | at the value — **table stale** | **456 590** |
+| 33 | (32,8,2) | **362 048** | 360 640 | 362 048 | at the value — **table stale** | **442 754** |
+| 34 | (32,8,2) | **381 124** | 380 868 | 381 124 | at the value — **table stale** | **457 038** |
 | 35, 36, 40 | (32/40,8,2) | = table | = | = | at the value | — |
 | 37 | (32,8,2) | **496 232** | 494 312 | 496 232 | at the value — **table stale** | **601 356** |
 | 38 | (38,8,2) | 570 236 | 566 652 | **591 612** (this project) | below | **711 036** |

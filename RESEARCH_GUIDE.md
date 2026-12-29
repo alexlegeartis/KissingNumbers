@@ -36,13 +36,15 @@ improvements. See
 
 The [25 December 2026 snapshot](common/cohn_20261225.json) covers all 48 rows of
 [Cohn’s table](https://cohn.mit.edu/kissing-numbers/). The table credits this repository
-in 18D, 42D and 46D. The 18D and 46D counts still match. Our bounds in 25D and 29–45D exceed both that snapshot and the [26 December table](upper_bounds/cohn_20261226.json). [Sign orbits in a 13-dimensional section](verifications/improved/dim29-sign-orbits/) improve 29D. [An antipodal exchange](verifications/improved/dim30-antipodal-exchange/) improves 30D. [Exchanges of E8 root products](verifications/improved/dim31-35-e8-exchanges/) improve 31D. [Trimming one triangle](verifications/improved/dim32-e8-trimmed-triangle/) improves 32D. [Partial triangles](verifications/improved/dim33-35-e8-partial-triangles/) improve 33–35D. [The 25–28D variants](verifications/improved/dim25-31-leech-recombinations/) match the counts in both tables. For 49–59D we use
+in 18D, 42D and 46D. The 18D and 46D counts still match. Our bounds in 25D and 29–45D exceed both that snapshot and the [26 December table](upper_bounds/cohn_20261226.json). [Sign orbits in a 13-dimensional section](verifications/improved/dim29-sign-orbits/) improve 29D. [An antipodal exchange](verifications/improved/dim30-antipodal-exchange/) improves 30D. [Exchanges of E8 root products](verifications/improved/dim31-35-e8-exchanges/) improve 31D. [Trimming one triangle](verifications/improved/dim32-e8-trimmed-triangle/) improves 32D. [Movable equal roots](verifications/improved/dim33-35-e8-flexible-triangles/) improve 33–35D. [The 25–28D variants](verifications/improved/dim25-31-leech-recombinations/) match the counts in both tables. For 49–59D we use
 [Ma’s LLMCoSolver witnesses](common/llmcosolver_20261225.json). [Exchanges of signed P48p heads](verifications/improved/dim49-59-p48-exchanges/) improve all eleven bounds and exceed [Joshua Smandych’s PR #6](https://github.com/alexlegeartis/KissingNumbers/pull/6) in 51–56D. Both comparisons appear in the last column. See the
 [chronology and sources](HISTORY.md#record-status-and-retained-results).
 Run `python common/check_cohn.py` to compare both snapshots with the README and
 registry offline. The historical baselines used by `floor_for` remain unchanged.
 
 ## Construction notes by dimension
+
+29 December 2026 — [Moving equal roots on four E8 blocks](verifications/improved/dim33-35-e8-flexible-triangles/) raises the bounds to **442,754 in 33D**, **457,038 in 34D** and **486,564 in 35D**. The gains over [Yu’s updated LoopOPT bounds](https://github.com/YUYING07/LoopOPT/blob/8ef4d20c1408b97438bc57200bfe24f7c7425047/assets/kissing-numbers/comparison.md) are **224, 504 and 4,424** points.
 
 29 December 2026 — [Partial triangles on four E8 blocks](verifications/improved/dim33-35-e8-partial-triangles/) give **442,594 in 33D**, **456,590 in 34D** and **482,228 in 35D**, improving [Yu’s updated LoopOPT bounds](https://github.com/YUYING07/LoopOPT/blob/8ef4d20c1408b97438bc57200bfe24f7c7425047/assets/kissing-numbers/comparison.md) by **64, 56 and 88** points.
 
@@ -263,7 +265,7 @@ common/                   shared modules and the two proofs
   PROOF-kpoint.md         the cross-section method, as numbered lemmas with proofs
 
 verifications/
-  improved/               all 70 claims, 336 packages; earlier constructions remain
+  improved/               all 70 claims, 338 packages with earlier constructions retained
                           available with their original proof data
   recovered/              values already published, re-derived here and claimed nowhere
   superseded/             claims this project made and then lost, and why
@@ -286,7 +288,7 @@ and SHA-256 inventory, before being removed here. The unrestricted bound remains
 `40 <= tau(5) <= 44`.
 
 
-### `verifications/improved/` — 337 packages, 70 dimensions
+### `verifications/improved/` — 338 packages, 70 dimensions
 
 Every current claim is in this tier. The historical 96D ERS evaluation remains
 in `closed/dim96-ers-takeover/`; the new doubled-support construction is larger.
@@ -515,6 +517,7 @@ python verifications/improved/dim49-59-p48-shell/verify.py
 python verifications/improved/dim49-59-p48-exchanges/verify.py
 python verifications/improved/dim38-40-projective-sign-layers/verify.py
 python verifications/improved/dim32-e8-trimmed-triangle/verify.py
+python verifications/improved/dim33-35-e8-flexible-triangles/verify.py
 python verifications/improved/dim33-35-e8-partial-triangles/verify.py
 python verifications/improved/dim31-35-e8-exchanges/verify.py
 python verifications/improved/dim33-35-e8-packets/verify.py
@@ -547,7 +550,7 @@ remain tied to its earlier registry scope until the deferred paper update.
 python run_all.py          # 276 scripts, including exact certificate replays
 python run_all.py --changed   # skip jobs whose inputs have not moved since they passed
 python run_all.py --only dim31 # just the jobs whose label or command matches
-python run_all.py --full   # 415 scripts: adds the all-pairs sweep, the
+python run_all.py --full   # 416 scripts: adds the all-pairs sweep, the
                            # negative controls, the class regeneration and the LP brackets
 python run_all.py --list   # what would run, and roughly how long each takes
 python run_all.py --only p48-heads  # October constructions: exact consistency replay
