@@ -20,7 +20,7 @@ int main(int argc, char** argv) {
         std::cerr << "usage: check_pairs d36.bin\n";
         return 2;
     }
-    constexpr int n = 546904;
+    constexpr int n = 547288;
     std::ifstream input(argv[1], std::ios::binary);
     std::vector<Point> rows(n);
     for (auto& p : rows) {

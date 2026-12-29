@@ -1319,7 +1319,21 @@ with io.open(os.path.join(IMP, _package, 'claims.json'), encoding='utf-8') as _f
     _entries = json.load(_file)
 with io.open(os.path.join(IMP, _package, 'd36.json'), encoding='utf-8') as _file:
     _section36 = json.load(_file)
-_counts = [8*len(line['packets']) + len(line['extra']) for line in _section36['lines']]
+_counts = [0]*12
+if len(_section36['seed']) != 12 or len(_section36['templates']) != 2:
+    bad(_package + ': wrong number of seed or template lists')
+_partners36 = (0, 1, 4, 5, 2, 3, 8, 9, 6, 7, 10, 11)
+for _j, _line in enumerate(_section36['seed']):
+    for _code in _line:
+        _x = bytes.fromhex(_code)[1] % 16
+        _twin = _x ^ ((_x >> 2) & 1) ^ (_x >> 3)
+        if _x not in (2, 13, 15):
+            _counts[_j] += 8
+        if _twin not in (2, 13, 15):
+            _counts[_partners36[_j]] += 8
+for _j, _line in enumerate(_section36['templates']):
+    for _start in (2, 4, 6, 8):
+        _counts[_start+_j] += len(_line)
 _size = 4*240 + 90*256 + 5520*64 + 2960*16 + sum(_counts)*16 + 24 + 24*4*16
 _products = 4 + 90 + 5520 + 2960 + 2*sum(_counts) + 24 + 24*4
 if (len(_counts) != 12 or len(set(bytes.fromhex(_section36['flip']))) != 60 or
@@ -3634,7 +3648,7 @@ if '--write-results' in sys.argv and not fail:
     out = []
     out.append("# Results")
     out.append("")
-    out.append('29 December 2026 — [Reoriented triangles on four E8 blocks](verifications/improved/dim36-e8-reoriented-triangles/) raise **36D to 546,904** (+8,768). The new section supports 7,544 three-root products on twelve lines. The coordinate check covers all 149,551,719,156 pairs.')
+    out.append('29 December 2026 — [Reoriented triangles on four E8 blocks](verifications/improved/dim36-e8-reoriented-triangles/) raise **36D to 547,288** (+9,152). The new section supports 7,568 three-root products on twelve lines. The coordinate check covers all 149,761,803,828 pairs.')
     out.append('')
     out.append('29 December 2026 — [Exchanges of E8 root products](verifications/improved/dim31-35-e8-exchanges/) give **277,606 in 31D**, **442,386 in 33D**, **456,470 in 34D** and **482,028 in 35D**, beating [Yu’s LoopOPT bounds](https://github.com/YUYING07/LoopOPT/blob/main/assets/kissing-numbers/comparison.md) by **8, 16, 16 and 32** points. A noncongruent **32D** code matches Yu’s **431,840**.')
     out.append("")

@@ -82,6 +82,27 @@ def seed_lines(seed):
     return entries
 
 
+def rebuild(entries, templates):
+    """Replace all triples over three low nibbles by four copies of each template."""
+    for entry in entries:
+        entry["packets"] = [s for s in entry["packets"]
+                            if bytes.fromhex(s)[1] % 16 not in (2, 13, 15)]
+    require(sum(len(e["packets"]) for e in entries) == 768, "retained packets")
+    for j, words in enumerate(templates):
+        require(j < 2, "template lines")
+        for code in words:
+            w = tuple(bytes.fromhex(code))
+            require(len(w) == 4 and w.count(0) == 1 and w.index(0) in (0, 2),
+                    "template positions")
+            require(w[1] % 16 == w[3] % 16 and w[1] % 16 in (2, 13, 15), "outer roots")
+            for delta, first, second in [(0, 2, 4), (192, 8, 6)]:
+                t = list(w)
+                t[w.index(0) ^ 2] ^= delta
+                entries[first+j]["extra"].append(bytes(t).hex())
+                entries[second+j]["extra"].append(bytes(t[-1:] + t[:-1]).hex())
+    return entries
+
+
 def build(seed=False):
     source = json.loads((BASE / "section.json").read_text())
     data = json.loads((HERE / "d36.json").read_text())
@@ -90,7 +111,9 @@ def build(seed=False):
     rows = [w + (0,) * 4 for w in section(source, flip)]
     require(len(rows) == 4 + 90 + 5520 + 2960, "section size")
     counts = []
-    entries = seed_lines(data["seed"]) if seed else data["lines"]
+    entries = seed_lines(data["seed"])
+    if not seed:
+        entries = rebuild(entries, data["templates"])
     for u, entry in zip(lines(), entries, strict=True):
         words = [w for code in entry["packets"]
                  for w in packet(code, source["orientations"], flip)]
@@ -129,8 +152,8 @@ def main():
         initial, _ = build(seed=True)
         require(packets["check"](36, initial, largest, lengths) == 546008, "seed population")
         old, new = set(initial), set(rows)
-        require(len(old - new) == 2 * 368 and len(new - old) == 2 * 424, "word exchange")
-        print("PASS  546,008 points before replacing 368 words by 424")
+        require(len(old - new) == 2 * 960 and len(new - old) == 2 * 1040, "word exchange")
+        print("PASS  546,008 points before replacing 960 words by 1040")
     if args.export:
         args.export.mkdir(parents=True, exist_ok=True)
         packets["E8"]["export"](args.export, 36, rows, groups)
