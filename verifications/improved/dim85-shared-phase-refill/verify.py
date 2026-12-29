@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
 """Retain every previous point and share some Γ72 phases with new 85D tail rays."""
+if __name__ == "__main__":
+    raise SystemExit("Withdrawn after the 6+6 distance check failed. Run ../dim77-85-gamma72-rebuilt/verify.py instead.")
+
 from pathlib import Path
 from hashlib import sha256
 import sys,os,runpy,json,tempfile

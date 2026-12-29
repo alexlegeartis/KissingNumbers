@@ -1,4 +1,7 @@
 """Exact replay of the D9 and even-octad Γ72 tail addition in 81D."""
+if __name__ == "__main__":
+    raise SystemExit("Withdrawn after the 6+6 distance check failed. Run ../dim77-85-gamma72-rebuilt/verify.py instead.")
+
 from hashlib import sha256
 from itertools import product
 from pathlib import Path

@@ -1,6 +1,6 @@
 # Lower97: exact Γ72 phase palette and a design obstruction to 85D QR48 compression
 
-No new lower bound. Opening main a0875c99, 85D verified 6,297,321,110. The named older external comparison is Nebe’s Γ72 with 6,218,175,600, plus the separately attributed Zinoviev–Ericson 13D shell (1,154). Cohn's current public comparison table covers through 48 and 72, not 85; no worldwide attribution beyond named sources is claimed.
+No new lower bound. Opening main a0875c99, 85D reported 6,297,321,110 (later [withdrawn](../gamma72-distance-20261229/)). The named older external comparison is Nebe’s Γ72 with 6,218,175,600, plus the separately attributed Zinoviev–Ericson 13D shell (1,154). Cohn's current public comparison table covers through 48 and 72, not 85; no worldwide attribution beyond named sources is claimed.
 
 ## Four is the true maximum size of a mutually depth-six integral phase palette
 

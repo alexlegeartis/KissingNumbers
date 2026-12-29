@@ -1,5 +1,7 @@
 # A 13D Zinoviev–Ericson tail for the 85D kissing construction
 
+> **Withdrawn on 29 December 2026.** The 6+6 distance test omitted conflicts. The counts, witness files, commands and logs below document the old claim. See the [counterexamples](../../../research/gamma72-distance-20261229/) and [replacement certificates](../dim77-85-gamma72-rebuilt/).
+
 The verified lower bound is **6,297,176,738**, +2,055,936 over 6,295,120,802.
 
 We replace the Barnes–Wall tail in the existing 72+13 dimensional construction by the full 1,154-point antipodal Zinoviev–Ericson code. The 577 rays have exact coordinates in Z[sqrt(3)], at squared norm 16. Source: [Henry Cohn's spherical-code data](https://hdl.handle.net/1721.1/153312), 13-dimensional 1,154-point antipodal entry; see [Zinoviev and Ericson](https://www.mathnet.ru/eng/ppi457). The literal points are in ze99.txt. The verifier checks both exact antipodality and every absolute dot between different rays.

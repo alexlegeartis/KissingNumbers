@@ -1,4 +1,7 @@
 """Exact replay of the 82D and 83D extra norm-four layers."""
+if __name__ == "__main__":
+    raise SystemExit("Withdrawn after the 6+6 distance check failed. Run ../dim77-85-gamma72-rebuilt/verify.py instead.")
+
 from hashlib import sha256
 from itertools import combinations,product
 from pathlib import Path

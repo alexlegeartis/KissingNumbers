@@ -1,0 +1,98 @@
+[
+  {
+    "dimension": 77,
+    "previous": 6223271272,
+    "withdrawn": 6223377992,
+    "pure": 40,
+    "triple": 4381104,
+    "six_six": 378496,
+    "four_eight": 332288,
+    "added": 334592,
+    "lower_bound": 6223602120,
+    "gain": 330848
+  },
+  {
+    "dimension": 78,
+    "previous": 6226890880,
+    "withdrawn": 6227143800,
+    "pure": 72,
+    "triple": 7788480,
+    "six_six": 529956,
+    "four_eight": 392452,
+    "added": 514640,
+    "lower_bound": 6227401200,
+    "gain": 510320
+  },
+  {
+    "dimension": 79,
+    "previous": 6232802362,
+    "withdrawn": 6233438398,
+    "pure": 126,
+    "triple": 13412232,
+    "six_six": 683246,
+    "four_eight": 519062,
+    "added": 1113840,
+    "lower_bound": 6233904106,
+    "gain": 1101744
+  },
+  {
+    "dimension": 80,
+    "previous": 6244313936,
+    "withdrawn": 6246118720,
+    "pure": 240,
+    "triple": 24603832,
+    "six_six": 919002,
+    "four_eight": 580702,
+    "added": 2028304,
+    "lower_bound": 6246307680,
+    "gain": 1993744
+  },
+  {
+    "dimension": 81,
+    "previous": 6250494041,
+    "withdrawn": 6251562978,
+    "pure": 306,
+    "triple": 30586816,
+    "six_six": 1016853,
+    "four_eight": 675298,
+    "added": 2334696,
+    "lower_bound": 6252789569,
+    "gain": 2295528
+  },
+  {
+    "dimension": 82,
+    "previous": 6265582615,
+    "withdrawn": 6269102538,
+    "pure": 500,
+    "triple": 45398360,
+    "six_six": 1041648,
+    "four_eight": 756916,
+    "added": 5583400,
+    "lower_bound": 6270956424,
+    "gain": 5373809
+  },
+  {
+    "dimension": 83,
+    "previous": 6274331394,
+    "withdrawn": 6278834796,
+    "pure": 604,
+    "triple": 54061952,
+    "six_six": 1211470,
+    "four_eight": 814952,
+    "added": 5239600,
+    "lower_bound": 6279504178,
+    "gain": 5172784
+  },
+  {
+    "dimension": 84,
+    "previous": 6288711741,
+    "withdrawn": 6292644032,
+    "pure": 840,
+    "triple": 68102816,
+    "six_six": 1341271,
+    "four_eight": 984078,
+    "added": 4250856,
+    "lower_bound": 6292855461,
+    "gain": 4143720
+  }
+]

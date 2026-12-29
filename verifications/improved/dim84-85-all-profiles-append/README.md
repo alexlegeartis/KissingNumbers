@@ -1,5 +1,7 @@
 # Shared phases and independent horizontal triples in 84D and 85D
 
+> **Withdrawn on 29 December 2026.** The 6+6 distance test omitted conflicts. The counts, witness files, commands and logs below document the old claim. See the [counterexamples](../../../research/gamma72-distance-20261229/) and [replacement certificates](../dim77-85-gamma72-rebuilt/).
+
 | Dimension | Verified lower bound | Gain over the preceding repository bound |
 |---:|---:|---:|
 | 84 | **6,292,388,112** | 1,218,424 |

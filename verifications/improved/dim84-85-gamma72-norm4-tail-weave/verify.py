@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
 """Check both signed predecessors and add the new norm-four tails."""
+if __name__ == "__main__":
+    raise SystemExit("Withdrawn after the 6+6 distance check failed. Run ../dim77-85-gamma72-rebuilt/verify.py instead.")
+
 from pathlib import Path
 import json,runpy,sys
 from hashlib import sha256

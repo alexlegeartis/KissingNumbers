@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
 """Exact 82/83D Γ72 tail transfer."""
+if __name__ == "__main__":
+    raise SystemExit("Withdrawn after the 6+6 distance check failed. Run ../dim77-85-gamma72-rebuilt/verify.py instead.")
+
 from pathlib import Path
 import hashlib,json,runpy,sys
 import numpy as np

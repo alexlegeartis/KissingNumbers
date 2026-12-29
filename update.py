@@ -25,9 +25,9 @@ diverged, and step 3 would paper over it.
 
 HOW TO IMPROVE A BOUND.  RESULTS.md's status column says what would have to change:
 
-    cosets     dimensions 73-78. Larger phase codes, nearest subsets,
+    cosets     dimensions 73-85. Larger phase codes, nearest subsets,
                or compatible tail assignments remain open; no construction ceiling is claimed.
-    heads      dimensions 25-30, 41-46, 68-71, 79-86, 89 and 91-93. Joint layer and family/head searches and partial families
+    heads      dimensions 25-30, 41-46, 68-71, 86, 89 and 91-93. Joint layer and family/head searches and partial families
                remain open. Complete-family populations retain their documented assumptions.
     codes      dimensions 31-40, 61-67, 87-88, 90 and 94-96. Improve the explicit input codes,
                sparse support layers, compression maps or central sections.

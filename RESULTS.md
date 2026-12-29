@@ -1,5 +1,9 @@
 # Results
 
+> **77–85D correction, 29 December 2026.** [The original lifts](research/gamma72-distance-20261229/) contained pairs at 5/8. [Extra signed Γ72 triples](verifications/improved/dim77-84-gamma72-extra-triples/) in 77–84D and the [first correction](verifications/improved/dim77-85-gamma72-rebuilt/) in 85D now exceed all nine withdrawn figures. **85D reaches 6,300,121,943**.
+
+29 December 2026 — [A class of 16,505 signed P48p heads](verifications/improved/dim49-59-p48-shell/) and new assignments improve all eleven bounds in 49–59D. The largest gains are **+1,864 in 58D** and **+2,503 in 59D**, giving **56,562,233** and **57,314,009** respectively.
+
 29 December 2026 — [Trimming one triangle on a single heavy line](verifications/improved/dim32-e8-trimmed-triangle/) raises **32D to 431,848**, eight above [Yu’s LoopOPT result](https://github.com/YUYING07/LoopOPT/blob/main/assets/kissing-numbers/comparison.md). The four-root layer gains 16 points and the triangle layer loses eight.
 
 29 December 2026 — [Reoriented triangles on four E8 blocks](verifications/improved/dim36-e8-reoriented-triangles/) raise **36D to 547,288** (+9,152). The new section supports 7,568 three-root products on twelve lines. The coordinate check covers all 149,761,803,828 pairs.
@@ -114,11 +118,11 @@
 
 26 November 2026 — A new scaled D4 embedding in P48m and rational heads give **7,655,091 in 45D** (+35). [Proof and exact replay](https://github.com/alexlegeartis/KissingNumbers/tree/91c1bef4ebe42f0b774adb0f29b069af2697d481/verifications/improved/dim45-p48m-d4-heads/).
 
-23 November 2026 — The D9 root system and an even octad layer give **6,251,562,978 in 81D** (+39,168). [Exact replay](verifications/improved/dim81-gamma72-d9-octad/).
+**Withdrawn.** 23 November 2026 — The D9 root system and an even octad layer give **6,251,562,978 in 81D** (+39,168). [Exact replay](verifications/improved/dim81-gamma72-d9-octad/).
 
 23 November 2026 — A fourth Delsarte–Goethals spike prefix using a Kerdock subcode gives **173,733,268 in 62D** (+15,360). [Exact replay](verifications/improved/dim62-dg-fourth-kerdock/).
 
-23 November 2026 — A separate norm-four layer raises **82D to 6,269,102,538** (+14,976) and **83D to 6,278,834,796** (+66,816); the 83D construction uses a perfect matching of the five-cube. [Exact replay](verifications/improved/dim82-83-gamma72-norm4-tail-weave/).
+**Withdrawn.** 23 November 2026 — A separate norm-four layer raises **82D to 6,269,102,538** (+14,976) and **83D to 6,278,834,796** (+66,816); the 83D construction uses a perfect matching of the five-cube. [Exact replay](verifications/improved/dim82-83-gamma72-norm4-tail-weave/).
 
 23 November 2026 — An eight-for-six pure-tail exchange raises **59D to 56,969,166** (+2), with all mixed stock unchanged. [Exact replay](verifications/improved/dim59-p48-signed103/).
 
@@ -130,25 +134,25 @@
 
 23 November 2026 — Spike-amplified Delsarte–Goethals layers add **982,920** contacts in 60D and **1,474,440** in 61D, for **69,704,624** and **120,324,786** respectively. [Exact replay](verifications/improved/dim60-61-dg-spike-banks/).
 
-23 November 2026 — Replacing the Barnes–Wall tail by the 1,154-point Zinoviev–Ericson code raises **85D to 6,297,176,738** (+2,055,936). [Exact replay](verifications/improved/dim85-gamma72-ze99-tail/).
+**Withdrawn.** 23 November 2026 — Replacing the Barnes–Wall tail by the 1,154-point Zinoviev–Ericson code raises **85D to 6,297,176,738** (+2,055,936). [Exact replay](verifications/improved/dim85-gamma72-ze99-tail/).
 
 23 November 2026 — Split-amplitude Delsarte–Goethals replacements raise **64D to 422,673,152** (+4,194,176) and **65D to 422,678,354** (+3,678,080). The 65D four-site count inherits its existing theorem. [Exact replay](verifications/improved/dim64-65-dg-split-amplitudes/).
 
-23 November 2026 — Using complete antipodal small-dimensional tails raises **82D to 6,269,068,246** (+14,289,094) and **83D to 6,278,746,180** (+13,542,662), with the Γ72 carrier unchanged. [Exact replay](verifications/improved/dim82-83-gamma72-antipodal-tails/).
+**Withdrawn.** 23 November 2026 — Using complete antipodal small-dimensional tails raises **82D to 6,269,068,246** (+14,289,094) and **83D to 6,278,746,180** (+13,542,662), with the Γ72 carrier unchanged. [Exact replay](verifications/improved/dim82-83-gamma72-antipodal-tails/).
 
 23 November 2026 — Rephasing the overlapping sparse banks and adding off-axis donors raises **66D to 434,471,332**, **67D to 454,416,648**, and **68D to 486,029,082** (+83,966, +348,160 and +638,976). [Exact replay](verifications/improved/dim66-68-dg-rephased-banks/).
 
-23 November 2026 — Choosing the sign of the norm-eight component separately gives **6,269,087,562 in 82D** (+3,172) and **6,278,767,980 in 83D** (+11,040). [Exact replay](verifications/improved/dim82-83-gamma72-signed-apron/).
+**Withdrawn.** 23 November 2026 — Choosing the sign of the norm-eight component separately gives **6,269,087,562 in 82D** (+3,172) and **6,278,767,980 in 83D** (+11,040). [Exact replay](verifications/improved/dim82-83-gamma72-signed-apron/).
 
-23 November 2026 — Signed norm-4+8 packets with the Zinoviev–Ericson tail raise **85D to 6,297,207,062** (+30,324). [Exact replay](verifications/improved/dim85-gamma72-signed-apron/).
+**Withdrawn.** 23 November 2026 — Signed norm-4+8 packets with the Zinoviev–Ericson tail raise **85D to 6,297,207,062** (+30,324). [Exact replay](verifications/improved/dim85-gamma72-signed-apron/).
 
-23 November 2026 — A separate norm-four tail layer gives **6,292,644,032 in 84D** (+255,920 over its preceding public construction) and **6,297,321,110 in 85D** (+114,048 over its signed-mask result). [Exact replay](verifications/improved/dim84-85-gamma72-norm4-tail-weave/).
+**Withdrawn.** 23 November 2026 — A separate norm-four tail layer gives **6,292,644,032 in 84D** (+255,920 over its preceding public construction) and **6,297,321,110 in 85D** (+114,048 over its signed-mask result). [Exact replay](verifications/improved/dim84-85-gamma72-norm4-tail-weave/).
 
 23 November 2026 — Delsarte–Goethals layers on D4 tail roots raise **66D to 434,387,366**, **67D to 454,068,488**, and **68D to 485,390,106** (+247,808, +929,792, and +2,052,096). [Exact replay](verifications/improved/dim66-68-dg-d4-tail-donors/).
 
 23 November 2026 — A signed pure-tail trade raises **59D to 56,969,164** (+7), keeping all weighted and mixed families. [Exact replay](verifications/improved/dim59-p48-signed101/).
 
-23 November 2026 — Independent packet choices for each signed tail raise **82D to 6,269,084,390** (+16,144) and **83D to 6,278,756,940** (+10,760). [Exact replay](verifications/improved/dim82-83-gamma72-signed-packets/).
+**Withdrawn.** 23 November 2026 — Independent packet choices for each signed tail raise **82D to 6,269,084,390** (+16,144) and **83D to 6,278,756,940** (+10,760). [Exact replay](verifications/improved/dim82-83-gamma72-signed-packets/).
 
 23 November 2026 — Three-site donors on a tail diagonal raise **66D to 434,139,558**, **67D to 453,138,696**, and **68D to 483,338,010** (gains of +1,327,106, +1,335,298, and +1,409,026). Two additional atlas hyperplanes and the unused coordinate poles raise **65D to 424,177,492**. [Exact replay](verifications/improved/dim65-68-dg-diagonal-triples/).
 
@@ -162,17 +166,17 @@
 
 23 November 2026 — Orthogonal two-mark heads and shared parity checks raise **62D to 172,134,412**, adding **1,854,464** (+1.09%) over the preceding bound. [Exact replay](verifications/improved/dim62-two-mark-diagonals/).
 
-23 November 2026 — Sharing phase occupancy across all three horizontal profiles and reallocating triple groups raises **84D to 6,292,388,112** and **85D to 6,295,120,802**. [Exact replay](verifications/improved/dim84-85-all-profiles-append/).
+**Withdrawn.** 23 November 2026 — Sharing phase occupancy across all three horizontal profiles and reallocating triple groups raises **84D to 6,292,388,112** and **85D to 6,295,120,802**. [Exact replay](verifications/improved/dim84-85-all-profiles-append/).
 
-23 November 2026 — Antipodal support-code tails raise **81D to 6,251,523,810** and **84D to 6,291,169,688**. Sharing phases without sharing any horizontal point raises **85D to 6,294,162,634**. [81/84D replay](verifications/improved/dim81-84-antipodal-tail-codes/) · [85D replay](verifications/improved/dim85-shared-phase-refill/).
+**Withdrawn.** 23 November 2026 — Antipodal support-code tails raise **81D to 6,251,523,810** and **84D to 6,291,169,688**. Sharing phases without sharing any horizontal point raises **85D to 6,294,162,634**. [81/84D replay](verifications/improved/dim81-84-antipodal-tail-codes/) · [85D replay](verifications/improved/dim85-shared-phase-refill/).
 
 23 November 2026 — Four-coordinate Reed–Muller puncturing, unequal heights and shared parity checks raise **60D to 68,033,576** and **61D to 118,639,402** (+15.97% and +30.32% over the preceding bounds). [Exact replay](verifications/improved/dim60-61-rm80-puncture/).
 
-23 November 2026 — Barnes–Wall-type equality-section tails improve **82D, 83D and 85D**, including **6,265,203,518 in 83D** and **6,292,777,568 in 85D**. [Exact replay](verifications/improved/dim82-85-bw16-tail-sections/).
+**Withdrawn.** 23 November 2026 — Barnes–Wall-type equality-section tails improve **82D, 83D and 85D**, including **6,265,203,518 in 83D** and **6,292,777,568 in 85D**. [Exact replay](verifications/improved/dim82-85-bw16-tail-sections/).
 
 23 November 2026 — Perturbing and reassembling Coxeter–Todd cells raises **36D to 506,628** (+252). [Exact replay](verifications/improved/dim36-ct-neutral-reheat/).
 
-23 November 2026 — Half-sign tails and three separate horizontal contact graphs improve **77–85D**, including **6,281,841,864 in 84D** and **6,286,710,352 in 85D**. [Exact replay](verifications/improved/dim81-85-gamma72-half-sign/).
+**Withdrawn.** 23 November 2026 — Half-sign tails and three separate horizontal contact graphs improve **77–85D**, including **6,281,841,864 in 84D** and **6,286,710,352 in 85D**. [Exact replay](verifications/improved/dim81-85-gamma72-half-sign/).
 
 23 November 2026 — Coordinated Coxeter–Todd cell swaps and lifted-fibre reassignment raise **36D to 506,376**, an increase of 2,011. [Exact replay](verifications/improved/dim36-ct-multicell-fibres/).
 
@@ -462,17 +466,17 @@ The 28 October fill/correct continuation gives 13290553536 in 96D (+294912 over 
 | 44 | 4 153 600 | **4 940 978** | 1.19 | `heads` | [Local exchanges and a larger rotation](verifications/improved/dim43-45-wider-exchanges/) |
 | 45 | 7 380 090 | **7 672 846** | 1.04 | `heads` | [Joint fit of nine groups with 3,483 new points and no deletions](verifications/improved/dim45-nine-movable-groups/) |
 | 46 | 12 309 600 | **13 387 797** | 1.09 | `heads` | [independently normalized P48n body families with rational heads, partial-family 43D points and coordinated 45D motion; angles and exact ranks replay using inherited body populations](verifications/improved/dim41-46-p48-heads/) |
-| 49 | 52 416 002 | **52 432 502** | 1.00 | `classes` | [P48p class of 16,500 and exchanges between tail lines](verifications/improved/dim49-59-p48-exchanges/) |
-| 50 | 52 416 006 | **52 465 506** | 1.00 | `classes` | [P48p class of 16,500 and exchanges between tail lines](verifications/improved/dim49-59-p48-exchanges/) |
-| 51 | 52 416 012 | **52 515 008** | 1.00 | `classes` | [P48p class of 16,500 and exchanges between tail lines](verifications/improved/dim49-59-p48-exchanges/) |
-| 52 | 52 416 024 | **52 613 938** | 1.00 | `classes` | [P48p class of 16,500 and exchanges between tail lines](verifications/improved/dim49-59-p48-exchanges/) |
-| 53 | 52 416 040 | **52 745 725** | 1.01 | `classes` | [P48p class of 16,500 and exchanges between tail lines](verifications/improved/dim49-59-p48-exchanges/) |
-| 54 | 52 416 072 | **53 009 079** | 1.01 | `classes` | [P48p class of 16,500 and exchanges between tail lines](verifications/improved/dim49-59-p48-exchanges/) |
-| 55 | 52 416 126 | **53 452 223** | 1.02 | `classes` | [P48p class of 16,500 and exchanges between tail lines](verifications/improved/dim49-59-p48-exchanges/) |
-| 56 | 52 416 240 | **54 382 653** | 1.04 | `classes` | [P48p class of 16,500 and exchanges between tail lines](verifications/improved/dim49-59-p48-exchanges/) |
-| 57 | 52 416 306 | **54 918 662** | 1.05 | `classes` | [P48p class of 16,500 and exchanges between tail lines](verifications/improved/dim49-59-p48-exchanges/) |
-| 58 | 52 416 510 | **56 560 369** | 1.08 | `classes` | [P48p class of 16,500 and exchanges between tail lines](verifications/improved/dim49-59-p48-exchanges/) |
-| 59 | 52 416 604 | **57 311 506** | 1.09 | `classes` | [P48p class of 16,500 and exchanges between tail lines](verifications/improved/dim49-59-p48-exchanges/) |
+| 49 | 52 416 002 | **52 432 507** | 1.00 | `classes` | [P48p shell, a class of 16,505 and joint assignments](verifications/improved/dim49-59-p48-shell/) |
+| 50 | 52 416 006 | **52 465 521** | 1.00 | `classes` | [P48p shell, a class of 16,505 and joint assignments](verifications/improved/dim49-59-p48-shell/) |
+| 51 | 52 416 012 | **52 515 036** | 1.00 | `classes` | [P48p shell, a class of 16,505 and joint assignments](verifications/improved/dim49-59-p48-shell/) |
+| 52 | 52 416 024 | **52 613 990** | 1.00 | `classes` | [P48p shell, a class of 16,505 and joint assignments](verifications/improved/dim49-59-p48-shell/) |
+| 53 | 52 416 040 | **52 745 772** | 1.01 | `classes` | [P48p shell, a class of 16,505 and joint assignments](verifications/improved/dim49-59-p48-shell/) |
+| 54 | 52 416 072 | **53 009 145** | 1.01 | `classes` | [P48p shell, a class of 16,505 and joint assignments](verifications/improved/dim49-59-p48-shell/) |
+| 55 | 52 416 126 | **53 452 369** | 1.02 | `classes` | [P48p shell, a class of 16,505 and joint assignments](verifications/improved/dim49-59-p48-shell/) |
+| 56 | 52 416 240 | **54 383 079** | 1.04 | `classes` | [P48p shell, a class of 16,505 and joint assignments](verifications/improved/dim49-59-p48-shell/) |
+| 57 | 52 416 306 | **54 919 358** | 1.05 | `classes` | [P48p shell, a class of 16,505 and joint assignments](verifications/improved/dim49-59-p48-shell/) |
+| 58 | 52 416 510 | **56 562 233** | 1.08 | `classes` | [P48p shell, a class of 16,505 and joint assignments](verifications/improved/dim49-59-p48-shell/) |
+| 59 | 52 416 604 | **57 314 009** | 1.09 | `classes` | [P48p shell, a class of 16,505 and joint assignments](verifications/improved/dim49-59-p48-shell/) |
 | 60 | 52 416 841 | **86 423 592** | 1.65 | `classes` | [Joint parity rephasing on the D4 fold](verifications/improved/dim60-joint-parity-banks/) |
 | 61 | 52 417 154 | **122 604 210** | 2.34 | `codes` | [Joint Hamming-bank transfer](verifications/improved/dim61-joint-hamming-transfer/) |
 | 62 | 52 417 932 | **173 733 268** | 3.31 | `codes` | [Four spike prefixes with a Kerdock subcode](verifications/improved/dim62-dg-fourth-kerdock/) |
@@ -489,15 +493,15 @@ The 28 October fill/correct continuation gives 13290553536 in 96D (+294912 over 
 | 74 | 6 218 175 606 | **6 218 995 830** | 1.00 | `cosets` | [Depth-six Γ72 lattice shell](verifications/improved/dim73-82-gamma72-depth6-lattice/) |
 | 75 | 6 218 175 612 | **6 219 816 924** | 1.00 | `cosets` | [Depth-six Γ72 lattice shell](verifications/improved/dim73-82-gamma72-depth6-lattice/) |
 | 76 | 6 218 175 624 | **6 221 459 976** | 1.00 | `cosets` | [Depth-six Γ72 lattice shell](verifications/improved/dim73-82-gamma72-depth6-lattice/) |
-| 77 | 6 218 175 640 | **6 223 377 992** | 1.00 | `cosets` | [Half-sign tails and coupled Γ72 profiles](verifications/improved/dim81-85-gamma72-half-sign/) |
-| 78 | 6 218 175 672 | **6 227 143 800** | 1.00 | `cosets` | [Half-sign tails and coupled Γ72 profiles](verifications/improved/dim81-85-gamma72-half-sign/) |
-| 79 | 6 218 175 726 | **6 233 438 398** | 1.00 | `heads` | [Half-sign tails and coupled Γ72 profiles](verifications/improved/dim81-85-gamma72-half-sign/) |
-| 80 | 6 218 175 840 | **6 246 118 720** | 1.00 | `heads` | [Half-sign tails and coupled Γ72 profiles](verifications/improved/dim81-85-gamma72-half-sign/) |
-| 81 | 6 218 175 906 | **6 251 562 978** | 1.01 | `heads` | [D9 roots and even-octad tail layer](verifications/improved/dim81-gamma72-d9-octad/) |
-| 82 | 6 218 176 110 | **6 269 102 538** | 1.01 | `heads` | [Norm-four and five-cube tail layers](verifications/improved/dim82-83-gamma72-norm4-tail-weave/) |
-| 83 | 6 218 176 204 | **6 278 834 796** | 1.01 | `heads` | [Norm-four and five-cube tail layers](verifications/improved/dim82-83-gamma72-norm4-tail-weave/) |
-| 84 | 6 218 176 441 | **6 292 644 032** | 1.01 | `heads` | [Signed packets and additional norm-four tails](verifications/improved/dim84-85-gamma72-norm4-tail-weave/) |
-| 85 | 6 218 176 754 | **6 297 321 110** | 1.01 | `heads` | [Signed packets and additional norm-four tails](verifications/improved/dim84-85-gamma72-norm4-tail-weave/) |
+| 77 | 6 218 175 640 | **6 223 602 120** | 1.00 | `cosets` | [Extra signed Γ72 triples on nearby tails](verifications/improved/dim77-84-gamma72-extra-triples/) |
+| 78 | 6 218 175 672 | **6 227 401 200** | 1.00 | `cosets` | [Extra signed Γ72 triples on nearby tails](verifications/improved/dim77-84-gamma72-extra-triples/) |
+| 79 | 6 218 175 726 | **6 233 904 106** | 1.00 | `cosets` | [Extra signed Γ72 triples on nearby tails](verifications/improved/dim77-84-gamma72-extra-triples/) |
+| 80 | 6 218 175 840 | **6 246 307 680** | 1.00 | `cosets` | [Extra signed Γ72 triples on nearby tails](verifications/improved/dim77-84-gamma72-extra-triples/) |
+| 81 | 6 218 175 906 | **6 252 789 569** | 1.01 | `cosets` | [Extra signed Γ72 triples on nearby tails](verifications/improved/dim77-84-gamma72-extra-triples/) |
+| 82 | 6 218 176 110 | **6 270 956 424** | 1.01 | `cosets` | [Extra signed Γ72 triples on nearby tails](verifications/improved/dim77-84-gamma72-extra-triples/) |
+| 83 | 6 218 176 204 | **6 279 504 178** | 1.01 | `cosets` | [Extra signed Γ72 triples on nearby tails](verifications/improved/dim77-84-gamma72-extra-triples/) |
+| 84 | 6 218 176 441 | **6 292 855 461** | 1.01 | `cosets` | [Extra signed Γ72 triples on nearby tails](verifications/improved/dim77-84-gamma72-extra-triples/) |
+| 85 | 6 218 176 754 | **6 300 121 943** | 1.01 | `cosets` | [Rebuilt Γ72 layers with signed distance checks](verifications/improved/dim77-85-gamma72-rebuilt/) |
 | 86 | 6 218 177 532 | **8 009 440 206** | 1.29 | `heads` | [Larger ternary QR–Pless phases](verifications/improved/dim86-90-qr-pless-phase7906/) |
 | 87 | 6 218 178 164 | **8 161 875 776** | 1.31 | `codes` | [Larger ternary QR–Pless phases](verifications/improved/dim86-90-qr-pless-phase7906/) |
 | 88 | 6 218 179 920 | **13 361 878 540** | 2.15 | `codes` | [Larger ternary QR–Pless phases](verifications/improved/dim86-90-qr-pless-phase7906/) |
@@ -518,7 +522,7 @@ bound is known in any dimension here, so no value below is known to be optimal -
 
 | status | dims | what it means | why |
 |---|---|---|---|
-| `classes` | 49-59 (11) | larger class families or improved direction and pole codes can help | P48p class of 16,500 and exchanges between tail lines (dim49-59-p48-exchanges/verify.py) |
+| `classes` | 49-59 (11) | larger class families or improved direction and pole codes can help | P48p shell, a class of 16,505 and joint assignments (dim49-59-p48-shell/verify.py) |
 | `classes` | 60 (1) | larger class families or improved direction and pole codes can help | signed P48 mother-class exchanges with individual ownership; complete finite class and tail checks, independent full seed proof, and published mother-shell inputs (dim49-60-p48-signed-refill/verify.py) |
 | `codes` | 31 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | Four-root exchange and heavy-line matchings (dim31-35-e8-exchanges/verify.py) |
 | `codes` | 32 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | 531 extra four-root words and one trimmed triangle (dim32-e8-trimmed-triangle/verify.py) |
@@ -538,7 +542,8 @@ bound is known in any dimension here, so no value below is known to be optimal -
 | `codes` | 90 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | simultaneous phase choices on marked QR words (dim89-96-heads-and-rows/verify.py) |
 | `codes` | 94-96 (3) | larger input codes or different layer and section geometry can improve these explicit constructions | mixed row selection followed by a six-site packing (dim89-96-heads-and-rows/verify.py) |
 | `cosets` | 73-76 (4) | larger phase codes, nearest subsets or improved compatible tail assignments remain open | nearest Gamma72 subsets and repaired group images; exact geometry and the inherited nearestness certificates are replayed (dim73-88-gamma72-cosets/verify.py) |
-| `cosets` | 77-78 (2) | larger phase codes, nearest subsets or improved compatible tail assignments remain open | exact norm-ten moments, mixed tails and weighted-priority existence bounds; different tail sets and stronger independence bounds remain open (dim73-88-gamma72-cosets/verify_norm10.py) |
+| `cosets` | 77-84 (8) | larger phase codes, nearest subsets or improved compatible tail assignments remain open | Select more compatible Leech triples on nearby tails (dim77-84-gamma72-extra-triples/verify.py) |
+| `cosets` | 85 (1) | larger phase codes, nearest subsets or improved compatible tail assignments remain open | Reassign the 338 shifts and optimize signs of Leech blocks (dim77-85-gamma72-rebuilt/verify.py) |
 | `exhausted` | 18 (1) | the mechanism cannot give more; a different construction is needed | the bent-coset hexagon over odd BW16 is exactly at its ceiling: tier B <= 6*M6 and M6 = 160 (the 512-word slot graph is isomorphic to the girth-5 graph whose independence number 160 is CP-SAT-certified), so 8358 is the scheme maximum; poles, family size and vector shapes are all pinned (verifications/improved/dim18-bent-hexagon/README.md) |
 | `heads` | 25 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | Orbit replacement on the Leech shell (dim25-orbit-replacement/verify.py) |
 | `heads` | 26 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | Guard exchanges and independent heights (dim25-31-leech-recombinations/verify.py) |
@@ -555,7 +560,7 @@ bound is known in any dimension here, so no value below is known to be optimal -
 | `heads` | 68-69 (2) | joint body-family and head searches remain open; no construction ceiling is claimed | actual D7 normals strengthen D4 slice populations by nested orientation averaging and exact moment duals; two independent profile and geometry proofs, with published Gamma72 premises; other normal systems and geometries remain open (dim68-69-gamma72-extended-moments/verify.py) |
 | `heads` | 70 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | D4-profile compression with anisotropic planar heads and independently replayed Gamma72 populations; other profiles and heads remain open; no global-optimality claim (dim70-gamma72-d4-planar-heads/verify.py) |
 | `heads` | 71 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | four normalized slices from two Gamma72 shells; other sections remain open, no global optimality claim |
-| `heads` | 79-86 (8) | joint body-family and head searches remain open; no construction ceiling is claimed | joint source moments, local triangle bounds and tail families can improve this existence construction; no optimality claim (dim79-86-norm10-triangle-layers/verify.py) |
+| `heads` | 86 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | joint source moments, local triangle bounds and tail families can improve this existence construction; no optimality claim (dim79-86-norm10-triangle-layers/verify.py) |
 | `heads` | 89, 91-93 (4) | joint body-family and head searches remain open; no construction ceiling is claimed | signed roots coupled to ordered triples of triality frames (dim89-96-heads-and-rows/verify.py) |
 
 So the 12 `classes` dimensions all improve together when a better family of pairwise-disjoint
@@ -583,7 +588,7 @@ refreshed table, not more search.
 | 44 | `dim43-45-wider-exchanges` | verify.py: local exchanges and a common rotation with exact displacement bounds |
 | 45 | `dim45-nine-movable-groups` | verify.py: joint fit, angular bounds and integral contact tests |
 | 46 | `dim41-46-p48-heads` | verify.py (integer angles and exact ranks; inherited population tables, not a fresh body enumeration) |
-| 49-59 | `dim49-59-p48-exchanges` | verify.py: changed layers and exact population ledger |
+| 49-59 | `dim49-59-p48-shell` | verify.py: all signed assignments, isometries and tail constraints |
 | 60 | `dim60-joint-parity-banks` | verify.py: exact incremental certificate replay |
 | 61 | `dim61-joint-hamming-transfer` | verify.py: exact incremental certificate replay |
 | 62 | `dim62-dg-fourth-kerdock` | verify.py: exact incremental certificate replay |
@@ -596,10 +601,8 @@ refreshed table, not more search.
 | 70 | `dim70-gamma72-mixed-a2-normals` | verify.py: exact mixed A2 link and harmonic population counts |
 | 71 | `dim71-gamma72-single-block-refill` | verify.py: single-Leech-block replacement of 4600 with 81952 |
 | 73-76 | `dim73-82-gamma72-depth6-lattice` | verify.py: explicit depth-six lattice and exact shortest shell |
-| 77-80 | `dim81-85-gamma72-half-sign` | verify.py and verify77.py: exact half-sign and contact-graph replay |
-| 81 | `dim81-gamma72-d9-octad` | verify.py: exact incremental certificate replay |
-| 82-83 | `dim82-83-gamma72-norm4-tail-weave` | verify.py: exact incremental certificate replay |
-| 84-85 | `dim84-85-gamma72-norm4-tail-weave` | verify.py: exact signed Γ72 packet and orthogonal norm-four tail layers |
+| 77-84 | `dim77-84-gamma72-extra-triples` | verify.py and check.cpp: all signed triple products and retained layers |
+| 85 | `dim77-85-gamma72-rebuilt` | verify.py: signed Leech distances and cross-color root products |
 | 86-88 | `dim86-90-qr-pless-phase7906` | verify.py: all ternary phase pairs, exact mixed-layer gates and pinned counts |
 | 89-96 | `dim89-96-heads-and-rows` | verify.py: changed layers and exact population ledger |
 

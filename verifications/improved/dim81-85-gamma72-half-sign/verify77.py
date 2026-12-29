@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
 """Exact coupled horizontal profile replay on previously published 77–80D tails."""
+if __name__ == "__main__":
+    raise SystemExit("Withdrawn after the 6+6 distance check failed. Run ../dim77-85-gamma72-rebuilt/verify.py instead.")
+
 import json,sys,runpy, subprocess,struct, tempfile
 from pathlib import Path
 from hashlib import sha256

@@ -1,5 +1,7 @@
 # Barnes–Wall-type equality sections as Γ72 tails
 
+> **Withdrawn on 29 December 2026.** The 6+6 distance test omitted conflicts. The counts, witness files, commands and logs below document the old claim. See the [counterexamples](../../../research/gamma72-distance-20261229/) and [replacement certificates](../dim77-85-gamma72-rebuilt/).
+
 | Dimension | Verified lower bound | Gain over preceding half-sign package |
 |---:|---:|---:|
 | 82 | 6,254,779,152 | 2,426,116 |

@@ -1,5 +1,7 @@
 # Γ72 with 510- and 604-point antipodal tails
 
+> **Withdrawn on 29 December 2026.** The 6+6 distance test omitted conflicts. The counts, witness files, commands and logs below document the old claim. See the [counterexamples](../../../research/gamma72-distance-20261229/) and [replacement certificates](../dim77-85-gamma72-rebuilt/).
+
 | Dimension | Exact lower bound | Previous repository bound | Gain |
 |---:|---:|---:|---:|
 | 82 | 6,269,068,246 | 6,254,779,152 | 14,289,094 |

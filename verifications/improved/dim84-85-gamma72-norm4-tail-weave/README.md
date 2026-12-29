@@ -1,5 +1,7 @@
 # Additional norm-four tail layers in 84D and 85D
 
+> **Withdrawn on 29 December 2026.** The 6+6 distance test omitted conflicts. The counts, witness files, commands and logs below document the old claim. See the [counterexamples](../../../research/gamma72-distance-20261229/) and [replacement certificates](../dim77-85-gamma72-rebuilt/).
+
 | Dimension | Signed-mask predecessor | Added points | Final lower bound |
 |---:|---:|---:|---:|
 | 84 | 6,292,536,896 | 107,136 | **6,292,644,032** |

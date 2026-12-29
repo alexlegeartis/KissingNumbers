@@ -48,7 +48,8 @@ def improve(R, rows, clips, dimension=None,metric=None):
   for k in (0,1):
    a,b=match(key66,perms66,t,u,0 if k else d)
    assert np.all(Vt[a,1-k]==Vu[b,1-k])  
-   f=np.abs((V6F[Vt[a,k]]*V6[Vu[b,k]]).sum(axis=1))==4
+   # Two norm-six blocks give raw distance 12 - 2*abs(dot).
+   f=np.abs((V6F[Vt[a,k]]*V6[Vu[b,k]]).sum(axis=1))>0
    z.append((a[f],b[f]))
   return a0,b0,a1,b1,M,z
 

@@ -7,7 +7,7 @@ shows where the doors are shut.
 
 ## [`improved/`](improved/) — all 70 claims, including retained historical records
 
-333 packages, one per **construction idea** rather than one per dimension, because several
+336 packages, one per **construction idea** rather than one per dimension, because several
 ideas each cover a range. Each package reports its own construction. Earlier results are retained constructions.
 For the strongest registered bound in each dimension see [RESULTS.md](../RESULTS.md). The index also links
 to replay scripts and helpers omitted from those documents, including frozen proofs.
@@ -52,6 +52,7 @@ to replay scripts and helpers omitted from those documents, including frozen pro
 | [`dim35-37-octad-rebuild`](improved/dim35-37-octad-rebuild/) | 35, 36, 37 | Rebuilt octads from Lin and projective codes, signed families and reciprocal stars |
 | [`dim33-38-joint-sign-exchanges`](improved/dim33-38-joint-sign-exchanges/) | 33, 34, 38 | Joint support and sign exchanges with an offline proof of all layers |
 | [`dim41-45-tilted-exchanges`](improved/dim41-45-tilted-exchanges/) | 41, 43–45 | Local exchanges of tilted rays and an exact rotation in the 44D section |
+| [`dim49-59-p48-shell`](improved/dim49-59-p48-shell/) | 49–59 | A class of 16,505, joint signed assignments and direct verification of 129,075,176,050 within-class pairs |
 | [`dim49-59-p48-exchanges`](improved/dim49-59-p48-exchanges/) | 49–59 | A class of 16,500 signed P48p heads and exchanges between tail lines |
 | [`dim49-59-p48-reassignment`](improved/dim49-59-p48-reassignment/) | 49–59 | A signed class of 16,462 P48p heads, disjoint assignments and exact tail checks |
 | [`dim89-96-heads-and-rows`](improved/dim89-96-heads-and-rows/) | 89–96 | Signed triality heads, multiple ternary phases and six-row replacements |
@@ -146,28 +147,30 @@ to replay scripts and helpers omitted from those documents, including frozen pro
 | [`dim68-row89-reinsertion`](improved/dim68-row89-reinsertion/) | 68 | Reinserted hyperplane atlas row in 68 dimensions |
 | [`dim77-79-gamma72-clipped-fibres`](improved/dim77-79-gamma72-clipped-fibres/) | 77–79 | Clipped Γ72 fibres in dimensions 77–79 |
 | [`dim77-79-gamma72-seven-charts`](improved/dim77-79-gamma72-seven-charts/) | 77–79 | Seven-frame Γ72 tail fibres in dimensions 77–79 |
+| [`dim77-84-gamma72-extra-triples`](improved/dim77-84-gamma72-extra-triples/) | 77–84 | Additional mixed points from Leech triples · [product checker](improved/dim77-84-gamma72-extra-triples/check.cpp) · [tests](improved/dim77-84-gamma72-extra-triples/test_verify.py) |
+| [`dim77-85-gamma72-rebuilt`](improved/dim77-85-gamma72-rebuilt/) | 77–85 | Signed Γ72 distance replay with 338 offsets per color · [regression tests](improved/dim77-85-gamma72-rebuilt/test_verify.py) |
 | [`dim77-80-gamma72-apn-coupled-tails`](improved/dim77-80-gamma72-apn-coupled-tails/) | 77–80 | Complete D5, E6, E7 and E8 tails over Γ72 · [helper `q4tail.py`](improved/dim77-80-gamma72-apn-coupled-tails/q4tail.py) |
 | [`dim77-84-gamma72-half-root-rephased`](improved/dim77-84-gamma72-half-root-rephased/) | 77–84 | Rephased Γ72 half-root shells with exact nonlattice tail appends |
 | [`dim79-84-gamma72-half-root-appends`](improved/dim79-84-gamma72-half-root-appends/) | 79–84 | Nonlattice Γ72 tail fibres in 79–84 dimensions |
 | [`dim80-gamma72-partial-fibres`](improved/dim80-gamma72-partial-fibres/) | 80 | Clipped Γ72–E8 fibres in dimension 80 |
 | [`dim81-82-gamma72-clipped-sidecars`](improved/dim81-82-gamma72-clipped-sidecars/) | 81–82 | Orthogonal sidecars for clipped Γ72–E8 fibres in 81D and 82D |
-| [`dim81-84-antipodal-tail-codes`](improved/dim81-84-antipodal-tail-codes/) | 81, 84 | Antipodal support codes as Γ72 tails · [helper `metric_profiles.py`](improved/dim81-84-antipodal-tail-codes/metric_profiles.py) · [helper `p12a.py`](improved/dim81-84-antipodal-tail-codes/p12a.py) |
+| [`dim81-84-antipodal-tail-codes`](improved/dim81-84-antipodal-tail-codes/) | 81, 84 | **Withdrawn.** Antipodal support codes as Γ72 tails · [helper `metric_profiles.py`](improved/dim81-84-antipodal-tail-codes/metric_profiles.py) · [helper `p12a.py`](improved/dim81-84-antipodal-tail-codes/p12a.py) |
 | [`dim81-85-gamma72-apn-complete-dm`](improved/dim81-85-gamma72-apn-complete-dm/) | 81–85 | Complete Γ72–D_m tails with all horizontal contact profiles |
 | [`dim81-85-gamma72-apn-multipartite`](improved/dim81-85-gamma72-apn-multipartite/) | 81–85 | APN-coloured multipartite D_m fibres in 81D–85D |
-| [`dim81-85-gamma72-half-sign`](improved/dim81-85-gamma72-half-sign/) | 81–85 | Tilted half-sign tails and coupled Γ72 contact profiles, 77–85D · [helper `two_profiles.py`](improved/dim81-85-gamma72-half-sign/two_profiles.py) |
+| [`dim81-85-gamma72-half-sign`](improved/dim81-85-gamma72-half-sign/) | 81–85 | **Withdrawn.** Tilted half-sign tails and coupled Γ72 contact profiles, 77–85D · [helper `two_profiles.py`](improved/dim81-85-gamma72-half-sign/two_profiles.py) |
 | [`dim81-85-gamma72-norm4-layer`](improved/dim81-85-gamma72-norm4-layer/) | 81–85 | Squared-norm-four tail shells and pure eight-sets in 81D–85D |
-| [`dim81-gamma72-d9-octad`](improved/dim81-gamma72-d9-octad/) | 81 | D9 roots and an even octad on Γ72 |
-| [`dim82-83-gamma72-antipodal-tails`](improved/dim82-83-gamma72-antipodal-tails/) | 82–83 | Γ72 with 510- and 604-point antipodal tails · [helper `components.py`](improved/dim82-83-gamma72-antipodal-tails/components.py) · [helper `refill.py`](improved/dim82-83-gamma72-antipodal-tails/refill.py) |
-| [`dim82-83-gamma72-norm4-tail-weave`](improved/dim82-83-gamma72-norm4-tail-weave/) | 82–83 | Independent norm-four layers in 82D and 83D |
-| [`dim82-83-gamma72-signed-apron`](improved/dim82-83-gamma72-signed-apron/) | 82–83 | Larger signed norm-4+8 packets in 82D and 83D |
-| [`dim82-83-gamma72-signed-packets`](improved/dim82-83-gamma72-signed-packets/) | 82–83 | Independently signed Γ72 augmentations in 82D and 83D · [helper `refill.py`](improved/dim82-83-gamma72-signed-packets/refill.py) |
+| [`dim81-gamma72-d9-octad`](improved/dim81-gamma72-d9-octad/) | 81 | **Withdrawn.** D9 roots and an even octad on Γ72 |
+| [`dim82-83-gamma72-antipodal-tails`](improved/dim82-83-gamma72-antipodal-tails/) | 82–83 | **Withdrawn.** Γ72 with 510- and 604-point antipodal tails · [helper `components.py`](improved/dim82-83-gamma72-antipodal-tails/components.py) · [helper `refill.py`](improved/dim82-83-gamma72-antipodal-tails/refill.py) |
+| [`dim82-83-gamma72-norm4-tail-weave`](improved/dim82-83-gamma72-norm4-tail-weave/) | 82–83 | **Withdrawn.** Independent norm-four layers in 82D and 83D |
+| [`dim82-83-gamma72-signed-apron`](improved/dim82-83-gamma72-signed-apron/) | 82–83 | **Withdrawn.** Larger signed norm-4+8 packets in 82D and 83D |
+| [`dim82-83-gamma72-signed-packets`](improved/dim82-83-gamma72-signed-packets/) | 82–83 | **Withdrawn.** Independently signed Γ72 augmentations in 82D and 83D · [helper `refill.py`](improved/dim82-83-gamma72-signed-packets/refill.py) |
 | [`dim82-84-gamma72-full-sidecar`](improved/dim82-84-gamma72-full-sidecar/) | 82–84 | Full orthogonal D4 sidecars for clipped Γ72–E8 fibres |
-| [`dim82-85-bw16-tail-sections`](improved/dim82-85-bw16-tail-sections/) | 82–85 | Barnes–Wall-type equality sections as Γ72 tails |
-| [`dim84-85-all-profiles-append`](improved/dim84-85-all-profiles-append/) | 84–85 | Shared phases and independent horizontal triples in 84D and 85D · [helper `components.py`](improved/dim84-85-all-profiles-append/components.py) · [helper `refill.py`](improved/dim84-85-all-profiles-append/refill.py) |
-| [`dim84-85-gamma72-norm4-tail-weave`](improved/dim84-85-gamma72-norm4-tail-weave/) | 84–85 | Additional norm-four tail layers in 84D and 85D · [helper `refill.py`](improved/dim84-85-gamma72-norm4-tail-weave/refill.py) |
-| [`dim85-gamma72-signed-apron`](improved/dim85-gamma72-signed-apron/) | 85 | Signed Γ72/Zinoviev–Ericson packets in dimension 85 · [helper `refill.py`](improved/dim85-gamma72-signed-apron/refill.py) |
-| [`dim85-gamma72-ze99-tail`](improved/dim85-gamma72-ze99-tail/) | 85 | A 13D Zinoviev–Ericson tail for the 85D kissing construction · [helper `components.py`](improved/dim85-gamma72-ze99-tail/components.py) · [helper `refill.py`](improved/dim85-gamma72-ze99-tail/refill.py) |
-| [`dim85-shared-phase-refill`](improved/dim85-shared-phase-refill/) | 85 | Fill vacant contacts on already used phases |
+| [`dim82-85-bw16-tail-sections`](improved/dim82-85-bw16-tail-sections/) | 82–85 | **Withdrawn.** Barnes–Wall-type equality sections as Γ72 tails |
+| [`dim84-85-all-profiles-append`](improved/dim84-85-all-profiles-append/) | 84–85 | **Withdrawn.** Shared phases and independent horizontal triples in 84D and 85D · [helper `components.py`](improved/dim84-85-all-profiles-append/components.py) · [helper `refill.py`](improved/dim84-85-all-profiles-append/refill.py) |
+| [`dim84-85-gamma72-norm4-tail-weave`](improved/dim84-85-gamma72-norm4-tail-weave/) | 84–85 | **Withdrawn.** Additional norm-four tail layers in 84D and 85D · [helper `refill.py`](improved/dim84-85-gamma72-norm4-tail-weave/refill.py) |
+| [`dim85-gamma72-signed-apron`](improved/dim85-gamma72-signed-apron/) | 85 | **Withdrawn.** Signed Γ72/Zinoviev–Ericson packets in dimension 85 · [helper `refill.py`](improved/dim85-gamma72-signed-apron/refill.py) |
+| [`dim85-gamma72-ze99-tail`](improved/dim85-gamma72-ze99-tail/) | 85 | **Withdrawn.** A 13D Zinoviev–Ericson tail for the 85D kissing construction · [helper `components.py`](improved/dim85-gamma72-ze99-tail/components.py) · [helper `refill.py`](improved/dim85-gamma72-ze99-tail/refill.py) |
+| [`dim85-shared-phase-refill`](improved/dim85-shared-phase-refill/) | 85 | **Withdrawn.** Fill vacant contacts on already used phases |
 | [`dim86-90-qr-pless-phase7906`](improved/dim86-90-qr-pless-phase7906/) | 86–88, 90 | 7,906 phase words and four larger QR–Pless kissing configurations |
 | [`dim88-95-golay-shortening`](improved/dim88-95-golay-shortening/) | 88, 89, 92–95 | Shortened Golay–dodecacode augmentations in 88D, 89D and 92–95D |
 | [`dim90-91-a2-rotated-square`](improved/dim90-91-a2-rotated-square/) | 90–91 | Rotated-square and root augmentations in dimensions 90 and 91 · [helper `support.py`](improved/dim90-91-a2-rotated-square/support.py) |

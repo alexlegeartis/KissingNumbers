@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
 """Exact replay of the 85D Zinoviev–Ericson / Gamma72 splice."""
+if __name__ == "__main__":
+    raise SystemExit("Withdrawn after the 6+6 distance check failed. Run ../dim77-85-gamma72-rebuilt/verify.py instead.")
+
 import json, os, runpy, sys, tempfile
 from hashlib import sha256
 from pathlib import Path

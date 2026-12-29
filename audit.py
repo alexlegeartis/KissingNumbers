@@ -154,6 +154,25 @@ claims = []
 
 SUPERSEDED = []
 
+# The archived 6+6 masks omit valid edges. Never rank their counts as
+# constructions, even when a withdrawn number exceeds the current bound.
+WITHDRAWN_PACKAGES = {
+    'dim81-84-antipodal-tail-codes',
+    'dim81-85-gamma72-half-sign',
+    'dim81-gamma72-d9-octad',
+    'dim82-83-gamma72-antipodal-tails',
+    'dim82-83-gamma72-norm4-tail-weave',
+    'dim82-83-gamma72-signed-apron',
+    'dim82-83-gamma72-signed-packets',
+    'dim82-85-bw16-tail-sections',
+    'dim84-85-all-profiles-append',
+    'dim84-85-gamma72-norm4-tail-weave',
+    'dim85-gamma72-signed-apron',
+    'dim85-gamma72-ze99-tail',
+    'dim85-shared-phase-refill',
+}
+WITHDRAWN_COUNTS = {}
+
 
 def add(d, v, pkg, how):
     """record a claim, keeping the BEST construction when two of them reach the same dimension
@@ -162,6 +181,9 @@ def add(d, v, pkg, how):
     reaches them, but a single Edel-Rains-Sloane sign code reaches further, and whichever call
     happened to come second would otherwise have won.  A displaced claim is remembered so the
     report can say what it was."""
+    if pkg in WITHDRAWN_PACKAGES:
+        WITHDRAWN_COUNTS[pkg, d] = v
+        return
     for t, (d0, v0, pkg0, how0) in enumerate(claims):
         if d0 != d:
             continue
@@ -1006,6 +1028,7 @@ for _package, _script, _fields in (
 
 # Check the construction ledgers against their respective comparators.
 _p48_previous = {}
+_p48_exchanges = {}
 _p48_pr6 = {51: 52514772, 52: 52613431, 53: 52744740,
             54: 53006672, 55: 53445925, 56: 54362027}
 for _package, _dimensions in (
@@ -1018,6 +1041,8 @@ for _package, _dimensions in (
         bad(_package + ': missing or repeated dimensions')
     for _r in _records:
         _d = _r['dimension']
+        if _package == 'dim49-59-p48-exchanges':
+            _p48_exchanges[_d] = _r
         if _d <= 59:
             _size = 52416000 + _r['retained'] + _r['refill'] + _r['pure'] + _r['exceptional'] - _r['retired']
             if _package == 'dim49-59-p48-reassignment':
@@ -1030,6 +1055,24 @@ for _package, _dimensions in (
         if _size != _r['lower_bound'] or _size - _r['comparison'] != _r['gain'] or _r['gain'] <= 0:
             bad(_package + ': inconsistent ledger for %dD' % _d)
         add(_d, _size, _package, 'verify.py: changed layers and exact population ledger')
+
+# The new assignments edit the previous local indices before each isometry.
+_package = 'dim49-59-p48-shell'
+with io.open(os.path.join(IMP, _package, 'claims.json'), encoding='utf-8') as _file:
+    _entries = json.load(_file)
+if [r['dimension'] for r in _entries] != list(range(49, 60)):
+    bad(_package + ': missing or repeated dimensions')
+for _r in _entries:
+    _d = _r['dimension']
+    _old = _p48_exchanges[_d]
+    _size = 52416000 + _r['assigned'] + _r['pure'] + _r['exceptional'] - _r['retired']
+    if (any(_r[k] != _old[k] for k in ('classes', 'pure', 'exceptional', 'retired'))
+            or _r['comparison'] != _old['lower_bound'] or _r['lower_bound'] != _size
+            or not 0 <= _r['removed'] <= _old['retained'] + _old['refill']
+            or _r['gain'] != _r['inserted'] - _r['removed']
+            or _size - _r['comparison'] != _r['gain'] or _r['gain'] <= 0):
+        bad(_package + ': inconsistent ledger for %dD' % _d)
+    add(_d, _size, _package, 'verify.py: all signed assignments, isometries and tail constraints')
 
 # Check the seven Leech variants against both the preceding registry and the public inputs.
 _package = 'dim25-31-leech-recombinations'
@@ -1774,6 +1817,49 @@ with io.open(os.path.join(IMP, 'dim66-67-mixed-depth-transfer', 'claims.json'), 
     _mixed_66_67 = json.load(_file)
 for _row in _mixed_66_67['dimensions']:
     add(_row['dimension'], _row['lower_bound'], 'dim66-67-mixed-depth-transfer', 'verify.py: exact mixed-depth BCH clone transfer')
+
+# Reconcile the replacement ledger against the unaffected registry, before
+# inserting any replacement. The geometric replay lives in the package.
+_rebuilt = 'dim77-85-gamma72-rebuilt'
+_before = {d: v for d, v, _, _ in claims}
+with io.open(os.path.join(IMP, _rebuilt, 'claims.json'), encoding='utf-8') as _file:
+    _layers = json.load(_file)
+if {p for p, d in WITHDRAWN_COUNTS} != WITHDRAWN_PACKAGES:
+    bad("missing historical Gamma72 ledger")
+if [r['dimension'] for r in _layers] != list(range(77, 86)):
+    bad("expected all nine rebuilt Gamma72 dimensions")
+for _r in _layers:
+    _d, _v = _r['dimension'], _r['lower_bound']
+    _invalid = max(v for (p, d), v in WITHDRAWN_COUNTS.items() if d == _d)
+    _parts = [_r[k] for k in ('triple', 'six_six', 'four_eight', 'extra', 'pure')]
+    if (_r['comparison'] != _before[_d] or _r['withdrawn'] != _invalid
+            or _r['gain'] != _v - _before[_d] or _r['gain'] <= 0
+            or min(_parts) <= 0 or _v != 6218175600 + sum(_parts)
+            or _r['triple'] % 8 or _r['four_eight'] % 2 or _r['extra'] % 144
+            or _r['pure'] != (40, 72, 126, 240, 306, 510, 604, 840, 1154)[_d-77]):
+        bad("rebuilt Gamma72 ledger mismatch in %dD (previous %d, withdrawn %d)" %
+            (_d, _before[_d], _invalid))
+    add(_d, _v, _rebuilt, 'verify.py: signed Leech distances and cross-color root products')
+
+# The subsequent mixed triples are counted separately from the retained
+# profiles. The 82D selection uses a different vertical code and masks.
+_more = 'dim77-84-gamma72-extra-triples'
+with io.open(os.path.join(IMP, _more, 'claims.json'), encoding='utf-8') as _file:
+    _extensions = json.load(_file)
+if [r['dimension'] for r in _extensions] != list(range(77, 85)):
+    bad("expected all eight extensions of the signed Gamma72 lifts")
+for _r, _base in zip(_extensions, _layers):
+    _d, _v = _r['dimension'], _r['lower_bound']
+    _profile = ('triple', 'six_six', 'four_eight', 'pure')
+    _parts = [_r[k] for k in _profile] + [_r['added']]
+    if (_r['previous'] != _base['lower_bound'] or _r['withdrawn'] != _base['withdrawn']
+            or _r['gain'] != _v - _r['previous'] or _v <= max(_r['previous'], _r['withdrawn'])
+            or min(_parts) <= 0 or _v != 6218175600 + sum(_parts)
+            or _r['triple'] % 8 or _r['four_eight'] % 2 or _r['added'] % 8
+            or (_d == 82 and _r['pure'] != 500)
+            or (_d != 82 and any(_r[k] != _base[k] for k in _profile))):
+        bad("extra Gamma72 triple ledger mismatch in %dD" % _d)
+    add(_d, _v, _more, 'verify.py and check.cpp: all signed triple products and retained layers')
 
 claims.sort()
 # The manuscript remains the earlier snapshot until it is separately updated.
@@ -2683,7 +2769,7 @@ else:
     # The package index identifies earlier certificates as retained constructions.
     # Only an exact value registered for that package and dimension can explain
     # a historical row. A column labelled as the current registry must still agree.
-    _retained = {}
+    _retained = {k: {v} for k, v in WITHDRAWN_COUNTS.items()}
     for _hd, _hv, _hp, _, _ in SUPERSEDED:
         _retained.setdefault((_hp, _hd), set()).add(_hv)
     for _dp, _dn, _fn in _sweep():
@@ -3361,7 +3447,7 @@ if os.path.exists(_rp) and '--write-results' not in sys.argv:
 
 print()
 print("=" * 92)
-print("TOTAL %d dimensions improved.  %s"
+print("TOTAL %d registered dimensions.  %s"
       % (len(claims), "ALL CHECKS PASSED" if not fail else "%d FAILURES" % fail))
 print("=" * 92)
 
@@ -3381,6 +3467,7 @@ if '--write-results' in sys.argv and not fail:
         'dim39-binary-orthoplex-cosets-834460': 'Orthoplex of affine binary cosets',
         'dim40-joint-octad-star-rebuild': 'Joint octad and star rebuild',
         'dim49-59-p48-reassignment': 'Signed class of 16,462 P48p heads and disjoint ownership',
+        'dim49-59-p48-shell': 'P48p shell, a class of 16,505 and joint assignments',
         'dim49-59-p48-exchanges': 'P48p class of 16,500 and exchanges between tail lines',
         'dim89-96-heads-and-rows': 'Signed heads, multiple ternary phases and six-row replacements',
         'dim59-p48-signed103': 'Eight-for-six pure-tail exchange',
@@ -3631,6 +3718,8 @@ if '--write-results' in sys.argv and not fail:
         'dim60-61-rm80-puncture': 'Punctured Reed–Muller signs, unequal heads and shared parity checks',
         'dim36-ct-neutral-reheat': 'Coxeter–Todd cell perturbations and recovery',
         'dim82-85-bw16-tail-sections': 'Barnes–Wall-type equality-section tails',
+        'dim77-84-gamma72-extra-triples': 'Extra signed Γ72 triples on nearby tails',
+        'dim77-85-gamma72-rebuilt': 'Rebuilt Γ72 layers with signed distance checks',
         'dim81-85-gamma72-half-sign': 'Half-sign tails and coupled Γ72 profiles',
         'dim81-85-gamma72-norm4-layer': 'Complete D-type fibres and B-only tail shells',
         'dim77-79-gamma72-clipped-fibres': 'Clipped Γ72–D5, E6, E7 fibres',
@@ -3664,6 +3753,10 @@ if '--write-results' in sys.argv and not fail:
     PKGTREE = {'dim96-ers-takeover': 'closed'}
     out = []
     out.append("# Results")
+    out.append("")
+    out.append('> **77–85D correction, 29 December 2026.** [The original lifts](research/gamma72-distance-20261229/) contained pairs at 5/8. [Extra signed Γ72 triples](verifications/improved/dim77-84-gamma72-extra-triples/) in 77–84D and the [first correction](verifications/improved/dim77-85-gamma72-rebuilt/) in 85D now exceed all nine withdrawn figures. **85D reaches 6,300,121,943**.')
+    out.append("")
+    out.append('29 December 2026 — [A class of 16,505 signed P48p heads](verifications/improved/dim49-59-p48-shell/) and new assignments improve all eleven bounds in 49–59D. The largest gains are **+1,864 in 58D** and **+2,503 in 59D**, giving **56,562,233** and **57,314,009** respectively.')
     out.append("")
     out.append('29 December 2026 — [Trimming one triangle on a single heavy line](verifications/improved/dim32-e8-trimmed-triangle/) raises **32D to 431,848**, eight above [Yu’s LoopOPT result](https://github.com/YUYING07/LoopOPT/blob/main/assets/kissing-numbers/comparison.md). The four-root layer gains 16 points and the triangle layer loses eight.')
     out.append("")
@@ -3779,11 +3872,11 @@ if '--write-results' in sys.argv and not fail:
     out.append('')
     out.append('26 November 2026 — A new scaled D4 embedding in P48m and rational heads give **7,655,091 in 45D** (+35). [Proof and exact replay](https://github.com/alexlegeartis/KissingNumbers/tree/91c1bef4ebe42f0b774adb0f29b069af2697d481/verifications/improved/dim45-p48m-d4-heads/).')
     out.append('')
-    out.append('23 November 2026 — The D9 root system and an even octad layer give **6,251,562,978 in 81D** (+39,168). [Exact replay](verifications/improved/dim81-gamma72-d9-octad/).')
+    out.append('**Withdrawn.** 23 November 2026 — The D9 root system and an even octad layer give **6,251,562,978 in 81D** (+39,168). [Exact replay](verifications/improved/dim81-gamma72-d9-octad/).')
     out.append('')
     out.append('23 November 2026 — A fourth Delsarte–Goethals spike prefix using a Kerdock subcode gives **173,733,268 in 62D** (+15,360). [Exact replay](verifications/improved/dim62-dg-fourth-kerdock/).')
     out.append('')
-    out.append('23 November 2026 — A separate norm-four layer raises **82D to 6,269,102,538** (+14,976) and **83D to 6,278,834,796** (+66,816); the 83D construction uses a perfect matching of the five-cube. [Exact replay](verifications/improved/dim82-83-gamma72-norm4-tail-weave/).')
+    out.append('**Withdrawn.** 23 November 2026 — A separate norm-four layer raises **82D to 6,269,102,538** (+14,976) and **83D to 6,278,834,796** (+66,816); the 83D construction uses a perfect matching of the five-cube. [Exact replay](verifications/improved/dim82-83-gamma72-norm4-tail-weave/).')
     out.append('')
     out.append('23 November 2026 — An eight-for-six pure-tail exchange raises **59D to 56,969,166** (+2), with all mixed stock unchanged. [Exact replay](verifications/improved/dim59-p48-signed103/).')
     out.append('')
@@ -3795,25 +3888,25 @@ if '--write-results' in sys.argv and not fail:
     out.append("")
     out.append("23 November 2026 — Spike-amplified Delsarte–Goethals layers add **982,920** contacts in 60D and **1,474,440** in 61D, for **69,704,624** and **120,324,786** respectively. [Exact replay](verifications/improved/dim60-61-dg-spike-banks/).")
     out.append("")
-    out.append("23 November 2026 — Replacing the Barnes–Wall tail by the 1,154-point Zinoviev–Ericson code raises **85D to 6,297,176,738** (+2,055,936). [Exact replay](verifications/improved/dim85-gamma72-ze99-tail/).")
+    out.append("**Withdrawn.** 23 November 2026 — Replacing the Barnes–Wall tail by the 1,154-point Zinoviev–Ericson code raises **85D to 6,297,176,738** (+2,055,936). [Exact replay](verifications/improved/dim85-gamma72-ze99-tail/).")
     out.append("")
     out.append("23 November 2026 — Split-amplitude Delsarte–Goethals replacements raise **64D to 422,673,152** (+4,194,176) and **65D to 422,678,354** (+3,678,080). The 65D four-site count inherits its existing theorem. [Exact replay](verifications/improved/dim64-65-dg-split-amplitudes/).")
     out.append("")
-    out.append("23 November 2026 — Using complete antipodal small-dimensional tails raises **82D to 6,269,068,246** (+14,289,094) and **83D to 6,278,746,180** (+13,542,662), with the Γ72 carrier unchanged. [Exact replay](verifications/improved/dim82-83-gamma72-antipodal-tails/).")
+    out.append("**Withdrawn.** 23 November 2026 — Using complete antipodal small-dimensional tails raises **82D to 6,269,068,246** (+14,289,094) and **83D to 6,278,746,180** (+13,542,662), with the Γ72 carrier unchanged. [Exact replay](verifications/improved/dim82-83-gamma72-antipodal-tails/).")
     out.append("")
     out.append("23 November 2026 — Rephasing the overlapping sparse banks and adding off-axis donors raises **66D to 434,471,332**, **67D to 454,416,648**, and **68D to 486,029,082** (+83,966, +348,160 and +638,976). [Exact replay](verifications/improved/dim66-68-dg-rephased-banks/).")
     out.append("")
-    out.append("23 November 2026 — Choosing the sign of the norm-eight component separately gives **6,269,087,562 in 82D** (+3,172) and **6,278,767,980 in 83D** (+11,040). [Exact replay](verifications/improved/dim82-83-gamma72-signed-apron/).")
+    out.append("**Withdrawn.** 23 November 2026 — Choosing the sign of the norm-eight component separately gives **6,269,087,562 in 82D** (+3,172) and **6,278,767,980 in 83D** (+11,040). [Exact replay](verifications/improved/dim82-83-gamma72-signed-apron/).")
     out.append("")
-    out.append("23 November 2026 — Signed norm-4+8 packets with the Zinoviev–Ericson tail raise **85D to 6,297,207,062** (+30,324). [Exact replay](verifications/improved/dim85-gamma72-signed-apron/).")
+    out.append("**Withdrawn.** 23 November 2026 — Signed norm-4+8 packets with the Zinoviev–Ericson tail raise **85D to 6,297,207,062** (+30,324). [Exact replay](verifications/improved/dim85-gamma72-signed-apron/).")
     out.append("")
-    out.append("23 November 2026 — A separate norm-four tail layer gives **6,292,644,032 in 84D** (+255,920 over its preceding public construction) and **6,297,321,110 in 85D** (+114,048 over its signed-mask result). [Exact replay](verifications/improved/dim84-85-gamma72-norm4-tail-weave/).")
+    out.append("**Withdrawn.** 23 November 2026 — A separate norm-four tail layer gives **6,292,644,032 in 84D** (+255,920 over its preceding public construction) and **6,297,321,110 in 85D** (+114,048 over its signed-mask result). [Exact replay](verifications/improved/dim84-85-gamma72-norm4-tail-weave/).")
     out.append("")
     out.append("23 November 2026 — Delsarte–Goethals layers on D4 tail roots raise **66D to 434,387,366**, **67D to 454,068,488**, and **68D to 485,390,106** (+247,808, +929,792, and +2,052,096). [Exact replay](verifications/improved/dim66-68-dg-d4-tail-donors/).")
     out.append("")
     out.append("23 November 2026 — A signed pure-tail trade raises **59D to 56,969,164** (+7), keeping all weighted and mixed families. [Exact replay](verifications/improved/dim59-p48-signed101/).")
     out.append("")
-    out.append("23 November 2026 — Independent packet choices for each signed tail raise **82D to 6,269,084,390** (+16,144) and **83D to 6,278,756,940** (+10,760). [Exact replay](verifications/improved/dim82-83-gamma72-signed-packets/).")
+    out.append("**Withdrawn.** 23 November 2026 — Independent packet choices for each signed tail raise **82D to 6,269,084,390** (+16,144) and **83D to 6,278,756,940** (+10,760). [Exact replay](verifications/improved/dim82-83-gamma72-signed-packets/).")
     out.append("")
     out.append("23 November 2026 — Three-site donors on a tail diagonal raise **66D to 434,139,558**, **67D to 453,138,696**, and **68D to 483,338,010** (gains of +1,327,106, +1,335,298, and +1,409,026). Two additional atlas hyperplanes and the unused coordinate poles raise **65D to 424,177,492**. [Exact replay](verifications/improved/dim65-68-dg-diagonal-triples/).")
     out.append("")
@@ -3827,17 +3920,17 @@ if '--write-results' in sys.argv and not fail:
     out.append("")
     out.append("23 November 2026 — Orthogonal two-mark heads and shared parity checks raise **62D to 172,134,412**, adding **1,854,464** (+1.09%) over the preceding bound. [Exact replay](verifications/improved/dim62-two-mark-diagonals/).")
     out.append("")
-    out.append("23 November 2026 — Sharing phase occupancy across all three horizontal profiles and reallocating triple groups raises **84D to 6,292,388,112** and **85D to 6,295,120,802**. [Exact replay](verifications/improved/dim84-85-all-profiles-append/).")
+    out.append("**Withdrawn.** 23 November 2026 — Sharing phase occupancy across all three horizontal profiles and reallocating triple groups raises **84D to 6,292,388,112** and **85D to 6,295,120,802**. [Exact replay](verifications/improved/dim84-85-all-profiles-append/).")
     out.append("")
-    out.append("23 November 2026 — Antipodal support-code tails raise **81D to 6,251,523,810** and **84D to 6,291,169,688**. Sharing phases without sharing any horizontal point raises **85D to 6,294,162,634**. [81/84D replay](verifications/improved/dim81-84-antipodal-tail-codes/) · [85D replay](verifications/improved/dim85-shared-phase-refill/).")
+    out.append("**Withdrawn.** 23 November 2026 — Antipodal support-code tails raise **81D to 6,251,523,810** and **84D to 6,291,169,688**. Sharing phases without sharing any horizontal point raises **85D to 6,294,162,634**. [81/84D replay](verifications/improved/dim81-84-antipodal-tail-codes/) · [85D replay](verifications/improved/dim85-shared-phase-refill/).")
     out.append('')
     out.append("23 November 2026 — Four-coordinate Reed–Muller puncturing, unequal heights and shared parity checks raise **60D to 68,033,576** and **61D to 118,639,402** (+15.97% and +30.32% over the preceding bounds). [Exact replay](verifications/improved/dim60-61-rm80-puncture/).")
     out.append('')
-    out.append("23 November 2026 — Barnes–Wall-type equality-section tails improve **82D, 83D and 85D**, including **6,265,203,518 in 83D** and **6,292,777,568 in 85D**. [Exact replay](verifications/improved/dim82-85-bw16-tail-sections/).")
+    out.append("**Withdrawn.** 23 November 2026 — Barnes–Wall-type equality-section tails improve **82D, 83D and 85D**, including **6,265,203,518 in 83D** and **6,292,777,568 in 85D**. [Exact replay](verifications/improved/dim82-85-bw16-tail-sections/).")
     out.append('')
     out.append("23 November 2026 — Perturbing and reassembling Coxeter–Todd cells raises **36D to 506,628** (+252). [Exact replay](verifications/improved/dim36-ct-neutral-reheat/).")
     out.append('')
-    out.append("23 November 2026 — Half-sign tails and three separate horizontal contact graphs improve **77–85D**, including **6,281,841,864 in 84D** and **6,286,710,352 in 85D**. [Exact replay](verifications/improved/dim81-85-gamma72-half-sign/).")
+    out.append("**Withdrawn.** 23 November 2026 — Half-sign tails and three separate horizontal contact graphs improve **77–85D**, including **6,281,841,864 in 84D** and **6,286,710,352 in 85D**. [Exact replay](verifications/improved/dim81-85-gamma72-half-sign/).")
     out.append('')
     out.append("23 November 2026 — Coordinated Coxeter–Todd cell swaps and lifted-fibre reassignment raise **36D to 506,376**, an increase of 2,011. [Exact replay](verifications/improved/dim36-ct-multicell-fibres/).")
     out.append('')

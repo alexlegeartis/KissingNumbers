@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
 """Exact signed half-support lift with all compatible raw norm-twelve profiles."""
+if __name__ == "__main__":
+    raise SystemExit("Withdrawn after the 6+6 distance check failed. Run ../dim77-85-gamma72-rebuilt/verify.py instead.")
+
 from itertools import combinations
 from pathlib import Path
 from hashlib import sha256

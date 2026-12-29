@@ -2,10 +2,10 @@
 
 | Dimension | Exact lower bound | Gain over preceding bound | New antipodal tilted directions | Current registry |
 |---:|---:|---:|---:|---:|
-| 81 | 6,228,705,122 | tie | 1 | 6,251,562,978 |
-| 82 | 6,229,251,942 | 64,000 | 3 | 6,269,102,538 |
-| 83 | 6,230,072,172 | 323,352 | 6 | 6,278,834,796 |
-| 84 | 6,231,712,632 | 319,048 | 12 | 6,292,644,032 |
+| 81 | 6,228,705,122 | tie | 1 | 6,252,789,569 |
+| 82 | 6,229,251,942 | 64,000 | 3 | 6,270,956,424 |
+| 83 | 6,230,072,172 | 323,352 | 6 | 6,279,504,178 |
+| 84 | 6,231,712,632 | 319,048 | 12 | 6,292,855,461 |
 
 Start from all fibres of the [80D weighted certificate](../dim80-gamma72-partial-fibres/). Take a full D4 orthogonal sidecar, whose twelve antipodal root directions are paired with explicit depth-six phases of Γ72. These phases are the first sidecar block from the [earlier half-root construction](../dim77-84-gamma72-half-root-shells/sides.json), but here we prove they coexist with the much stronger weighted 80D stock. A1, A2 and D3 ≅ A3 are root subsets of D4 and give the three shorter sidecars. Each tilted root uses the entire 136,704-point horizontal contact shell. Each pure sidecar root, scaled to squared norm eight, adds one point, and its compatibility follows by Cauchy–Schwarz. There are no optimality claims.
 

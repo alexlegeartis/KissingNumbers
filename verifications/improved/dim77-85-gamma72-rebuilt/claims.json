@@ -1,0 +1,110 @@
+[
+  {
+    "dimension": 77,
+    "comparison": 6223234328,
+    "withdrawn": 6223377992,
+    "triple": 4381104,
+    "six_six": 378496,
+    "four_eight": 332288,
+    "pure": 40,
+    "extra": 3744,
+    "lower_bound": 6223271272,
+    "gain": 36944
+  },
+  {
+    "dimension": 78,
+    "comparison": 6226571472,
+    "withdrawn": 6227143800,
+    "triple": 7788480,
+    "six_six": 529956,
+    "four_eight": 392452,
+    "pure": 72,
+    "extra": 4320,
+    "lower_bound": 6226890880,
+    "gain": 319408
+  },
+  {
+    "dimension": 79,
+    "comparison": 6232148054,
+    "withdrawn": 6233438398,
+    "triple": 13412232,
+    "six_six": 683246,
+    "four_eight": 519062,
+    "pure": 126,
+    "extra": 12096,
+    "lower_bound": 6232802362,
+    "gain": 654308
+  },
+  {
+    "dimension": 80,
+    "comparison": 6243307240,
+    "withdrawn": 6246118720,
+    "triple": 24603832,
+    "six_six": 919002,
+    "four_eight": 580702,
+    "pure": 240,
+    "extra": 34560,
+    "lower_bound": 6244313936,
+    "gain": 1006696
+  },
+  {
+    "dimension": 81,
+    "comparison": 6234658944,
+    "withdrawn": 6251562978,
+    "triple": 30586816,
+    "six_six": 1016853,
+    "four_eight": 675298,
+    "pure": 306,
+    "extra": 39168,
+    "lower_bound": 6250494041,
+    "gain": 15835097
+  },
+  {
+    "dimension": 82,
+    "comparison": 6238411492,
+    "withdrawn": 6269102538,
+    "triple": 45737104,
+    "six_six": 982041,
+    "four_eight": 672384,
+    "pure": 510,
+    "extra": 14976,
+    "lower_bound": 6265582615,
+    "gain": 27171123
+  },
+  {
+    "dimension": 83,
+    "comparison": 6242536524,
+    "withdrawn": 6278834796,
+    "triple": 54061952,
+    "six_six": 1211470,
+    "four_eight": 814952,
+    "pure": 604,
+    "extra": 66816,
+    "lower_bound": 6274331394,
+    "gain": 31794870
+  },
+  {
+    "dimension": 84,
+    "comparison": 6247163912,
+    "withdrawn": 6292644032,
+    "triple": 68102816,
+    "six_six": 1341271,
+    "four_eight": 984078,
+    "pure": 840,
+    "extra": 107136,
+    "lower_bound": 6288711741,
+    "gain": 41547829
+  },
+  {
+    "dimension": 85,
+    "comparison": 6251849384,
+    "withdrawn": 6297321110,
+    "triple": 79483968,
+    "six_six": 1354659,
+    "four_eight": 992514,
+    "pure": 1154,
+    "extra": 114048,
+    "lower_bound": 6300121943,
+    "gain": 48272559
+  }
+]

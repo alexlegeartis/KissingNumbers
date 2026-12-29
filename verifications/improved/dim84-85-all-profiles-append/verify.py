@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
 """Rebuild the pinned parent positions and append compatible horizontal groups."""
+if __name__ == "__main__":
+    raise SystemExit("Withdrawn after the 6+6 distance check failed. Run ../dim77-85-gamma72-rebuilt/verify.py instead.")
+
 import os,json,runpy,sys,tempfile,subprocess
 from pathlib import Path
 from hashlib import sha256

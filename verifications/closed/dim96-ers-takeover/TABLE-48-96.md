@@ -3,17 +3,17 @@
 | n | Historical tau(n) >= | Historical source | Current registry |
 |---|---|---|---:|
 | 48 | 52 416 000 | Cohn's table: Leech-Sloane 1971 (P_48) | — |
-| 49 | 52 431 600 | **this work** -- pointwise P48 refill with ownership rerouting; two exact head proofs, exact tails and poles, complete-coordinate disjointness | 52 432 502 |
-| 50 | 52 462 800 | **this work** -- pointwise P48 refill with ownership rerouting; two exact head proofs, exact tails and poles, complete-coordinate disjointness | 52 465 506 |
-| 51 | 52 509 596 | **this work** -- pointwise P48 refill with ownership rerouting; two exact head proofs, exact tails and poles, complete-coordinate disjointness | 52 515 008 |
-| 52 | 52 603 116 | **this work** -- pointwise P48 refill with ownership rerouting; two exact head proofs, exact tails and poles, complete-coordinate disjointness | 52 613 938 |
-| 53 | 52 727 584 | **this work** -- pointwise P48 refill with ownership rerouting; two exact head proofs, exact tails and poles, complete-coordinate disjointness | 52 745 725 |
-| 54 | 52 975 804 | **this work** -- pointwise P48 refill with ownership rerouting; two exact head proofs, exact tails and poles, complete-coordinate disjointness | 53 009 079 |
-| 55 | 53 392 162 | **this work** -- pointwise P48 refill with ownership rerouting; two exact head proofs, exact tails and poles, complete-coordinate disjointness | 53 452 223 |
-| 56 | 54 260 992 | **this work** -- pointwise P48 refill with ownership rerouting; two exact head proofs, exact tails and poles, complete-coordinate disjointness | 54 382 653 |
-| 57 | 54 757 822 | **this work** -- pointwise P48 refill with ownership rerouting; two exact head proofs, exact tails and poles, complete-coordinate disjointness | 54 918 662 |
-| 58 | 56 266 316 | **this work** -- pointwise P48 refill with ownership rerouting; two exact head proofs, exact tails and poles, complete-coordinate disjointness | 56 560 369 |
-| 59 | 56 948 468 | **this work** -- pointwise P48 refill with ownership rerouting; two exact head proofs, exact tails and poles, complete-coordinate disjointness | 57 311 506 |
+| 49 | 52 431 600 | **this work** -- pointwise P48 refill with ownership rerouting; two exact head proofs, exact tails and poles, complete-coordinate disjointness | 52 432 507 |
+| 50 | 52 462 800 | **this work** -- pointwise P48 refill with ownership rerouting; two exact head proofs, exact tails and poles, complete-coordinate disjointness | 52 465 521 |
+| 51 | 52 509 596 | **this work** -- pointwise P48 refill with ownership rerouting; two exact head proofs, exact tails and poles, complete-coordinate disjointness | 52 515 036 |
+| 52 | 52 603 116 | **this work** -- pointwise P48 refill with ownership rerouting; two exact head proofs, exact tails and poles, complete-coordinate disjointness | 52 613 990 |
+| 53 | 52 727 584 | **this work** -- pointwise P48 refill with ownership rerouting; two exact head proofs, exact tails and poles, complete-coordinate disjointness | 52 745 772 |
+| 54 | 52 975 804 | **this work** -- pointwise P48 refill with ownership rerouting; two exact head proofs, exact tails and poles, complete-coordinate disjointness | 53 009 145 |
+| 55 | 53 392 162 | **this work** -- pointwise P48 refill with ownership rerouting; two exact head proofs, exact tails and poles, complete-coordinate disjointness | 53 452 369 |
+| 56 | 54 260 992 | **this work** -- pointwise P48 refill with ownership rerouting; two exact head proofs, exact tails and poles, complete-coordinate disjointness | 54 383 079 |
+| 57 | 54 757 822 | **this work** -- pointwise P48 refill with ownership rerouting; two exact head proofs, exact tails and poles, complete-coordinate disjointness | 54 919 358 |
+| 58 | 56 266 316 | **this work** -- pointwise P48 refill with ownership rerouting; two exact head proofs, exact tails and poles, complete-coordinate disjointness | 56 562 233 |
+| 59 | 56 948 468 | **this work** -- pointwise P48 refill with ownership rerouting; two exact head proofs, exact tails and poles, complete-coordinate disjointness | 57 314 009 |
 | 60 | 58 627 711 | **this work** -- pointwise P48 refill with ownership rerouting; two exact head proofs, exact tails and poles, complete-coordinate disjointness | 86 423 592 |
 | 61 | 88 260 394 | **this work** -- shared parity-compatible Hamming layers, binary compression and central sections; exact code and geometry replay | 122 604 210 |
 | 62 | 121 824 268 | **this work** -- shared parity-compatible Hamming layers, binary compression and central sections; exact code and geometry replay | 173 733 268 |
@@ -31,15 +31,15 @@
 | 74 | 6 218 211 606 | **this work** -- Gamma72 nearest cosets, explicit norm-ten 73D additions and exact mixed/signed-tail weighted-priority existence bounds in 77-87D | 6 218 995 830 |
 | 75 | 6 218 246 060 | **this work** -- Gamma72 nearest cosets, explicit norm-ten 73D additions and exact mixed/signed-tail weighted-priority existence bounds in 77-87D | 6 219 816 924 |
 | 76 | 6 218 315 288 | **this work** -- Gamma72 nearest cosets, explicit norm-ten 73D additions and exact mixed/signed-tail weighted-priority existence bounds in 77-87D | 6 221 459 976 |
-| 77 | 6 218 490 542 | **this work** -- Gamma72 nearest cosets, explicit norm-ten 73D additions and exact mixed/signed-tail weighted-priority existence bounds in 77-87D | 6 223 377 992 |
-| 78 | 6 218 688 770 | **this work** -- Gamma72 nearest cosets, explicit norm-ten 73D additions and exact mixed/signed-tail weighted-priority existence bounds in 77-87D | 6 227 143 800 |
-| 79 | 6 219 067 454 | **this work** -- Gamma72 norm-ten shells, exact moments and marginals, local triangle bounds and blocked independence recurrence | 6 233 438 398 |
-| 80 | 6 219 714 034 | **this work** -- Gamma72 norm-ten shells, exact moments and marginals, local triangle bounds and blocked independence recurrence | 6 246 118 720 |
-| 81 | 6 220 589 740 | **this work** -- Gamma72 norm-ten shells, exact moments and marginals, local triangle bounds and blocked independence recurrence | 6 251 562 978 |
-| 82 | 6 221 706 936 | **this work** -- Gamma72 norm-ten shells, exact moments and marginals, local triangle bounds and blocked independence recurrence | 6 269 102 538 |
-| 83 | 6 223 067 174 | **this work** -- Gamma72 norm-ten shells, exact moments and marginals, local triangle bounds and blocked independence recurrence | 6 278 834 796 |
-| 84 | 6 224 663 766 | **this work** -- Gamma72 norm-ten shells, exact moments and marginals, local triangle bounds and blocked independence recurrence | 6 292 644 032 |
-| 85 | 6 226 484 034 | **this work** -- Gamma72 norm-ten shells, exact moments and marginals, local triangle bounds and blocked independence recurrence | 6 297 321 110 |
+| 77 | 6 218 490 542 | **this work** -- Gamma72 nearest cosets, explicit norm-ten 73D additions and exact mixed/signed-tail weighted-priority existence bounds in 77-87D | 6 223 602 120 |
+| 78 | 6 218 688 770 | **this work** -- Gamma72 nearest cosets, explicit norm-ten 73D additions and exact mixed/signed-tail weighted-priority existence bounds in 77-87D | 6 227 401 200 |
+| 79 | 6 219 067 454 | **this work** -- Gamma72 norm-ten shells, exact moments and marginals, local triangle bounds and blocked independence recurrence | 6 233 904 106 |
+| 80 | 6 219 714 034 | **this work** -- Gamma72 norm-ten shells, exact moments and marginals, local triangle bounds and blocked independence recurrence | 6 246 307 680 |
+| 81 | 6 220 589 740 | **this work** -- Gamma72 norm-ten shells, exact moments and marginals, local triangle bounds and blocked independence recurrence | 6 252 789 569 |
+| 82 | 6 221 706 936 | **this work** -- Gamma72 norm-ten shells, exact moments and marginals, local triangle bounds and blocked independence recurrence | 6 270 956 424 |
+| 83 | 6 223 067 174 | **this work** -- Gamma72 norm-ten shells, exact moments and marginals, local triangle bounds and blocked independence recurrence | 6 279 504 178 |
+| 84 | 6 224 663 766 | **this work** -- Gamma72 norm-ten shells, exact moments and marginals, local triangle bounds and blocked independence recurrence | 6 292 855 461 |
+| 85 | 6 226 484 034 | **this work** -- Gamma72 norm-ten shells, exact moments and marginals, local triangle bounds and blocked independence recurrence | 6 300 121 943 |
 | 86 | 6 228 511 388 | **this work** -- Gamma72 norm-ten shells, exact moments and marginals, local triangle bounds and blocked independence recurrence | 8 009 440 206 |
 | 87 | 6 226 194 610 | **this work** -- Gamma72 nearest cosets, explicit norm-ten 73D additions and exact mixed/signed-tail weighted-priority existence bounds in 77-87D | 8 161 875 776 |
 | 88 | 6 921 251 584 | **this work** -- published nonlinear Z8 Golay parent, exact central sections and compatible sparse layers; two independent arithmetic replays | 13 361 878 540 |

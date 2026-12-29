@@ -50,6 +50,12 @@ registry offline. The historical baselines used by `floor_for` remain unchanged.
 
 29 December 2026 — [Reoriented triangles on four E8 blocks](verifications/improved/dim36-e8-reoriented-triangles/) raise **36D to 547,288** (+9,152). The new section supports 7,568 three-root products on twelve lines. The coordinate check covers all 149,761,803,828 pairs. The [signed-layer tests](research/dim37-40-sign-limits-20261229/) treat 37–40D. A [relabeling test](research/dim41-46-class-relabeling-20261229/) covers the global E8 action on six P48n family lists in 41–46D.
 
+> **77–85D correction, 29 December 2026.** [The original lifts](research/gamma72-distance-20261229/) contained pairs at 5/8. [Extra signed Γ72 triples](verifications/improved/dim77-84-gamma72-extra-triples/) in 77–84D and the [first correction](verifications/improved/dim77-85-gamma72-rebuilt/) in 85D now exceed all nine withdrawn figures. **85D reaches 6,300,121,943**.
+
+Check the new 77–84D orbits with `OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=8 python -B verifications/improved/dim77-84-gamma72-extra-triples/verify.py`. The [proof](verifications/improved/dim77-84-gamma72-extra-triples/README.md) covers the retained profiles and the new directions. Replay the first correction, including the current 85D bound, with `OPENBLAS_NUM_THREADS=1 python -B verifications/improved/dim77-85-gamma72-rebuilt/verify.py`. The [distance regressions](verifications/improved/dim77-85-gamma72-rebuilt/test_verify.py) check all nine archived counterexamples and the two different block thresholds.
+
+29 December 2026 — [A class of 16,505 signed P48p heads](verifications/improved/dim49-59-p48-shell/) and new assignments improve all eleven bounds in 49–59D. The largest gains are **+1,864 in 58D** and **+2,503 in 59D**, giving **56,562,233** and **57,314,009** respectively.
+
 29 December 2026 — [Exchanges of E8 root products](verifications/improved/dim31-35-e8-exchanges/) give **277,606 in 31D**, **442,386 in 33D**, **456,470 in 34D** and **482,028 in 35D**, beating [Yu’s LoopOPT bounds](https://github.com/YUYING07/LoopOPT/blob/main/assets/kissing-numbers/comparison.md) by **8, 16, 16 and 32** points. A noncongruent **32D** code matches Yu’s **431,840**.
 
 28 December 2026 — [Orbit replacement on the Leech shell](verifications/improved/dim25-orbit-replacement/) raises **25D to 197,601** (+1 over Ma). Replacing 55 of 66 split sites gives 11 triangles and 11 paths. Two exact checks of all 19,522,978,800 pairs count 435,574,658 contacts at 60 degrees.
@@ -253,7 +259,7 @@ common/                   shared modules and the two proofs
   PROOF-kpoint.md         the cross-section method, as numbered lemmas with proofs
 
 verifications/
-  improved/               all 70 claims, 180 packages; earlier constructions remain
+  improved/               all 70 claims, 336 packages; earlier constructions remain
                           available with their original proof data
   recovered/              values already published, re-derived here and claimed nowhere
   superseded/             claims this project made and then lost, and why
@@ -276,7 +282,7 @@ and SHA-256 inventory, before being removed here. The unrestricted bound remains
 `40 <= tau(5) <= 44`.
 
 
-### `verifications/improved/` — 333 packages, 70 dimensions
+### `verifications/improved/` — 336 packages, 70 dimensions
 
 Every current claim is in this tier. The historical 96D ERS evaluation remains
 in `closed/dim96-ers-takeover/`; the new doubled-support construction is larger.
@@ -501,6 +507,7 @@ OPENBLAS_NUM_THREADS=1 python verifications/improved/dim45-nine-movable-groups/v
 python verifications/improved/dim37-two-octad-extension/verify.py
 python verifications/improved/dim38-projected-line/verify.py
 python verifications/improved/dim38-five-sign-cosets/verify.py
+python verifications/improved/dim49-59-p48-shell/verify.py
 python verifications/improved/dim49-59-p48-exchanges/verify.py
 python verifications/improved/dim38-40-projective-sign-layers/verify.py
 python verifications/improved/dim32-e8-trimmed-triangle/verify.py
@@ -532,10 +539,10 @@ remain tied to its earlier registry scope until the deferred paper update.
 `python run_all.py --sota` selects the constructions marked **SOTA** in the README.
 
 ```bash
-python run_all.py          # 274 scripts, including exact certificate replays
+python run_all.py          # 276 scripts, including exact certificate replays
 python run_all.py --changed   # skip jobs whose inputs have not moved since they passed
 python run_all.py --only dim31 # just the jobs whose label or command matches
-python run_all.py --full   # 423 scripts: adds the all-pairs sweep, the
+python run_all.py --full   # 414 scripts: adds the all-pairs sweep, the
                            # negative controls, the class regeneration and the LP brackets
 python run_all.py --list   # what would run, and roughly how long each takes
 python run_all.py --only p48-heads  # October constructions: exact consistency replay

@@ -1,5 +1,7 @@
 # 81D and 84D: antipodal support codes as Γ72 tails
 
+> **Withdrawn on 29 December 2026.** The 6+6 distance test omitted conflicts. The counts, witness files, commands and logs below document the old claim. See the [counterexamples](../../../research/gamma72-distance-20261229/) and [replacement certificates](../dim77-85-gamma72-rebuilt/).
+
 | Dimension | Verified lower bound | Increase over preceding bound |
 |---:|---:|---:|
 | 81 | **6,251,523,810** | 2,744,114 |

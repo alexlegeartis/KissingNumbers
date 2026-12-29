@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
 """Exact replacement of the norm-4+8 packet component in signed Γ72 tails."""
+if __name__ == "__main__":
+    raise SystemExit("Withdrawn after the 6+6 distance check failed. Run ../dim77-85-gamma72-rebuilt/verify.py instead.")
+
 from pathlib import Path
 import numpy as np
 import json,runpy,sys

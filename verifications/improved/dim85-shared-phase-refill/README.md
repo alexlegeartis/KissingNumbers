@@ -1,5 +1,7 @@
 # 85D: fill vacant contacts on already used phases
 
+> **Withdrawn on 29 December 2026.** The 6+6 distance test omitted conflicts. The counts, witness files, commands and logs below document the old claim. See the [counterexamples](../../../research/gamma72-distance-20261229/) and [replacement certificates](../dim77-85-gamma72-rebuilt/).
+
 The bound is **6,294,162,634**, adding 1,385,066 contacts to the
 [previous Barnes–Wall-type tail construction](../dim82-85-bw16-tail-sections/)
 without deleting any of its points. It still uses Nebe's Γ72 core.

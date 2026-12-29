@@ -1,5 +1,7 @@
 # Larger signed norm-4+8 packets in 82D and 83D
 
+> **Withdrawn on 29 December 2026.** The 6+6 distance test omitted conflicts. The counts, witness files, commands and logs below document the old claim. See the [counterexamples](../../../research/gamma72-distance-20261229/) and [replacement certificates](../dim77-85-gamma72-rebuilt/).
+
 | Dimension | Previous repository bound | New verified bound | Increase |
 |---:|---:|---:|---:|
 | 82 | 6,269,084,390 | **6,269,087,562** | 3,172 |

@@ -689,7 +689,7 @@ STATUS[43] = ('heads', '119 complete families and 3,470 individual body points a
 STATUS[45] = ('heads', 'P48m section with 56 full families, 33 tilted directions and a pole (dim45-p48m-partial-section/verify.py)')
 
 for _d in range(49, 60):
-    STATUS[_d] = ('classes', 'P48p class of 16,500 and exchanges between tail lines (dim49-59-p48-exchanges/verify.py)')
+    STATUS[_d] = ('classes', 'P48p shell, a class of 16,505 and joint assignments (dim49-59-p48-shell/verify.py)')
 for _d in (89, 91, 92, 93):
     STATUS[_d] = ('heads', 'signed roots coupled to ordered triples of triality frames (dim89-96-heads-and-rows/verify.py)')
 STATUS[90] = ('codes', 'simultaneous phase choices on marked QR words (dim89-96-heads-and-rows/verify.py)')
@@ -717,3 +717,9 @@ STATUS[36] = ('codes', 'Reoriented equal-root triangles and D4 tails (dim36-e8-r
 STATUS[37] = ('codes', 'Three projective lines, 2,624 octads and nine half octads (dim37-two-octad-extension/verify.py)')
 STATUS[38] = ('codes', 'A 17-coordinate projection and 1,024 signs on a projective line (dim38-projected-line/verify.py)')
 STATUS[39] = ('codes', 'Projective octads and 1,024 additional sign vectors (dim38-40-projective-sign-layers/verify.py)')
+
+for _d in range(77, 86):
+    STATUS[_d] = ('cosets', 'Reassign the 338 shifts and optimize signs of Leech blocks (dim77-85-gamma72-rebuilt/verify.py)')
+
+for _d in range(77, 85):
+    STATUS[_d] = ('cosets', 'Select more compatible Leech triples on nearby tails (dim77-84-gamma72-extra-triples/verify.py)')
