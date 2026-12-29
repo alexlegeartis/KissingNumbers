@@ -7,7 +7,7 @@ shows where the doors are shut.
 
 ## [`improved/`](improved/) — all 70 claims, including retained historical records
 
-340 packages, one per **construction idea** rather than one per dimension, because several
+343 packages, one per **construction idea** rather than one per dimension, because several
 ideas each cover a range. Each package reports its own construction. Earlier results are retained constructions.
 For the strongest registered bound in each dimension see [RESULTS.md](../RESULTS.md). The index also links
 to replay scripts and helpers omitted from those documents, including frozen proofs.
@@ -59,6 +59,7 @@ to replay scripts and helpers omitted from those documents, including frozen pro
 | [`dim49-59-p48-shell`](improved/dim49-59-p48-shell/) | 49–59 | A class of 16,505, joint signed assignments and direct verification of 129,075,176,050 within-class pairs |
 | [`dim49-59-p48-exchanges`](improved/dim49-59-p48-exchanges/) | 49–59 | A class of 16,500 signed P48p heads and exchanges between tail lines |
 | [`dim49-59-p48-reassignment`](improved/dim49-59-p48-reassignment/) | 49–59 | A signed class of 16,462 P48p heads, disjoint assignments and exact tail checks |
+| [`dim89-93-julin-projections`](improved/dim89-93-julin-projections/) | 89, 91–93 | Punctured axes and Julin sign projections |
 | [`dim89-96-heads-and-rows`](improved/dim89-96-heads-and-rows/) | 89–96 | Signed triality heads, multiple ternary phases and six-row replacements |
 | [`dim28-31-quaternary-frames`](improved/dim28-31-quaternary-frames/) | 28, 31 | Quaternary frames with 224,656 and 251,942 points and complete pair checks |
 | [`dim29-30-frame-exchanges`](improved/dim29-30-frame-exchanges/) | 29–30 | Frame exchanges giving 232,515 and 249,336 points with complete exact geometry |
@@ -103,6 +104,7 @@ to replay scripts and helpers omitted from those documents, including frozen pro
 | [`dim43-affine-pure-extension`](improved/dim43-affine-pure-extension/) | 43 | One additional point in the 43-dimensional affine kissing code |
 | [`dim45-p48m-d4-heads`](improved/dim45-p48m-d4-heads/) | 45 | A 7,655,213-point kissing configuration in 45 dimensions · [driver `final.py`](improved/dim45-p48m-d4-heads/final.py) |
 | [`dim45-p48n-d4-heads`](improved/dim45-p48n-d4-heads/) | 45 | 7,655,249 kissing points in dimension 45 from P48n · [driver `final.py`](improved/dim45-p48n-d4-heads/final.py) |
+| [`dim59-68-binary-projections`](improved/dim59-68-binary-projections/) | 59–68 | Binary projections and affine sign codes |
 | [`dim59-p48-frame-cube`](improved/dim59-p48-frame-cube/) | 59 | A weighted Pless-frame cube |
 | [`dim59-p48-pure94`](improved/dim59-p48-pure94/) | 59 | Sparse antipodal pure-pole replacement |
 | [`dim59-p48-signed101`](improved/dim59-p48-signed101/) | 59 | Pure-pole signed reconfiguration |
@@ -180,6 +182,7 @@ to replay scripts and helpers omitted from those documents, including frozen pro
 | [`dim90-91-a2-rotated-square`](improved/dim90-91-a2-rotated-square/) | 90–91 | Rotated-square and root augmentations in dimensions 90 and 91 · [helper `support.py`](improved/dim90-91-a2-rotated-square/support.py) |
 | [`dim92-96-golay-dodecacode`](improved/dim92-96-golay-dodecacode/) | 92–96 | A Golay–dodecacode augmentation in dimensions 92–96 |
 | [`dim92-96-shifted-dodecacode`](improved/dim92-96-shifted-dodecacode/) | 92–96 | Shifted dodecacode phases in dimensions 92–96 |
+| [`dim94-96-dodecacode-parity`](improved/dim94-96-dodecacode-parity/) | 94–96 | Parity checks for the signed dodecacode |
 | [`dim94-95-concentrated-six-coordinate-supports`](improved/dim94-95-concentrated-six-coordinate-supports/) | 94–95 | The concentrated six-coordinate layer also works in 94D and 95D |
 | [`dim96-concentrated-six-coordinate-supports`](improved/dim96-concentrated-six-coordinate-supports/) | 96 | Block-concentrated six-coordinate signed layer |
 | [`dim68-outer-signed-banks`](improved/dim68-outer-signed-banks/) | 68 | **487,243,034**. Six outer signed banks and pointwise recovery. |

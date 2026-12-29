@@ -121,9 +121,9 @@ earlier counts. `ers96.py` evaluates the chains:
 
 | n | then claim | ERS level 0 | A(n,23,23) needed to overturn it | grid map gives | Johnson allows | current registry |
 |---|---|---|---|---|---|---|
-| 93 | 6 294 850 360 | 2³¹ | 506 210 | 65 536 | 2.7e8 | 49 546 830 840 |
-| 94 | 6 355 739 600 | 2³¹ | 513 638 | 65 536 | 3.0e8 | 74 152 918 264 |
-| **95** | **6 473 065 046** | **2³²** | **265 816** | **65 536** | 4.0e8 | 117 102 591 600 |
+| 93 | 6 294 850 360 | 2³¹ | 506 210 | 65 536 | 2.7e8 | 49 547 941 880 |
+| 94 | 6 355 739 600 | 2³¹ | 513 638 | 65 536 | 3.0e8 | 74 157 083 896 |
+| **95** | **6 473 065 046** | **2³²** | **265 816** | **65 536** | 4.0e8 | 117 106 757 232 |
 
 So **dimension 95 is exposed**: a level-1 constant-weight code only 4.06× better than the
 grid map would overturn it, and for calibration ERS's own `A(64,16,16) = 30 828` beats the
@@ -175,12 +175,12 @@ level 0; those historical ratios are unchanged by later registry improvements.
 
 | dim | then claimed | level 0 alone | from | historical verdict / margin | current registry |
 |---|---|---|---|---|---|
-| 62 | 64 217 822 | **67 108 864** = 2²⁶ | [62,26,16] | **beaten** | 173 733 268 |
-| 63 | 67 365 752 | **134 217 728** = 2²⁷ | [63,27,16] | **beaten, by a factor 1.99** | 234 222 852 |
-| 60 | 57 477 123 | 33 554 432 = 2²⁵ | [60,25,15] | ×1.71 of margin | 86 423 592 |
-| 61 | 59 898 694 | 33 554 432 = 2²⁵ | [60,25,15] | ×1.79 | 122 604 210 |
+| 62 | 64 217 822 | **67 108 864** = 2²⁶ | [62,26,16] | **beaten** | 180 421 948 |
+| 63 | 67 365 752 | **134 217 728** = 2²⁷ | [63,27,16] | **beaten, by a factor 1.99** | 238 983 330 |
+| 60 | 57 477 123 | 33 554 432 = 2²⁵ | [60,25,15] | ×1.71 of margin | 89 222 196 |
+| 61 | 59 898 694 | 33 554 432 = 2²⁵ | [60,25,15] | ×1.79 | 126 880 538 |
 | 68 | 361 275 480 | 268 435 456 = 2²⁸ | [64,28,16] | ×1.35 | 471 886 208 (retained) |
-| 95 | 6 473 065 046 | 4 294 967 296 = 2³² | [95,32,24] | ×1.51 | 117 102 591 600 |
+| 95 | 6 473 065 046 | 4 294 967 296 = 2³² | [95,32,24] | ×1.51 | 117 106 757 232 |
 
 ⌈62/4⌉ = ⌈63/4⌉ = 16, and both codes are in the table, so **the sign vectors of [62,26,16]
 and [63,27,16] are kissing configurations in dimensions 62 and 63 already**. By the standard

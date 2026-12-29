@@ -1,0 +1,122 @@
+[
+  {
+    "dimension": 59,
+    "comparison": 57314009,
+    "dense": 32505856,
+    "extra": 229376,
+    "sparse": 24664928,
+    "attached": 0,
+    "four": 119392,
+    "pure": 6,
+    "lower_bound": 57519558,
+    "gain": 205549
+  },
+  {
+    "dimension": 60,
+    "comparison": 86423592,
+    "dense": 56623104,
+    "extra": 0,
+    "sparse": 32471052,
+    "attached": 0,
+    "four": 127920,
+    "pure": 120,
+    "lower_bound": 89222196,
+    "gain": 2798604
+  },
+  {
+    "dimension": 61,
+    "comparison": 122604210,
+    "dense": 83886080,
+    "extra": 1474560,
+    "sparse": 41383016,
+    "attached": 0,
+    "four": 136880,
+    "pure": 2,
+    "lower_bound": 126880538,
+    "gain": 4276328
+  },
+  {
+    "dimension": 62,
+    "comparison": 173733268,
+    "dense": 125829120,
+    "extra": 1966080,
+    "sparse": 52480424,
+    "attached": 0,
+    "four": 146320,
+    "pure": 4,
+    "lower_bound": 180421948,
+    "gain": 6688680
+  },
+  {
+    "dimension": 63,
+    "comparison": 234222852,
+    "dense": 167772160,
+    "extra": 4063232,
+    "sparse": 66991696,
+    "attached": 0,
+    "four": 156240,
+    "pure": 2,
+    "lower_bound": 238983330,
+    "gain": 4760478
+  },
+  {
+    "dimension": 64,
+    "comparison": 423994112,
+    "dense": 335544320,
+    "extra": 4194304,
+    "sparse": 86154280,
+    "attached": 0,
+    "four": 166656,
+    "pure": 0,
+    "lower_bound": 426059560,
+    "gain": 2065448
+  },
+  {
+    "dimension": 65,
+    "comparison": 429784834,
+    "dense": 335544320,
+    "extra": 5505024,
+    "sparse": 84913152,
+    "attached": 5239576,
+    "four": 166656,
+    "pure": 2,
+    "lower_bound": 431368730,
+    "gain": 1583896
+  },
+  {
+    "dimension": 66,
+    "comparison": 437862150,
+    "dense": 335544320,
+    "extra": 5505024,
+    "sparse": 84913152,
+    "attached": 15686204,
+    "four": 166656,
+    "pure": 6,
+    "lower_bound": 441815362,
+    "gain": 3953212
+  },
+  {
+    "dimension": 67,
+    "comparison": 454699272,
+    "dense": 335544320,
+    "extra": 6815744,
+    "sparse": 84913152,
+    "attached": 31372408,
+    "four": 166656,
+    "pure": 12,
+    "lower_bound": 458812292,
+    "gain": 4113020
+  },
+  {
+    "dimension": 68,
+    "comparison": 487243034,
+    "dense": 335544320,
+    "extra": 8388608,
+    "sparse": 84913152,
+    "attached": 59927920,
+    "four": 166656,
+    "pure": 24,
+    "lower_bound": 488940680,
+    "gain": 1697646
+  }
+]

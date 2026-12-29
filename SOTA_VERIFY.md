@@ -1,5 +1,11 @@
 # Verification of repository constructions
 
+29 December 2026 — [Binary projections and affine sign codes](verifications/improved/dim59-68-binary-projections/) improve **59–68D**. In 59D a 23-label projection replaces the P48p lift and gives **57,519,558** points. In 62D the gain is **6,688,680**, reaching **180,421,948**. Run `python3 -B verifications/improved/dim59-68-binary-projections/verify.py` for the ten bounds. The replay checks every support intersection, sign constraint and dense projection.
+
+29 December 2026 — [Parity checks for the signed dodecacode](verifications/improved/dim94-96-dodecacode-parity/) improve **94–96D**. An inner code of 1,052,672 points adds **4,165,632** in both 94D and 95D and **11,354,112** in 96D. Run `python3 -B verifications/improved/dim94-96-dodecacode-parity/verify.py` to check the signed inner code and all changed interfaces.
+
+29 December 2026 — [Punctured axes and Julin sign projections](verifications/improved/dim89-93-julin-projections/) add **1,111,040** points in each of **89D and 91–93D** on the same 993 Golay patterns. Run `python3 -B verifications/improved/dim89-93-julin-projections/verify.py` for both inner codes and their compatibility checks.
+
 > **77–85D correction, 29 December 2026.** [The original lifts](research/gamma72-distance-20261229/) contained pairs at 5/8. [Extra signed Γ72 triples](verifications/improved/dim77-84-gamma72-extra-triples/) in 77–84D and the [first correction](verifications/improved/dim77-85-gamma72-rebuilt/) in 85D now exceed all nine withdrawn figures. **85D reaches 6,300,121,943**.
 
 29 December 2026 — [A class of 16,505 signed P48p heads](verifications/improved/dim49-59-p48-shell/) and new assignments improve all eleven bounds in 49–59D. The largest gains are **+1,864 in 58D** and **+2,503 in 59D**, giving **56,562,233** and **57,314,009** respectively.
@@ -584,17 +590,19 @@ not a new mathematical verification. All commands require assertions enabled.
 | 44 | Exact Cayley transform, residual pairs after displacement bounds and 17 rays against every family | Parent minimum, moment counts and family angles |
 | 45 | 70 shells in 19 groups, exact angular bounds for 969,003 movable directions and direct tests of all remaining close pairs | Earlier 45D geometry and calibrated shell counts |
 | 46 | Exact head ranks and angles | Complete-family population identities and tables are inherited; the latest large shells have not all been freshly enumerated |
-| 49–59 | Check 971 classes, all 15,832,582 signed assignments, every tail and all exceptional families. Use `verify.py --expanded` for direct within-class checks. | Python and NumPy. Inherited P48p Gram identification, minimum and shell size |
-| 60 | [Check joint parity rephasing](verifications/improved/dim60-joint-parity-banks/) and the 1,813 new support masks | Uses the preceding affine D4 fold |
-| 61–67 | Fresh exact compatible-support, sign-family and code replays; direct retained parent-support pairs, exact section/compression geometry and controls | NumPy and C++17 g++; the unchanged auxiliary layer constructions are replayed locally |
-| 68–69 | Two independent exact D7 population and D4 geometry proofs; complete 162,969-profile domain, rational duals, integer ceiling and two 69D poles | Published Gamma72 minimum, shell population and spherical 11-design; no ambient shell enumeration |
+| 49–58 | Replay all eleven P48p dimensions including historical 59D. Check 971 classes, all 15,832,582 signed assignments, every tail and all exceptional families. Use `verify.py --expanded` for direct within-class checks. | Python and NumPy. Inherited P48p Gram identification, minimum and shell size |
+| 59–68 | [Binary projections and affine sign codes](verifications/improved/dim59-68-binary-projections/) with exhaustive support pairs and exact products | Python 3.10+, SymPy and C++17 |
+| 69 | Two independent exact D7 population and D4 geometry proofs; complete 162,969-profile domain, rational duals, integer ceiling and two 69D poles | Published Gamma72 minimum, shell population and spherical 11-design; no ambient shell enumeration |
 | 70–71 | Exact moment/LP certificates and exhibited section Grams | Published Gamma72 minimum and design theorem |
 | 73 | Completed lattice certificate, int64 cap surgery, 7663 norm-ten heads in two exact arithmetics and non-lattice witness (`verify73.py`) | Published Gamma72 parent facts; `verify73.py --rebuild` regenerates the block enumerations |
 | 77–84 | [Extra signed Γ72 triples](verifications/improved/dim77-84-gamma72-extra-triples/) with exact new-to-old and new-to-new products, including the replacement 500-point tail code in 82D | Same published lattice facts as in 85D. The checker uses C++17 and OpenMP |
 | 85 | [Rebuilt Γ72 layers](verifications/improved/dim77-85-gamma72-rebuilt/) with exact signed products, all additional offsets, all three horizontal profiles and extra tails | Published Γ72 minimum and shell count, and Leech lattice facts as in the 73–82D parent |
 | 87 | Exact theta coefficients, shell moments, mixed-tail ranks/products and rational weighted-priority bound (`verify_norm10.py`; `verify_weighted_norm10.py` covers only 77–79D) | Published Gamma72 minimum and Venkov all-shell 11-design theorem; existence proof without a full selected head list |
 | 74–76, 86 | Nearest-subset checks, integral isometries, tail ranks and all retained cross-head inequalities | Deferred in quick mode; about an hour for the full replay. The 21 completed block lists and completion metadata are inputs; the original enumerations are not rerun |
-| 88–94 | Complete CPU replay of the compact class certificate, direction partitions, axis geometry and counts | Published Gamma72 minimum and shell size |
+| 88 | Complete CPU replay of the compact class certificate, direction partitions, axis geometry and counts | Published Gamma72 minimum and shell size |
+| 89, 91–93 | [Punctured axes and Julin signs](verifications/improved/dim89-93-julin-projections/) with all Golay patterns | Python 3.10+ and inherited parent geometry |
+| 90 | [Multiple ternary phases](verifications/improved/dim89-96-heads-and-rows/) | Inherited parent geometry and changed-layer replay |
+| 94–96 | [Signed dodecacode](verifications/improved/dim94-96-dodecacode-parity/) with all sign projections and changed row interfaces | Python 3.10+ and the unchanged part of the six-row construction |
 
 The SOTA profile is validated against both README.md and RESULTS.md. A new SOTA
 dimension or changed package without a matching verification route causes an

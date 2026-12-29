@@ -723,3 +723,12 @@ for _d in range(77, 86):
 
 for _d in range(77, 85):
     STATUS[_d] = ('cosets', 'Select more compatible Leech triples on nearby tails (dim77-84-gamma72-extra-triples/verify.py)')
+
+for _d in range(59, 69):
+    STATUS[_d] = ('codes', 'Binary projections and affine sign codes (dim59-68-binary-projections/verify.py)')
+
+for _d in range(94, 97):
+    STATUS[_d] = ('codes', 'Parity checks for the signed dodecacode (dim94-96-dodecacode-parity/verify.py)')
+
+for _d in (89, 91, 92, 93):
+    STATUS[_d] = ('codes', 'Punctured axes and Julin sign projections (dim89-93-julin-projections/verify.py)')

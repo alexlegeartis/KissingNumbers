@@ -1,0 +1,63 @@
+[
+  {
+    "dimension": 94,
+    "comparison": 74152918264,
+    "modes": 1064,
+    "mixed": 1031,
+    "eligible": 1017,
+    "rotations": [
+      939,
+      75,
+      3
+    ],
+    "moved": [
+      [
+        76,
+        87
+      ]
+    ],
+    "changed": 1017,
+    "per_mode": 4096,
+    "gain": 4165632,
+    "lower_bound": 74157083896
+  },
+  {
+    "dimension": 95,
+    "comparison": 117102591600,
+    "modes": 1064,
+    "mixed": 1031,
+    "eligible": 1017,
+    "rotations": [
+      939,
+      75,
+      3
+    ],
+    "moved": [
+      [
+        76,
+        87
+      ]
+    ],
+    "changed": 1017,
+    "per_mode": 4096,
+    "gain": 4165632,
+    "lower_bound": 117106757232
+  },
+  {
+    "dimension": 96,
+    "comparison": 209304070176,
+    "modes": 2970,
+    "mixed": 2832,
+    "eligible": 2772,
+    "rotations": [
+      2466,
+      278,
+      28
+    ],
+    "moved": [],
+    "changed": 2772,
+    "per_mode": 4096,
+    "gain": 11354112,
+    "lower_bound": 209315424288
+  }
+]

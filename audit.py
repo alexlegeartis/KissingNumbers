@@ -1074,6 +1074,50 @@ for _r in _entries:
         bad(_package + ': inconsistent ledger for %dD' % _d)
     add(_d, _size, _package, 'verify.py: all signed assignments, isometries and tail constraints')
 
+# The sign constraints and pairwise distances are checked by the package.
+_package = 'dim59-68-binary-projections'
+with io.open(os.path.join(IMP, _package, 'claims.json'), encoding='utf-8') as _file:
+    _entries = json.load(_file)
+if [r['dimension'] for r in _entries] != list(range(59, 69)):
+    bad(_package + ': missing or repeated dimensions')
+for _r, _old in zip(_entries, [57314009, 86423592, 122604210, 173733268, 234222852, 423994112, 429784834, 437862150, 454699272, 487243034]):
+    _d = _r['dimension']
+    _size = sum(_r[k] for k in ('dense', 'extra', 'sparse', 'attached', 'four', 'pure'))
+    if (_r['comparison'] != _old or _size != _r['lower_bound'] or
+            _size - _old != _r['gain'] or _r['gain'] <= 0):
+        bad(_package + ': inconsistent ledger for %dD' % _d)
+    add(_d, _size, _package, 'verify.py: binary distances, support intersections, affine checks and mixed products')
+
+# New inner codes replace full 4096 x 256 mode populations.
+_package = 'dim94-96-dodecacode-parity'
+with io.open(os.path.join(IMP, _package, 'claims.json'), encoding='utf-8') as _file:
+    _entries = json.load(_file)
+if [r['dimension'] for r in _entries] != [94, 95, 96]:
+    bad(_package + ': missing or repeated dimensions')
+for _r, _old in zip(_entries, [74152918264, 117102591600, 209304070176]):
+    _d = _r['dimension']
+    _size = _old + 128 * 32 * _r['changed']
+    if (_r['comparison'] != _old or _size != _r['lower_bound'] or _r['per_mode'] != 4096
+            or sum(_r['rotations']) != _r['changed'] or _r['changed'] != _r['eligible']
+            or _size - _old != _r['gain'] or _r['gain'] <= 0):
+        bad(_package + ': inconsistent ledger for %dD' % _d)
+    add(_d, _size, _package, 'verify.py: signed dodecacode, projected distances and changed interfaces')
+
+# The two replacements are disjoint by weight.
+_package = 'dim89-93-julin-projections'
+with io.open(os.path.join(IMP, _package, 'claims.json'), encoding='utf-8') as _file:
+    _entries = json.load(_file)
+if [r['dimension'] for r in _entries] != [89, 91, 92, 93]:
+    bad(_package + ': missing or repeated dimensions')
+for _r, _old in zip(_entries, [15185911314, 25923534172, 34513590376, 49546830840]):
+    _d = _r['dimension']
+    _size = _old + _r['ten'] + _r['eleven']
+    if (_r['comparison'] != _old or _size != _r['lower_bound']
+            or _r['ten'] != 11 * 768 * 72 or _r['eleven'] != 982 * 256 * 2
+            or _size - _old != _r['gain']):
+        bad(_package + ': inconsistent ledger for %dD' % _d)
+    add(_d, _size, _package, 'verify.py: punctured axes and missing Julin projections')
+
 # Check the seven Leech variants against both the preceding registry and the public inputs.
 _package = 'dim25-31-leech-recombinations'
 with io.open(os.path.join(IMP, _package, 'claims.json'), encoding='utf-8') as _file:
@@ -3540,6 +3584,9 @@ if '--write-results' in sys.argv and not fail:
         'dim39-binary-orthoplex-cosets-834460': 'Orthoplex of affine binary cosets',
         'dim40-joint-octad-star-rebuild': 'Joint octad and star rebuild',
         'dim49-59-p48-reassignment': 'Signed class of 16,462 P48p heads and disjoint ownership',
+        'dim59-68-binary-projections': 'Binary projections and affine sign codes',
+        'dim94-96-dodecacode-parity': 'Parity checks for the signed dodecacode',
+        'dim89-93-julin-projections': 'Punctured axes and Julin sign projections',
         'dim49-59-p48-shell': 'P48p shell, a class of 16,505 and joint assignments',
         'dim49-59-p48-exchanges': 'P48p class of 16,500 and exchanges between tail lines',
         'dim89-96-heads-and-rows': 'Signed heads, multiple ternary phases and six-row replacements',
@@ -3833,6 +3880,12 @@ if '--write-results' in sys.argv and not fail:
     out.append("")
     out.append('> **77–85D correction, 29 December 2026.** [The original lifts](research/gamma72-distance-20261229/) contained pairs at 5/8. [Extra signed Γ72 triples](verifications/improved/dim77-84-gamma72-extra-triples/) in 77–84D and the [first correction](verifications/improved/dim77-85-gamma72-rebuilt/) in 85D now exceed all nine withdrawn figures. **85D reaches 6,300,121,943**.')
     out.append("")
+    out.append('29 December 2026 — [Binary projections and affine sign codes](verifications/improved/dim59-68-binary-projections/) improve **59–68D**. In 59D a 23-label projection replaces the P48p lift and gives **57,519,558** points. In 62D the gain is **6,688,680**, reaching **180,421,948**.')
+    out.append('')
+    out.append('29 December 2026 — [Parity checks for the signed dodecacode](verifications/improved/dim94-96-dodecacode-parity/) improve **94–96D**. An inner code of 1,052,672 points adds **4,165,632** in both 94D and 95D and **11,354,112** in 96D.')
+    out.append('')
+    out.append('29 December 2026 — [Punctured axes and Julin sign projections](verifications/improved/dim89-93-julin-projections/) add **1,111,040** points in each of **89D and 91–93D** on the same 993 Golay patterns.')
+    out.append('')
     out.append('29 December 2026 — [A class of 16,505 signed P48p heads](verifications/improved/dim49-59-p48-shell/) and new assignments improve all eleven bounds in 49–59D. The largest gains are **+1,864 in 58D** and **+2,503 in 59D**, giving **56,562,233** and **57,314,009** respectively.')
     out.append("")
     out.append('29 December 2026 — [Shortening QR48 on a dodecad](verifications/improved/dim38-39-dodecad/) gives **775,548 in 38D** and **1,016,212 in 39D**. A square and an octahedron carry 40 and 56 translates of a 36-bit code with 8,192 words. Each bound rises by **64,512 points**.')

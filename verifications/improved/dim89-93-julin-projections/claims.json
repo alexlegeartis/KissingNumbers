@@ -1,0 +1,34 @@
+[
+  {
+    "dimension": 89,
+    "comparison": 15185911314,
+    "ten": 608256,
+    "eleven": 502784,
+    "gain": 1111040,
+    "lower_bound": 15187022354
+  },
+  {
+    "dimension": 91,
+    "comparison": 25923534172,
+    "ten": 608256,
+    "eleven": 502784,
+    "gain": 1111040,
+    "lower_bound": 25924645212
+  },
+  {
+    "dimension": 92,
+    "comparison": 34513590376,
+    "ten": 608256,
+    "eleven": 502784,
+    "gain": 1111040,
+    "lower_bound": 34514701416
+  },
+  {
+    "dimension": 93,
+    "comparison": 49546830840,
+    "ten": 608256,
+    "eleven": 502784,
+    "gain": 1111040,
+    "lower_bound": 49547941880
+  }
+]

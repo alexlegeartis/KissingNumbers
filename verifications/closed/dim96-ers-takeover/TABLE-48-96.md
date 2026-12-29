@@ -13,16 +13,16 @@
 | 56 | 54 260 992 | **this work** -- pointwise P48 refill with ownership rerouting; two exact head proofs, exact tails and poles, complete-coordinate disjointness | 54 383 079 |
 | 57 | 54 757 822 | **this work** -- pointwise P48 refill with ownership rerouting; two exact head proofs, exact tails and poles, complete-coordinate disjointness | 54 919 358 |
 | 58 | 56 266 316 | **this work** -- pointwise P48 refill with ownership rerouting; two exact head proofs, exact tails and poles, complete-coordinate disjointness | 56 562 233 |
-| 59 | 56 948 468 | **this work** -- pointwise P48 refill with ownership rerouting; two exact head proofs, exact tails and poles, complete-coordinate disjointness | 57 314 009 |
-| 60 | 58 627 711 | **this work** -- pointwise P48 refill with ownership rerouting; two exact head proofs, exact tails and poles, complete-coordinate disjointness | 86 423 592 |
-| 61 | 88 260 394 | **this work** -- shared parity-compatible Hamming layers, binary compression and central sections; exact code and geometry replay | 122 604 210 |
-| 62 | 121 824 268 | **this work** -- shared parity-compatible Hamming layers, binary compression and central sections; exact code and geometry replay | 173 733 268 |
-| 63 | 184 286 468 | **this work** -- shared parity-compatible Hamming layers, binary compression and central sections; exact code and geometry replay | 234 222 852 |
-| 64 | 335 496 064 | **this work** -- 1,835 added Hamming sign blocks with reusable parity-check spaces; 65D caps replace 68,224 BCH and affine-line owners | 423 994 112 |
-| 65 | 335 564 290 | **this work** -- 1,835 added Hamming sign blocks with reusable parity-check spaces; 65D caps replace 68,224 BCH and affine-line owners | 429 784 834 |
-| 66 | 341 994 884 | **this work** -- shared parity-compatible Hamming layers, binary compression and central sections; exact code and geometry replay | 437 862 150 |
-| 67 | 355 090 822 | **this work** -- shared parity-compatible Hamming layers, binary compression and central sections; exact code and geometry replay | 454 699 272 |
-| 68 | 375 222 168 | **this work** -- shared parity-compatible Hamming layers, binary compression and central sections; exact code and geometry replay | 471 886 208 (retained) |
+| 59 | 56 948 468 | **this work** -- pointwise P48 refill with ownership rerouting; two exact head proofs, exact tails and poles, complete-coordinate disjointness | 57 519 558 |
+| 60 | 58 627 711 | **this work** -- pointwise P48 refill with ownership rerouting; two exact head proofs, exact tails and poles, complete-coordinate disjointness | 89 222 196 |
+| 61 | 88 260 394 | **this work** -- shared parity-compatible Hamming layers, binary compression and central sections; exact code and geometry replay | 126 880 538 |
+| 62 | 121 824 268 | **this work** -- shared parity-compatible Hamming layers, binary compression and central sections; exact code and geometry replay | 180 421 948 |
+| 63 | 184 286 468 | **this work** -- shared parity-compatible Hamming layers, binary compression and central sections; exact code and geometry replay | 238 983 330 |
+| 64 | 335 496 064 | **this work** -- 1,835 added Hamming sign blocks with reusable parity-check spaces; 65D caps replace 68,224 BCH and affine-line owners | 426 059 560 |
+| 65 | 335 564 290 | **this work** -- 1,835 added Hamming sign blocks with reusable parity-check spaces; 65D caps replace 68,224 BCH and affine-line owners | 431 368 730 |
+| 66 | 341 994 884 | **this work** -- shared parity-compatible Hamming layers, binary compression and central sections; exact code and geometry replay | 441 815 362 |
+| 67 | 355 090 822 | **this work** -- shared parity-compatible Hamming layers, binary compression and central sections; exact code and geometry replay | 458 812 292 |
+| 68 | 375 222 168 | **this work** -- shared parity-compatible Hamming layers, binary compression and central sections; exact code and geometry replay | 488 940 680 |
 | 69 | 627 822 180 | **this work** -- k-point moment LP with the Gram exhibited in Gamma_72 | 780 388 888 |
 | 70 | 1 249 778 250 | **this work** -- k-point moment LP on cross-sections of Gamma_72 | 1 360 986 112 (retained) |
 | 71 | 2 603 658 750 (retained) | **this work** -- k-point moment LP on cross-sections of Gamma_72 | 2 603 658 750 (retained) |
@@ -43,14 +43,14 @@
 | 86 | 6 228 511 388 | **this work** -- Gamma72 norm-ten shells, exact moments and marginals, local triangle bounds and blocked independence recurrence | 8 009 440 206 |
 | 87 | 6 226 194 610 | **this work** -- Gamma72 nearest cosets, explicit norm-ten 73D additions and exact mixed/signed-tail weighted-priority existence bounds in 77-87D | 8 161 875 776 |
 | 88 | 6 921 251 584 | **this work** -- published nonlinear Z8 Golay parent, exact central sections and compatible sparse layers; two independent arithmetic replays | 13 361 878 540 |
-| 89 | 9 229 354 136 | **this work** -- published nonlinear Z8 Golay parent, exact central sections and compatible sparse layers; two independent arithmetic replays | 15 185 911 314 |
+| 89 | 9 229 354 136 | **this work** -- published nonlinear Z8 Golay parent, exact central sections and compatible sparse layers; two independent arithmetic replays | 15 187 022 354 |
 | 90 | 12 306 670 328 | **this work** -- published nonlinear Z8 Golay parent, exact central sections and compatible sparse layers; two independent arithmetic replays | 21 956 429 442 |
-| 91 | 16 409 599 116 | **this work** -- published nonlinear Z8 Golay parent, exact central sections and compatible sparse layers; two independent arithmetic replays | 25 923 534 172 |
-| 92 | 21 880 490 288 (retained) | **this work** -- published nonlinear Z8 Golay parent, exact central sections and compatible sparse layers; two independent arithmetic replays | 21 896 439 920 (retained) |
-| 93 | 31 040 958 640 | **this work** -- published nonlinear Z8 Golay parent, exact central sections and compatible sparse layers; two independent arithmetic replays | 49 546 830 840 |
-| 94 | 47 697 508 076 | **this work** -- published nonlinear Z8 Golay parent, exact central sections and compatible sparse layers; two independent arithmetic replays | 74 152 918 264 |
-| 95 | 77 565 848 332 | **this work** -- published nonlinear Z8 Golay parent, exact central sections and compatible sparse layers; two independent arithmetic replays | 117 102 591 600 |
-| 96 | 142 162 362 560 | **this work** -- published nonlinear Z8 Golay parent, exact central sections and compatible sparse layers; two independent arithmetic replays | 209 304 070 176 |
+| 91 | 16 409 599 116 | **this work** -- published nonlinear Z8 Golay parent, exact central sections and compatible sparse layers; two independent arithmetic replays | 25 924 645 212 |
+| 92 | 21 880 490 288 (retained) | **this work** -- published nonlinear Z8 Golay parent, exact central sections and compatible sparse layers; two independent arithmetic replays | 34 514 701 416 |
+| 93 | 31 040 958 640 | **this work** -- published nonlinear Z8 Golay parent, exact central sections and compatible sparse layers; two independent arithmetic replays | 49 547 941 880 |
+| 94 | 47 697 508 076 | **this work** -- published nonlinear Z8 Golay parent, exact central sections and compatible sparse layers; two independent arithmetic replays | 74 157 083 896 |
+| 95 | 77 565 848 332 | **this work** -- published nonlinear Z8 Golay parent, exact central sections and compatible sparse layers; two independent arithmetic replays | 117 106 757 232 |
+| 96 | 142 162 362 560 | **this work** -- published nonlinear Z8 Golay parent, exact central sections and compatible sparse layers; two independent arithmetic replays | 209 315 424 288 |
 
 ## Retained dimension-96 comparisons
 
