@@ -5,8 +5,9 @@ bound for all finite sets $X$ of unit vectors in $\mathbb R^n$ satisfying
 $x\cdot y\le 1/2$ for distinct $x,y$. The [data](bands_49_96.json.xz)
 also certify the integer floor of the best pure Delsarte polynomial
 bound, allowing arbitrary degrees. These two claims are independent.
-The [new witnesses and the comparison with the earlier release](PROJECTED.md)
-use the refinements below. The earlier reader uses just the norm bound
+The [December 27 witnesses](PROJECTED.md) use the refinements below.
+The [December 29 proof](LAYERS.md) also groups common neighbors by
+mean height. The original reader uses just the norm bound
 for negative products, a single projection, zero squared-height price
 and its original residual rule.
 

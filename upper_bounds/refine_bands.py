@@ -218,6 +218,8 @@ def search(n, row, *, width=None, ratio=1.0, mesh=72, extra=1, degree=None, step
 
     if last is None:
         raise RuntimeError("no LP solution")
+    if "layers" in row:
+        last["layers"] = row["layers"]
     last["upper"] = int(evaluate(n, last))
     return last
 

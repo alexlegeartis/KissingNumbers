@@ -5,7 +5,7 @@ The [extension](EXTENDED.md) lists 87 verified bounds, including the
 [9D upper bound of 360](NEIGHBORS.md),
 [adaptive bisector bounds in 10–23D](ADAPTIVE.md),
 [refined coupled bounds in 25–48D](REFINED.md) and
-[refined projected bounds](PROJECTED.md) for 49–96D.
+[bounds using common neighbors at different heights](LAYERS.md) in 49–96D.
 
 ## Replay
 
@@ -19,7 +19,7 @@ python -B -S -m upper_bounds 17 18 48 72 96
 python -B -S -m upper_bounds --initial 40 41 42 43 44 45 46 47 48
 python -B -S -m upper_bounds --jobs 40
 python -B -S -m upper_bounds --reference
-python -B -S -m unittest upper_bounds.test_certificates upper_bounds.test_bands upper_bounds.test_bisectors upper_bounds.test_neighbors
+python -B -S -m unittest upper_bounds.test_certificates upper_bounds.test_bands upper_bounds.test_layers upper_bounds.test_bisectors upper_bounds.test_neighbors
 ```
 
 The [reader](__main__.py) uses the Python standard library and compiles
@@ -31,7 +31,8 @@ The [fast replay guide](FAST.md) explains the CPU budget, the optional
 24D control, and how to repeat the checks at full degree. The
 [earlier 9D search](COMMON.md#repeating-the-numerical-search) targets 361.
 Use `--initial 9` for that certificate and `9` for the new bound of 360.
-Use `--before-projection` to replay the previous 49–96D bounds.
+Use `--before-layers` to replay the [December 27 bounds](PROJECTED.md) in 49–96D.
+Use `--before-projection` to replay the December 26 bounds in that range.
 Use `--before-refinement` for the earlier 25–96D bounds.
 Use `--before-transfer` for the earlier 10–23D and 25–96D bounds.
 

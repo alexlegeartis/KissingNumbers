@@ -99,7 +99,7 @@ In **[10–23D](upper_bounds/ADAPTIVE.md)** we improved all 14 upper bounds with
 
 In **[25–48D](upper_bounds/REFINED.md)** we lowered all 24 bounds again using degree-36 coupled certificates. In 25D the upper bound fell from **264,261 to 264,257**. The largest decrease is **173,000** in 47D.
 
-In **[49–96D](upper_bounds/EXTENDED.md#dimensions-4996)** all 48 upper bounds [improve on the previous release](upper_bounds/PROJECTED.md). The largest relative decrease is **0.293656% in 90D**. All 48 also beat the certified optimum of the [two-point polynomial method](upper_bounds/BANDS.md#sharp-integer-comparison-for-the-two-point-lp) after rounding down. The largest gain against that baseline is **3.423615% in 89D**. [Download all bounds in 9–96D except 24D as CSV](upper_bounds/bounds_9_96.csv).
+**29 December 2026.** In **[49–96D](upper_bounds/EXTENDED.md#dimensions-4996)** we [lowered 45 of our December 27 upper bounds](upper_bounds/LAYERS.md). The largest decrease is in **88D**, from **441,960,861,223,019** to **441,960,815,058,820**. All 48 bounds beat the certified floor of the [optimal two-point polynomial bound](upper_bounds/BANDS.md#sharp-integer-comparison-for-the-two-point-lp). The largest gain against that baseline is **3.423620% in 89D**. [Download the 87 upper bounds in 9–96D except 24D as CSV](upper_bounds/bounds_9_96.csv).
 
 [Henry Cohn’s table](https://cohn.mit.edu/kissing-numbers/#data) credits A. Kravatskiy and this repository for **32 upper bounds** in **16–23D and 25–48D**. The [26 December snapshot at 21:21 UTC](upper_bounds/cohn_20261226_2121.json) records earlier bounds in **16–23D and 25–48D**. The [replay guide](upper_bounds/README.md#replay) compares the releases.
 

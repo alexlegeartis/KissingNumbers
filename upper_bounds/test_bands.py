@@ -128,7 +128,7 @@ class ExtensionTests(unittest.TestCase):
                 )
             else:
                 self.assertEqual(bound, self.rows[key]["upper"])
-                self.assertEqual(row["evidence"], "projected_49_96.json.xz")
+                self.assertEqual(row["evidence"], "layered_49_96.json.xz")
                 prior = self.rows[key]["lp"]
                 self.assertEqual(row["comparison"], "optimal_two_point_LP_floor")
             self.assertEqual(int(row["previous_upper"]), prior)
@@ -145,6 +145,8 @@ class ExtensionTests(unittest.TestCase):
         self.assertEqual(check_band(72, old["72"])[0], 2545570257244)
         with self.assertRaisesRegex(ValueError, "hash mismatch"):
             band_archive(NINE / "projected_49_96.json.xz", "")
+        with self.assertRaisesRegex(ValueError, "hash mismatch"):
+            band_archive(NINE / "layered_49_96.json.xz", "")
         with self.assertRaisesRegex(ValueError, "squared-height"):
             evaluate(90, dict(self.rows["90"], mass=-1))
 
@@ -175,18 +177,26 @@ class ExtensionTests(unittest.TestCase):
             residual_bound(100, [(0, 0, R(1), None)], True)
 
     def test_projection_table(self):
-        text = (RUN / "PROJECTED.md").read_text(encoding="utf-8")
         old = read_bands(earlier=True)
+        projected = read_bands(before_layers=True)
+        self.check_comparison("PROJECTED.md", old, projected)
+        self.check_comparison("LAYERS.md", projected, self.rows)
+        self.assertEqual(
+            {int(k) for k, row in self.rows.items() if row["upper"] == projected[k]["upper"]},
+            {49, 72, 75},
+        )
+
+    def check_comparison(self, name, old, new):
+        text = (RUN / name).read_text(encoding="utf-8")
         table = []
         for line in text.splitlines():
             if line.startswith("| ") and line.split("|")[1].strip().isdigit():
                 table.append([int(x.replace(",", "")) for x in line.strip("|").split("|")])
         expected = []
         for n in range(49, 97):
-            a, b = old[str(n)]["upper"], self.rows[str(n)]["upper"]
+            a, b = old[str(n)]["upper"], new[str(n)]["upper"]
             expected.append([n, a, b, a - b])
         self.assertEqual(table, expected)
-
 
     def test_bernstein(self):
         p = [R(5, 6), R(1, 7), R(-3, 5), R(1, 2)]

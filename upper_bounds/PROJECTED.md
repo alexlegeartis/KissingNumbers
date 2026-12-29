@@ -5,6 +5,7 @@ give a strictly smaller integer upper bound than the [previous release](bands_49
 The [proof](BANDS.md) applies to every finite set of unit vectors in real
 dimension $n$ whose distinct inner products are at most $1/2$.
 Attainment, optimality and literature priority remain open.
+The [December 29 update](LAYERS.md) lowers 45 of these bounds further.
 
 ## Comparison with our preceding release
 
@@ -13,7 +14,7 @@ absolute reduction is **2,929,942,703,081 in 91D**. For the independent
 comparison against all degrees of the two-point LP see the
 [main table](EXTENDED.md#dimensions-4996).
 
-| n | Previous upper | Current upper | Decrease |
+| n | Previous upper | December 27 | Decrease |
 |---:|---:|---:|---:|
 | 49 | 1,265,727,508 | 1,265,670,214 | 57,294 |
 | 50 | 1,801,911,976 | 1,801,911,298 | 678 |
@@ -71,7 +72,7 @@ Set the process count to suit the machine.
 
 ```sh
 python -B -S -m upper_bounds --jobs 24 --before-projection $(seq 49 96)
-python -B -S -m upper_bounds --jobs 24 $(seq 49 96)
+python -B -S -m upper_bounds --jobs 24 --before-layers $(seq 49 96)
 ```
 
 The [reader](__main__.py) checks SHA-256 on both decompressed archives.
@@ -99,8 +100,8 @@ python -B -m upper_bounds.refine_bands 50 --out /tmp/try50.json.xz
 python -B -m upper_bounds.refine_bands --jobs 24 --out /tmp/try49-96.json.xz $(seq 49 96)
 ```
 
-The default seed is the previous release. Use `--from-projected` to try
-to beat the current row. The optimizer checks the exact floor and pure LP
+The default seed is the December 26 release. Use `--from-projected` to try
+to beat the latest [December 29 row](LAYERS.md). The optimizer checks the exact floor and pure LP
 proof for each requested dimension before writing a fresh archive. A failed
 solve or a non-improvement can leave the output absent. No numerical solver
 is invoked during exact replay.

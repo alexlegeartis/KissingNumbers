@@ -118,21 +118,73 @@ def projected_capacity(n, h2):
     return min(n, count) if h2 > HALF else count
 
 
-def intersection_capacity(n, a, end):
-    """Bound common neighbors for all t <= end, with heights in [a,1/2]."""
-    h2 = 2 * a * a / (1 + end)
+def intersection_capacity(n, a, end, *, mean=None):
+    """Heights in [a,1/2], optionally with a stronger lower bound on their mean."""
+    b = a if mean is None else mean
+    if not a <= b <= HALF:
+        raise ValueError("invalid common-neighbor height")
+    h2 = 2 * b * b / (1 + end)
     count = projected_capacity(n, h2)
     if h2 >= HALF:
         return count
     # After removing y+z, the squared coordinate along y-z is at most
     # delta when t >= -1/4. The other case has at most 12 points.
-    delta = 3 * (HALF - a) ** 2
+    # A large mean also forces the two heights closer together.
+    delta = 3 * min(HALF - a, 1 - 2 * b) ** 2
     q = ((HALF - h2) / (1 - h2) + delta) / (1 - delta)
     if q > R(3, 10):
         return count
     # Reuse the cap polynomial with product q in dimension n-2.
     second = capacity(n - 1, (HALF - q) / (1 - q))
     return min(count, max(12, second))
+
+
+def layer_peak(n, a, end, lo, hi, p, row, count, stationary_boxes, layers, original):
+    """Upper bound on f plus the score sum. See LAYERS.md for the sorted-count proof."""
+    if not (R(-1, 8) <= lo < hi <= end <= HALF):
+        raise ValueError("invalid layer interval")
+    d = len(row) - 1
+
+    def endpoint(h):
+        return upper(p, (lo - h*h) / (1 - h*h), (hi - h*h) / (1 - h*h), d)
+
+    right = endpoint(a)
+    # Both terms are available at every threshold. Skip if no gain is possible.
+    base = max(peak(row), peak([x + count*y for x, y in zip(row, right)]))
+    if base >= original:
+        return original
+    tail = count
+    groups = []
+    for j in range(1, layers):
+        b = a + (HALF - a) * j / layers
+        limit = min(tail, intersection_capacity(n, a, end, mean=b))
+        if limit < tail:
+            groups.append((tail - limit, b))
+            tail = limit
+    if not groups:
+        return original
+
+    def choices(b):
+        # Polynomial ordinates use SCALE. Constant offsets stay rational until
+        # after peak(), including when a stationary point lies on a cell face.
+        rate = max((value for start, r, value in stationary_boxes
+                    if lo < b*b + (1 - b*b)*r and start < hi), default=R(0))
+        return [(endpoint(b), 0), (right, 0), ([0] * (d + 1), rate)]
+
+    # Keep the high group coupled with each lower group in turn.
+    # The same f and tail occur in every summand of a convex combination.
+    lead = [([x + tail*y for x, y in zip(row, q)], tail*c) for q, c in choices(HALF)]
+    rest = count - tail
+    total = R(0)
+    for weight, b in groups:
+        best = base
+        for q, c in choices(b):
+            for main, offset in lead:
+                v = peak([x + rest*y for x, y in zip(main, q)]) + offset + rest*c
+                best = max(best, v)
+        # Both intervals lie in the original projection interval.
+        total += weight * min(original, best)
+    return total / rest
 
 
 def evaluate(n, data):
@@ -146,6 +198,9 @@ def evaluate(n, data):
     # The original archive omits mass. Keep its exact rounding and counts
     # for historical replay, even where we can now prove something stronger.
     refined = "mass" in data
+    layers = data.get("layers", 1)
+    if type(layers) is not int or layers < 1 or (layers > 1 and not refined):
+        raise ValueError("invalid layers")
     count = projected_capacity if refined else capacity
     mass = dyadics([data.get("mass", 0)])[0]
     if mass < 0:
@@ -227,7 +282,7 @@ def evaluate(n, data):
             q = a * a + (1 - a * a) * left
             s = R(1, 4) + R(3, 4) * right
             if q <= HALF:
-                z.append((q, s, k))
+                z.append((q, right, k))
                 cuts.update([q, min(s, HALF)])
     cuts = sorted(cuts)
     bounds = []
@@ -240,10 +295,11 @@ def evaluate(n, data):
             charge = upper([mass, R(0), -2 * mass], lo, hi, d)
             v = min(v, peak([x + y for x, y in zip(row, charge)]))
         if common and lo >= 2 * a * a - 1:
-            m = common[min(t for t in common if t >= hi)]
+            end = min(t for t in common if t >= hi)
+            m = common[end]
             # A positive maximum in the projection interval is stationary
             # or occurs at a moving endpoint (possibly clipped at -1).
-            rate = max([R(0)] + [k for q, s, k in z if lo < s and hi > q])
+            rate = max([R(0)] + [k for q, r, k in z if 4 * lo < 1 + 3*r and hi > q])
             if hi <= -HALF:
                 rate = max(rate, sum((-1) ** i * x for i, x in enumerate(p)))
             v += rate * m
@@ -252,6 +308,8 @@ def evaluate(n, data):
                     continue
                 q = upper(p, (lo - h * h) / (1 - h * h), (hi - h * h) / (1 - h * h), d)
                 v = max(v, peak([x + m * y for x, y in zip(row, q)]))
+            if layers > 1 and lo >= R(-1, 8) and m > 1 and v > (bonus if lo >= a else 0):
+                v = layer_peak(n, a, end, lo, hi, p, row, m, z, layers, v)
         if lo >= a:
             v -= bonus
         v -= sum(price for limit, price in charges if hi <= limit)

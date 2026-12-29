@@ -32,6 +32,7 @@ ADDITIONAL_PRIORS = {
 }
 BANDS_SHA256 = "63f2dcd191e055e7e8b7ae75a30867d70f2d5a389cb216451d1c62f91c7bf164"
 PROJECTED_SHA256 = "02071898f524e6870b06e15200cbf8a013a8ad123cda8a3fc632afaf3b390210"
+LAYERED_SHA256 = "85343938a522dbe14d8b58ea3aa6e8af068fd88ab582ac4293118c786d248dcc"
 
 
 def band_archive(path, digest):
@@ -44,7 +45,7 @@ def band_archive(path, digest):
     return rows
 
 
-def read_bands(earlier=False):
+def read_bands(earlier=False, *, before_layers=False):
     rows = band_archive(EXT / "bands_49_96.json.xz", BANDS_SHA256)
     if earlier:
         return rows
@@ -60,7 +61,19 @@ def read_bands(earlier=False):
             raise ValueError("invalid projected certificate")
         # Carry over only the independent two-point LP proof.
         row.update({name: old[name] for name in ("lp", "dual", "nodes", "weights")})
-    return new
+    if before_layers:
+        return new
+    latest = band_archive(HERE / "layered_49_96.json.xz", LAYERED_SHA256)
+    for key, row in latest.items():
+        if (
+            set(row) != fields | {"band", "layers"}
+            or type(row["upper"]) is not int
+            or not 1 <= row["upper"] <= new[key]["upper"]
+            or row["layers"] != 16
+        ):
+            raise ValueError("invalid layered certificate")
+        row.update({name: rows[key][name] for name in ("lp", "dual", "nodes", "weights")})
+    return latest
 
 
 def check_band(n, row):
@@ -450,6 +463,11 @@ def main():
         help="Replay the 49–96D bounds before the second projection and height sum",
     )
     mode.add_argument(
+        "--before-layers",
+        action="store_true",
+        help="Replay the 49–96D bounds before splitting common neighbors by height",
+    )
+    mode.add_argument(
         "--previous",
         action="store_true",
         help="Replay the release before the coupled 48D improvement",
@@ -490,7 +508,8 @@ def main():
     table = refs if args.reference else certs
     if not (args.initial or args.previous or args.reference or args.legacy):
         earlier = args.before_transfer or args.before_refinement or args.before_projection
-        table = certs | read_edges(certs) | read_bisectors(certs) | read_bands(earlier)
+        table = certs | read_edges(certs) | read_bisectors(certs)
+        table.update(read_bands(earlier, before_layers=args.before_layers))
         if not args.before_transfer:
             table.update(read_adaptive(table))
             if not args.before_refinement:
