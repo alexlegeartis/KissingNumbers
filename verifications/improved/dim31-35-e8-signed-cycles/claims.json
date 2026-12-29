@@ -1,0 +1,62 @@
+[
+  {
+    "dimension": 31,
+    "comparison": 277606,
+    "lower_bound": 277618,
+    "gain": 12,
+    "fixed": 16398,
+    "edges": 234468,
+    "root_layers": [
+      26752
+    ],
+    "poles_and_long": 0,
+    "partial_words": 6,
+    "partial_edges": 31,
+    "products": 7143,
+    "pairs": 38535738153,
+    "sha256": "529bdc3fb653398b4ef92bc9953f0c2cdc89a413a4da30f83cd11cddda62c7ca"
+  },
+  {
+    "dimension": 34,
+    "comparison": 457340,
+    "lower_bound": 457348,
+    "gain": 8,
+    "fixed": 24000,
+    "edges": 352824,
+    "root_layers": [
+      50224,
+      8160,
+      11008,
+      11000
+    ],
+    "poles_and_long": 132,
+    "partial_words": 5,
+    "partial_edges": 0,
+    "products": 13900,
+    "pairs": 104583367878,
+    "sha256": "c3fa6a48a87e25932861c696287277f29c213eb2972c5b254403f6cb3fd00c73"
+  },
+  {
+    "dimension": 35,
+    "comparison": 486980,
+    "lower_bound": 486996,
+    "gain": 16,
+    "fixed": 24000,
+    "edges": 352696,
+    "root_layers": [
+      49136,
+      8160,
+      8192,
+      11104,
+      11104,
+      11104,
+      11104
+    ],
+    "poles_and_long": 396,
+    "partial_words": 6,
+    "partial_edges": 2,
+    "products": 17631,
+    "pairs": 118582308510,
+    "sha256": "b1ec59805c92e2a8706aa404c1581df05117c42f10d1af1d2e23f632bdb6ab08"
+  }
+]

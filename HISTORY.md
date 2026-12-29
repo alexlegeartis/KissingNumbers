@@ -16,6 +16,8 @@ Dated milestones and comparison history retained from the main README. [Current 
 
 29 December 2026 — [A wider exchange in the projected P48q section](verifications/improved/dim41-42-neighbor-exchanges/) raises **41D to 1,460,172** (+12). The fit now moves 2,923 neighbors across three body radii.
 
+29 December 2026 — [Choosing root signs separately](verifications/improved/dim31-35-e8-signed-cycles/) raises the bounds to **277,618 in 31D**, **457,348 in 34D** and **486,996 in 35D**. These exceed the [LoopOPT table](https://github.com/YUYING07/LoopOPT/blob/2b988c1d7127a49767b2a64466d7b45f3e04d2b1/assets/kissing-numbers/comparison.md) by **12**, **814** and **4,792** points.
+
 29 December 2026 — [A new layer in 34D and a rebuilt 35D code](verifications/improved/dim34-35-e8-tail-exchange/) raise the lower bounds to **457,340** and **486,980**. These exceed [Yu’s LoopOPT counts](https://github.com/YUYING07/LoopOPT/blob/2b988c1d7127a49767b2a64466d7b45f3e04d2b1/assets/kissing-numbers/comparison.md) by **806** and **4,776** points.
 
 29 December 2026 — [Joint exchanges on four E8 blocks](verifications/improved/dim33-35-e8-joint-exchanges/) raise the bounds to **442,810 in 33D**, **457,070 in 34D** and **486,836 in 35D**. The gains over [the updated LoopOPT archive](https://github.com/YUYING07/LoopOPT/blob/2b988c1d7127a49767b2a64466d7b45f3e04d2b1/assets/kissing-numbers/comparison.md) are **280, 536 and 4,632** points.
@@ -826,8 +828,8 @@ The gap below is the registered construction minus the entry at retrieval. The [
 | 28 | 223,528 | 224,656 | +1,128 | This repository | 224,656 | 225,072 |
 | 29 | 232,392 | 232,515 | +123 | Takhanov | 232,515 | 232,936 |
 | 30 | 249,300 | 249,336 | +36 | Takhanov | 249,336 | 249,860 |
-| 31 | 251,536 | 251,942 | +406 | This repository | 251,942 | 277,606 |
-| 35 | 415,382 | 415,384 | +2 | This repository | 415,384 | 486,980 |
+| 31 | 251,536 | 251,942 | +406 | This repository | 251,942 | 277,618 |
+| 35 | 415,382 | 415,384 | +2 | This repository | 415,384 | 486,996 |
 | 43 | 2,921,078 | 2,921,383 | +305 | This repository | 2,921,627 | 2,947,230 |
 | 45 | 7,655,897 | 7,655,929 | +32 | This repository | 7,656,010 | 7,672,846 |
 
@@ -892,7 +894,7 @@ comparison is given separately by its source.
 | 25 | 197 579 | 197 583 | [Takhanov–Yun](https://github.com/k-nic/kissing_d25-31) | 197 586 | 197 601 |
 | 29 | 209 968 | 210 495 | [K. Li](https://github.com/Felpix-Studios/kissing-number/tree/main/preprints/leech-lift-d28-d31) | 232 515 | 232 936 |
 | 30 | 221 012 | 222 073 | [K. Li](https://github.com/Felpix-Studios/kissing-number/tree/main/preprints/leech-lift-d28-d31) | 249 336 | 249 860 |
-| 31 | 238 662 | 241 079 | [K. Li](https://github.com/Felpix-Studios/kissing-number/tree/main/preprints/leech-lift-d28-d31) | 251 942 | 277 606 |
+| 31 | 238 662 | 241 079 | [K. Li](https://github.com/Felpix-Studios/kissing-number/tree/main/preprints/leech-lift-d28-d31) | 251 942 | 277 618 |
 | 38 | 591 612 | 605 322 | [Q. Lin](https://github.com/QH-Lin/kissing-numbers-33-39) | 662 556 | 711 036 |
 | 39 | 756 116 | 768 916 | [Q. Lin](https://github.com/QH-Lin/kissing-numbers-33-39) | 834 460 | 951 700 |
 

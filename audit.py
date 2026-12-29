@@ -1419,6 +1419,43 @@ else:
         add(_r['dimension'], _r['lower_bound'], _package,
             'verify.py: all four-block lift products, packets and poles')
 
+# Count the selected antipodal pairs in each root word. The verifier regenerates
+# the occupancy of every signed edge from these words.
+_package = 'dim31-35-e8-signed-cycles'
+with io.open(os.path.join(IMP, _package, 'claims.json'), encoding='utf-8') as _file:
+    _entries = json.load(_file)
+if [r['dimension'] for r in _entries] != [31, 34, 35]:
+    bad(_package + ': missing or repeated dimension')
+for _r, _base, _m, _extras in zip(_entries, (277606, 457340, 486980), (0, 3, 6), (0, 132, 396)):
+    _d = _r['dimension']
+    _fixed = 16398 if _d == 31 else 24000
+    with io.open(os.path.join(IMP, _package, 'd%d.txt' % _d), encoding='ascii') as _file:
+        _words = _file.read().splitlines()
+    if (not _words or _words != sorted(set(_words)) or
+            len(set(w[:10] for w in _words)) != len(_words) or
+            any(not re.fullmatch('[0-9a-f]{12}', w) for w in _words)):
+        bad(_package + ': word list in %dD' % _d)
+    _counts = [0]*(_m+1)
+    _partial = 0
+    for _word in _words:
+        _row = bytes.fromhex(_word)
+        _line, _mask = _row[4:]
+        if (not _mask or _line > _m or _row[:5].count(0) != 1 or
+                any(v and bin((v >> 4) & v).count('1') % 2 != 1 for v in _row[:4])):
+            bad(_package + ': invalid root word in %dD' % _d)
+        _counts[_line] += 2*bin(_mask).count('1')
+        _partial += _mask != 255
+    _edges = _r['edges']
+    _size = _fixed + _edges + sum(_counts) + _extras
+    if (_counts != _r['root_layers'] or _r['partial_words'] != _partial or
+            (_fixed, _extras) != (_r['fixed'], _r['poles_and_long']) or
+            _edges % 2 or not 0 <= 2*_r['partial_edges'] <= _edges <= (235392 if _d == 31 else 353280) or
+            _size != _r['lower_bound'] or _r['comparison'] != _base or _size <= _base or
+            _r['gain'] != _size - _base or _r['pairs'] != _size*(_size-1)//2 or
+            not re.fullmatch('[0-9a-f]{64}', _r['sha256'])):
+        bad(_package + ': inconsistent population in %dD' % _d)
+    add(_d, _size, _package, 'verify.py refills signed cycles and checks every pair of lift products')
+
 # The entire four-root layer is explicit. Both kinds of triangle can lose edges.
 for _package, _comparisons, _dimensions in (
         ('dim34-35-e8-tail-exchange', (457070, 486836), [34, 35]),
@@ -3740,6 +3777,7 @@ if '--write-results' in sys.argv and not fail:
         'dim25-orbit-replacement': 'Orbit replacement on the Leech shell',
         'dim29-sign-orbits': 'Sign orbits in a 13-dimensional section',
         'dim30-antipodal-exchange': 'Joint block exchanges and antipodal completion of seven four-cycles',
+        'dim31-35-e8-signed-cycles': 'Separate sign choices for four factors and for the two endpoints of each cycle edge',
         'dim34-35-e8-tail-exchange': 'Longer tails on one line in 34D and six lines rebuilt from a planar section in 35D',
         'dim33-35-e8-joint-exchanges': 'Joint exchanges of four-root words, tail triples and triangle edges on four E8 blocks',
         'dim33-35-e8-flexible-triangles': 'Movable equal roots, partial triangles and full four-root lists on four E8 blocks',
@@ -3903,6 +3941,8 @@ if '--write-results' in sys.argv and not fail:
     out.append('')
     out.append('29 December 2026 — [A wider exchange in the projected P48q section](verifications/improved/dim41-42-neighbor-exchanges/) raises **41D to 1,460,172** (+12). The fit now moves 2,923 neighbors across three body radii.')
     out.append('')
+    out.append('29 December 2026 — [Choosing root signs separately](verifications/improved/dim31-35-e8-signed-cycles/) raises the bounds to **277,618 in 31D**, **457,348 in 34D** and **486,996 in 35D**. These exceed the [LoopOPT table](https://github.com/YUYING07/LoopOPT/blob/2b988c1d7127a49767b2a64466d7b45f3e04d2b1/assets/kissing-numbers/comparison.md) by **12**, **814** and **4,792** points.')
+    out.append("")
     out.append('29 December 2026 — [A new layer in 34D and a rebuilt 35D code](verifications/improved/dim34-35-e8-tail-exchange/) raise the lower bounds to **457,340** and **486,980**. These exceed [Yu’s LoopOPT counts](https://github.com/YUYING07/LoopOPT/blob/2b988c1d7127a49767b2a64466d7b45f3e04d2b1/assets/kissing-numbers/comparison.md) by **806** and **4,776** points.')
     out.append("")
     out.append('29 December 2026 — [Joint exchanges on four E8 blocks](verifications/improved/dim33-35-e8-joint-exchanges/) raise the bounds to **442,810 in 33D**, **457,070 in 34D** and **486,836 in 35D**. The gains over [the updated LoopOPT archive](https://github.com/YUYING07/LoopOPT/blob/2b988c1d7127a49767b2a64466d7b45f3e04d2b1/assets/kissing-numbers/comparison.md) are **280, 536 and 4,632** points.')
