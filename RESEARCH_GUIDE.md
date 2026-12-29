@@ -44,6 +44,8 @@ registry offline. The historical baselines used by `floor_for` remain unchanged.
 
 ## Construction notes by dimension
 
+29 December 2026 — [Reoriented triangles on four E8 blocks](verifications/improved/dim36-e8-reoriented-triangles/) raise **36D to 546,456** (+8,320). The new section supports 7,516 three-root products on twelve lines. The coordinate check covers all 149,306,806,740 pairs. The [signed-layer tests](research/dim37-40-sign-limits-20261229/) treat 37–40D. A [relabeling test](research/dim41-46-class-relabeling-20261229/) covers the global E8 action on six P48n family lists in 41–46D.
+
 29 December 2026 — [Exchanges of E8 root products](verifications/improved/dim31-35-e8-exchanges/) give **277,606 in 31D**, **442,386 in 33D**, **456,470 in 34D** and **482,028 in 35D**, beating [Yu’s LoopOPT bounds](https://github.com/YUYING07/LoopOPT/blob/main/assets/kissing-numbers/comparison.md) by **8, 16, 16 and 32** points. A noncongruent **32D** code matches Yu’s **431,840**.
 
 28 December 2026 — [Orbit replacement on the Leech shell](verifications/improved/dim25-orbit-replacement/) raises **25D to 197,601** (+1 over Ma). Replacing 55 of 66 split sites gives 11 triangles and 11 paths. Two exact checks of all 19,522,978,800 pairs count 435,574,658 contacts at 60 degrees.
@@ -270,7 +272,7 @@ and SHA-256 inventory, before being removed here. The unrestricted bound remains
 `40 <= tau(5) <= 44`.
 
 
-### `verifications/improved/` — 331 packages, 70 dimensions
+### `verifications/improved/` — 332 packages, 70 dimensions
 
 Every current claim is in this tier. The historical 96D ERS evaluation remains
 in `closed/dim96-ers-takeover/`; the new doubled-support construction is larger.
@@ -508,6 +510,7 @@ python verifications/improved/dim35-reciprocal-star-exchange/verify.py
 python verifications/improved/dim38-40-two-projective-lines/verify.py
 python verifications/improved/dim38-40-two-projective-lines/check_search.py
 python verifications/improved/dim34-38-signed-support-extensions/verify.py
+python verifications/improved/dim36-e8-reoriented-triangles/verify.py
 python verifications/improved/dim35-37-octad-rebuild/verify.py
 python verifications/improved/dim39-signed-octad-exchanges/verify.py
 python verifications/improved/dim39-40-five-block-orbits/verify.py
@@ -527,7 +530,7 @@ remain tied to its earlier registry scope until the deferred paper update.
 python run_all.py          # 274 scripts, including exact certificate replays
 python run_all.py --changed   # skip jobs whose inputs have not moved since they passed
 python run_all.py --only dim31 # just the jobs whose label or command matches
-python run_all.py --full   # 421 scripts: adds the all-pairs sweep, the
+python run_all.py --full   # 422 scripts: adds the all-pairs sweep, the
                            # negative controls, the class regeneration and the LP brackets
 python run_all.py --list   # what would run, and roughly how long each takes
 python run_all.py --only p48-heads  # October constructions: exact consistency replay

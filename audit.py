@@ -1313,6 +1313,22 @@ else:
         add(_r['dimension'], _r['lower_bound'], _package,
             'verify.py: all four-block lift products, packets and poles')
 
+# Count the 36D products on the twelve D4 lines.
+_package = 'dim36-e8-reoriented-triangles'
+with io.open(os.path.join(IMP, _package, 'claims.json'), encoding='utf-8') as _file:
+    _entries = json.load(_file)
+with io.open(os.path.join(IMP, _package, 'd36.json'), encoding='utf-8') as _file:
+    _section36 = json.load(_file)
+_counts = [8*len(line['packets']) + len(line['extra']) for line in _section36['lines']]
+_size = 4*240 + 90*256 + 5520*64 + 2960*16 + sum(_counts)*16 + 24 + 24*4*16
+_products = 4 + 90 + 5520 + 2960 + 2*sum(_counts) + 24 + 24*4
+if (len(_counts) != 12 or len(set(bytes.fromhex(_section36['flip']))) != 60 or
+        _size <= 538136 or _entries != [dict(dimension=36, comparison=538136,
+                                            lower_bound=_size, gain=_size-538136,
+                                            triples=_counts, products=_products)]):
+    bad(_package + ': inconsistent 36D population')
+add(36, _size, _package, 'verify.py checks all lift products and check_pairs.cpp checks all coordinate pairs')
+
 # Count the 31D matchings and the 32–35D root products in the new certificates.
 _package = 'dim31-35-e8-exchanges'
 with io.open(os.path.join(IMP, _package, 'claims.json'), encoding='utf-8') as _file:
@@ -3478,6 +3494,7 @@ if '--write-results' in sys.argv and not fail:
         'dim25-orbit-replacement': 'Orbit replacement on the Leech shell',
         'dim29-sign-orbits': 'Sign orbits in a 13-dimensional section',
         'dim30-antipodal-exchange': 'Joint block exchanges and antipodal completion of seven four-cycles',
+        'dim36-e8-reoriented-triangles': 'Reoriented triangles on four E8 blocks and twelve D4 lines',
         'dim31-35-e8-exchanges': 'Exchanges of E8 root products and independent line matchings',
         'dim31-sevenfold-rematching': 'Order-seven orbits and independent matchings on heavy lines',
         'dim31-e7-line-matchings': 'Independent matchings on heavy lines in three E8 blocks and an E7 section',
@@ -3617,6 +3634,8 @@ if '--write-results' in sys.argv and not fail:
     out = []
     out.append("# Results")
     out.append("")
+    out.append('29 December 2026 — [Reoriented triangles on four E8 blocks](verifications/improved/dim36-e8-reoriented-triangles/) raise **36D to 546,456** (+8,320). The new section supports 7,516 three-root products on twelve lines. The coordinate check covers all 149,306,806,740 pairs.')
+    out.append('')
     out.append('29 December 2026 — [Exchanges of E8 root products](verifications/improved/dim31-35-e8-exchanges/) give **277,606 in 31D**, **442,386 in 33D**, **456,470 in 34D** and **482,028 in 35D**, beating [Yu’s LoopOPT bounds](https://github.com/YUYING07/LoopOPT/blob/main/assets/kissing-numbers/comparison.md) by **8, 16, 16 and 32** points. A noncongruent **32D** code matches Yu’s **431,840**.')
     out.append("")
     out.append('28 December 2026 — [Orbit replacement on the Leech shell](verifications/improved/dim25-orbit-replacement/) raises **25D to 197,601** (+1 over Ma). Replacing 55 of 66 split sites gives 11 triangles and 11 paths. Two exact checks of all 19,522,978,800 pairs count 435,574,658 contacts at 60 degrees.')

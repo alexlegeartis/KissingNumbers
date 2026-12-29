@@ -1,0 +1,142 @@
+"""Reconstruct the 36D code and verify all lift and product inequalities in integers."""
+import argparse
+from hashlib import sha256
+from itertools import product
+import json
+from pathlib import Path
+from runpy import run_path
+
+import numpy as np
+
+
+HERE = Path(__file__).resolve().parent
+BASE = HERE.parent / "dim33-35-e8-packets"
+packets = run_path(str(BASE / "verify.py"))
+require = packets["require"]
+WEIGHT = packets["WEIGHT"]
+ROOTS = tuple(int(a) for a in np.flatnonzero(WEIGHT == 1))
+
+
+def section(source, flip):
+    """Move two of the four equal-pair triangles per root and retain compatible squares."""
+    for row in packets["section"](source):
+        if all(WEIGHT[a] == 1 for a in row):
+            a, b, c, d = row
+            if a == b:
+                require(c == d and (a in flip) != (c in flip), "four-root coloring")
+                if a in flip:
+                    continue
+        elif any(0 < z < 16 for z in row):
+            i = next(i for i, z in enumerate(row) if 0 < z < 16)
+            a = row[i ^ 1]
+            require(a == row[i ^ 3] and row[i ^ 2] == 0 and a % 16 == row[i],
+                    "equal-pair triangle")
+            if i // 2 == (a in flip):
+                row = tuple(row[i] if j == i else 0 if j == (i ^ 1) else a for j in range(4))
+        yield row
+
+
+def packet(code, orientations, flip):
+    p, h, b = bytes.fromhex(code)
+    if h >= 16:
+        yield from packets["packet"](code, orientations)
+        return
+    require(p in (0, 3) and h > 0 and b % 16 != h and WEIGHT[b] == WEIGHT[b ^ h] == 1,
+            "equal-pair packet")
+    for a in ROOTS:
+        if a % 16 == h:
+            w = (0, a, b, a) if p == 0 else (a, b, a, 0)
+            yield w[2:] + w[:2] if (a in flip) == (p == 3) else w
+
+
+def lines():
+    for i in range(1, 4):
+        for j in range(i):
+            for sign in (1, -1):
+                yield tuple(2 * ((k == j) + sign * (k == i)) for k in range(4))
+
+
+def frames():
+    yield [tuple(4 * s * (k == i) for k in range(4)) for i in range(4) for s in (-1, 1)]
+    for parity in (0, 1):
+        yield [v for v in product((-2, 2), repeat=4) if v.count(-2) % 2 == parity]
+
+
+def seed_lines(seed):
+    """Complete one side by a linear map on low nibbles and its dual on high nibbles."""
+    require(len(seed) == 12 and sum(map(len, seed)) == 468, "seed count")
+    entries = [dict(packets=list(line), extra=[]) for line in seed]
+    partners = (0, 1, 4, 5, 2, 3, 8, 9, 6, 7, 10, 11)
+
+    def transform(label):
+        x, r = label % 16, label // 16
+        y = x ^ ((x >> 2) & 1) ^ (x >> 3)
+        return y + 16 * (r ^ (12 * (r & 1)))
+
+    for j, line in enumerate(seed):
+        for text in line:
+            p, h, b = bytes.fromhex(text)
+            require(p == 3, "seed placement")
+            twin = bytes((0, transform(h), transform(b))).hex()
+            entries[partners[j]]["packets"].append(twin)
+    return entries
+
+
+def build(seed=False):
+    source = json.loads((BASE / "section.json").read_text())
+    data = json.loads((HERE / "d36.json").read_text())
+    flip = set(bytes.fromhex(data["flip"]))
+    require(len(flip) == 60 and flip <= set(ROOTS), "root coloring")
+    rows = [w + (0,) * 4 for w in section(source, flip)]
+    require(len(rows) == 4 + 90 + 5520 + 2960, "section size")
+    counts = []
+    entries = seed_lines(data["seed"]) if seed else data["lines"]
+    for u, entry in zip(lines(), entries, strict=True):
+        words = [w for code in entry["packets"]
+                 for w in packet(code, source["orientations"], flip)]
+        require(len(words) == 8 * len(entry["packets"]), "packet size")
+        for code in entry["extra"]:
+            w = tuple(bytes.fromhex(code))
+            require(w.count(0) == 1 and sorted(WEIGHT[list(w)]) == [0, 1, 1, 1], "extra triple")
+            words.append(w)
+        counts.append(len(words))
+        for sign in (-1, 1):
+            rows.append((0,) * 4 + tuple(2 * sign * x for x in u))
+            rows.extend(w + tuple(sign * x for x in u) for w in words)
+    for f, frame in enumerate(frames(), 1):
+        for u in frame:
+            for i in range(4):
+                rows.append(tuple(16 * f if k == i else 0 for k in range(4)) + u)
+    return rows, counts
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--export", type=Path, help="write d36.bin as rows of 36 signed bytes")
+    parser.add_argument("--seed", action="store_true", help="also check the 936-packet construction")
+    args = parser.parse_args()
+    rows, counts = build()
+    groups = packets["E8"]["alphabet"]()
+    largest, lengths = packets["products"](groups)
+    packets["METRIC"][36] = np.eye(4, dtype=np.int32)
+    n = packets["check"](36, rows, largest, lengths)
+    require(n == 424640 + 16 * sum(counts) + 24 + 1536, "total size")
+    previous = 538136
+    claim = dict(dimension=36, comparison=previous, lower_bound=n, gain=n-previous,
+                 triples=counts, products=len(rows))
+    require([claim] == json.loads((HERE / "claims.json").read_text()), "population ledger")
+    if args.seed:
+        initial, _ = build(seed=True)
+        require(packets["check"](36, initial, largest, lengths) == 546008, "seed population")
+        old, new = set(initial), set(rows)
+        require(len(old - new) == 2 * 176 and len(new - old) == 2 * 204, "word exchange")
+        print("PASS  546,008 points before replacing 176 words by 204")
+    if args.export:
+        args.export.mkdir(parents=True, exist_ok=True)
+        packets["E8"]["export"](args.export, 36, rows, groups)
+        print("SHA-256", sha256((args.export / "d36.bin").read_bytes()).hexdigest())
+    print(f"PASS  36D  {n:,} points  {len(rows):,} products  norm^2 32  maximum dot 16")
+
+
+if __name__ == "__main__":
+    main()
