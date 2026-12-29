@@ -1153,8 +1153,8 @@ for _r, _base, _words, _poles in zip(_changes, [353024, 375804, 404284], [0, 156
 _package = 'dim42-eighteen-families'
 with io.open(os.path.join(IMP, _package, 'claims.json'), encoding='utf-8') as _file:
     _changes = json.load(_file)
-_n = 1991475 - 43605 + 46512
-if _changes != [dict(dimension=42, parent=1991475, removed=43605, inserted=46512,
+_n = 1991475 - 44851 + 47795
+if _changes != [dict(dimension=42, parent=1991475, removed=44851, inserted=47795,
                      comparison=1992777, lower_bound=_n, gain=_n-1992777)]:
     bad(_package + ': inconsistent 42D exchange counts')
 else:
@@ -3812,6 +3812,8 @@ if '--write-results' in sys.argv and not fail:
     out.append("")
     out.append('29 December 2026 — [A class of 16,505 signed P48p heads](verifications/improved/dim49-59-p48-shell/) and new assignments improve all eleven bounds in 49–59D. The largest gains are **+1,864 in 58D** and **+2,503 in 59D**, giving **56,562,233** and **57,314,009** respectively.')
     out.append("")
+    out.append('29 December 2026 — [A second fit of the 18 short-body families](verifications/improved/dim42-eighteen-families/) raises **42D to 1,994,419** (+37). The exact CPU checks for both 41D and 42D now use AVX2 when available.')
+    out.append('')
     out.append('29 December 2026 — [A wider exchange in the projected P48q section](verifications/improved/dim41-42-neighbor-exchanges/) raises **41D to 1,460,172** (+12). The fit now moves 2,923 neighbors across three body radii.')
     out.append('')
     out.append('29 December 2026 — [Moving equal roots on four E8 blocks](verifications/improved/dim33-35-e8-flexible-triangles/) raises the bounds to **442,754 in 33D**, **457,038 in 34D** and **486,564 in 35D**. The gains over [Yu’s updated LoopOPT bounds](https://github.com/YUYING07/LoopOPT/blob/8ef4d20c1408b97438bc57200bfe24f7c7425047/assets/kissing-numbers/comparison.md) are **224, 504 and 4,424** points.')

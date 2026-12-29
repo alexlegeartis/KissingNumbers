@@ -43,7 +43,7 @@ to replay scripts and helpers omitted from those documents, including frozen pro
 | [`dim43-45-rebuilt-sections`](improved/dim43-45-rebuilt-sections/) | 43, 45 | E₆ and A₃ sections with a full affine recount in 43D and 399,816 adjusted directions in 45D |
 | [`dim45-three-new-shells`](improved/dim45-three-new-shells/) | 45 | Add three 4,328-point shells and adjust every direction in three 89,596-point shells |
 | [`dim43-45-wider-exchanges`](improved/dim43-45-wider-exchanges/) | 43–45 | Move shared neighbors in 43D and 45D and rotate 19 new rays with the outer 44D families |
-| [`dim42-eighteen-families`](improved/dim42-eighteen-families/) | 42 | Fit 2,937 short bodies and 43,575 neighbors after removing 30 points |
+| [`dim42-eighteen-families`](improved/dim42-eighteen-families/) | 42 | Fit 2,974 short bodies and 44,821 neighbors after removing 30 points |
 | [`dim41-42-neighbor-exchanges`](improved/dim41-42-neighbor-exchanges/) | 41, 42 | Insert short bodies while refitting 2,923 and 21,009 neighbors in the two sections |
 | [`dim41-short-body-exchange`](improved/dim41-short-body-exchange/) | 41 | Exchange 114 bodies for 153 rays using two polar simplices and 27 additional short bodies |
 | [`dim41-45-coupled-exchanges`](improved/dim41-45-coupled-exchanges/) | 41, 43–45 | Two polar simplices, an exchange for a pure direction, a Cayley transform and 133 simultaneous insertions |

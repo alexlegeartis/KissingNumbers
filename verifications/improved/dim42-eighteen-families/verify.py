@@ -23,11 +23,11 @@ def check_seeds():
         seeds = old.bounded(patch['seeds'], 32767)
         h = old.bounded(patch['seed_heads'], 12)
 
-    assert groups.shape == (43605,) and bodies.shape == (43605, 40)
+    assert groups.shape == (44851,) and bodies.shape == (44851, 40)
     assert (groups[-30:] == 183).all() and (radii[183] == 10)
-    assert (radii[groups] == 14).sum() == 40777
-    assert (radii[groups] == 12).sum() == 2798
-    assert seeds.shape == (2937, 40) and h.shape == (2937, 2)
+    assert (radii[groups] == 14).sum() == 41927
+    assert (radii[groups] == 12).sum() == 2894
+    assert seeds.shape == (2974, 40) and h.shape == (2974, 2)
     assert len(np.unique(seeds, axis=0)) == len(seeds)
     assert np.abs(gram).max() <= 100
     assert ((seeds @ gram * seeds).sum(1) == 36).all()
