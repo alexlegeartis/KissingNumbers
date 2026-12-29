@@ -1420,22 +1420,30 @@ else:
             'verify.py: all four-block lift products, packets and poles')
 
 # The entire four-root layer is explicit. Both kinds of triangle can lose edges.
-for _package, _comparisons in (
-        ('dim33-35-e8-joint-exchanges', (442754, 457038, 486564)),
-        ('dim33-35-e8-flexible-triangles', (442594, 456590, 482228))):
+for _package, _comparisons, _dimensions in (
+        ('dim34-35-e8-tail-exchange', (457070, 486836), [34, 35]),
+        ('dim33-35-e8-joint-exchanges', (442754, 457038, 486564), [33, 34, 35]),
+        ('dim33-35-e8-flexible-triangles', (442594, 456590, 482228), [33, 34, 35])):
     with io.open(os.path.join(IMP, _package, 'claims.json'), encoding='utf-8') as _file:
         _entries = json.load(_file)
-    if [r['dimension'] for r in _entries] != [33, 34, 35]:
+    if [r['dimension'] for r in _entries] != _dimensions:
         bad(_package + ': missing or repeated dimension')
-    for _r, _base, _m in zip(_entries, _comparisons, (1, 3, 6)):
+    for _r, _base in zip(_entries, _comparisons):
         _d = _r['dimension']
+        _m = {33: 1, 34: 3, 35: 6}[_d]
+        _poles, _long = 2*_m, 384*(_d == 35)
+        if _package == 'dim34-35-e8-tail-exchange':
+            if _d == 34:
+                _poles, _long = 4, 128
+            if (_r['poles'], _r['long_layer']) != (_poles, _long):
+                bad(_package + ': invalid tail population in %dD' % _d)
         with io.open(os.path.join(IMP, _package, 'd%d.txt' % _d), encoding='ascii') as _file:
             _parts = [part.splitlines() for part in _file.read().strip().split('\n\n')]
         if (len(_parts) != 1 + _m or any(not part or part != sorted(set(part)) or
                 any(not re.fullmatch('[0-9a-f]{8}', w) for w in part) for part in _parts)):
             bad(_package + ': word list in %dD' % _d)
         _counts = list(map(len, _parts))
-        _size = 377280 + 16*sum(_counts) + 2*_m + 384*(_d == 35) - 8*(_r['equal_loss'] + _r['distinct_loss'])
+        _size = 377280 + 16*sum(_counts) + _poles + _long - 8*(_r['equal_loss'] + _r['distinct_loss'])
         if (_counts != [_r['four']] + _r['lines'] or _size != _r['lower_bound'] or
                 not 0 <= _r['reversed_pairs'] <= _r['distinct_loss'] <= 1680*8*3 or
                 not 0 <= _r['equal_loss'] <= 480*8 or not 0 <= _r['moved'] <= 480*8 - _r['equal_loss'] or
@@ -3732,6 +3740,7 @@ if '--write-results' in sys.argv and not fail:
         'dim25-orbit-replacement': 'Orbit replacement on the Leech shell',
         'dim29-sign-orbits': 'Sign orbits in a 13-dimensional section',
         'dim30-antipodal-exchange': 'Joint block exchanges and antipodal completion of seven four-cycles',
+        'dim34-35-e8-tail-exchange': 'Longer tails on one line in 34D and six lines rebuilt from a planar section in 35D',
         'dim33-35-e8-joint-exchanges': 'Joint exchanges of four-root words, tail triples and triangle edges on four E8 blocks',
         'dim33-35-e8-flexible-triangles': 'Movable equal roots, partial triangles and full four-root lists on four E8 blocks',
         'dim33-35-e8-partial-triangles': 'Partial triangles on four E8 blocks and three-root products on tail lines',
@@ -3894,6 +3903,8 @@ if '--write-results' in sys.argv and not fail:
     out.append('')
     out.append('29 December 2026 — [A wider exchange in the projected P48q section](verifications/improved/dim41-42-neighbor-exchanges/) raises **41D to 1,460,172** (+12). The fit now moves 2,923 neighbors across three body radii.')
     out.append('')
+    out.append('29 December 2026 — [A new layer in 34D and a rebuilt 35D code](verifications/improved/dim34-35-e8-tail-exchange/) raise the lower bounds to **457,340** and **486,980**. These exceed [Yu’s LoopOPT counts](https://github.com/YUYING07/LoopOPT/blob/2b988c1d7127a49767b2a64466d7b45f3e04d2b1/assets/kissing-numbers/comparison.md) by **806** and **4,776** points.')
+    out.append("")
     out.append('29 December 2026 — [Joint exchanges on four E8 blocks](verifications/improved/dim33-35-e8-joint-exchanges/) raise the bounds to **442,810 in 33D**, **457,070 in 34D** and **486,836 in 35D**. The gains over [the updated LoopOPT archive](https://github.com/YUYING07/LoopOPT/blob/2b988c1d7127a49767b2a64466d7b45f3e04d2b1/assets/kissing-numbers/comparison.md) are **280, 536 and 4,632** points.')
     out.append("")
     out.append('29 December 2026 — [Moving equal roots on four E8 blocks](verifications/improved/dim33-35-e8-flexible-triangles/) raises the bounds to **442,754 in 33D**, **457,038 in 34D** and **486,564 in 35D**. The gains over [Yu’s updated LoopOPT bounds](https://github.com/YUYING07/LoopOPT/blob/8ef4d20c1408b97438bc57200bfe24f7c7425047/assets/kissing-numbers/comparison.md) are **224, 504 and 4,424** points.')

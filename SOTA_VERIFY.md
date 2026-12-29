@@ -455,6 +455,8 @@ The 27 October [26–31D residual completion package](verifications/improved/dim
 
 29 December 2026 — [A wider exchange in the projected P48q section](verifications/improved/dim41-42-neighbor-exchanges/) raises **41D to 1,460,172** (+12). The fit now moves 2,923 neighbors across three body radii.
 
+29 December 2026 — [A new layer in 34D and a rebuilt 35D code](verifications/improved/dim34-35-e8-tail-exchange/) raise the lower bounds to **457,340** and **486,980**. These exceed [Yu’s LoopOPT counts](https://github.com/YUYING07/LoopOPT/blob/2b988c1d7127a49767b2a64466d7b45f3e04d2b1/assets/kissing-numbers/comparison.md) by **806** and **4,776** points.
+
 29 December 2026 — [Joint exchanges on four E8 blocks](verifications/improved/dim33-35-e8-joint-exchanges/) raise the bounds to **442,810 in 33D**, **457,070 in 34D** and **486,836 in 35D**. The gains over [the updated LoopOPT archive](https://github.com/YUYING07/LoopOPT/blob/2b988c1d7127a49767b2a64466d7b45f3e04d2b1/assets/kissing-numbers/comparison.md) are **280, 536 and 4,632** points.
 
 29 December 2026 — [Moving equal roots on four E8 blocks](verifications/improved/dim33-35-e8-flexible-triangles/) raises the bounds to **442,754 in 33D**, **457,038 in 34D** and **486,564 in 35D**. The gains over [Yu’s updated LoopOPT bounds](https://github.com/YUYING07/LoopOPT/blob/8ef4d20c1408b97438bc57200bfe24f7c7425047/assets/kissing-numbers/comparison.md) are **224, 504 and 4,424** points.
@@ -581,7 +583,8 @@ not a new mathematical verification. All commands require assertions enabled.
 | 26 | 27D section, exact rational kernel, and every unordered exterior pair with `--full` | NumPy |
 | 32 | Rebuild the frame, 531 extra words and the split triangles. Remove eight points from a single edge and check all product pairs. [Compare with the earlier code](verifications/improved/dim32-e8-trimmed-triangle/) using `--compare` | Python 3.10+ and NumPy. Optional C++17 coordinate replay |
 | 38–39 | Reconstruct the QR48 shortening, test all translate differences and check the octad and root products | Python 3.10+ |
-| 33–35 | Reconstruct the joint exchanges of four-root words and tail triples and verify all product distances | Python 3.10+ and NumPy. Optional C++17 coordinate replay |
+| 33 | Reconstruct the joint exchanges of four-root words and tail triples and verify all product distances | Python 3.10+ and NumPy. Optional C++17 coordinate replay |
+| 34–35 | Check the 128 new points in 34D and rebuild the six tail lines in 35D. Verify all products exactly | Python 3.10+ and NumPy. Optional C++17 coordinate replay |
 | 36 | Rebuild the reoriented triangles and all twelve tail lines. Check every lift and product pair | Python 3.10+ and NumPy. Optional C++17 coordinate replay |
 | 36–37 | Fresh exact source replay and independent reconstruction of all retained base switches; every added/retained phase and latitude interaction, plus malformed-proof controls | Python 3.9+, NumPy and SymPy; no unverified parent population |
 | 41 | Transfer 150 family cutoffs and verify the replacement of 2,923 directions by 3,031 rays | 42D affine section |

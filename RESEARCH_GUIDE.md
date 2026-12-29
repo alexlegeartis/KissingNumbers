@@ -36,7 +36,7 @@ improvements. See
 
 The [25 December 2026 snapshot](common/cohn_20261225.json) covers all 48 rows of
 [Cohn’s table](https://cohn.mit.edu/kissing-numbers/). The table credits this repository
-in 18D, 42D and 46D. The 18D and 46D counts still match. Our bounds in 25D and 29–45D exceed both that snapshot and the [26 December table](upper_bounds/cohn_20261226.json). [Sign orbits in a 13-dimensional section](verifications/improved/dim29-sign-orbits/) improve 29D. [An antipodal exchange](verifications/improved/dim30-antipodal-exchange/) improves 30D. [Exchanges of E8 root products](verifications/improved/dim31-35-e8-exchanges/) improve 31D. [Trimming one triangle](verifications/improved/dim32-e8-trimmed-triangle/) improves 32D. [Joint exchanges on four E8 blocks](verifications/improved/dim33-35-e8-joint-exchanges/) improve 33–35D. [The 25–28D variants](verifications/improved/dim25-31-leech-recombinations/) match the counts in both tables. For 49–59D we use
+in 18D, 42D and 46D. The 18D and 46D counts still match. Our bounds in 25D and 29–45D exceed both that snapshot and the [26 December table](upper_bounds/cohn_20261226.json). [Sign orbits in a 13-dimensional section](verifications/improved/dim29-sign-orbits/) improve 29D. [An antipodal exchange](verifications/improved/dim30-antipodal-exchange/) improves 30D. [Exchanges of E8 root products](verifications/improved/dim31-35-e8-exchanges/) improve 31D. [Trimming one triangle](verifications/improved/dim32-e8-trimmed-triangle/) improves 32D. [Joint exchanges on four E8 blocks](verifications/improved/dim33-35-e8-joint-exchanges/) improve 33D. [Exchanging tail directions](verifications/improved/dim34-35-e8-tail-exchange/) improves 34D and 35D. [The 25–28D variants](verifications/improved/dim25-31-leech-recombinations/) match the counts in both tables. For 49–59D we use
 [Ma’s LLMCoSolver witnesses](common/llmcosolver_20261225.json). [Exchanges of signed P48p heads](verifications/improved/dim49-59-p48-exchanges/) improve all eleven bounds and exceed [Joshua Smandych’s PR #6](https://github.com/alexlegeartis/KissingNumbers/pull/6) in 51–56D. Both comparisons appear in the last column. See the
 [chronology and sources](HISTORY.md#record-status-and-retained-results).
 Run `python common/check_cohn.py` to compare both snapshots with the README and
@@ -55,6 +55,8 @@ registry offline. The historical baselines used by `floor_for` remain unchanged.
 29 December 2026 — [A second fit of the 18 short-body families](verifications/improved/dim42-eighteen-families/) raises **42D to 1,994,419** (+37). The exact CPU checks for both 41D and 42D now use AVX2 when available.
 
 29 December 2026 — [A wider exchange in the projected P48q section](verifications/improved/dim41-42-neighbor-exchanges/) raises **41D to 1,460,172** (+12). The fit now moves 2,923 neighbors across three body radii.
+
+29 December 2026 — [A new layer in 34D and a rebuilt 35D code](verifications/improved/dim34-35-e8-tail-exchange/) raise the lower bounds to **457,340** and **486,980**. These exceed [Yu’s LoopOPT counts](https://github.com/YUYING07/LoopOPT/blob/2b988c1d7127a49767b2a64466d7b45f3e04d2b1/assets/kissing-numbers/comparison.md) by **806** and **4,776** points.
 
 29 December 2026 — [Joint exchanges on four E8 blocks](verifications/improved/dim33-35-e8-joint-exchanges/) raise the bounds to **442,810 in 33D**, **457,070 in 34D** and **486,836 in 35D**. The gains over [the updated LoopOPT archive](https://github.com/YUYING07/LoopOPT/blob/2b988c1d7127a49767b2a64466d7b45f3e04d2b1/assets/kissing-numbers/comparison.md) are **280, 536 and 4,632** points.
 
@@ -279,7 +281,7 @@ common/                   shared modules and the two proofs
   PROOF-kpoint.md         the cross-section method, as numbered lemmas with proofs
 
 verifications/
-  improved/               all 70 claims, 343 packages with earlier constructions retained
+  improved/               all 70 claims, 344 packages with earlier constructions retained
                           available with their original proof data
   recovered/              values already published, re-derived here and claimed nowhere
   superseded/             claims this project made and then lost, and why
@@ -302,7 +304,7 @@ and SHA-256 inventory, before being removed here. The unrestricted bound remains
 `40 <= tau(5) <= 44`.
 
 
-### `verifications/improved/` — 343 packages, 70 dimensions
+### `verifications/improved/` — 344 packages, 70 dimensions
 
 Every current claim is in this tier. The historical 96D ERS evaluation remains
 in `closed/dim96-ers-takeover/`; the new doubled-support construction is larger.
@@ -531,6 +533,7 @@ python verifications/improved/dim49-59-p48-shell/verify.py
 python verifications/improved/dim49-59-p48-exchanges/verify.py
 python verifications/improved/dim38-40-projective-sign-layers/verify.py
 python verifications/improved/dim32-e8-trimmed-triangle/verify.py
+python verifications/improved/dim34-35-e8-tail-exchange/verify.py
 python verifications/improved/dim33-35-e8-joint-exchanges/verify.py
 python verifications/improved/dim33-35-e8-flexible-triangles/verify.py
 python verifications/improved/dim33-35-e8-partial-triangles/verify.py
@@ -565,7 +568,7 @@ remain tied to its earlier registry scope until the deferred paper update.
 python run_all.py          # 276 scripts, including exact certificate replays
 python run_all.py --changed   # skip jobs whose inputs have not moved since they passed
 python run_all.py --only dim31 # just the jobs whose label or command matches
-python run_all.py --full   # 421 scripts: adds the all-pairs sweep, the
+python run_all.py --full   # 422 scripts: adds the all-pairs sweep, the
                            # negative controls, the class regeneration and the LP brackets
 python run_all.py --list   # what would run, and roughly how long each takes
 python run_all.py --only p48-heads  # October constructions: exact consistency replay

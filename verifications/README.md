@@ -7,13 +7,14 @@ shows where the doors are shut.
 
 ## [`improved/`](improved/) — all 70 claims, including retained historical records
 
-343 packages, one per **construction idea** rather than one per dimension, because several
+344 packages, one per **construction idea** rather than one per dimension, because several
 ideas each cover a range. Each package reports its own construction. Earlier results are retained constructions.
 For the strongest registered bound in each dimension see [RESULTS.md](../RESULTS.md). The index also links
 to replay scripts and helpers omitted from those documents, including frozen proofs.
 
 | package | dims | status |
 |---|---|---|
+| [`dim34-35-e8-tail-exchange`](improved/dim34-35-e8-tail-exchange/) | 34–35 | Replace two 34D poles with 128 points and rebuild the 35D code from a planar section |
 | [`dim33-35-e8-joint-exchanges`](improved/dim33-35-e8-joint-exchanges/) | 33–35 | Exchange four-root words and tail triples together, then count surviving edges and verify every distance |
 | [`dim33-35-e8-flexible-triangles`](improved/dim33-35-e8-flexible-triangles/) | 33–35 | Reposition equal roots on each heavy pair, rebuild the four-root layer and verify every distance |
 | [`dim33-35-e8-partial-triangles`](improved/dim33-35-e8-partial-triangles/) | 33–35 | Partial triangles, independent heavy pairs and exchanges of root products |
