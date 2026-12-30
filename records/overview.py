@@ -256,8 +256,9 @@ def section(name, rows, lower, links):
     coverage = f"all {count}" if count == len(rows) else f"{count} of {len(rows)}"
     matches = f" and matched it in {matched}" if matched else ""
     if upper:
-        note = ("The [December 30 analysis](upper_bounds/SYNTHESIS.md) lowers 43 entries "
-                "from December 29. All 87 bounds beat the [Delsarte LP with one Pfender "
+        note = ("The [current table](upper_bounds/EXTENDED.md) includes "
+                "[43 improvements since December 29](upper_bounds/SYNTHESIS.md). "
+                "All 87 bounds beat the [Delsarte LP with one Pfender "
                 "function](upper_bounds/PFENDER.md) over all degrees.\n\n"
                 "Only reductions of at least one sphere count. **Gap closed** divides the project’s "
                 "reduction by the difference between the starting upper bound and the current lower "
@@ -277,7 +278,8 @@ def section(name, rows, lower, links):
     details = breakdown(name, rows, page, verb)
     shares_link = f"[Shares by dimension](#{name}-shares) &emsp; " if details else ""
     out = [f'<a id="{anchor}"></a>', "", f"## {name.title()} bounds", "",
-           f"**This project set the current record in {coverage} dimensions{matches}.**", "",
+           (f"**Among the sources reviewed, this project first attained the best upper bound in {coverage} dimensions{matches}.**"
+            if upper else f"**This project set the current record in {coverage} dimensions{matches}.**"), "",
            f"[Full history](records/{page}.md#by-dimension) &emsp; [CSV](records/{stem}.csv) &emsp; "
            f"[Contributors](records/{page}.md#spheres-{verb}) &emsp; {shares_link}[Shares CSV](records/{name}-shares.csv)",
            "", note, "",

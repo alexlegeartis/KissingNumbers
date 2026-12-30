@@ -366,9 +366,9 @@ The level-1 codes that Cohn's dims 38/39 rest on are now **explicit and verified
 
 ### The theorem (found; primary source read)
 
-V. A. Zinov'ev, S. N. Litsyn, "Об укорочении кодов" (On shortening of codes),
-Пробл. передачи информ. 20:1 (1984) 3-11; Engl. transl. Problems Inform.
-Transmission 20:1, 1-7. Free scan: `mathnet.ru/eng/ppi1116`.
+V. A. Zinov'ev and S. N. Litsyn, [On shortening of codes](https://www.mathnet.ru/eng/ppi1116),
+Problemy Peredachi Informatsii 20(1) (1984), 3–11. The English translation
+appeared in Problems of Information Transmission 20(1), 1–7.
 
 *Theorem 1 (construction S.l.w; existence, arbitrary linear or nonlinear code).*
 Given an (n_z, d_z, N_z) code and integers l, w with `0 < l < n_z`,
@@ -6681,12 +6681,11 @@ a guarantee, has a scope, and the scope belongs in the statement.
 the subscripted `Gamma_72` with a Cyrillic Ghe U+0413 where every other occurrence in the project has a Greek Gamma
 U+0393.  The two render identically in every font here, so proofreading cannot see it -- and
 a grep for Gamma does not find the sentence, so the usual way of checking that a name is used
-consistently reports the file clean.  The author types on a Russian layout, so this is a
-standing hazard rather than an accident.  `audit.py` check **5l** now flags an ISOLATED
-Cyrillic letter anywhere in a `.md` or `.tex`; runs of Cyrillic are left alone, because a
-Russian journal title is quoted legitimately in section 33 of this file.  This is section
-101's lesson again -- a name wrong while every number is right -- at the level of the
-character rather than the word.
+consistently reports the file clean. The original check **5l** in `audit.py` caught
+isolated Cyrillic letters. Since 30 December 2026 the check covers whole words
+too, including the research notes. The citation in section 7 now uses the English
+title. This is another instance of the issue in section 101. A single character
+can change a name even when every number is right.
 
 **The manuscript moved INTO the repository, and the reason was in the clone's own output.**
 It had been kept in a sibling directory of the working tree on the grounds that it cites the

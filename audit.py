@@ -85,8 +85,8 @@ CHECKS
   5m. current registry tables agree with claims and earlier proofs retain their own counts. The
       check is relational, because the separator is sometimes U+202F and a grep for the
       old digits misses it;
-  5l. no LaTeX escape in a .md or .tex has been halved into a control character -- writing
-      "\tau" through a non-raw Python string leaves a TAB, and three files had it;
+  5l. check Markdown and TeX for lost LaTeX escapes and scan documentation
+      for Cyrillic characters, including the research notes.
   5k. .gitattributes states the line-ending mix the tree actually has, `* -text` is
      still there, and no source or documentation file mixes endings within itself.  The
      scan opens ten extensions and that is the scope of the claim -- one archived HTML
@@ -2944,43 +2944,42 @@ else:
 # and the sentence in paper/README.md that describes the fault.  The signature is narrow
 # on purpose: a control character immediately followed by two or more letters.
 print()
-print("5l. no LaTeX escape has been halved, and no Cyrillic look-alike letter")
-# The second half was added on 2026-08-30, after `\u0413` (Cyrillic Ghe) was found
-# standing for Gamma in the submission notes.  It renders exactly like a Greek Gamma,
-# so a proofread cannot see it and a grep for Gamma does not find the sentence.  Runs
-# of Cyrillic are legitimate -- KNOWLEDGE.md quotes a Russian journal title -- so only
-# an ISOLATED Cyrillic letter counts.
-_CYR = re.compile('[' + chr(0x0400) + '-' + chr(0x04FF) + ']+')
+print("5l. check documentation for Cyrillic text and lost LaTeX escapes")
+# A Cyrillic Ghe (U+0413) once appeared in place of Greek Gamma. Check
+# whole words as well as look-alikes, including the research notes.
+_CYR = re.compile('[' + chr(0x0400) + '-' + chr(0x052F) + ']')
 _CTRL = {chr(7): 'a', chr(8): 'b', chr(9): 't', chr(11): 'v', chr(12): 'f'}
-_halved = []
+_text_issues = []
 for _dp, _dn, _fn in _sweep():
-    _dn[:] = [_d for _d in _dn if _d not in ('__pycache__', '.git', 'research', 'colab')]
+    _dn[:] = [_d for _d in _dn if _d not in ('__pycache__', '.git')]
     for _f in _fn:
-        if not _f.endswith(('.md', '.tex')):
+        if not _f.lower().endswith(('.md', '.tex', '.txt', '.rst', '.bib', '.cff')):
             continue
         _p = os.path.join(_dp, _f)
+        if os.path.commonpath([HERE, _p]) == HERE and _ignored(_p):
+            continue
+        _rel = os.path.relpath(_p, os.path.dirname(HERE))
         try:
             _t = io.open(_p, encoding='utf-8').read()
-        except (IOError, UnicodeDecodeError):
+        except (IOError, UnicodeDecodeError) as _err:
+            _text_issues.append('%s could not be read as UTF-8 (%s)' % (_rel, _err))
+            continue
+        _m = _CYR.search(_t)
+        if _m:
+            _text_issues.append('%s:%d contains Cyrillic U+%04X' %
+                                (_rel, _t.count(chr(10), 0, _m.start()) + 1, ord(_m.group())))
+        if not _f.lower().endswith(('.md', '.tex')):
             continue
         for _i, _L in enumerate(_t.split(chr(10)), 1):
             for _c, _n in _CTRL.items():
                 for _m in re.finditer(re.escape(_c) + '[A-Za-z]{2,}', _L):
-                    _halved.append('%s:%d looks like a lost backslash before %s%s'
-                                   % (os.path.relpath(_p, os.path.dirname(HERE)), _i,
-                                      _n, _m.group(0)[1:]))
-        for _m in _CYR.finditer(_t):
-            if len(_m.group()) > 1:
-                continue                       # a Russian word quoted on purpose
-            _halved.append('%s:%d has a lone Cyrillic U+%04X where a Greek or Latin letter '
-                           'is meant' % (os.path.relpath(_p, os.path.dirname(HERE)),
-                                         _t.count(chr(10), 0, _m.start()) + 1,
-                                         ord(_m.group())))
-if _halved:
-    for _h in _halved[:8]:
+                    _text_issues.append('%s:%d looks like a lost backslash before %s%s'
+                                        % (_rel, _i, _n, _m.group(0)[1:]))
+if _text_issues:
+    for _h in _text_issues[:8]:
         bad(_h)
 else:
-    print("   every .md and .tex outside research/ is free of both")
+    print("   documentation and research notes passed the text checks")
 
 # ---- 5m. no table anywhere quotes a superseded value of a claim ------------------------
 # A textual search for the old number is not enough: the package README separates thousands

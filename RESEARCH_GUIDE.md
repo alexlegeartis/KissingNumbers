@@ -317,7 +317,11 @@ The [5D history](records/UPPER.md#5d) records the unrestricted interval
 [Tomar’s preprint](https://doi.org/10.5281/zenodo.23638109).
 The former `dim5upper/` research snapshot and its SHA-256 inventory are
 maintained separately. The [certificate archive](upper_bounds/) covers
-9–96D except 24D.
+9–96D except 24D. Follow the [replay instructions](upper_bounds/README.md#replay)
+to verify the [87 upper bounds](upper_bounds/EXTENDED.md) and the
+[comparison with one Pfender function](upper_bounds/PFENDER.md).
+The [controlled tests](upper_bounds/SYNTHESIS.md#controlled-comparisons)
+measure the effect of individual terms with the other coefficients fixed.
 
 
 ### `verifications/improved/` — 351 packages, 70 dimensions

@@ -1,78 +1,193 @@
-# Насколько можно увеличить большие слои
+# Sharp limits for square replacements in the large layers
 
-Работаем с квадратом нормы 128 и предельным скалярным произведением 64. Результат относится к описанным здесь заменам. Он не ограничивает контактное число в целом.
+Scale every point to squared norm 128, with maximum inner product 64
+between distinct points. The bounds below apply to the specified square
+replacements. The unrestricted kissing numbers remain open.
 
-## Один квадрат
+## One square
 
-Разбиваем первые 24 координаты на октаду I и дополнение J из [geometry.py](geometry.py). Рассматриваем точки оболочки Лича с квадратом длины 64 в каждом из двух блоков. Всего их 69 120. Они разбиваются на 135 множеств по 512 точек. В множестве с именем f можно независимо выбирать одну из 16 подписанных осей длины 8 в I и одну из 32 подписанных осей длины 8 в J. Обозначим вторую систему через W(f). Под позицией понимается конкретный вектор β из W(f). Всего 4 320 позиций.
+Split the first 24 coordinates into the octad $I$ and its complement $J$
+as in [geometry.py](geometry.py). Exactly 69,120 points of the Leech shell
+have squared norm 64 in each block. They split into 135 frames of 512
+points. In frame $f$ we can independently choose one of 16 signed axis
+vectors of length 8 in $I$ and one of 32 signed axis vectors of length 8
+in $J$. Write $W(f)$ for the second set. A **site** is a particular vector
+$\beta\in W(f)$. There are 4,320 sites.
 
-В одной позиции выбираем две различные оси u, v первого блока, взаимно ортогональные. Убираем четыре точки с первыми компонентами ±u и ±v. Используем все восемь точек
+At one site choose vectors $u,v$ on two distinct, orthogonal first-block
+axes. Remove the four points with first components $\pm u,\pm v$ and
+insert the eight points
 
 $$
 (\pm (u+v)/2,\ \beta,\ \pm t),\qquad
 (\pm (u-v)/2,\ \beta,\ \pm t').
 $$
 
-В каждой формуле знаки независимы. Векторы t и t′ лежат в заданной двумерной плоскости, перпендикулярны и имеют квадрат длины 32. Плоскость общая для серии замен, а угол можно выбирать заново в каждой позиции. Один квадрат приносит четыре точки. Внутри серии в каждой позиции допускается максимум один квадрат. Все добавленные точки должны быть различны.
+Both signs in each expression are independent. The orthogonal tails
+$t,t'$ have squared norm 32. They lie in a fixed two-dimensional plane
+common to the family, with a rotation angle that may vary from site to
+site. Each square gains four points. We allow at most one square per
+site in each family and require all inserted points to be distinct.
 
-## Бинарная геометрия
+## Binary geometry
 
-Базис и формула для вычисления меток приведены в [geometry.py](geometry.py). На восьмимерном пространстве над полем из двух элементов заданы квадратичная форма Q и её невырожденная полярная форма B. Сложение меток означает XOR. Тот же скрипт проверяет все нужные свойства по целочисленным координатам.
+[geometry.py](geometry.py) specifies the basis and the label map. The
+eight-dimensional vector space over $\mathbb F_2$ carries a quadratic
+form $Q$ with nondegenerate polar form $B$. Adding labels amounts to
+bitwise XOR. The script verifies the following properties from integer
+coordinates.
 
-* Имена f — все ненулевые векторы с Q(f)=0. Линии первых компонент новых точек имеют имена p с Q(p)=1. Вектор V(p) на такой линии имеет квадрат длины 32. У различных линий модуль произведения равен 16 B(p,q).
-* Две линии одного квадрата имеют имена p и p+f. Для каждого f имеется биекция между 28 неупорядоченными парами исходных осей и 28 такими парами имён.
-* Для f≠g и каждого β из W(f) максимум произведения с W(g) равен 32−16 B(f,g). Внутри W(f) различные позиции имеют неположительные произведения.
+* The frame labels $f$ are all nonzero vectors with $Q(f)=0$. Lines of
+  first-block components of new points have labels $p$ with $Q(p)=1$.
+  The representative $V(p)$ has squared norm 32. For distinct lines
+  the absolute inner product is $16B(p,q)$.
+* The two lines of a square have labels $p$ and $p+f$. For each $f$ the
+  28 unordered pairs of original axes correspond bijectively to the
+  28 such unordered pairs of labels.
+* For $f\ne g$ and each $\beta\in W(f)$ the maximum inner product with
+  $W(g)$ is $32-16B(f,g)$. Distinct sites within a single $W(f)$ have
+  nonpositive inner product.
 
-Выбираем ненулевые различные h,k с Q(h)=Q(k)=B(h,k)=0. Обязательные позиции серии — все 32 позиции каждого из 32 множеств
+Choose distinct nonzero $h,k$ with $Q(h)=Q(k)=B(h,k)=0$. We require
+all 32 sites of each of the 32 frames with labels in
 
 $$
 D(h,k)=\{f\ne 0: Q(f)=0,\ B(f,h)=0,\ B(f,k)=1\}.
 $$
 
-Другие позиции разрешены. Ни на одной позиции не предписываем исходные оси, соответствие линий хвостам или угол.
+Other sites are allowed. The original axes, the matching of first-block
+lines to tails and the angle are all free choices at each site.
 
-**Утверждение.** Для каждой из пар h,k, проверенных в [planes.py](planes.py), на обязательных позициях имеется ровно 64 выбора неупорядоченных пар осей. На всех 32 позициях с одним f пара обязана совпадать. Дополнительные позиции возможны только в W(k) и W(h+k). Число угловых параметров утверждение не ограничивает.
+**Claim.** For every pair $h,k$ checked by [planes.py](planes.py), exactly
+64 assignments of unordered axis pairs on the required sites are possible.
+All 32 sites of a frame must use the same pair. Additional sites can occur
+only in $W(k)$ and $W(h+k)$. The claim counts discrete assignments and
+leaves the number of angular parameters open.
 
-## Почему работают клики из восьми позиций
+## Cliques of eight sites
 
-Назовём позиции соседними, если их произведение в J равно 32. Пусть в двух соседних позициях выбраны квадраты. Из двух возможных взаимно однозначных соответствий их хвостовых линий одно сопоставляет линии под углами не больше 45°. Поэтому модули произведений соответствующих хвостов не меньше 32/√2. Для первых компонент места остаётся меньше 16. Следовательно, соответствующие первые линии ортогональны.
+Call two sites adjacent when their inner product in $J$ is 32. Given
+squares at adjacent sites, one of the two matchings between their pairs
+of tail lines pairs lines at angles of at most 45°. Thus the corresponding
+tails have absolute inner product at least $32/\sqrt 2$. With independent
+signs the first-block contribution must be less than 16 in absolute
+value. The matched first-block lines must therefore be orthogonal.
 
-Рассмотрим восемь попарно соседних позиций с именами fᵢ. Пусть они составляют аффинную гиперплоскость в четырёхмерном вполне сингулярном пространстве U, то есть Q равна нулю на U. Эти условия проверяются при каждом склеивании. Для каждой позиции выбираем любое из двух имён pᵢ, второе равно pᵢ+fᵢ. Из существования ортогонального соответствия и B(fᵢ,fⱼ)=0 получаем
+Consider eight pairwise adjacent sites with labels $f_i$ forming an affine
+hyperplane of a totally singular four-dimensional subspace $U$, so $Q$
+vanishes on $U$. The checker verifies these hypotheses at every
+identification of sites. At each site choose either first-block label
+$p_i$. The other label is $p_i+f_i$. The orthogonal matching together
+with $B(f_i,f_j)=0$ gives
 
 $$
 B(p_i,f_j)=B(f_i,p_j).
 $$
 
-В частности, A(fᵢ,fⱼ)=B(pᵢ,fⱼ) продолжается до кососимметричной с нулевой диагональю билинейной формы на U. Действительно, зависимость между fᵢ даёт такую же зависимость между функционалами B(pᵢ,·) на U по симметрии равенства. Имена fᵢ порождают U. Ни одна из восьми строк не нулевая, поскольку иначе pᵢ лежало бы в U⊥=U вопреки Q(pᵢ)=1. Ранг A равен 2 или 4.
+Consequently $A(f_i,f_j)=B(p_i,f_j)$ extends to an alternating bilinear
+form on $U$. Indeed the displayed symmetry takes every linear relation
+among the $f_i$ to the same relation among the functionals $B(p_i,\cdot)$
+on their span $U$. The diagonal vanishes because
+$Q(p_i)=Q(p_i+f_i)=1$ and $Q(f_i)=0$. No row vanishes, since that would
+put $p_i$ in $U^\perp=U$, contradicting $Q(p_i)=1$. Thus $A$ has rank
+two or four.
 
-Ни одна первая линия не может повториться в двух квадратах клики. При повторении хвосты этой линии должны быть перпендикулярны, поскольку произведения в I и J уже дают 32+32. Для общей линии с именем p имеется третья позиция j с B(p,fⱼ)=1, так как p не принадлежит U. Одна из её первых линий имеет модуль произведения 16 с общей. Её хвост имеет модуль произведения не менее 32/√2 хотя бы с одним из двух перпендикулярных хвостов. Это даёт нарушение. Этот аргумент использует только существование клики из восьми позиций. Действительно, восемь различных попарно ортогональных сингулярных меток порождают вполне сингулярное пространство размерности ровно четыре, поскольку в трёхмерном всего семь ненулевых меток.
+**No first-block line can occur twice in an eight-clique.** If the line
+with label $p$ occurred at two sites, its tails would have to be
+orthogonal, since blocks $I$ and $J$ already contribute $32+32$.
+As $p\notin U$, a third site $j$ satisfies $B(p,f_j)=1$. One of its two
+first-block lines has absolute inner product 16 with the repeated line.
+Its tail has absolute inner product at least $32/\sqrt 2$ with at least
+one of the two orthogonal tails, violating the bound. This argument only
+needs an eight-clique. Its eight distinct pairwise orthogonal singular
+labels span a totally singular space of dimension four. Such a space has
+dimension at most four by nondegeneracy, and dimension three would allow
+only seven nonzero labels.
 
-### Семь общих соседей определяют пару в восьмой позиции
+### Seven common neighbors determine the pair at the eighth site
 
-Пусть две позиции с одним именем f могут дополнить одни и те же семь позиций до таких клик. У сравниваемых квадратов выберем по имени p и p′. Семь оставшихся имён fⱼ порождают U. Действительно, любая линейная гиперплоскость в U пересекает аффинную гиперплоскость, не содержащую нуль, не более чем по четырём элементам. Значит, форма A для двух дополнений одинакова. Разность Δ=p+p′ принадлежит U⊥=U.
+Suppose two sites with the same label $f$ complete the same seven sites
+to cliques as above. Write $p,p'$ for one first-block label from each
+completion. The seven other labels $f_j$ span $U$, since a linear
+hyperplane in $U$ meets the affine hyperplane avoiding zero in at most
+four points. Both completions therefore give the same form $A$, and
+$\Delta=p+p'$ belongs to $U^\perp=U$.
 
-При ранге 4 рассмотрим функционал A(Δ,·). На семи именах он может быть ненулевым лишь там, где A(f,·) ненулевой. В самом деле, при A(f,fⱼ)=0 обе линии каждой пары ортогональны обеим линиям другой пары по существованию соответствия. Поэтому B(Δ,pⱼ)=0. На f также A(Δ,f)=B(p,Δ)=0 из Q(p)=Q(p′)=1 и Q(Δ)=0. На нашей аффинной гиперплоскости функционал A(f,·) принимает значение 1 ровно четыре раза, поскольку он ненулевой и обращается в нуль на f. Любой ненулевой функционал принимает значение 1 хотя бы четыре раза. Значит, A(Δ,·) либо нуль, либо A(f,·). Невырожденность A даёт Δ=0 или Δ=f.
+**Rank four.** On the seven labels the functional $A(\Delta,\cdot)$ can
+be nonzero only where $A(f,\cdot)$ is nonzero. When $A(f,f_j)=0$,
+the orthogonal matching implies that both lines of one pair are
+orthogonal to both lines of the other. Thus $B(\Delta,p_j)=0$.
+At $f$ we also have $A(\Delta,f)=B(p,\Delta)=0$ by
+$Q(p)=Q(p')=1$ and $Q(\Delta)=0$.
 
-При ранге 2 радикал A имеет размерность два и не встречает аффинную гиперплоскость, поскольку все восемь строк ненулевые. Гиперплоскость распадается на два смежных класса по радикалу, по четыре имени в каждом. В одном классе функционалы B(pᵢ,·) на U одинаковы для всех восьми первых линий четырёх квадратов. Для данного ненулевого функционала имеется ровно восемь возможных меток с Q=1. Действительно, все продолжения образуют смежный класс по U, а на нём Q меняется по этому функционалу. Повторы запрещены. Три уже выбранные пары оставляют ровно две метки. Итак, в обоих случаях неупорядоченная пара определена однозначно.
+On the affine hyperplane, $A(f,\cdot)$ takes the value one exactly
+four times, since it is nonzero and vanishes at $f$. Every nonzero
+functional takes the value one at least four times there. Hence
+$A(\Delta,\cdot)$ is zero or equals $A(f,\cdot)$ on the spanning
+set. Nondegeneracy gives $\Delta=0$ or $\Delta=f$.
 
-## Конечная проверка
+**Rank two.** The radical has dimension two and misses the affine
+hyperplane because none of the eight rows vanishes. The hyperplane is
+the union of two cosets of the radical, each with four labels. In either
+coset the eight lines of its four squares give the same functional
+$B(p_i,\cdot)$ on $U$. Exactly eight labels with $Q=1$ give this
+nonzero functional. Indeed all extensions form a coset of $U$, and
+$Q$ varies on it by the given functional. Repetition is impossible.
+The three already chosen pairs leave precisely two labels.
 
-[rigidity.py](rigidity.py) строит граф соседства 1 024 обязательных позиций. Семь общих соседей, попарно соседних между собой, дают доказанное выше отождествление. Объединение таких равенств даёт 128 частей по восемь позиций. Между частями используем только те рёбра, которые имеют свидетеля в виде восьмиклики. Получается 2 368 рёбер.
+In both cases the unordered pair at the remaining site is unique.
 
-У каждой части 28 вариантов. На ребре нужны четыре различные метки и хотя бы одно ортогональное соответствие. Проверка совмещает варианты рекурсией по переменной с наименьшим ненулевым числом оставшихся вариантов. Пустое множество у ещё не выбранной переменной отсекает ветвь. Получаются ровно 64 решения. Все четыре части с одной меткой f в каждом решении выбрали одну пару. Достаточность проверяется явным выбором общего базиса в хвосте. На первую линию ставим ту метку p, для которой B(p,k)=0. В каждой из двух полученных колонок метки различны, и B между ними не превосходит B между именами позиций. Это обеспечивает предел 64 внутри серии.
+## Finite verification
 
-Для любой дополнительной позиции перебираем все 28 пар. С каждым обязательным множеством, где B(f,g)=0, есть хотя бы одна соседняя позиция. Проверяем необходимое условие ортогонального соответствия, здесь без запрета повторения поперечных линий. После всех 64 проверок остаются только метки k и h+k.
+[rigidity.py](rigidity.py) builds the adjacency graph on the 1,024
+required sites. Seven pairwise adjacent common neighbors give the
+identification proved above. Taking the transitive closure gives 128
+parts of eight sites each. Between parts we retain only edges witnessed
+by an eight-clique, giving 2,368 edges.
 
-## Несколько плоскостей
+Each part has 28 choices. An edge requires four distinct labels and at
+least one orthogonal matching. The search branches on an unassigned
+variable with the fewest remaining choices and prunes a branch whenever
+an unassigned variable has none. It finds exactly 64 solutions. In each
+solution the four parts with any given label $f$ choose a common pair.
 
-В [planes.py](planes.py) использованы именно плоскости из [assemble.py](assemble.py). В 26D одна серия, в 27D три, в 28D шесть. Во всех сериях обязательны описанные выше 1 024 позиции. Дополнительные квадраты используют те же плоскости. Если две серии занимают одну позицию β, то их хвостовые плоскости ортогональны. Действительно, при любом выборе одной и другой хвостовой линии знаки первых компонент и хвостов независимы, а β уже даёт 64. Поэтому в одной позиции возможно не более ⌊d/2⌋ квадратов, где d — размерность хвоста.
+A single orthogonal basis in the tail plane suffices to realize each
+solution. Assign the label $p$ with $B(p,k)=0$ to the first tail line.
+In each of the two resulting columns the labels are distinct and their
+pairwise $B$ values never exceed those of the corresponding frame labels.
+This ensures the bound of 64 within the family.
 
-В 27D и 28D объединение дополнительных имён состоит из трёх элементов. Получаем следующие точные максимумы для числа квадратов и размеров конструкций, получаемых только этими заменами.
+At each possible additional site of frame $f$, test all 28 pairs. Every
+required frame $g$ with $B(f,g)=0$ contains at least one adjacent site.
+Here we require an orthogonal matching and allow repetitions across the
+unmatched lines. For each of the 64 solutions only the extra frame labels
+$k$ and $h+k$ survive.
 
-| Размерность | Обязательные | Дополнительные, максимум | Всего квадратов | 196 560 + 4 за квадрат |
+## Several planes
+
+[planes.py](planes.py) uses the planes from [assemble.py](assemble.py).
+There is one family in 26D, three in 27D and six in 28D. Each has the
+1,024 required sites described above. Additional squares use the same
+planes. If two families occupy a common site $\beta$, their tail planes
+must be orthogonal. Indeed $\beta$ already contributes 64 and both signs
+of every first-block component and every tail are available independently.
+A single site therefore admits at most $\lfloor d/2\rfloor$ squares in
+tail dimension $d$.
+
+The union of the possible additional frame labels has size two in 26D
+and three in 27D and 28D. Each frame has 32 sites. Multiplying by the
+maximum number of squares per site gives the following sharp limits for
+square replacements alone.
+
+| Dimension | Required squares | Maximum extra squares | Total squares | Points at 196,560 plus four per square |
 |---:|---:|---:|---:|---:|
-| 26 | 1 024 | 64 | 1 088 | 200 912 |
-| 27 | 3 072 | 96 | 3 168 | 209 232 |
-| 28 | 6 144 | 192 | 6 336 | 221 904 |
+| 26 | 1,024 | 64 | 1,088 | 200,912 |
+| 27 | 3,072 | 96 | 3,168 | 209,232 |
+| 28 | 6,144 | 192 | 6,336 | 221,904 |
 
-Квадраты с одной β расходуют непересекающиеся исходные оси, поскольку между их первыми компонентами тоже необходима ортогональность. Пересечений удалений в этой таблице нет. Файлы core26.npz, core27.npz и core28.npz достигают границ. Полные рекордные примеры используют также другие виды точек и не обязаны брать максимум квадратов.
+Squares at the same $\beta$ use disjoint sets of original axes, since
+their first-block components must also be orthogonal. Thus the removals
+in the table are disjoint. The files [core26.npz](core26.npz),
+[core27.npz](core27.npz) and [core28.npz](core28.npz) attain the bounds.
+The full configurations use other types of points as well, so they may
+use fewer squares.

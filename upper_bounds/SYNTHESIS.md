@@ -1,7 +1,9 @@
 # Upper bounds from consistent counts of local configurations
 
-**30 December 2026.** We lowered 43 entries of our [December 29 table](LAYERS.md)
-without fitting new polynomials. Six changes come from testing the same
+**30 December 2026.** We lowered 43 entries from December 29
+without fitting new polynomials. The starting values come from the
+[refined certificates in 25–48D](REFINED.md) and the [December 29
+height calculations in 49–96D](LAYERS.md). Six changes come from testing the same
 matrices at smaller cardinalities. The other 37 use the fact that a single
 list of neighbors must satisfy all the counts for nested caps. All bounds
 are for unrestricted spherical codes. The [current table](EXTENDED.md) and

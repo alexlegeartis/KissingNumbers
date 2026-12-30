@@ -6,7 +6,7 @@ Every number below is an integer upper bound, with no symmetry assumption.
 The [December 30 analysis](SYNTHESIS.md) lowers six entries with fixed
 matrices and 37 with shared counts. The [comparison with one Pfender
 function](PFENDER.md) covers every entry.
-The [CSV file](bounds_9_96.csv) includes all 87 requested dimensions.
+The [CSV file](bounds_9_96.csv) lists the comparison for each dimension.
 It uses Kremer in 9D and 10D, Gu in 11D and 12D, the 25 December bounds from 13D through
 48D and the pure two-point LP floor thereafter. The first table below
 also isolates the changes since the first coupled 48D release at 834,580,000.
@@ -17,7 +17,7 @@ also isolates the changes since the first coupled 48D release at 834,580,000.
   each of the previous fourteen upper bounds.
 - **25–48D**. The [refined coupled certificates](REFINED.md) with the
   [six smaller targets](reused_25_48.json) improve the
-  [25 December comparison](../README.md#unrestricted-records).
+  [25 December comparison](../common/cohn_20261225.json).
 - **49–96D**. [Nested cap counts](SYNTHESIS.md#nested-cap-counts) lower 37 of the
   [December 29 bounds](LAYERS.md) with the same polynomials. All 48 rows beat
   the best pure two-point polynomial bound

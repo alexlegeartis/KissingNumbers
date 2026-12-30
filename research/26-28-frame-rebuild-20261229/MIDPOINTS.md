@@ -1,35 +1,72 @@
-# Проверка одиночного добавления
+# Can we add one point with a midpoint projection?
 
-Для каждого из трёх файлов code26.npz, code27.npz и code28.npz фиксируем все строки. Проверяем точку с первыми 24 координатами (u+v)/2 для **любых двух различных** векторов u и v стандартной оболочки Лича и любым вещественным хвостом x необходимой длины. Масштаб тот же, что в [доказательстве для квадратов](PROOF.md). Результат относится к этим трём файлам. Он оставляет открытыми другие проекции и совместные замены.
+Fix every row of each of [code26.npz](code26.npz), [code27.npz](code27.npz)
+and [code28.npz](code28.npz). We rule out a single extra point with first
+24 coordinates $(u+v)/2$ for **any two distinct vectors** $u,v$ of the
+standard Leech shell and an arbitrary real tail $x$ of the required length.
+We use the scale of the [square replacement proof](PROOF.md). This result
+concerns the three specified files. Other projections and simultaneous
+replacements remain open.
 
-## Сокращение перебора
+## Reducing the search
 
-Квадрат длины хвоста равен (128−u·v)/2. По полюсам ±8eᵢ±8eⱼ получаем |xᵢ|+|xⱼ|≤8 для всех i≠j. Пусть a — наибольшая абсолютная координата и d — число хвостовых координат. Если a≤4, квадрат длины не превосходит 16d≤64. При a≥4 он не превосходит a²+(d−1)(8−a)². Максимум этой строго выпуклой функции на [4,8] достигается на конце и равен 64.
+The squared tail length is $(128-u\cdot v)/2$. The poles
+$\pm 8e_i\pm 8e_j$ impose $|x_i|+|x_j|\le8$ for every $i\ne j$.
+Let $a$ be the largest absolute coordinate and $d$ the tail dimension.
+For $a\le4$ the squared length is at most $16d\le64$. For $a\ge4$
+it is at most $a^2+(d-1)(8-a)^2$. This strictly convex function on
+$[4,8]$ has maximum 64 at an endpoint.
 
-Равенство возможно только на осях ±8eᵢ и, в четырёхмерном хвосте, на векторах (±4,±4,±4,±4). Для каждого такого хвоста в файле есть 48 точек с этим же хвостом. Их первые компоненты замкнуты относительно отрицания и порождают всё пространство первых 24 координат. Совместимость с ними требует нулевую первую компоненту новой точки, тогда как её квадрат длины должен быть 64. Остаются только u·v=32 или 64 по спектру произведений оболочки. Кратность всех произведений 32 и верхнюю границу 64 для различных точек проверяет [audit.py](audit.py). Произведение середины с каждым концом превышает 64. Поэтому оба конца обязаны отсутствовать на экваторе.
+Equality is possible only on the axes $\pm8e_i$ and, for $d=4$, at
+$(\pm4,\pm4,\pm4,\pm4)$. Each such tail occurs in 48 rows of the
+corresponding file. Their heads are closed under negation and span the
+first 24 coordinates. Compatibility with them forces the new head to
+vanish, although its squared length must be 64.
 
-## Проекционные оценки
+The shell's inner product spectrum now leaves $u\cdot v=32$ or $64$.
+[audit.py](audit.py) checks divisibility of the inner products by 32 and
+the upper bound 64 for distinct points. The midpoint has inner product
+greater than 64 with each endpoint, so both endpoints must be absent
+from the equator.
 
-Рассмотрим уже имеющиеся строки (w,t) и (w,−t). По всем таким w для данного t положим
+## Projection bounds
+
+For each tail $t$ consider the existing pairs of rows $(w,t),(w,-t)$.
+Maximize over the corresponding heads to define
 
 $$
 c(t)=64-\max_w \frac{(u+v)\cdot w}{2}.
 $$
 
-Нужно |x·t|≤c(t). Отбрасываем отрицательные границы. В каждой из двух групп хвостов квадрата длины m=32 или m=64 выбираем представителей T без повторения противоположных направлений. В проверявшихся файлах выполняется равенство
+We require $|x\cdot t|\le c(t)$. A negative value of $c(t)$ excludes
+the candidate. For each squared length $m\in\{32,64\}$ choose one
+representative of each antipodal pair of tails to form $T$. In the
+supplied files these representatives satisfy
 
 $$
 \sum_{t\in T}tt^\top = \frac{m |T|}{d} I.
 $$
 
-Следовательно, сумма квадратов c(t) не меньше m|T|‖x‖²/d. Ту же проверку можно делать по любому ортогональному базису из этих хвостов.
+Consequently $\sum_{t\in T} c(t)^2\ge m|T|\|x\|^2/d$. We can also apply
+this test to any orthogonal basis drawn from the tails of a given length.
 
-[probe.py](probe.py) проверяет входные условия, в том числе наличие обоих знаков и матричные равенства, и генерирует таблицу произведений u·w/16. Числа целые, их модули не превосходят шести. Для каждого t есть хотя бы одна пара противоположных w, поэтому при дополнении таблицы нулями максимум не меняется. [probe.cpp](probe.cpp) считает целочисленные ограничения и проверяет обе суммы квадратов для всех пар.
+[probe.py](probe.py) checks the input conditions, including both signs
+and the matrix identities, and tabulates the products $u\cdot w/16$.
+They are integers of absolute value at most six. For each $t$ there is
+at least one antipodal pair of heads, so padding the table with zeros
+preserves the maximum. [probe.cpp](probe.cpp) computes the integer
+constraints and tests both sums of squares for every pair.
 
-| Размерность | Пропущено на экваторе | Пар с произведением 32 | Пар с произведением 64 | Пар после двух проверок |
+| Dimension | Missing equatorial points | Pairs with product 32 | Pairs with product 64 | Pairs passing both tests |
 |---:|---:|---:|---:|---:|
-| 26 | 4 542 | 2 208 357 | 379 381 | 413 |
-| 27 | 13 248 | 20 856 320 | 2 835 494 | 0 |
-| 28 | 25 880 | 81 446 656 | 10 599 792 | 256 |
+| 26 | 4,542 | 2,208,357 | 379,381 | 413 |
+| 27 | 13,248 | 20,856,320 | 2,835,494 | 0 |
+| 28 | 25,880 | 81,446,656 | 10,599,792 | 256 |
 
-Для 28D все 256 пар исключаются проверками на ортогональных базисах. Для 26D в каждом из 413 случаев квадрат нормы равен 32, и обе координаты по модулю не превышают 4. Остаются четыре хвоста с координатами ±4. После проверки обычных целочисленных строк остаются 698 точек. Каждую исключает хотя бы один из 190 длинных лучей. Для положительного произведения с лучом r нарушение проверяется точным сравнением квадрата произведения с 32‖r‖².
+In 28D the orthogonal basis tests exclude all 256 remaining pairs.
+In 26D each of the 413 pairs requires a tail of squared norm 32 with
+both coordinates at most four in absolute value. This leaves four tails
+$(\pm4,\pm4)$. Checking the fixed integer rows leaves 698 candidate points.
+At least one of the 190 long rays excludes each of them. For a positive
+dot product with a ray $r$, we certify the violation by comparing the
+square of the dot product with $32\|r\|^2$ using exact arithmetic.

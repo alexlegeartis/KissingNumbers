@@ -109,6 +109,8 @@ These tables preserve the comparisons used at release. The main tables follow ev
 
 The figure compares the latest upper bounds with the August table in 1–48D and the two-point LP floors in 49–96D. Only decreases of at least one sphere count. The release comparisons below use more recent starting values.
 
+**30 December 2026.** The [current table](upper_bounds/EXTENDED.md) includes six smaller targets in 25–48D and 37 improved bounds in 49–96D relative to December 29. The [proof](upper_bounds/SYNTHESIS.md) explains the changes. The tables below preserve the targets and comparisons used on their original release dates.
+
 **27 December 2026.** We lowered the previous upper bounds in **39 dimensions**, covering 9–48D except 24D. In **48D** the upper bound fell from **846,960,383** to **834,570,813**, a decrease of **12,389,570 (1.462828%)**.
 
 In **9D** the [new proof](upper_bounds/NEIGHBORS.md) improves the [previous bound](upper_bounds/COMMON.md) from **361 to 360**. It checks two inequalities for projected neighborhoods in 8D and combines them with a 9D inequality on triples. The [parallel checker](upper_bounds/FAST.md) covers every dimension from 9 to 96, including the known sharp 24D bound on request.

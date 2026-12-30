@@ -1,18 +1,28 @@
-# Перестройка больших слоёв в 26–28 измерениях
+# Rebuilding large layers in dimensions 26–28
 
-Все три примера достигают [табличных нижних границ](https://cohn.mit.edu/kissing-numbers/). Строгого улучшения нет. Новые конфигурации отличаются от соответствующих исходных примеров даже с точностью до изометрии.
+All three configurations match the [tabulated lower bounds](https://cohn.mit.edu/kissing-numbers/)
+as of 29 December 2026. Each is nonisometric to its own starting configuration.
+The sizes are unchanged.
 
-| Файл | Точек | Заменено строк квадрата нормы 128 | Контактов под углом 60° | Проверено пар |
+| File | Points | Rows of squared norm 128 replaced | Contacts at 60° | Pairs checked |
 |---|---:|---:|---:|---:|
-| [code26.npz](code26.npz) | 201 236 | 12 288 | 441 261 215 | 20 247 863 230 |
-| [code27.npz](code27.npz) | 210 108 | 36 864 | 424 289 038 | 22 072 580 778 |
-| [code28.npz](code28.npz) | 225 072 | 73 728 | 407 000 704 | 25 328 590 056 |
+| [code26.npz](code26.npz) | 201,236 | 12,288 | 441,261,215 | 20,247,863,230 |
+| [code27.npz](code27.npz) | 210,108 | 36,864 | 424,289,038 | 22,072,580,778 |
+| [code28.npz](code28.npz) | 225,072 | 73,728 | 407,000,704 | 25,328,590,056 |
 
-В 26D отдельно подобраны 190 направлений переменной длины. Количество заменённых строк посчитано в общей системе координат. Выбраны варианты с нулевым пересечением как старых и новых подъёмов, так и удаляемых для них точек. В 28D заменены 49 152 подъёма и возвращены на экватор 24 576 ранее удалённых точек с одновременным удалением других 24 576.
+We counted replacements in a common coordinate system. The old and new lifts
+are disjoint, as are the two sets of equatorial points removed to accommodate
+them. In 28D we replaced 49,152 lifts and restored 24,576 equatorial points,
+removing 24,576 others. In 26D we also fitted 190 directions represented by
+vectors of varying lengths.
 
-## Как читать координаты
+## Reading the coordinates
 
-В каждом файле NPZ массив `fixed` состоит из целых векторов квадрата длины 128. Массив `rays` содержит остальные целые направления. В 27D и 28D он пуст. Первые 24 координаты даны в исходной системе Лича. Позиции октады I перечислены в [geometry.py](geometry.py). Для получения единичных векторов нормируйте каждую строку отдельно.
+In each code file, `fixed` contains integer vectors of squared norm 128.
+The integer directions in `rays` account for the remaining points. This
+array is empty in 27D and 28D. The first 24 coordinates use the original
+Leech lattice coordinates. [geometry.py](geometry.py) lists the indices of
+the octad $I$. Normalize each row separately to obtain unit vectors.
 
 ```python
 import numpy as np
@@ -21,35 +31,88 @@ with np.load('code26.npz', allow_pickle=False) as data:
 x /= np.linalg.norm(x, axis=1, keepdims=True)
 ```
 
-Для проверки границы 60° используйте исходные целые числа. В [check.cpp](check.cpp) все пары строк квадрата нормы 128 проверяются целочисленно. [verify.py](verify.py) проверяет остальные пары со строгим запасом. Скалярные произведения с длинными строками представляются точно в binary64 благодаря проверке границы на произведение норм. Между длинными строками используется целочисленная арифметика произвольной точности.
+Use the original integers to check the 60° constraint. [check.cpp](check.cpp)
+checks every pair of rows of squared norm 128 using integer arithmetic.
+[verify.py](verify.py) proves strict separation for all other pairs. A bound
+on the product of the norms guarantees exact binary64 dot products between
+a ray and a fixed row. The check between two rays uses arbitrary-precision
+integers.
 
-## Почему это разные конфигурации
+## Distinguishing the configurations
 
-Сравнение `verify.py --before` восстанавливает вариант до смены больших слоёв по полю `prior` из файлов background. Число точек с данным количеством контактов сохраняется при изометрии.
+The number of points of any given contact degree is invariant under isometries.
+The `--before` option in [verify.py](verify.py) reconstructs the earlier layers
+from the `prior` field of each background file. One degree in each dimension
+already distinguishes the two configurations.
 
-| Размерность | Контактов у точки | Таких точек до замены | После замены |
+| Dimension | Contacts per point | Points before | Points after |
 |---:|---:|---:|---:|
-| 26 | 4 473 | 5 634 | 5 894 |
-| 27 | 1 434 | 0 | 2 016 |
-| 28 | 1 553 | 512 | 4 160 |
+| 26 | 4,473 | 5,634 | 5,894 |
+| 27 | 1,434 | 0 | 2,016 |
+| 28 | 1,553 | 512 | 4,160 |
 
-В 26D исходный вариант для этого сравнения получен из набора с 1 408 подвижными точками. Перед сменой слоя 1 218 точек с малыми наклонами возвращены на экватор. Фон сохранён в [background26.npz](background26.npz), исходные направления для подбора остальных 190 точек — в [seed.npy](seed.npy). Для каждого варианта заново подбирались и округлялись 190 длинных лучей. В 27D основой служат [координаты Таханова из локального архива проекта](../dim27_discrete_20261121/data/). В 28D основа — предшествующий пример balanced.bin, приведённый к исходной системе Лича. Его число контактов равно 406 994 560. Для каждого сравнения обе версии воспроизводятся без внешних данных.
+* **26D.** We started with 1,408 movable points. Before replacing the layer,
+  we returned the 1,218 points with small inclinations to the equator.
+  [background26.npz](background26.npz) stores the background and
+  [seed.npy](seed.npy) the starting directions for the remaining 190 points.
+  We fitted and rounded the 190 rays separately for each configuration.
+* **27D.** We used [Takhanov's coordinates in the project archive](../dim27_discrete_20261121/data/).
+* **28D.** The starting configuration is the earlier `balanced.bin` example
+  expressed in the original Leech coordinates. It has 406,994,560 contacts.
 
-## Что удалось классифицировать
+All inputs needed to reproduce both sides of each comparison are included.
 
-[Доказательство](PROOF.md) относится к квадратам на октаде при обязательном заполнении указанных групп позиций. Даже если все 1 024 позиции одной серии выбирают две исходные оси и непрерывный угол поворота независимо, остаются ровно 64 способа выбрать пары осей. [planes.py](planes.py) проверяет это для каждой использованной серии. При добавлении произвольных дополнительных квадратов в тех же плоскостях максимумы составляют 1 088, 3 168 и 6 336 квадратов соответственно. Точные примеры записаны в [core26.npz](core26.npz), [core27.npz](core27.npz) и [core28.npz](core28.npz). В этих трёх примерах применялась только замена квадратами.
+## Classification and scope
 
-Для полных конфигураций с внешними слоями задаём каждой серии её исходную пару направлений. У каждой серии есть 64 варианта. [families.py](families.py) перебирает все совместимые комбинации. В [assemble.py](assemble.py) функция compatible проверяет пары серий сразу по максимумам произведений в каждом блоке. Максимум по позициям второго блока равен 64 для одинаковых имён, иначе 32−16B. Первый блок даёт 32 для совпадающих линий и 16B в остальных случаях. Знаки независимы, поэтому добавляем модуль произведения хвостов. Если две серии используют одни позиции, ортогональность первых линий гарантирует непересечение удаляемых осей.
+The [proof](PROOF.md) concerns square replacements on an octad with specified
+sets of sites occupied. Each of the 1,024 required sites in a family can
+choose its own pair of original axes and its own continuous rotation angle.
+Exactly 64 assignments of unordered axis pairs remain. [planes.py](planes.py)
+checks this for every family used here. Allowing extra squares anywhere in
+the same planes gives the following sharp limits for constructions using
+square replacements alone.
 
-[audit.py](audit.py) проверяет семейства целиком. Сохраняемые в фоне точки экватора принадлежат оболочке вне изменяемых групп. Каждая новая голова есть середина отрезка между двумя удалёнными точками. Поэтому для остальных точек оболочки предел следует из двух исходных неравенств. Для каждого f проверяются максимумы по всем новым головам и по всем восстанавливаемым точкам против остальных фоновых строк. Внутри серии отдельно проверяются продукты первых линий на одном направлении хвоста. На разных направлениях хвосты ортогональны, а за пределами одной позиции сумма произведений в двух блоках не превосходит 64. В 26D дополнительно все длинные строки каждого варианта проверяются против его полного набора.
+| Dimension | Maximum squares | Attaining example |
+|---|---:|---|
+| 26 | 1,088 | [core26.npz](core26.npz) |
+| 27 | 3,168 | [core27.npz](core27.npz) |
+| 28 | 6,336 | [core28.npz](core28.npz) |
 
-Получено 64, 4 096 и 163 584 различных координатных набора соответственно. Эти числа не являются заявлением о попарной неизометричности. В каждом случае выбранный пример отличается от соответствующего исходного по таблице выше.
+For the full configurations with outer layers, we fix each family's original
+pair of tail directions. [families.py](families.py) enumerates compatible
+combinations of the 64 choices per family. The function `compatible` in
+[assemble.py](assemble.py) tests two families by maximizing the dot product
+in each block. The second block contributes 64 for equal frame labels and
+$32-16B(f,g)$ otherwise. The first contributes 32 for equal lines and
+$16B(p,q)$ otherwise. Independent signs allow us to add the absolute dot
+product of the tails. When two families share sites, orthogonality of the
+first-block lines ensures that they remove disjoint sets of original axes.
 
-[Отдельная проверка](MIDPOINTS.md) исключает в трёх выбранных полных примерах любое одиночное добавление с проекцией в середину отрезка между двумя различными точками оболочки Лича и произвольными вещественными последними координатами.
+[audit.py](audit.py) checks entire families. The retained equatorial
+background points lie on the shell outside the groups being changed.
+Each new head is the midpoint of two removed points, so the two original
+inequalities imply the bound against every other shell point. For each
+frame $f$ the audit maximizes the products of all new heads and all restored
+points against the remaining background rows. Within one family it checks
+first-block products separately for each common tail direction. For distinct
+tail directions the tails are orthogonal, and at different sites the two
+other blocks together contribute at most 64. In 26D the audit also checks
+the rays of each choice against its full configuration.
 
-## Воспроизведение
+This gives 64, 4,096 and 163,584 distinct coordinate sets respectively.
+The degree comparison above distinguishes each selected example from its
+own starting configuration. The count is for coordinate sets. It gives no count of isometry classes.
 
-Достаточно Python 3.10+, NumPy и g++ с C++17 и OpenMP. В каталоге архива выполните команды ниже. Указанная привязка оставляет процессор 127 свободным на машине со 128 логическими процессорами. На другой машине выберите доступный диапазон.
+A [separate check](MIDPOINTS.md) rules out adding a single point to any of
+the three selected full configurations if its projection is the midpoint
+of two distinct Leech shell points. The tail coordinates may be arbitrary
+real numbers.
+
+## Reproduction
+
+Use Python 3.10+, NumPy and g++ with C++17 and OpenMP. Run these commands
+from this directory. The example reserves CPU 127 on a host with 128 logical
+CPUs. Adjust the affinity and thread counts to suit your host.
 
 ```sh
 sha256sum -c SHA256SUMS
@@ -59,8 +122,15 @@ taskset -c 0-126 python -B planes.py
 taskset -c 0-126 python -B probe.py --threads 16
 ```
 
-Для независимой проверки только шести файлов координат достаточно первой и второй команд без флага `--before`. Протоколы находятся в [verify.log](verify.log), [audit.log](audit.log), [planes.log](planes.log) и [probe.log](probe.log).
+To check just the six coordinate files, use the first two commands and
+omit `--before`. The saved logs are [verify.log](verify.log),
+[audit.log](audit.log), [planes.log](planes.log) and [probe.log](probe.log).
 
-Команда `python -B families.py` заново собирает и перезаписывает шесть файлов координат. Для повторного численного поиска длинных строк можно отдельно запустить на Linux `python -B fit.py --threads 8` с установленным SciPy. Она создаёт файл fitted.npy в порядке каталога. При проверке готовых координат численный поиск не нужен.
+Running `python -B families.py` rebuilds and overwrites all six coordinate
+files. To repeat the optional numerical search for rays on Linux, install
+SciPy and run `python -B fit.py --threads 8`. This writes `fitted.npy` in
+catalog order. Verification of the supplied coordinates is independent of
+that search.
 
-Генератор оболочки, базис меток и исходные данные происходят из проекта KissingNumbers. Лицензия приведена в [LICENSE](LICENSE).
+The shell generator, label basis and input data come from KissingNumbers.
+See the [license](LICENSE).

@@ -249,11 +249,11 @@ These dimensions have at least two contributors. Shares count strict changes fro
 
 ## Upper bounds
 
-**This project set the current record in all 87 dimensions.**
+**Among the sources reviewed, this project first attained the best upper bound in all 87 dimensions.**
 
 [Full history](records/UPPER.md#by-dimension) &emsp; [CSV](records/upper-chronology.csv) &emsp; [Contributors](records/UPPER.md#spheres-excluded) &emsp; [Shares CSV](records/upper-shares.csv)
 
-The [December 30 analysis](upper_bounds/SYNTHESIS.md) lowers 43 entries from December 29. All 87 bounds beat the [Delsarte LP with one Pfender function](upper_bounds/PFENDER.md) over all degrees.
+The [current table](upper_bounds/EXTENDED.md) includes [43 improvements since December 29](upper_bounds/SYNTHESIS.md). All 87 bounds beat the [Delsarte LP with one Pfender function](upper_bounds/PFENDER.md) over all degrees.
 
 Only reductions of at least one sphere count. **Gap closed** divides the project’s reduction by the difference between the starting upper bound and the current lower bound linked under the dimension.
 
@@ -357,6 +357,8 @@ For 49–96D we use the integer floor of the best Delsarte two-point linear prog
 
 ## Recent updates
 
+**30 December 2026.** [Nested cap counts and smaller cardinality tests](upper_bounds/SYNTHESIS.md) lower **43 upper bounds** from December 29. The bound in 48D fell from 834,570,813 to **834,569,616**. The [replay instructions](upper_bounds/README.md#replay) cover the full table and the comparison with one Pfender function.
+
 **30 December 2026.** [Four E8 blocks](verifications/improved/dim36-e8-line-exchange/) give **547,720 in 36D** (+304). [Seventeen tail lines](verifications/improved/dim37-orthogonal-tails/) give **602,192 in 37D** (+836). [A linked double circulant](verifications/improved/dim38-39-linked-qr48/) raises **39D to 1,017,236** (+1,024).
 
 [Binary support and sign exchanges](verifications/improved/dim59-68-sign-exchanges/) give gains of 1.89% to 7.24% across **59–68D**. [Ternary phases from Meadows codes](verifications/improved/dim86-90-ternary-phases/) improve **86–88D and 90D**. [All 72 E6 heads](verifications/improved/dim94-e6-transversal/) raise **94D** to **78,452,051,192** (+5.79%).
@@ -374,8 +376,7 @@ Run `python3 records/build.py` to refresh both comparison tables, figures, contr
 For the [unrestricted upper bounds](#upper-bounds), run these commands from the repository root with Python 3.10+ and a C++17 compiler supporting `__int128`. All [proof inputs](upper_bounds/README.md#sources) are included.
 
 ```sh
-python -B -S -m upper_bounds --jobs 12 9 10 11 12 13 14 15 16
-python -B -S -m upper_bounds --jobs 40    # all 87 bounds in the CSV
+python -B -S -m upper_bounds --jobs 8     # all 87 bounds and LP comparisons
 python -B -S -m upper_bounds 16 23        # two examples
 python -B -S -m upper_bounds --reference  # 30 comparison certificates
 ```

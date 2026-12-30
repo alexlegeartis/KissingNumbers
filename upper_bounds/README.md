@@ -1,31 +1,52 @@
 # Unrestricted kissing bounds in 9–96D except 24D
 
-The [December 30 analysis](SYNTHESIS.md) proves 43 decreases from
-the December 29 table and tests which terms are needed at fixed coefficients.
-Every entry in [the table](bounds_9_96.csv) beats the [Delsarte LP with one
-Pfender function](PFENDER.md) in all degrees. A full replay checks both results.
+The [current table](EXTENDED.md) gives 87 verified integer upper bounds
+for unit vectors with distinct inner products at most $1/2$. No symmetry
+assumption is needed. The sharp 24D polynomial is a separate control.
 
-The [comparison table](../README.md#unrestricted-records) gives 39 strict decreases. The comparison uses Gu in 11D and 12D and Kremer in 9–10D and 13–48D, excluding 24D.
-The [extension](EXTENDED.md) lists 87 verified bounds, including the
-[9D upper bound of 360](NEIGHBORS.md),
-[adaptive bisector bounds in 10–23D](ADAPTIVE.md),
-[fixed-matrix bounds in 25–48D](SYNTHESIS.md#fixed-matrices) and
-[bounds using nested caps](SYNTHESIS.md#nested-cap-counts) in 49–96D.
+[Bounds CSV](bounds_9_96.csv) · [Proof and controlled comparisons](SYNTHESIS.md) · [LP comparison CSV](pfender.csv) · [History](../records/UPPER.md#by-dimension)
+
+## Changes on 30 December 2026
+
+The [December 30 analysis](SYNTHESIS.md) lowers **43** of the December 29
+bounds at fixed polynomial coefficients. In 48D the bound falls from
+834,570,813 to **834,569,616**. In 89D it falls from 601,597,427,012,275
+to **601,597,407,418,662**.
+
+| Dimensions | Proof | Decreases since December 29 |
+|---|---|---:|
+| 9 | [Projected neighborhoods](NEIGHBORS.md) | 0 |
+| 10–23 | [Adaptive bisector inequalities](ADAPTIVE.md) | 0 |
+| 25–48 | [Reusing the matrices at smaller cardinalities](SYNTHESIS.md#fixed-matrices) | 6 |
+| 49–96 | [Nested cap counts and two-coordinate projections](SYNTHESIS.md#nested-cap-counts) | 37 |
+
+In every row the integer bound is strictly below the floor of the best
+[Delsarte LP with one Pfender function](PFENDER.md) over all degrees.
+The rational measures bound what this LP can prove. They do not give
+lower bounds on the sizes of actual codes.
 
 ## Replay
 
-Use Python 3.10+ and a C++17 compiler supporting `__int128` (GCC or Clang).
-From the repository root, these commands verify the full matrices, the complete
-results table, the 30 comparison certificates and small positive and negative controls.
+From the repository root, use Python 3.10+ and a C++17 compiler supporting
+`__int128` (GCC or Clang). Choose a worker count suitable for the machine.
+The first command verifies all 87 bounds and all 87 LP comparisons.
+The second checks a sample across the different methods.
 
 ```sh
-python -B -S -m upper_bounds --jobs 40 $(seq 9 23)
-python -B -S -m upper_bounds 17 18 48 72 96
-python -B -S -m upper_bounds --initial 40 41 42 43 44 45 46 47 48
-python -B -S -m upper_bounds --jobs 40
-python -B -S -m upper_bounds --reference
-python -B -S -m unittest upper_bounds.test_certificates upper_bounds.test_bands upper_bounds.test_layers upper_bounds.test_bisectors upper_bounds.test_neighbors
+python -B -S -m upper_bounds --jobs 8
+python -B -S -m upper_bounds --jobs 4 9 18 48 72 89
 ```
+
+### Additional checks
+
+| Command | What it checks |
+|---|---|
+| `python -B -S -m upper_bounds --compact --jobs 8` | The same bounds with shorter global coefficients |
+| `python -B -S -m upper_bounds.ablation` | [154 removals and 39 smaller targets](obstructions.csv) on both coefficient grids |
+| `python -B -S -m upper_bounds.study --jobs 8` | [18 controlled calculations per dimension](ranked.csv) in 49–96D |
+| `python -B -S -m upper_bounds.pfender` | The [all-degree comparison](PFENDER.md) using the supplied table |
+| `python -B -S -m upper_bounds 24` | The sharp 24D upper bound of 196,560 |
+| `python -B -S -m unittest upper_bounds.test_synthesis` | Small exact checks of the new arguments |
 
 The [reader](__main__.py) uses the Python standard library and compiles
 one temporary executable with `CXX` (default `c++`).
@@ -41,6 +62,8 @@ Use `--before-layers` to replay the [December 27 bounds](PROJECTED.md) in 49–9
 Use `--before-projection` to replay the December 26 bounds in that range.
 Use `--before-refinement` for the earlier 25–96D bounds.
 Use `--before-transfer` for the earlier 10–23D and 25–96D bounds.
+
+## Earlier certificates
 
 The proofs and comparison below describe the **earlier 30 bounds** (`--legacy`).
 Use `--initial` for the first certificate of that release.
@@ -267,8 +290,8 @@ entire continuous domain independently of the search.
 
 ## Sources
 
-The [upper bounds table](../README.md#unrestricted-records) compares the new
-certificates with [Chance Kremer’s 17 December 2026 bounds](https://github.com/calistra-labs/calistra-math-proofs/tree/ed6b6ad2b93a44d1bd4b8960de01589a9558e0ce/kissing-upper-bounds).
+The [December release table](../RELEASE_COMPARISONS.md#unrestricted-records)
+compares the earlier certificates with [Chance Kremer’s 17 December 2026 bounds](https://github.com/calistra-labs/calistra-math-proofs/tree/ed6b6ad2b93a44d1bd4b8960de01589a9558e0ce/kissing-upper-bounds).
 The [earlier derivation](https://github.com/calistra-labs/calistra-math-proofs/blob/ed6b6ad2b93a44d1bd4b8960de01589a9558e0ce/kissing-upper-bounds/december-17/derivation.md)
 builds on [Qiyuan Gu’s retained contributions](https://doi.org/10.5281/zenodo.25225801).
 The [25 December snapshot](../common/cohn_20261225.json) agrees on all
