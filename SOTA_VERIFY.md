@@ -1,5 +1,11 @@
 # Verification of repository constructions
 
+30 December 2026 — [Exchanging root products on individual E8 lines](verifications/improved/dim36-e8-line-exchange/) raises **36D to 547,720** (+304). With 157,048 specified points fixed, this attains the maximum for four doubled E8 blocks and an arbitrary real four-dimensional tail.
+
+30 December 2026 — [Seventeen tail lines](verifications/improved/dim37-orthogonal-tails/) raise **37D to 602,192** (+836). The new frame supports 34 groups of 4,096 points. A separate [conditional bound](verifications/improved/dim37-orthogonal-tails/BOUND.md) permits simultaneous changes to 271,568 points.
+
+30 December 2026 — [Centering the QR48 heads](verifications/improved/dim38-39-linked-qr48/) preserves **775,548 in 38D**. A double circulant raises **39D to 1,017,236** (+1,024). Each added point touches 552 dense points.
+
 30 December 2026 — [Binary support and sign exchanges](verifications/improved/dim59-68-sign-exchanges/) raise all ten bounds in **59–68D**. The largest relative gain is **7.238% in 63D**, reaching **256,280,626**. The new 68D construction has **523,992,248** points.
 
 30 December 2026 — [Ternary phases from Meadows codes](verifications/improved/dim86-90-ternary-phases/) improve **86–88D and 90D**. With 10,206 phases on each of 130,944 supports, **90D** reaches **22,257,594,908** after rechecking the smaller layers.
@@ -590,11 +596,12 @@ not a new mathematical verification. All commands require assertions enabled.
 | 40 | Self-contained exact QR enumeration, octad/support and signed-star checks, root ledger, and radical daughter angles | Python 3, NumPy 2.0+ |
 | 26 | 27D section, exact rational kernel, and every unordered exterior pair with `--full` | NumPy |
 | 32 | Rebuild the frame, 531 extra words and the split triangles. Remove eight points from a single edge and check all product pairs. [Compare with the earlier code](verifications/improved/dim32-e8-trimmed-triangle/) using `--compare` | Python 3.10+ and NumPy. Optional C++17 coordinate replay |
-| 38–39 | Reconstruct the QR48 shortening, test all translate differences and check the octad and root products | Python 3.10+ |
+| 38–39 | Check centered QR48 layers and the 39D double circulant, including projection distances, the real-tail bound and the 552 contacts per new point | Python 3.10+. Optional C++20 coordinate replay |
 | 33 | Reconstruct the joint exchanges of four-root words and tail triples and verify all product distances | Python 3.10+ and NumPy. Optional C++17 coordinate replay |
 | 34–35 | Refill the signed cycles and check all products, including the longer tails in 34D and six tail lines in 35D | Python 3.10+ and NumPy. Optional C++17 coordinate replay |
-| 36 | Rebuild the reoriented triangles and all twelve tail lines. Check every lift and product pair | Python 3.10+ and NumPy. Optional C++17 coordinate replay |
-| 36–37 | Fresh exact source replay and independent reconstruction of all retained base switches; every added/retained phase and latitude interaction, plus malformed-proof controls | Python 3.9+, NumPy and SymPy; no unverified parent population |
+| 36 | Replay the line exchange and check every lift and product pair | Python 3.10+ and NumPy. Optional C++20 pair and conditional maximum checks |
+| 37 | Check all 35 dense groups in ℤ[√2], 2,570 full octads, three half octads and the star/root exchange | Python 3.10+. Optional NumPy export and C++20 pair check. OR-Tools is used only in the extended conditional maximum proof |
+| 36–37 (earlier construction) | Fresh exact source replay and independent reconstruction of all retained base switches; every added/retained phase and latitude interaction, plus malformed-proof controls | Python 3.9+, NumPy and SymPy; no unverified parent population |
 | 41 | Transfer 150 family cutoffs and verify the replacement of 2,923 directions by 3,031 rays | 42D affine section |
 | 43 | Verify the exchange of 1,037 for 5,054 points, then check 344,529 normalized displacements and all remaining close pairs exactly | Shell counts and separation of the 438 parent families from `dim43-45-rebuilt-sections/verify43.py` |
 | 42 | Check the replacement of 44,851 points by 47,795 rays, including products with the six pure heads | 42D affine section |

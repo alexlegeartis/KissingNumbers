@@ -1,0 +1,17 @@
+[
+  {
+    "dimension": 37,
+    "comparison": 601356,
+    "lower_bound": 602192,
+    "gain": 836,
+    "dense": 270336,
+    "full_supports": 2570,
+    "partial_points": 192,
+    "star_banks": 15,
+    "root_edges": 616,
+    "pairs": 181317301336,
+    "contacts": 499376288,
+    "antipodes": 301096,
+    "raw_int8_sha256": "0861809d3cfc1efc26a2e00f396e977bcb50188dd704991a2875c787ba47c541"
+  }
+]

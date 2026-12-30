@@ -213,7 +213,9 @@ For 49–96D we use the integer floor of the best Delsarte two-point linear prog
 
 ## Recent updates
 
-**30 December 2026.** The new constructions improve 15 lower bounds. [Binary support and sign exchanges](verifications/improved/dim59-68-sign-exchanges/) give gains of 1.89% to 7.24% across **59–68D**. [Ternary phases from Meadows codes](verifications/improved/dim86-90-ternary-phases/) improve **86–88D and 90D**. [All 72 E6 heads](verifications/improved/dim94-e6-transversal/) raise **94D** to **78,452,051,192** (+5.79%).
+**30 December 2026.** [Four E8 blocks](verifications/improved/dim36-e8-line-exchange/) give **547,720 in 36D** (+304). [Seventeen tail lines](verifications/improved/dim37-orthogonal-tails/) give **602,192 in 37D** (+836). [A linked double circulant](verifications/improved/dim38-39-linked-qr48/) raises **39D to 1,017,236** (+1,024).
+
+[Binary support and sign exchanges](verifications/improved/dim59-68-sign-exchanges/) give gains of 1.89% to 7.24% across **59–68D**. [Ternary phases from Meadows codes](verifications/improved/dim86-90-ternary-phases/) improve **86–88D and 90D**. [All 72 E6 heads](verifications/improved/dim94-e6-transversal/) raise **94D** to **78,452,051,192** (+5.79%).
 
 [December results and release comparisons](RELEASE_COMPARISONS.md) &emsp; [All recent updates](RELEASE_COMPARISONS.md#recent-updates) &emsp; [Earlier history](HISTORY.md) &emsp; [Construction registry](RESULTS.md)
 

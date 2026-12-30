@@ -46,6 +46,12 @@ registry offline. The historical baselines used by `floor_for` remain unchanged.
 
 ## Construction notes by dimension
 
+30 December 2026 — [Exchanging root products on individual E8 lines](verifications/improved/dim36-e8-line-exchange/) raises **36D to 547,720** (+304). With 157,048 specified points fixed, this attains the maximum for four doubled E8 blocks and an arbitrary real four-dimensional tail.
+
+30 December 2026 — [Seventeen tail lines](verifications/improved/dim37-orthogonal-tails/) raise **37D to 602,192** (+836). The new frame supports 34 groups of 4,096 points. A separate [conditional bound](verifications/improved/dim37-orthogonal-tails/BOUND.md) permits simultaneous changes to 271,568 points.
+
+30 December 2026 — [Centering the QR48 heads](verifications/improved/dim38-39-linked-qr48/) preserves **775,548 in 38D**. A double circulant raises **39D to 1,017,236** (+1,024). Each added point touches 552 dense points.
+
 30 December 2026 — [Binary support and sign exchanges](verifications/improved/dim59-68-sign-exchanges/) raise all ten bounds in **59–68D**. The largest relative gain is **7.238% in 63D**, reaching **256,280,626**. The new 68D construction has **523,992,248** points.
 
 30 December 2026 — [Ternary phases from Meadows codes](verifications/improved/dim86-90-ternary-phases/) improve **86–88D and 90D**. With 10,206 phases on each of 130,944 supports, **90D** reaches **22,257,594,908** after rechecking the smaller layers.
@@ -291,7 +297,7 @@ common/                   shared modules and the two proofs
   PROOF-kpoint.md         the cross-section method, as numbered lemmas with proofs
 
 verifications/
-  improved/               all 70 claims, 348 packages with earlier constructions retained
+  improved/               all 70 claims, 351 packages with earlier constructions retained
                           available with their original proof data
   recovered/              values already published, re-derived here and claimed nowhere
   superseded/             claims this project made and then lost, and why
@@ -314,7 +320,7 @@ and SHA-256 inventory, before being removed here. The unrestricted bound remains
 `40 <= tau(5) <= 44`.
 
 
-### `verifications/improved/` — 348 packages, 70 dimensions
+### `verifications/improved/` — 351 packages, 70 dimensions
 
 Every current claim is in this tier. The historical 96D ERS evaluation remains
 in `closed/dim96-ers-takeover/`; the new doubled-support construction is larger.
@@ -536,6 +542,9 @@ OPENBLAS_NUM_THREADS=1 python verifications/improved/dim43-45-wider-exchanges/ve
 OPENBLAS_NUM_THREADS=1 python verifications/improved/dim43-45-rebuilt-sections/verify43.py --workers 8
 OPENBLAS_NUM_THREADS=1 python verifications/improved/dim43-coupled-displacements/verify.py --workers 8
 OPENBLAS_NUM_THREADS=1 python verifications/improved/dim45-nine-movable-groups/verify.py --workers 8  # allow 45 GB scratch
+python verifications/improved/dim36-e8-line-exchange/verify.py
+python verifications/improved/dim37-orthogonal-tails/verify.py
+python verifications/improved/dim38-39-linked-qr48/verify.py
 python verifications/improved/dim37-two-octad-extension/verify.py
 python verifications/improved/dim38-39-dodecad/verify.py
 python verifications/improved/dim38-five-sign-cosets/verify.py
@@ -579,7 +588,7 @@ remain tied to its earlier registry scope until the deferred paper update.
 python run_all.py          # 276 scripts, including exact certificate replays
 python run_all.py --changed   # skip jobs whose inputs have not moved since they passed
 python run_all.py --only dim31 # just the jobs whose label or command matches
-python run_all.py --full   # 428 scripts: adds the all-pairs sweep, the
+python run_all.py --full   # 431 scripts: adds the all-pairs sweep, the
                            # negative controls, the class regeneration and the LP brackets
 python run_all.py --list   # what would run, and roughly how long each takes
 python run_all.py --only p48-heads  # October constructions: exact consistency replay

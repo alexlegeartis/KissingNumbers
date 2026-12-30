@@ -2,6 +2,12 @@
 
 > **77–85D correction, 29 December 2026.** [The original lifts](research/gamma72-distance-20261229/) contained pairs at 5/8. [Extra signed Γ72 triples](verifications/improved/dim77-84-gamma72-extra-triples/) in 77–84D and the [first correction](verifications/improved/dim77-85-gamma72-rebuilt/) in 85D now exceed all nine withdrawn figures. **85D reaches 6,300,121,943**.
 
+30 December 2026 — [Exchanging root products on individual E8 lines](verifications/improved/dim36-e8-line-exchange/) raises **36D to 547,720** (+304). With 157,048 specified points fixed, this attains the maximum for four doubled E8 blocks and an arbitrary real four-dimensional tail.
+
+30 December 2026 — [Seventeen tail lines](verifications/improved/dim37-orthogonal-tails/) raise **37D to 602,192** (+836). The new frame supports 34 groups of 4,096 points. A separate [conditional bound](verifications/improved/dim37-orthogonal-tails/BOUND.md) permits simultaneous changes to 271,568 points.
+
+30 December 2026 — [Centering the QR48 heads](verifications/improved/dim38-39-linked-qr48/) preserves **775,548 in 38D**. A double circulant raises **39D to 1,017,236** (+1,024). Each added point touches 552 dense points.
+
 30 December 2026 — [Binary support and sign exchanges](verifications/improved/dim59-68-sign-exchanges/) raise all ten bounds in **59–68D**. The largest relative gain is **7.238% in 63D**, reaching **256,280,626**. The new 68D construction has **523,992,248** points.
 
 30 December 2026 — [Ternary phases from Meadows codes](verifications/improved/dim86-90-ternary-phases/) improve **86–88D and 90D**. With 10,206 phases on each of 130,944 supports, **90D** reaches **22,257,594,908** after rechecking the smaller layers.
@@ -485,10 +491,10 @@ The 28 October fill/correct continuation gives 13290553536 in 96D (+294912 over 
 | 33 | 370 240 | **442 810** | 1.20 | `codes` | [Joint exchanges of four-root words, tail triples and triangle edges on four E8 blocks](verifications/improved/dim33-35-e8-joint-exchanges/) |
 | 34 | 390 980 | **457 348** | 1.17 | `codes` | [Separate sign choices for four factors and for the two endpoints of each cycle edge](verifications/improved/dim31-35-e8-signed-cycles/) |
 | 35 | 415 308 | **486 996** | 1.17 | `codes` | [Separate sign choices for four factors and for the two endpoints of each cycle edge](verifications/improved/dim31-35-e8-signed-cycles/) |
-| 36 | 484 760 | **547 416** | 1.13 | `codes` | [Reoriented triangles on four E8 blocks and twelve D4 lines](verifications/improved/dim36-e8-reoriented-triangles/) |
-| 37 | 500 008 | **601 356** | 1.20 | `codes` | [Exchange 57 octads for 59 and reselect the stars](verifications/improved/dim37-two-octad-extension/) |
-| 38 | 566 652 | **775 548** | 1.37 | `codes` | [QR48 shortened at a dodecad with square and octahedral heads](verifications/improved/dim38-39-dodecad/) |
-| 39 | 755 988 | **1 016 212** | 1.34 | `codes` | [QR48 shortened at a dodecad with square and octahedral heads](verifications/improved/dim38-39-dodecad/) |
+| 36 | 484 760 | **547 720** | 1.13 | `codes` | [Individual E8 lines and twelve D4 tails](verifications/improved/dim36-e8-line-exchange/) |
+| 37 | 500 008 | **602 192** | 1.20 | `codes` | [Seventeen tail lines and projective octads](verifications/improved/dim37-orthogonal-tails/) |
+| 38 | 566 652 | **775 548** | 1.37 | `codes` | [Centered QR48 layers with a double circulant in 39D](verifications/improved/dim38-39-linked-qr48/) |
+| 39 | 755 988 | **1 017 236** | 1.35 | `codes` | [Centered QR48 layers with a double circulant in 39D](verifications/improved/dim38-39-linked-qr48/) |
 | 40 | 1 092 000 | **1 355 696** | 1.24 | `codes` | [Extra sign classes on the two projective lines](verifications/improved/dim38-40-projective-sign-layers/) |
 | 41 | 1 324 472 | **1 460 172** | 1.10 | `heads` | [Joint exchange of short bodies and their neighbors on an affine section](verifications/improved/dim41-42-neighbor-exchanges/) |
 | 42 | 1 792 386 | **1 994 419** | 1.11 | `heads` | [Joint fit of 18 short-body families in the P48q section](verifications/improved/dim42-eighteen-families/) |
@@ -558,10 +564,10 @@ bound is known in any dimension here, so no value below is known to be optimal -
 | `codes` | 33 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | Joint exchanges with one tail line (dim33-35-e8-joint-exchanges/verify.py) |
 | `codes` | 34 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | Root and tail sign constraints (dim31-35-e8-signed-cycles/verify.py) |
 | `codes` | 35 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | Signed cycles with six tail lines (dim31-35-e8-signed-cycles/verify.py) |
-| `codes` | 36 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | Reoriented equal-root triangles and D4 tails (dim36-e8-reoriented-triangles/verify.py) |
-| `codes` | 37 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | Three projective lines, 2,624 octads and nine half octads (dim37-two-octad-extension/verify.py) |
-| `codes` | 38 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | 40 translates of a shortened QR48 code (dim38-39-dodecad/verify.py) |
-| `codes` | 39 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | 56 translates of a shortened QR48 code (dim38-39-dodecad/verify.py) |
+| `codes` | 36 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | Four E8 blocks with independent triangle choices on each heavy line (dim36-e8-line-exchange/verify.py) |
+| `codes` | 37 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | Seventeen tail lines, 2,570 full octads and three half octads (dim37-orthogonal-tails/verify.py) |
+| `codes` | 38 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | Centered square over 40 shortened QR48 translates (dim38-39-linked-qr48/verify.py) |
+| `codes` | 39 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | Double circulant with 552 dense contacts per added point (dim38-39-linked-qr48/verify.py) |
 | `codes` | 40 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | Projective octads and 4,096 additional sign vectors (dim38-40-projective-sign-layers/verify.py) |
 | `codes` | 59-68 (10) | larger input codes or different layer and section geometry can improve these explicit constructions | Exchange supports and reassign shared parity checks (dim59-68-sign-exchanges/verify.py) |
 | `codes` | 86-88, 90 (4) | larger input codes or different layer and section geometry can improve these explicit constructions | Ternary phases and outer supports (dim86-90-ternary-phases/verify.py) |
@@ -604,9 +610,9 @@ refreshed table, not more search.
 | 31, 34-35 | `dim31-35-e8-signed-cycles` | verify.py refills signed cycles and checks every pair of lift products |
 | 32 | `dim32-e8-trimmed-triangle` | verify.py checks all lift products and the coordinate digest |
 | 33 | `dim33-35-e8-joint-exchanges` | verify.py moves equal roots independently and checks every pair of lift products |
-| 36 | `dim36-e8-reoriented-triangles` | verify.py checks all lift products and check_pairs.cpp checks all coordinate pairs |
-| 37 | `dim37-two-octad-extension` | verify.py: all dense differences, signed supports, stars and roots |
-| 38-39 | `dim38-39-dodecad` | verify.py: shortened code, all translate differences, signed octads and roots |
+| 36 | `dim36-e8-line-exchange` | verify.py rebuilds the exchange and checks every pair of products |
+| 37 | `dim37-orthogonal-tails` | verify.py: all dense differences, signed supports, stars and roots |
+| 38-39 | `dim38-39-linked-qr48` | verify.py checks centered QR48 translates, all sparse layers and the 39D extension |
 | 40 | `dim38-40-projective-sign-layers` | verify.py: all dense differences, signed supports, stars and roots |
 | 41 | `dim41-42-neighbor-exchanges` | verify.py: exact exchanges on the 42D section and its projection |
 | 42 | `dim42-eighteen-families` | verify.py: joint fit of 18 short-body families and their neighbors |

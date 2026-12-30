@@ -1,0 +1,28 @@
+[
+  {
+    "dimension": 38,
+    "comparison": 775548,
+    "lower_bound": 775548,
+    "gain": 0,
+    "dense": 327680,
+    "octads": 3477,
+    "roots": 2812,
+    "added": 0,
+    "pairs": 300736962378,
+    "contacts": 582476768,
+    "raw_int8_sha256": "0ff143e247eab9301f5d3058c9457cafbf184714fbd1d83ea4d2ab347e4da24b"
+  },
+  {
+    "dimension": 39,
+    "comparison": 1016212,
+    "lower_bound": 1017236,
+    "gain": 1024,
+    "dense": 458752,
+    "octads": 4332,
+    "roots": 2964,
+    "added": 1024,
+    "pairs": 517384031230,
+    "contacts": 847105224,
+    "raw_int8_sha256": "271a2a7e7b941d240fe6725fafca3d6c910aa4c18b8ffcc9c1986c2adb883b39"
+  }
+]

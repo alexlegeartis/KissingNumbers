@@ -1,0 +1,30 @@
+[
+  {
+    "dimension": 36,
+    "comparison": 547416,
+    "lower_bound": 547720,
+    "gain": 304,
+    "triples": [
+      512,
+      512,
+      694,
+      694,
+      694,
+      694,
+      694,
+      694,
+      694,
+      694,
+      512,
+      512
+    ],
+    "four_root_products": 2971,
+    "products": 24037,
+    "pairs": 149998325340,
+    "maximum_dot": 16,
+    "squared_norm": 32,
+    "contacts": 803134112,
+    "antipodes": 273860,
+    "raw_int8_sha256": "c00bb1e4b2eb8e25565c2dcbd4d07c94b8dde84ad4c012b4bae1fb3743532e23"
+  }
+]

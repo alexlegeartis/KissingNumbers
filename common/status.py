@@ -713,10 +713,10 @@ STATUS[32] = ('codes', '531 extra four-root words and one trimmed triangle (dim3
 STATUS[33] = ('codes', 'Joint exchanges with one tail line (dim33-35-e8-joint-exchanges/verify.py)')
 STATUS[34] = ('codes', 'Root and tail sign constraints (dim31-35-e8-signed-cycles/verify.py)')
 STATUS[35] = ('codes', 'Signed cycles with six tail lines (dim31-35-e8-signed-cycles/verify.py)')
-STATUS[36] = ('codes', 'Reoriented equal-root triangles and D4 tails (dim36-e8-reoriented-triangles/verify.py)')
-STATUS[37] = ('codes', 'Three projective lines, 2,624 octads and nine half octads (dim37-two-octad-extension/verify.py)')
-STATUS[38] = ('codes', '40 translates of a shortened QR48 code (dim38-39-dodecad/verify.py)')
-STATUS[39] = ('codes', '56 translates of a shortened QR48 code (dim38-39-dodecad/verify.py)')
+STATUS[36] = ('codes', 'Four E8 blocks with independent triangle choices on each heavy line (dim36-e8-line-exchange/verify.py)')
+STATUS[37] = ('codes', 'Seventeen tail lines, 2,570 full octads and three half octads (dim37-orthogonal-tails/verify.py)')
+STATUS[38] = ('codes', 'Centered square over 40 shortened QR48 translates (dim38-39-linked-qr48/verify.py)')
+STATUS[39] = ('codes', 'Double circulant with 552 dense contacts per added point (dim38-39-linked-qr48/verify.py)')
 
 for _d in range(77, 86):
     STATUS[_d] = ('cosets', 'Reassign the 338 shifts and optimize signs of Leech blocks (dim77-85-gamma72-rebuilt/verify.py)')

@@ -1194,6 +1194,24 @@ for _r, _base, _target in zip(_changes, [197586, 201214, 209884, 224656, 232515,
         bad(_package + ': inconsistent ledger for %dD' % _d)
     add(_d, _size, _package, 'verify.py: all pairs, height intervals and antipodal components')
 
+# The new 38D arrangement matches the preceding count. In 39D the same
+# construction also admits a double circulant on twenty of the body sites.
+_package = 'dim38-39-linked-qr48'
+with io.open(os.path.join(IMP, _package, 'claims.json'), encoding='utf-8') as _file:
+    _entries = json.load(_file)
+if [r['dimension'] for r in _entries] != [38, 39]:
+    bad(_package + ': missing or repeated dimension')
+for _r, _d, _oct, _base in zip(_entries, (38, 39), (3477, 4332), (775548, 1016212)):
+    _dense = (16*(_d-36) + 8)*8192
+    _roots = 2*_d*(_d-1)
+    _extra = 2**10 if _d == 39 else 0
+    _n = _dense + 128*_oct + _roots + _extra
+    if ((_r['dense'], _r['octads'], _r['roots'], _r['added']) != (_dense, _oct, _roots, _extra)
+            or (_r['comparison'], _r['lower_bound'], _r['gain']) != (_base, _n, _n-_base)
+            or _r['pairs'] != _n*(_n-1)//2 or not re.fullmatch('[0-9a-f]{64}', _r['raw_int8_sha256'])):
+        bad(_package + ': inconsistent layer counts in %dD' % _d)
+    add(_d, _n, _package, 'verify.py checks centered QR48 translates, all sparse layers and the 39D extension')
+
 # Shortening QR48 on a weight-twelve word leaves 13 free binary signs.
 _package = 'dim38-39-dodecad'
 with io.open(os.path.join(IMP, _package, 'claims.json'), encoding='utf-8') as _file:
@@ -1215,6 +1233,7 @@ else:
 
 # Check each signed construction against its own dated or preceding repository count.
 for _package, _dimensions, _comparisons in (
+        ('dim37-orthogonal-tails', [37], [601356]),
         ('dim37-two-octad-extension', [37], [601108]),
         ('dim38-projected-line', [38], [710652]),
         ('dim38-five-sign-cosets', [38], [710524]),
@@ -1235,6 +1254,16 @@ for _package, _dimensions, _comparisons in (
         _d = _r['dimension']
         _size = (_r['dense'] + 128 * _r['full_supports'] + _r['partial_points']
                  + 16 * _r['star_banks'] + 4 * _r['root_edges'])
+        if _package == 'dim37-orthogonal-tails':
+            with io.open(os.path.join(IMP, _package, 'supports.txt'), encoding='ascii') as _file:
+                _octads = [int(x) for x in _file]
+            if (_octads != sorted(set(_octads)) or any(not 0 < t < 2**37 or bin(t).count('1') != 8 for t in _octads)
+                    or len(_octads) != 2570 or _r['full_supports'] != len(_octads)
+                    or _r['dense'] != 2**17 + 34*4096 or _r['partial_points'] != 3*64
+                    or _r['star_banks'] != 15 or _r['root_edges'] != 37*36//2-50
+                    or _r['pairs'] != _size*(_size-1)//2 or 2*_r['antipodes'] != _size
+                    or not re.fullmatch('[0-9a-f]{64}', _r['raw_int8_sha256'])):
+                bad(_package + ': inconsistent dense, octad, star or root counts')
         if _package == 'dim38-projected-line':
             if _r['line_points'] != 1024 or _size + 640 != _base:
                 bad(_package + ': inconsistent projected line count')
@@ -1622,6 +1651,25 @@ if (len(_counts) != 12 or len(set(bytes.fromhex(_section36['flip']))) != 60 or
                                             triples=_counts, products=_products)]):
     bad(_package + ': inconsistent 36D population')
 add(36, _size, _package, 'verify.py checks all lift products and check_pairs.cpp checks all coordinate pairs')
+
+# Each triangle in the expanded table has a single heavy line. Its three
+# signs give eight points. The signs in Q and Y each give sixteen points.
+_package = 'dim36-e8-line-exchange'
+with io.open(os.path.join(IMP, _package, 'claims.json'), encoding='utf-8') as _file:
+    _entries = json.load(_file)
+with np.load(os.path.join(IMP, _package, 'best.npz'), allow_pickle=False) as _data:
+    _tri, _four, _three = (len(_data[k]) for k in ('T', 'Q', 'Y'))
+    _by_line = np.bincount(_data['UM'], minlength=12).tolist()
+_size = 24000 + 24 + 24*64 + 8*_tri + 16*(_four+_three)
+if (len(_entries) != 1 or (_tri, _four, _three) != (44128, 2971, 7600)
+        or _by_line != [512]*2 + [694]*8 + [512]*2 or _entries[0]['triples'] != _by_line
+        or _entries[0]['four_root_products'] != _four or _entries[0]['dimension'] != 36
+        or _entries[0]['comparison'] != 547416 or _entries[0]['gain'] != _size-547416
+        or _entries[0]['lower_bound'] != _size or _entries[0]['pairs'] != _size*(_size-1)//2
+        or 2*_entries[0]['antipodes'] != _size
+        or not re.fullmatch('[0-9a-f]{64}', _entries[0]['raw_int8_sha256'])):
+    bad(_package + ': inconsistent 36D product counts')
+add(36, _size, _package, 'verify.py rebuilds the exchange and checks every pair of products')
 
 # Count the 31D matchings and the 32–35D root products in the new certificates.
 _package = 'dim31-35-e8-exchanges'
@@ -3831,6 +3879,9 @@ if '--write-results' in sys.argv and not fail:
         'dim39-qr-pentapolar': 'QR quotient fibres at five rational heads with exact sparse pruning',
         'dim40-affine-shells': 'affine lattice shells and eight minimum-shell vectors, verified by exact integer products',
         'dim40-affine-centre-refill': 'alternate affine centre and thirteen individual short-shell points',
+        'dim36-e8-line-exchange': 'Individual E8 lines and twelve D4 tails',
+        'dim37-orthogonal-tails': 'Seventeen tail lines and projective octads',
+        'dim38-39-linked-qr48': 'Centered QR48 layers with a double circulant in 39D',
         'dim37-two-octad-extension': 'Exchange 57 octads for 59 and reselect the stars',
         'dim38-39-dodecad': 'QR48 shortened at a dodecad with square and octahedral heads',
         'dim38-projected-line': 'A 17-coordinate projection and 1,024 signs on a projective line',
@@ -3989,6 +4040,12 @@ if '--write-results' in sys.argv and not fail:
     out.append("")
     out.append('> **77–85D correction, 29 December 2026.** [The original lifts](research/gamma72-distance-20261229/) contained pairs at 5/8. [Extra signed Γ72 triples](verifications/improved/dim77-84-gamma72-extra-triples/) in 77–84D and the [first correction](verifications/improved/dim77-85-gamma72-rebuilt/) in 85D now exceed all nine withdrawn figures. **85D reaches 6,300,121,943**.')
     out.append("")
+    out.append('30 December 2026 — [Exchanging root products on individual E8 lines](verifications/improved/dim36-e8-line-exchange/) raises **36D to 547,720** (+304). With 157,048 specified points fixed, this attains the maximum for four doubled E8 blocks and an arbitrary real four-dimensional tail.')
+    out.append('')
+    out.append('30 December 2026 — [Seventeen tail lines](verifications/improved/dim37-orthogonal-tails/) raise **37D to 602,192** (+836). The new frame supports 34 groups of 4,096 points. A separate [conditional bound](verifications/improved/dim37-orthogonal-tails/BOUND.md) permits simultaneous changes to 271,568 points.')
+    out.append('')
+    out.append('30 December 2026 — [Centering the QR48 heads](verifications/improved/dim38-39-linked-qr48/) preserves **775,548 in 38D**. A double circulant raises **39D to 1,017,236** (+1,024). Each added point touches 552 dense points.')
+    out.append('')
     out.append('30 December 2026 — [Binary support and sign exchanges](verifications/improved/dim59-68-sign-exchanges/) raise all ten bounds in **59–68D**. The largest relative gain is **7.238% in 63D**, reaching **256,280,626**. The new 68D construction has **523,992,248** points.')
     out.append('')
     out.append('30 December 2026 — [Ternary phases from Meadows codes](verifications/improved/dim86-90-ternary-phases/) improve **86–88D and 90D**. With 10,206 phases on each of 130,944 supports, **90D** reaches **22,257,594,908** after rechecking the smaller layers.')

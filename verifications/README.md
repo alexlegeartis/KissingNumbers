@@ -7,13 +7,16 @@ shows where the doors are shut.
 
 ## [`improved/`](improved/) — all 70 claims, including retained historical records
 
-348 packages, one per **construction idea** rather than one per dimension, because several
+351 packages, one per **construction idea** rather than one per dimension, because several
 ideas each cover a range. Each package reports its own construction. Earlier results are retained constructions.
 For the strongest registered bound in each dimension see [RESULTS.md](../RESULTS.md). The index also links
 to replay scripts and helpers omitted from those documents, including frozen proofs.
 
 | package | dims | status |
 |---|---|---|
+| [`dim36-e8-line-exchange`](improved/dim36-e8-line-exchange/) | 36 | Reassign triangle products one heavy line at a time and certify a conditional maximum |
+| [`dim37-orthogonal-tails`](improved/dim37-orthogonal-tails/) | 37 | Fit 17 tail lines, rebuild the octads and optimize the signed stars and roots |
+| [`dim38-39-linked-qr48`](improved/dim38-39-linked-qr48/) | 38–39 | Center the shared QR48 classes and add a double circulant with three real coordinates in 39D |
 | [`dim59-68-sign-exchanges`](improved/dim59-68-sign-exchanges/) | 59–68 | Exchange 16-site supports and shared parity checks, add translation orbits and a 12-site layer |
 | [`dim86-90-ternary-phases`](improved/dim86-90-ternary-phases/) | 86–88, 90 | Replace the length-15 and length-12 phase codes and retest QR16 words in 90D |
 | [`dim94-e6-transversal`](improved/dim94-e6-transversal/) | 94 | Label all 72 E6 roots across three alphabets and retain the sparse layers |
