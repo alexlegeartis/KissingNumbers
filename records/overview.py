@@ -35,8 +35,6 @@ class Entry:
             stamp = self.when[:4]
         if self.kind in ("sum", "derived"):
             return f"{stamp[:4]} inputs"
-        if self.kind == "cutoff":
-            return "2026 comparison"
         return "by " + stamp if self.kind == "by" else stamp
 
     @property
@@ -153,6 +151,17 @@ def table_row(d, r, upper, lower, links):
         return f"**{v}**" if e.value == r.latest else v
 
     def cited(e):
+        if e.kind == "cutoff":
+            # The replay date is a scoring cutoff. The source gives the actual
+            # evaluation or certificate date, which can be several months later.
+            if upper:
+                proof = "upper_bounds/BANDS.md#sharp-integer-comparison-for-the-two-point-lp"
+                # The frozen CSV starts at 9D, skips 24D and has one header.
+                source = f"{e.link}?plain=1#L{d - 8}"
+            else:
+                proof = "verifications/improved/dim88-96-z8-golay/#attribution-and-comparison-scope"
+                source = e.link
+            return f"{value(e)}<br>[{e.who}]({proof})<br>[{e.method}]({source})"
         who = e.method.split(" (")[0] if e.kind == "sum" else e.who
         return f"{value(e)}<br>[{who}]({e.link}) · {e.date}"
 
@@ -198,10 +207,16 @@ def section(name, rows, lower, links):
     if upper:
         note = ("Only reductions of at least one sphere count. **Gap closed** divides the project’s "
                 "reduction by the difference between the starting upper bound and the current lower "
-                "bound linked under the dimension. The [49–96D two-point LP comparisons]"
-                "(records/UPPER_SOURCES.md#opening-comparisons) were certified in December.")
+                "bound linked under the dimension.\n\n"
+                "For 49–96D we use the integer floor of the best Delsarte two-point linear "
+                "programming bound over all polynomial degrees. This project released the "
+                "certificates on 26 December 2026 and used the floors retrospectively for "
+                "the [29 August cutoff](records/UPPER_SOURCES.md#opening-comparisons). "
+                "In [72D](records/UPPER.md#72d), Cohn’s August table already gave the same integer.")
     else:
         note = ("Dates marked *inputs* refer to the ingredients of a derived construction. "
+                "In [96D](records/CHRONOLOGY.md#ers96), the 28 October calculation combines "
+                "earlier results to reconstruct the starting value for 29 August 2026. "
                 "The [release comparisons](RELEASE_COMPARISONS.md#results-and-construction-history) "
                 "retain the original baselines, methods and record periods.")
     stem = "upper-chronology" if upper else "chronology"

@@ -3351,7 +3351,7 @@ Race contributions · This project **+67,579,406,176**
 | *inputs* 1992 | [64D](#64d) ⊕ [32D](#32d) (273,935,235 + 261,120) | 104,832,000 | 274,196,355 | +169,364,355 | [Direct sum](CHRONOLOGY.md#direct-sums) |
 | *inputs* 1998 | [80D](#80d) ⊕ [16D](#16d) (1,368,532,064 + 4,320) | 274,196,355 | 1,368,536,384 | +1,094,340,029 | [Direct sum](CHRONOLOGY.md#direct-sums) |
 | *inputs* 2001 | Duursma, Greferath, Litsyn & Schmidt · Nonlinear Golay lift and shortenings | 1,368,536,384 | 137,438,953,472 | +136,070,417,088 | [Derived](CHRONOLOGY.md#z8) |
-| *cutoff* 2026-08-29 | Pre-race comparison · Standard ERS layers with the 2001 sign code | 137,438,953,472 | 141,736,018,112 | +4,297,064,640 | [Retrospective comparison](CHRONOLOGY.md#ers96) |
+| *cutoff* 2026-08-29 | Edel–Rains–Sloane (1998) + Golay lift (2001) · Evaluated 28 Oct 2026 | 137,438,953,472 | 141,736,018,112 | +4,297,064,640 | [Retrospective comparison](CHRONOLOGY.md#ers96) |
 | 2026-10-28 | Alexey Kravatskiy | 141,736,018,112 | 142,162,362,560 | **+426,344,448** | [9616dcc4][] |
 | 2026-11-17 | Alexey Kravatskiy | 142,162,362,560 | 206,158,430,208 | **+63,996,067,648** | [d4049249][] |
 | 2026-11-17 | Alexey Kravatskiy | 206,158,430,208 | 206,160,530,240 | **+2,100,032** | [30151a2f][] |

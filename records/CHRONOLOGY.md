@@ -733,10 +733,10 @@ Version 4, Table 2 and §5. For 42D and 45D the gains follow the retrospective c
 
 ### ERS96
 
-**[Pre-race comparison · 2026-08-29](../common/source_review_20261028_z8.json)** · Retrospective comparison · Standard ERS layers with the 2001 sign code
+**[Edel–Rains–Sloane (1998) + Golay lift (2001) · 2026-08-29](../common/source_review_20261028_z8.json)** · Retrospective comparison · Evaluated 28 Oct 2026
 
 [96D](README.md#96d) 141,736,018,112
 
-Retrospective cutoff only. The repository’s 28 October review evaluates the older layers as 137,438,953,472 + 4,294,967,296 + 2,097,152 + 192. It does not claim an August publication.
+29 August is the scoring cutoff. On 28 October this project substituted the [2001 nonlinear code](#z8) into the [Edel–Rains–Sloane construction](#ers). The [four layers](../verifications/improved/dim88-96-z8-golay/#attribution-and-comparison-scope) give 137,438,953,472 + 4,294,967,296 + 2,097,152 + 192. The October result added 426,344,448 points above this derived bound.
 
 [Dimension index](#dimension-index) · [Update instructions](SOURCES.md#updating-the-history)

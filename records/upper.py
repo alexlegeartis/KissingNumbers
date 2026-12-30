@@ -106,11 +106,12 @@ def sources(start, github):
     yield Source("august72", "2026-08-26", "by", "H. Cohn (table)", "Archived 72D row",
                  counts({72: start[72]}), archive + "#L606-L612",
                  "The archived integer equals the independently checked two-point LP floor.")
-    yield Source("twopoint", CUTOFF, "cutoff", "Two-point LP", "All-degree comparison",
+    yield Source("twopoint", CUTOFF, "cutoff", "Delsarte two-point LP", "Floor certified 26 Dec 2026",
                  counts({d: start[d] for d in range(49, 97) if d != 72}),
                  github + f"blob/{LP_COMMIT}/{TABLE}",
-                 "Retrospective opening comparison in 49–96D. This repository released the "
-                 "certificates for those floors on 26 December 2026.")
+                 "This project used the [integer floors over all degrees]"
+                 "(../upper_bounds/BANDS.md#sharp-integer-comparison-for-the-two-point-lp) "
+                 "retrospectively for the 29 August cutoff. Cohn’s table already covered 72D.")
 
 
 def releases(git, msk, project, github):

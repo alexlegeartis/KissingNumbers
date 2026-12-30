@@ -3,14 +3,16 @@
 from collections import defaultdict
 import csv
 from decimal import Decimal
+import json
 import re
 import unittest
 from xml.etree import ElementTree
 
-from build import HERE, ROOT
+from build import HERE, ROOT, git
 from common.readme_bounds import project_rows
 from credits import TEAM
 from overview import BEGIN, END, Entry, compare
+from upper import LP_COMMIT, TABLE
 
 
 class Comparisons(unittest.TestCase):
@@ -52,6 +54,29 @@ class Comparisons(unittest.TestCase):
         self.assertEqual(r["share_percent"], "100")
         self.assertEqual(Decimal(r["gap_closed_percent"]), Decimal(100)/55)
         self.assertEqual(self.tables["upper"][49][TEAM]["external_best"], "")
+
+    def test_retrospective_sources(self):
+        lower, upper = self.block.split("## Upper bounds")
+        self.assertNotIn("2026 comparison", self.block)
+        review = json.loads((ROOT / "common/source_review_20261028_z8.json").read_text())
+        self.assertEqual(review["review_date"], "2026-10-28")
+        self.assertIn("Evaluated 28 Oct 2026", lower)
+        self.assertIn("Edel–Rains–Sloane (1998) + Golay lift (2001)", lower)
+        self.assertEqual(sum(review["derived_ers_comparison96"]["terms"].values()),
+                         int(self.tables["lower"][96][TEAM]["starting_record"]))
+        frozen = git("show", f"{LP_COMMIT}:{TABLE}").splitlines()
+        self.assertEqual(upper.count("Floor certified 26 Dec 2026"), 47)
+        for d in range(49, 97):
+            line = next(s for s in upper.splitlines() if s.startswith(f"| [{d}]("))
+            if d == 72:
+                self.assertIn("H. Cohn (table)", line)
+                self.assertNotIn("Floor certified", line)
+                continue
+            match = re.search(r"bounds_9_96\.csv\?plain=1#L(\d+)", line)
+            self.assertIsNotNone(match)
+            source = next(csv.DictReader([frozen[0], frozen[int(match[1])-1]]))
+            self.assertEqual(int(source["dimension"]), d)
+            self.assertEqual(source["previous_upper"], self.tables["upper"][d][TEAM]["starting_record"])
 
     def test_integrity(self):
         for name, count in (("lower", 70), ("upper", 87)):

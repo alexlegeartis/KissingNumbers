@@ -2254,7 +2254,7 @@ dimension,period,date_or_checkpoint,kind,attribution,construction_or_reference,c
 96,earlier,1992,sum,Direct sum,"64D ⊕ 32D (273,935,235 + 261,120)",274196355,104832000,169364355,274196355,record,sum,CHRONOLOGY.md#direct-sums
 96,earlier,1998,sum,Direct sum,"80D ⊕ 16D (1,368,532,064 + 4,320)",1368536384,274196355,1094340029,1368536384,record,sum,CHRONOLOGY.md#direct-sums
 96,earlier,2001,derived,"Duursma, Greferath, Litsyn & Schmidt",Nonlinear Golay lift and shortenings,137438953472,1368536384,136070417088,137438953472,record,z8,https://doi.org/10.1109/18.923742
-96,earlier,2026-08-29,cutoff,Pre-race comparison,Standard ERS layers with the 2001 sign code,141736018112,137438953472,4297064640,141736018112,record,ers96,../common/source_review_20261028_z8.json
+96,earlier,2026-08-29,cutoff,Edel–Rains–Sloane (1998) + Golay lift (2001),Evaluated 28 Oct 2026,141736018112,137438953472,4297064640,141736018112,record,ers96,../common/source_review_20261028_z8.json
 96,race,2026-08-30 18:33:02,report,Alexey Kravatskiy,"Kissing numbers: new lower bounds in 47 dimensions, 25 through 96",12886999232,141736018112,0,141736018112,below,75a40472,https://github.com/alexlegeartis/KissingNumbers/commit/75a4047263135c4b4a84b9dd58c4bbbbf03177bd
 96,race,2026-10-24 01:35:13,report,Alexey Kravatskiy,Integrate October kissing-number records and exact certificates,13264027840,141736018112,0,141736018112,below,9858be44,https://github.com/alexlegeartis/KissingNumbers/commit/9858be443af4040db139e6cc0e61aa75cc40088a
 96,race,2026-10-25 14:25:40,report,Alexey Kravatskiy,"Update 26D, 27D and high-dimensional records and manuscript",13289406656,141736018112,0,141736018112,below,d4c7815d,https://github.com/alexlegeartis/KissingNumbers/commit/d4c7815d8be6db7b491385326bb6010f4afcbef1

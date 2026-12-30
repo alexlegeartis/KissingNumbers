@@ -1068,7 +1068,7 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 | *formula* 1955-07 | R. A. Rankin | [Weighted spherical caps][rankin] | 4,283,446,691,292,410 | 5,466,826,702 | 4,283,441,224,465,708 |
 | *formula* 1978-09 | Coxeter / Böröczky | [Simplex density bound][simplex] | 5,466,826,702 | 4,118,661,071 | 1,348,165,631 |
 | *formula* 1979 | V. I. Levenshtein | [Universal LP bound][levenshtein] | 4,118,661,071 | 1,378,785,054 | 2,739,876,017 |
-| *comparison* 2026-08-29 | Two-point LP | [All-degree comparison][twopoint] | 1,378,785,054 | 1,266,000,146 | 112,784,908 |
+| *comparison* 2026-08-29 | Delsarte two-point LP | [Floor certified 26 Dec 2026][twopoint] | 1,378,785,054 | 1,266,000,146 | 112,784,908 |
 | 2026-12-26 | Alexey Kravatskiy | [Contact bands][56279d4-bands] | 1,266,000,146 | 1,265,727,508 | **272,638** |
 | 2026-12-27 | Alexey Kravatskiy | [Two projections][920777b-projected] | 1,265,727,508 | 1,265,670,214 | **57,294** |
 
@@ -1083,7 +1083,7 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 | *formula* 1955-07 | R. A. Rankin | [Weighted spherical caps][rankin] | 8,653,654,152,146,263 | 7,959,009,115 | 8,653,646,193,137,148 |
 | *formula* 1978-09 | Coxeter / Böröczky | [Simplex density bound][simplex] | 7,959,009,115 | 5,994,012,994 | 1,964,996,121 |
 | *formula* 1979 | V. I. Levenshtein | [Universal LP bound][levenshtein] | 5,994,012,994 | 1,987,637,535 | 4,006,375,459 |
-| *comparison* 2026-08-29 | Two-point LP | [All-degree comparison][twopoint] | 1,987,637,535 | 1,801,914,444 | 185,723,091 |
+| *comparison* 2026-08-29 | Delsarte two-point LP | [Floor certified 26 Dec 2026][twopoint] | 1,987,637,535 | 1,801,914,444 | 185,723,091 |
 | 2026-12-26 | Alexey Kravatskiy | [Contact bands][56279d4-bands] | 1,801,914,444 | 1,801,911,976 | **2,468** |
 | 2026-12-27 | Alexey Kravatskiy | [Two projections][920777b-projected] | 1,801,911,976 | 1,801,911,298 | **678** |
 | 2026-12-29 | Alexey Kravatskiy | [Refitted height layers][2016adb-layered] | 1,801,911,298 | 1,801,911,296 | **2** |
@@ -1099,7 +1099,7 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 | *formula* 1955-07 | R. A. Rankin | [Weighted spherical caps][rankin] | 17,479,104,550,855,502 | 11,580,892,114 | 17,479,092,969,963,388 |
 | *formula* 1978-09 | Coxeter / Böröczky | [Simplex density bound][simplex] | 11,580,892,114 | 8,718,538,973 | 2,862,353,141 |
 | *formula* 1979 | V. I. Levenshtein | [Universal LP bound][levenshtein] | 8,718,538,973 | 2,796,756,192 | 5,921,782,781 |
-| *comparison* 2026-08-29 | Two-point LP | [All-degree comparison][twopoint] | 2,796,756,192 | 2,508,698,400 | 288,057,792 |
+| *comparison* 2026-08-29 | Delsarte two-point LP | [Floor certified 26 Dec 2026][twopoint] | 2,796,756,192 | 2,508,698,400 | 288,057,792 |
 | 2026-12-26 | Alexey Kravatskiy | [Contact bands][56279d4-bands] | 2,508,698,400 | 2,508,696,666 | **1,734** |
 | 2026-12-27 | Alexey Kravatskiy | [Two projections][920777b-projected] | 2,508,696,666 | 2,508,696,023 | **643** |
 | 2026-12-29 | Alexey Kravatskiy | [Refitted height layers][2016adb-layered] | 2,508,696,023 | 2,508,696,021 | **2** |
@@ -1115,7 +1115,7 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 | *formula* 1955-07 | R. A. Rankin | [Weighted spherical caps][rankin] | 35,298,452,072,301,035 | 16,841,989,960 | 35,298,435,230,311,075 |
 | *formula* 1978-09 | Coxeter / Böröczky | [Simplex density bound][simplex] | 16,841,989,960 | 12,674,854,186 | 4,167,135,774 |
 | *formula* 1979 | V. I. Levenshtein | [Universal LP bound][levenshtein] | 12,674,854,186 | 4,018,247,730 | 8,656,606,456 |
-| *comparison* 2026-08-29 | Two-point LP | [All-degree comparison][twopoint] | 4,018,247,730 | 3,526,592,975 | 491,654,755 |
+| *comparison* 2026-08-29 | Delsarte two-point LP | [Floor certified 26 Dec 2026][twopoint] | 4,018,247,730 | 3,526,592,975 | 491,654,755 |
 | 2026-12-26 | Alexey Kravatskiy | [Contact bands][56279d4-bands] | 3,526,592,975 | 3,526,526,782 | **66,193** |
 | 2026-12-27 | Alexey Kravatskiy | [Two projections][920777b-projected] | 3,526,526,782 | 3,526,519,084 | **7,698** |
 | 2026-12-29 | Alexey Kravatskiy | [2 height layers][layers2] | 3,526,519,084 | 3,526,519,083 | **1** |
@@ -1131,7 +1131,7 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 | *formula* 1955-07 | R. A. Rankin | [Weighted spherical caps][rankin] | 71,270,883,476,369,071 | 24,480,580,934 | 71,270,858,995,788,137 |
 | *formula* 1978-09 | Coxeter / Böröczky | [Simplex density bound][simplex] | 24,480,580,934 | 18,417,207,643 | 6,063,373,291 |
 | *formula* 1979 | V. I. Levenshtein | [Universal LP bound][levenshtein] | 18,417,207,643 | 5,703,095,252 | 12,714,112,391 |
-| *comparison* 2026-08-29 | Two-point LP | [All-degree comparison][twopoint] | 5,703,095,252 | 5,037,931,328 | 665,163,924 |
+| *comparison* 2026-08-29 | Delsarte two-point LP | [Floor certified 26 Dec 2026][twopoint] | 5,703,095,252 | 5,037,931,328 | 665,163,924 |
 | 2026-12-26 | Alexey Kravatskiy | [Contact bands][56279d4-bands] | 5,037,931,328 | 5,037,102,300 | **829,028** |
 | 2026-12-27 | Alexey Kravatskiy | [Two projections][920777b-projected] | 5,037,102,300 | 5,036,790,777 | **311,523** |
 | 2026-12-29 | Alexey Kravatskiy | [Refitted height layers][2016adb-layered] | 5,036,790,777 | 5,036,790,681 | **96** |
@@ -1147,7 +1147,7 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 | *formula* 1955-07 | R. A. Rankin | [Weighted spherical caps][rankin] | 143,877,079,167,219,857 | 35,566,001,946 | 143,877,043,601,217,911 |
 | *formula* 1978-09 | Coxeter / Böröczky | [Simplex density bound][simplex] | 35,566,001,946 | 26,748,167,069 | 8,817,834,877 |
 | *formula* 1979 | V. I. Levenshtein | [Universal LP bound][levenshtein] | 26,748,167,069 | 7,855,316,735 | 18,892,850,334 |
-| *comparison* 2026-08-29 | Two-point LP | [All-degree comparison][twopoint] | 7,855,316,735 | 7,208,886,031 | 646,430,704 |
+| *comparison* 2026-08-29 | Delsarte two-point LP | [Floor certified 26 Dec 2026][twopoint] | 7,855,316,735 | 7,208,886,031 | 646,430,704 |
 | 2026-12-26 | Alexey Kravatskiy | [Contact bands][56279d4-bands] | 7,208,886,031 | 7,201,653,301 | **7,232,730** |
 | 2026-12-27 | Alexey Kravatskiy | [Two projections][920777b-projected] | 7,201,653,301 | 7,201,272,624 | **380,677** |
 | 2026-12-29 | Alexey Kravatskiy | [Refitted height layers][2016adb-layered] | 7,201,272,624 | 7,201,264,529 | **8,095** |
@@ -1163,7 +1163,7 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 | *formula* 1955-07 | R. A. Rankin | [Weighted spherical caps][rankin] | 290,400,189,543,971,828 | 51,646,517,377 | 290,400,137,897,454,451 |
 | *formula* 1978-09 | Coxeter / Böröczky | [Simplex density bound][simplex] | 51,646,517,377 | 38,829,442,457 | 12,817,074,920 |
 | *formula* 1979 | V. I. Levenshtein | [Universal LP bound][levenshtein] | 38,829,442,457 | 10,775,793,010 | 28,053,649,447 |
-| *comparison* 2026-08-29 | Two-point LP | [All-degree comparison][twopoint] | 10,775,793,010 | 9,994,015,688 | 781,777,322 |
+| *comparison* 2026-08-29 | Delsarte two-point LP | [Floor certified 26 Dec 2026][twopoint] | 10,775,793,010 | 9,994,015,688 | 781,777,322 |
 | 2026-12-26 | Alexey Kravatskiy | [Contact bands][56279d4-bands] | 9,994,015,688 | 9,877,764,095 | **116,251,593** |
 | 2026-12-27 | Alexey Kravatskiy | [Two projections][920777b-projected] | 9,877,764,095 | 9,869,455,894 | **8,308,201** |
 | 2026-12-29 | Alexey Kravatskiy | [Refitted height layers][2016adb-layered] | 9,869,455,894 | 9,869,443,000 | **12,894** |
@@ -1179,7 +1179,7 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 | *formula* 1955-07 | R. A. Rankin | [Weighted spherical caps][rankin] | 586,044,591,005,243,516 | 74,962,998,541 | 586,044,516,042,244,975 |
 | *formula* 1978-09 | Coxeter / Böröczky | [Simplex density bound][simplex] | 74,962,998,541 | 56,341,996,335 | 18,621,002,206 |
 | *formula* 1979 | V. I. Levenshtein | [Universal LP bound][levenshtein] | 56,341,996,335 | 14,785,261,395 | 41,556,734,940 |
-| *comparison* 2026-08-29 | Two-point LP | [All-degree comparison][twopoint] | 14,785,261,395 | 13,890,134,640 | 895,126,755 |
+| *comparison* 2026-08-29 | Delsarte two-point LP | [Floor certified 26 Dec 2026][twopoint] | 14,785,261,395 | 13,890,134,640 | 895,126,755 |
 | 2026-12-26 | Alexey Kravatskiy | [Contact bands][56279d4-bands] | 13,890,134,640 | 13,692,233,958 | **197,900,682** |
 | 2026-12-27 | Alexey Kravatskiy | [Two projections][920777b-projected] | 13,692,233,958 | 13,655,045,833 | **37,188,125** |
 | 2026-12-29 | Alexey Kravatskiy | [Refitted height layers][2016adb-layered] | 13,655,045,833 | 13,655,019,217 | **26,616** |
@@ -1195,7 +1195,7 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 | *formula* 1955-07 | R. A. Rankin | [Weighted spherical caps][rankin] | 1,182,484,457,787,617,279 | 108,757,608,299 | 1,182,484,349,030,008,980 |
 | *formula* 1978-09 | Coxeter / Böröczky | [Simplex density bound][simplex] | 108,757,608,299 | 81,717,290,092 | 27,040,318,207 |
 | *formula* 1979 | V. I. Levenshtein | [Universal LP bound][levenshtein] | 81,717,290,092 | 20,381,651,566 | 61,335,638,526 |
-| *comparison* 2026-08-29 | Two-point LP | [All-degree comparison][twopoint] | 20,381,651,566 | 18,892,931,453 | 1,488,720,113 |
+| *comparison* 2026-08-29 | Delsarte two-point LP | [Floor certified 26 Dec 2026][twopoint] | 20,381,651,566 | 18,892,931,453 | 1,488,720,113 |
 | 2026-12-26 | Alexey Kravatskiy | [Contact bands][56279d4-bands] | 18,892,931,453 | 18,845,963,565 | **46,967,888** |
 | 2026-12-27 | Alexey Kravatskiy | [Two projections][920777b-projected] | 18,845,963,565 | 18,819,931,734 | **26,031,831** |
 | 2026-12-29 | Alexey Kravatskiy | [Refitted height layers][2016adb-layered] | 18,819,931,734 | 18,819,922,868 | **8,866** |
@@ -1211,7 +1211,7 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 | *formula* 1955-07 | R. A. Rankin | [Weighted spherical caps][rankin] | 2,385,578,053,627,090,079 | 157,719,598,058 | 2,385,577,895,907,492,021 |
 | *formula* 1978-09 | Coxeter / Böröczky | [Simplex density bound][simplex] | 157,719,598,058 | 118,471,173,510 | 39,248,424,548 |
 | *formula* 1979 | V. I. Levenshtein | [Universal LP bound][levenshtein] | 118,471,173,510 | 28,376,750,509 | 90,094,423,001 |
-| *comparison* 2026-08-29 | Two-point LP | [All-degree comparison][twopoint] | 28,376,750,509 | 25,902,451,228 | 2,474,299,281 |
+| *comparison* 2026-08-29 | Delsarte two-point LP | [Floor certified 26 Dec 2026][twopoint] | 28,376,750,509 | 25,902,451,228 | 2,474,299,281 |
 | 2026-12-26 | Alexey Kravatskiy | [Contact bands][56279d4-bands] | 25,902,451,228 | 25,851,685,239 | **50,765,989** |
 | 2026-12-27 | Alexey Kravatskiy | [Two projections][920777b-projected] | 25,851,685,239 | 25,826,350,320 | **25,334,919** |
 | 2026-12-29 | Alexey Kravatskiy | [Refitted height layers][2016adb-layered] | 25,826,350,320 | 25,826,345,441 | **4,879** |
@@ -1227,7 +1227,7 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 | *formula* 1955-07 | R. A. Rankin | [Weighted spherical caps][rankin] | 4,812,020,901,912,932,034 | 228,628,932,717 | 4,812,020,673,283,999,317 |
 | *formula* 1978-09 | Coxeter / Böröczky | [Simplex density bound][simplex] | 228,628,932,717 | 171,685,839,901 | 56,943,092,816 |
 | *formula* 1979 | V. I. Levenshtein | [Universal LP bound][levenshtein] | 171,685,839,901 | 40,181,595,110 | 131,504,244,791 |
-| *comparison* 2026-08-29 | Two-point LP | [All-degree comparison][twopoint] | 40,181,595,110 | 36,226,627,636 | 3,954,967,474 |
+| *comparison* 2026-08-29 | Delsarte two-point LP | [Floor certified 26 Dec 2026][twopoint] | 40,181,595,110 | 36,226,627,636 | 3,954,967,474 |
 | 2026-12-26 | Alexey Kravatskiy | [Contact bands][56279d4-bands] | 36,226,627,636 | 36,173,467,652 | **53,159,984** |
 | 2026-12-27 | Alexey Kravatskiy | [Two projections][920777b-projected] | 36,173,467,652 | 36,137,352,666 | **36,114,986** |
 | 2026-12-29 | Alexey Kravatskiy | [Refitted height layers][2016adb-layered] | 36,137,352,666 | 36,137,346,713 | **5,953** |
@@ -1243,7 +1243,7 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 | *formula* 1955-07 | R. A. Rankin | [Weighted spherical caps][rankin] | 9,705,082,331,732,865,394 | 331,285,269,088 | 9,705,082,000,447,596,306 |
 | *formula* 1978-09 | Coxeter / Böröczky | [Simplex density bound][simplex] | 331,285,269,088 | 248,705,314,120 | 82,579,954,968 |
 | *formula* 1979 | V. I. Levenshtein | [Universal LP bound][levenshtein] | 248,705,314,120 | 57,773,222,635 | 190,932,091,485 |
-| *comparison* 2026-08-29 | Two-point LP | [All-degree comparison][twopoint] | 57,773,222,635 | 51,003,168,537 | 6,770,054,098 |
+| *comparison* 2026-08-29 | Delsarte two-point LP | [Floor certified 26 Dec 2026][twopoint] | 57,773,222,635 | 51,003,168,537 | 6,770,054,098 |
 | 2026-12-26 | Alexey Kravatskiy | [Contact bands][56279d4-bands] | 51,003,168,537 | 50,981,748,850 | **21,419,687** |
 | 2026-12-27 | Alexey Kravatskiy | [Two projections][920777b-projected] | 50,981,748,850 | 50,968,606,702 | **13,142,148** |
 | 2026-12-29 | Alexey Kravatskiy | [2 height layers][layers2] | 50,968,606,702 | 50,968,606,699 | **3** |
@@ -1260,7 +1260,7 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 | *formula* 1955-07 | R. A. Rankin | [Weighted spherical caps][rankin] | 19,570,901,912,072,712,819 | 479,848,431,136 | 19,570,901,432,224,281,683 |
 | *formula* 1978-09 | Coxeter / Böröczky | [Simplex density bound][simplex] | 479,848,431,136 | 360,138,808,909 | 119,709,622,227 |
 | *formula* 1979 | V. I. Levenshtein | [Universal LP bound][levenshtein] | 360,138,808,909 | 80,656,166,588 | 279,482,642,321 |
-| *comparison* 2026-08-29 | Two-point LP | [All-degree comparison][twopoint] | 80,656,166,588 | 70,233,864,561 | 10,422,302,027 |
+| *comparison* 2026-08-29 | Delsarte two-point LP | [Floor certified 26 Dec 2026][twopoint] | 80,656,166,588 | 70,233,864,561 | 10,422,302,027 |
 | 2026-12-26 | Alexey Kravatskiy | [Contact bands][56279d4-bands] | 70,233,864,561 | 70,208,257,367 | **25,607,194** |
 | 2026-12-27 | Alexey Kravatskiy | [Two projections][920777b-projected] | 70,208,257,367 | 70,203,596,885 | **4,660,482** |
 | 2026-12-29 | Alexey Kravatskiy | [Refitted height layers][2016adb-layered] | 70,203,596,885 | 70,203,569,349 | **27,536** |
@@ -1276,7 +1276,7 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 | *formula* 1955-07 | R. A. Rankin | [Weighted spherical caps][rankin] | 39,460,656,533,807,727,532 | 694,772,138,714 | 39,460,655,839,035,588,818 |
 | *formula* 1978-09 | Coxeter / Böröczky | [Simplex density bound][simplex] | 694,772,138,714 | 521,307,851,036 | 173,464,287,678 |
 | *formula* 1979 | V. I. Levenshtein | [Universal LP bound][levenshtein] | 521,307,851,036 | 114,901,290,600 | 406,406,560,436 |
-| *comparison* 2026-08-29 | Two-point LP | [All-degree comparison][twopoint] | 114,901,290,600 | 96,960,846,254 | 17,940,444,346 |
+| *comparison* 2026-08-29 | Delsarte two-point LP | [Floor certified 26 Dec 2026][twopoint] | 114,901,290,600 | 96,960,846,254 | 17,940,444,346 |
 | 2026-12-26 | Alexey Kravatskiy | [Contact bands][56279d4-bands] | 96,960,846,254 | 96,949,601,396 | **11,244,858** |
 | 2026-12-27 | Alexey Kravatskiy | [Two projections][920777b-projected] | 96,949,601,396 | 96,946,168,825 | **3,432,571** |
 | 2026-12-29 | Alexey Kravatskiy | [Refitted height layers][2016adb-layered] | 96,946,168,825 | 96,946,167,981 | **844** |
@@ -1292,7 +1292,7 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 | *formula* 1955-07 | R. A. Rankin | [Weighted spherical caps][rankin] | 79,553,901,272,786,072,510 | 1,005,592,817,961 | 79,553,900,267,193,254,549 |
 | *formula* 1978-09 | Coxeter / Böröczky | [Simplex density bound][simplex] | 1,005,592,817,961 | 754,332,914,974 | 251,259,902,987 |
 | *formula* 1979 | V. I. Levenshtein | [Universal LP bound][levenshtein] | 754,332,914,974 | 162,988,131,392 | 591,344,783,582 |
-| *comparison* 2026-08-29 | Two-point LP | [All-degree comparison][twopoint] | 162,988,131,392 | 135,764,403,104 | 27,223,728,288 |
+| *comparison* 2026-08-29 | Delsarte two-point LP | [Floor certified 26 Dec 2026][twopoint] | 162,988,131,392 | 135,764,403,104 | 27,223,728,288 |
 | 2026-12-26 | Alexey Kravatskiy | [Contact bands][56279d4-bands] | 135,764,403,104 | 135,741,514,151 | **22,888,953** |
 | 2026-12-27 | Alexey Kravatskiy | [Two projections][920777b-projected] | 135,741,514,151 | 135,737,941,640 | **3,572,511** |
 | 2026-12-29 | Alexey Kravatskiy | [Refitted height layers][2016adb-layered] | 135,737,941,640 | 135,737,939,174 | **2,466** |
@@ -1308,7 +1308,7 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 | *formula* 1955-07 | R. A. Rankin | [Weighted spherical caps][rankin] | 160,362,987,250,788,592,138 | 1,454,950,582,655 | 160,362,985,795,838,009,483 |
 | *formula* 1978-09 | Coxeter / Böröczky | [Simplex density bound][simplex] | 1,454,950,582,655 | 1,091,141,421,129 | 363,809,161,526 |
 | *formula* 1979 | V. I. Levenshtein | [Universal LP bound][levenshtein] | 1,091,141,421,129 | 223,255,863,376 | 867,885,557,753 |
-| *comparison* 2026-08-29 | Two-point LP | [All-degree comparison][twopoint] | 223,255,863,376 | 192,262,501,350 | 30,993,362,026 |
+| *comparison* 2026-08-29 | Delsarte two-point LP | [Floor certified 26 Dec 2026][twopoint] | 223,255,863,376 | 192,262,501,350 | 30,993,362,026 |
 | 2026-12-26 | Alexey Kravatskiy | [Contact bands][56279d4-bands] | 192,262,501,350 | 192,189,731,429 | **72,769,921** |
 | 2026-12-27 | Alexey Kravatskiy | [Two projections][920777b-projected] | 192,189,731,429 | 192,180,520,746 | **9,210,683** |
 | 2026-12-29 | Alexey Kravatskiy | [2 height layers][layers2] | 192,180,520,746 | 192,180,520,744 | **2** |
@@ -1325,7 +1325,7 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 | *formula* 1955-07 | R. A. Rankin | [Weighted spherical caps][rankin] | 323,216,827,041,956,533,951 | 2,104,385,357,357 | 323,216,824,937,571,176,594 |
 | *formula* 1978-09 | Coxeter / Böröczky | [Simplex density bound][simplex] | 2,104,385,357,357 | 1,577,802,877,025 | 526,582,480,332 |
 | *formula* 1979 | V. I. Levenshtein | [Universal LP bound][levenshtein] | 1,577,802,877,025 | 304,377,095,269 | 1,273,425,781,756 |
-| *comparison* 2026-08-29 | Two-point LP | [All-degree comparison][twopoint] | 304,377,095,269 | 270,809,537,041 | 33,567,558,228 |
+| *comparison* 2026-08-29 | Delsarte two-point LP | [Floor certified 26 Dec 2026][twopoint] | 304,377,095,269 | 270,809,537,041 | 33,567,558,228 |
 | 2026-12-26 | Alexey Kravatskiy | [Contact bands][56279d4-bands] | 270,809,537,041 | 270,694,350,860 | **115,186,181** |
 | 2026-12-27 | Alexey Kravatskiy | [Two projections][920777b-projected] | 270,694,350,860 | 270,626,889,837 | **67,461,023** |
 | 2026-12-29 | Alexey Kravatskiy | [2 height layers][layers2] | 270,626,889,837 | 270,626,889,799 | **38** |
@@ -1343,7 +1343,7 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 | *formula* 1955-07 | R. A. Rankin | [Weighted spherical caps][rankin] | 651,377,222,724,253,480,038 | 3,042,689,798,159 | 651,377,219,681,563,681,879 |
 | *formula* 1978-09 | Coxeter / Böröczky | [Simplex density bound][simplex] | 3,042,689,798,159 | 2,280,775,221,316 | 761,914,576,843 |
 | *formula* 1979 | V. I. Levenshtein | [Universal LP bound][levenshtein] | 2,280,775,221,316 | 414,767,105,879 | 1,866,008,115,437 |
-| *comparison* 2026-08-29 | Two-point LP | [All-degree comparison][twopoint] | 414,767,105,879 | 375,034,798,318 | 39,732,307,561 |
+| *comparison* 2026-08-29 | Delsarte two-point LP | [Floor certified 26 Dec 2026][twopoint] | 414,767,105,879 | 375,034,798,318 | 39,732,307,561 |
 | 2026-12-26 | Alexey Kravatskiy | [Contact bands][56279d4-bands] | 375,034,798,318 | 369,953,536,269 | **5,081,262,049** |
 | 2026-12-27 | Alexey Kravatskiy | [Two projections][920777b-projected] | 369,953,536,269 | 369,673,164,123 | **280,372,146** |
 | 2026-12-29 | Alexey Kravatskiy | [2 height layers][layers2] | 369,673,164,123 | 369,673,163,967 | **156** |
@@ -1360,7 +1360,7 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 | *formula* 1955-07 | R. A. Rankin | [Weighted spherical caps][rankin] | 1,312,567,036,672,957,268,975 | 4,397,944,039,413 | 1,312,567,032,275,013,229,562 |
 | *formula* 1978-09 | Coxeter / Böröczky | [Simplex density bound][simplex] | 4,397,944,039,413 | 3,295,902,867,612 | 1,102,041,171,801 |
 | *formula* 1979 | V. I. Levenshtein | [Universal LP bound][levenshtein] | 3,295,902,867,612 | 567,309,809,788 | 2,728,593,057,824 |
-| *comparison* 2026-08-29 | Two-point LP | [All-degree comparison][twopoint] | 567,309,809,788 | 519,917,479,617 | 47,392,330,171 |
+| *comparison* 2026-08-29 | Delsarte two-point LP | [Floor certified 26 Dec 2026][twopoint] | 567,309,809,788 | 519,917,479,617 | 47,392,330,171 |
 | 2026-12-26 | Alexey Kravatskiy | [Contact bands][56279d4-bands] | 519,917,479,617 | 510,314,842,491 | **9,602,637,126** |
 | 2026-12-27 | Alexey Kravatskiy | [Two projections][920777b-projected] | 510,314,842,491 | 509,254,696,209 | **1,060,146,282** |
 | 2026-12-29 | Alexey Kravatskiy | [Refitted height layers][2016adb-layered] | 509,254,696,209 | 509,254,683,126 | **13,083** |
@@ -1376,7 +1376,7 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 | *formula* 1955-07 | R. A. Rankin | [Weighted spherical caps][rankin] | 2,644,613,488,847,394,612,792 | 6,354,851,175,754 | 2,644,613,482,492,543,437,038 |
 | *formula* 1978-09 | Coxeter / Böröczky | [Simplex density bound][simplex] | 6,354,851,175,754 | 4,761,375,729,756 | 1,593,475,445,998 |
 | *formula* 1979 | V. I. Levenshtein | [Universal LP bound][levenshtein] | 4,761,375,729,756 | 782,645,348,487 | 3,978,730,381,269 |
-| *comparison* 2026-08-29 | Two-point LP | [All-degree comparison][twopoint] | 782,645,348,487 | 704,998,128,824 | 77,647,219,663 |
+| *comparison* 2026-08-29 | Delsarte two-point LP | [Floor certified 26 Dec 2026][twopoint] | 782,645,348,487 | 704,998,128,824 | 77,647,219,663 |
 | 2026-12-26 | Alexey Kravatskiy | [Contact bands][56279d4-bands] | 704,998,128,824 | 700,478,762,634 | **4,519,366,190** |
 | 2026-12-27 | Alexey Kravatskiy | [Two projections][920777b-projected] | 700,478,762,634 | 699,389,908,839 | **1,088,853,795** |
 | 2026-12-29 | Alexey Kravatskiy | [2 height layers][layers2] | 699,389,908,839 | 699,389,908,818 | **21** |
@@ -1394,7 +1394,7 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 | *formula* 1955-07 | R. A. Rankin | [Weighted spherical caps][rankin] | 5,327,900,681,361,680,899,921 | 9,179,702,614,324 | 5,327,900,672,181,978,285,597 |
 | *formula* 1978-09 | Coxeter / Böröczky | [Simplex density bound][simplex] | 9,179,702,614,324 | 6,876,388,763,948 | 2,303,313,850,376 |
 | *formula* 1979 | V. I. Levenshtein | [Universal LP bound][levenshtein] | 6,876,388,763,948 | 1,095,839,810,847 | 5,780,548,953,101 |
-| *comparison* 2026-08-29 | Two-point LP | [All-degree comparison][twopoint] | 1,095,839,810,847 | 972,378,142,553 | 123,461,668,294 |
+| *comparison* 2026-08-29 | Delsarte two-point LP | [Floor certified 26 Dec 2026][twopoint] | 1,095,839,810,847 | 972,378,142,553 | 123,461,668,294 |
 | 2026-12-26 | Alexey Kravatskiy | [Contact bands][56279d4-bands] | 972,378,142,553 | 967,234,140,393 | **5,144,002,160** |
 | 2026-12-27 | Alexey Kravatskiy | [Two projections][920777b-projected] | 967,234,140,393 | 966,345,622,331 | **888,518,062** |
 | 2026-12-29 | Alexey Kravatskiy | [2 height layers][layers2] | 966,345,622,331 | 966,345,622,317 | **14** |
@@ -1410,7 +1410,7 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 | *formula* 1955-07 | R. A. Rankin | [Weighted spherical caps][rankin] | 10,732,590,865,635,307,316,227 | 13,256,323,583,361 | 10,732,590,852,378,983,732,866 |
 | *formula* 1978-09 | Coxeter / Böröczky | [Simplex density bound][simplex] | 13,256,323,583,361 | 9,928,003,844,605 | 3,328,319,738,756 |
 | *formula* 1979 | V. I. Levenshtein | [Universal LP bound][levenshtein] | 9,928,003,844,605 | 1,571,333,613,850 | 8,356,670,230,755 |
-| *comparison* 2026-08-29 | Two-point LP | [All-degree comparison][twopoint] | 1,571,333,613,850 | 1,364,063,600,860 | 207,270,012,990 |
+| *comparison* 2026-08-29 | Delsarte two-point LP | [Floor certified 26 Dec 2026][twopoint] | 1,571,333,613,850 | 1,364,063,600,860 | 207,270,012,990 |
 | 2026-12-26 | Alexey Kravatskiy | [Contact bands][56279d4-bands] | 1,364,063,600,860 | 1,364,022,340,069 | **41,260,791** |
 | 2026-12-27 | Alexey Kravatskiy | [Two projections][920777b-projected] | 1,364,022,340,069 | 1,363,992,540,132 | **29,799,937** |
 | 2026-12-29 | Alexey Kravatskiy | [Refitted height layers][2016adb-layered] | 1,363,992,540,132 | 1,363,992,538,125 | **2,007** |
@@ -1426,7 +1426,7 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 | *formula* 1955-07 | R. A. Rankin | [Weighted spherical caps][rankin] | 21,617,668,749,200,104,227,609 | 19,137,817,012,272 | 21,617,668,730,062,287,215,337 |
 | *formula* 1978-09 | Coxeter / Böröczky | [Simplex density bound][simplex] | 19,137,817,012,272 | 14,329,811,435,185 | 4,808,005,577,087 |
 | *formula* 1979 | V. I. Levenshtein | [Universal LP bound][levenshtein] | 14,329,811,435,185 | 2,190,351,361,885 | 12,139,460,073,300 |
-| *comparison* 2026-08-29 | Two-point LP | [All-degree comparison][twopoint] | 2,190,351,361,885 | 1,869,091,941,986 | 321,259,419,899 |
+| *comparison* 2026-08-29 | Delsarte two-point LP | [Floor certified 26 Dec 2026][twopoint] | 2,190,351,361,885 | 1,869,091,941,986 | 321,259,419,899 |
 | 2026-12-26 | Alexey Kravatskiy | [Contact bands][56279d4-bands] | 1,869,091,941,986 | 1,869,085,625,085 | **6,316,901** |
 | 2026-12-27 | Alexey Kravatskiy | [Two projections][920777b-projected] | 1,869,085,625,085 | 1,869,085,044,336 | **580,749** |
 | 2026-12-29 | Alexey Kravatskiy | [2 height layers][layers2] | 1,869,085,044,336 | 1,869,085,044,016 | **320** |
@@ -1459,7 +1459,7 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 | *formula* 1955-07 | R. A. Rankin | [Weighted spherical caps][rankin] | 87,677,831,857,125,206,293,785 | 39,853,729,379,546 | 87,677,831,817,271,476,914,239 |
 | *formula* 1978-09 | Coxeter / Böröczky | [Simplex density bound][simplex] | 39,853,729,379,546 | 29,829,215,687,586 | 10,024,513,691,960 |
 | *formula* 1979 | V. I. Levenshtein | [Universal LP bound][levenshtein] | 29,829,215,687,586 | 4,413,647,006,528 | 25,415,568,681,058 |
-| *comparison* 2026-08-29 | Two-point LP | [All-degree comparison][twopoint] | 4,413,647,006,528 | 3,491,984,930,941 | 921,662,075,587 |
+| *comparison* 2026-08-29 | Delsarte two-point LP | [Floor certified 26 Dec 2026][twopoint] | 4,413,647,006,528 | 3,491,984,930,941 | 921,662,075,587 |
 | 2026-12-26 | Alexey Kravatskiy | [Contact bands][56279d4-bands] | 3,491,984,930,941 | 3,491,829,371,978 | **155,558,963** |
 | 2026-12-27 | Alexey Kravatskiy | [Two projections][920777b-projected] | 3,491,829,371,978 | 3,491,823,908,852 | **5,463,126** |
 | 2026-12-29 | Alexey Kravatskiy | [2 height layers][layers2] | 3,491,823,908,852 | 3,491,823,908,851 | **1** |
@@ -1476,7 +1476,7 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 | *formula* 1955-07 | R. A. Rankin | [Weighted spherical caps][rankin] | 176,550,430,253,020,258,474,980 | 57,488,722,362,166 | 176,550,430,195,531,536,112,814 |
 | *formula* 1978-09 | Coxeter / Böröczky | [Simplex density bound][simplex] | 57,488,722,362,166 | 43,020,051,858,007 | 14,468,670,504,159 |
 | *formula* 1979 | V. I. Levenshtein | [Universal LP bound][levenshtein] | 43,020,051,858,007 | 6,031,544,790,960 | 36,988,507,067,047 |
-| *comparison* 2026-08-29 | Two-point LP | [All-degree comparison][twopoint] | 6,031,544,790,960 | 4,857,481,386,490 | 1,174,063,404,470 |
+| *comparison* 2026-08-29 | Delsarte two-point LP | [Floor certified 26 Dec 2026][twopoint] | 6,031,544,790,960 | 4,857,481,386,490 | 1,174,063,404,470 |
 | 2026-12-26 | Alexey Kravatskiy | [Contact bands][56279d4-bands] | 4,857,481,386,490 | 4,857,206,414,111 | **274,972,379** |
 | 2026-12-27 | Alexey Kravatskiy | [Two projections][920777b-projected] | 4,857,206,414,111 | 4,857,198,210,162 | **8,203,949** |
 | 2026-12-29 | Alexey Kravatskiy | [2 height layers][layers2] | 4,857,198,210,162 | 4,857,198,210,102 | **60** |
@@ -1493,7 +1493,7 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 | *formula* 1955-07 | R. A. Rankin | [Weighted spherical caps][rankin] | 355,474,318,804,601,060,532,646 | 82,905,629,082,440 | 355,474,318,721,695,431,450,206 |
 | *formula* 1978-09 | Coxeter / Böröczky | [Simplex density bound][simplex] | 82,905,629,082,440 | 62,028,262,091,117 | 20,877,366,991,323 |
 | *formula* 1979 | V. I. Levenshtein | [Universal LP bound][levenshtein] | 62,028,262,091,117 | 8,191,221,581,275 | 53,837,040,509,842 |
-| *comparison* 2026-08-29 | Two-point LP | [All-degree comparison][twopoint] | 8,191,221,581,275 | 6,852,831,275,159 | 1,338,390,306,116 |
+| *comparison* 2026-08-29 | Delsarte two-point LP | [Floor certified 26 Dec 2026][twopoint] | 8,191,221,581,275 | 6,852,831,275,159 | 1,338,390,306,116 |
 | 2026-12-26 | Alexey Kravatskiy | [Contact bands][56279d4-bands] | 6,852,831,275,159 | 6,852,637,837,118 | **193,438,041** |
 | 2026-12-27 | Alexey Kravatskiy | [Two projections][920777b-projected] | 6,852,637,837,118 | 6,852,628,694,261 | **9,142,857** |
 
@@ -1508,7 +1508,7 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 | *formula* 1955-07 | R. A. Rankin | [Weighted spherical caps][rankin] | 715,664,045,322,199,608,730,111 | 119,529,735,270,543 | 715,664,045,202,669,873,459,568 |
 | *formula* 1978-09 | Coxeter / Böröczky | [Simplex density bound][simplex] | 119,529,735,270,543 | 89,413,011,927,281 | 30,116,723,343,262 |
 | *formula* 1979 | V. I. Levenshtein | [Universal LP bound][levenshtein] | 89,413,011,927,281 | 11,101,741,127,932 | 78,311,270,799,349 |
-| *comparison* 2026-08-29 | Two-point LP | [All-degree comparison][twopoint] | 11,101,741,127,932 | 9,610,490,960,822 | 1,491,250,167,110 |
+| *comparison* 2026-08-29 | Delsarte two-point LP | [Floor certified 26 Dec 2026][twopoint] | 11,101,741,127,932 | 9,610,490,960,822 | 1,491,250,167,110 |
 | 2026-12-26 | Alexey Kravatskiy | [Contact bands][56279d4-bands] | 9,610,490,960,822 | 9,599,302,420,233 | **11,188,540,589** |
 | 2026-12-27 | Alexey Kravatskiy | [Two projections][920777b-projected] | 9,599,302,420,233 | 9,599,206,170,281 | **96,249,952** |
 | 2026-12-29 | Alexey Kravatskiy | [2 height layers][layers2] | 9,599,206,170,281 | 9,599,206,169,205 | **1,076** |
@@ -1525,7 +1525,7 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 | *formula* 1955-07 | R. A. Rankin | [Weighted spherical caps][rankin] | 1,440,697,127,622,805,631,617,814 | 172,290,473,736,377 | 1,440,697,127,450,515,157,881,437 |
 | *formula* 1978-09 | Coxeter / Böröczky | [Simplex density bound][simplex] | 172,290,473,736,377 | 128,856,696,776,938 | 43,433,776,959,439 |
 | *formula* 1979 | V. I. Levenshtein | [Universal LP bound][levenshtein] | 128,856,696,776,938 | 15,077,015,047,161 | 113,779,681,729,777 |
-| *comparison* 2026-08-29 | Two-point LP | [All-degree comparison][twopoint] | 15,077,015,047,161 | 13,271,027,619,478 | 1,805,987,427,683 |
+| *comparison* 2026-08-29 | Delsarte two-point LP | [Floor certified 26 Dec 2026][twopoint] | 15,077,015,047,161 | 13,271,027,619,478 | 1,805,987,427,683 |
 | 2026-12-26 | Alexey Kravatskiy | [Contact bands][56279d4-bands] | 13,271,027,619,478 | 13,075,396,565,073 | **195,631,054,405** |
 | 2026-12-27 | Alexey Kravatskiy | [Two projections][920777b-projected] | 13,075,396,565,073 | 13,065,886,510,331 | **9,510,054,742** |
 | 2026-12-29 | Alexey Kravatskiy | [2 height layers][layers2] | 13,065,886,510,331 | 13,065,886,510,017 | **314** |
@@ -1543,7 +1543,7 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 | *formula* 1955-07 | R. A. Rankin | [Weighted spherical caps][rankin] | 2,900,011,170,706,451,362,971,705 | 248,280,509,669,221 | 2,900,011,170,458,170,853,302,484 |
 | *formula* 1978-09 | Coxeter / Böröczky | [Simplex density bound][simplex] | 248,280,509,669,221 | 185,656,880,653,216 | 62,623,629,016,005 |
 | *formula* 1979 | V. I. Levenshtein | [Universal LP bound][levenshtein] | 185,656,880,653,216 | 20,607,782,876,946 | 165,049,097,776,270 |
-| *comparison* 2026-08-29 | Two-point LP | [All-degree comparison][twopoint] | 20,607,782,876,946 | 18,391,454,457,794 | 2,216,328,419,152 |
+| *comparison* 2026-08-29 | Delsarte two-point LP | [Floor certified 26 Dec 2026][twopoint] | 20,607,782,876,946 | 18,391,454,457,794 | 2,216,328,419,152 |
 | 2026-12-26 | Alexey Kravatskiy | [Contact bands][56279d4-bands] | 18,391,454,457,794 | 17,919,168,736,143 | **472,285,721,651** |
 | 2026-12-27 | Alexey Kravatskiy | [Two projections][920777b-projected] | 17,919,168,736,143 | 17,880,787,962,357 | **38,380,773,786** |
 | 2026-12-29 | Alexey Kravatskiy | [2 height layers][layers2] | 17,880,787,962,357 | 17,880,787,961,998 | **359** |
@@ -1560,7 +1560,7 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 | *formula* 1955-07 | R. A. Rankin | [Weighted spherical caps][rankin] | 5,837,018,498,841,561,120,031,520 | 357,703,041,628,006 | 5,837,018,498,483,858,078,403,514 |
 | *formula* 1978-09 | Coxeter / Böröczky | [Simplex density bound][simplex] | 357,703,041,628,006 | 267,433,260,940,512 | 90,269,780,687,494 |
 | *formula* 1979 | V. I. Levenshtein | [Universal LP bound][levenshtein] | 267,433,260,940,512 | 28,501,825,815,102 | 238,931,435,125,410 |
-| *comparison* 2026-08-29 | Two-point LP | [All-degree comparison][twopoint] | 28,501,825,815,102 | 24,995,537,246,149 | 3,506,288,568,953 |
+| *comparison* 2026-08-29 | Delsarte two-point LP | [Floor certified 26 Dec 2026][twopoint] | 28,501,825,815,102 | 24,995,537,246,149 | 3,506,288,568,953 |
 | 2026-12-26 | Alexey Kravatskiy | [Contact bands][56279d4-bands] | 24,995,537,246,149 | 24,647,366,372,055 | **348,170,874,094** |
 | 2026-12-27 | Alexey Kravatskiy | [Two projections][920777b-projected] | 24,647,366,372,055 | 24,586,524,114,298 | **60,842,257,757** |
 | 2026-12-29 | Alexey Kravatskiy | [2 height layers][layers2] | 24,586,524,114,298 | 24,586,524,087,569 | **26,729** |
@@ -1578,7 +1578,7 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 | *formula* 1955-07 | R. A. Rankin | [Weighted spherical caps][rankin] | 11,747,562,959,505,662,822,807,779 | 515,233,117,555,193 | 11,747,562,958,990,429,705,252,586 |
 | *formula* 1978-09 | Coxeter / Böröczky | [Simplex density bound][simplex] | 515,233,117,555,193 | 385,143,473,193,684 | 130,089,644,361,509 |
 | *formula* 1979 | V. I. Levenshtein | [Universal LP bound][levenshtein] | 385,143,473,193,684 | 40,181,968,229,720 | 344,961,504,963,964 |
-| *comparison* 2026-08-29 | Two-point LP | [All-degree comparison][twopoint] | 40,181,968,229,720 | 34,701,084,083,393 | 5,480,884,146,327 |
+| *comparison* 2026-08-29 | Delsarte two-point LP | [Floor certified 26 Dec 2026][twopoint] | 40,181,968,229,720 | 34,701,084,083,393 | 5,480,884,146,327 |
 | 2026-12-26 | Alexey Kravatskiy | [Contact bands][56279d4-bands] | 34,701,084,083,393 | 34,303,845,026,423 | **397,239,056,970** |
 | 2026-12-27 | Alexey Kravatskiy | [Two projections][920777b-projected] | 34,303,845,026,423 | 34,241,475,255,213 | **62,369,771,210** |
 | 2026-12-29 | Alexey Kravatskiy | [2 height layers][layers2] | 34,241,475,255,213 | 34,241,475,248,162 | **7,051** |
@@ -1596,7 +1596,7 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 | *formula* 1955-07 | R. A. Rankin | [Weighted spherical caps][rankin] | 23,641,262,563,979,038,219,547,765 | 741,973,577,431,842 | 23,641,262,563,237,064,642,115,923 |
 | *formula* 1978-09 | Coxeter / Böröczky | [Simplex density bound][simplex] | 741,973,577,431,842 | 554,542,409,538,863 | 187,431,167,892,979 |
 | *formula* 1979 | V. I. Levenshtein | [Universal LP bound][levenshtein] | 554,542,409,538,863 | 56,934,039,598,159 | 497,608,369,940,704 |
-| *comparison* 2026-08-29 | Two-point LP | [All-degree comparison][twopoint] | 56,934,039,598,159 | 47,837,146,276,863 | 9,096,893,321,296 |
+| *comparison* 2026-08-29 | Delsarte two-point LP | [Floor certified 26 Dec 2026][twopoint] | 56,934,039,598,159 | 47,837,146,276,863 | 9,096,893,321,296 |
 | 2026-12-26 | Alexey Kravatskiy | [Contact bands][56279d4-bands] | 47,837,146,276,863 | 47,829,067,594,553 | **8,078,682,310** |
 | 2026-12-27 | Alexey Kravatskiy | [Two projections][920777b-projected] | 47,829,067,594,553 | 47,826,839,373,184 | **2,228,221,369** |
 | 2026-12-29 | Alexey Kravatskiy | [2 height layers][layers2] | 47,826,839,373,184 | 47,826,839,365,612 | **7,572** |
@@ -1614,7 +1614,7 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 | *formula* 1955-07 | R. A. Rankin | [Weighted spherical caps][rankin] | 47,573,001,642,630,528,971,191,465 | 1,068,264,889,716,158 | 47,573,001,641,562,264,081,475,307 |
 | *formula* 1978-09 | Coxeter / Böröczky | [Simplex density bound][simplex] | 1,068,264,889,716,158 | 798,278,350,973,592 | 269,986,538,742,566 |
 | *formula* 1979 | V. I. Levenshtein | [Universal LP bound][levenshtein] | 798,278,350,973,592 | 79,057,284,840,696 | 719,221,066,132,896 |
-| *comparison* 2026-08-29 | Two-point LP | [All-degree comparison][twopoint] | 79,057,284,840,696 | 64,804,865,871,430 | 14,252,418,969,266 |
+| *comparison* 2026-08-29 | Delsarte two-point LP | [Floor certified 26 Dec 2026][twopoint] | 79,057,284,840,696 | 64,804,865,871,430 | 14,252,418,969,266 |
 | 2026-12-26 | Alexey Kravatskiy | [Contact bands][56279d4-bands] | 64,804,865,871,430 | 64,794,651,863,457 | **10,214,007,973** |
 | 2026-12-27 | Alexey Kravatskiy | [Two projections][920777b-projected] | 64,794,651,863,457 | 64,793,187,662,273 | **1,464,201,184** |
 | 2026-12-29 | Alexey Kravatskiy | [2 height layers][layers2] | 64,793,187,662,273 | 64,793,187,651,776 | **10,497** |
@@ -1632,7 +1632,7 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 | *formula* 1955-07 | R. A. Rankin | [Weighted spherical caps][rankin] | 95,723,428,274,239,652,953,671,052 | 1,537,721,003,300,820 | 95,723,428,272,701,931,950,370,232 |
 | *formula* 1978-09 | Coxeter / Böröczky | [Simplex density bound][simplex] | 1,537,721,003,300,820 | 1,148,903,321,800,683 | 388,817,681,500,137 |
 | *formula* 1979 | V. I. Levenshtein | [Universal LP bound][levenshtein] | 1,148,903,321,800,683 | 112,273,829,209,753 | 1,036,629,492,590,930 |
-| *comparison* 2026-08-29 | Two-point LP | [All-degree comparison][twopoint] | 112,273,829,209,753 | 87,473,564,463,012 | 24,800,264,746,741 |
+| *comparison* 2026-08-29 | Delsarte two-point LP | [Floor certified 26 Dec 2026][twopoint] | 112,273,829,209,753 | 87,473,564,463,012 | 24,800,264,746,741 |
 | 2026-12-26 | Alexey Kravatskiy | [Contact bands][56279d4-bands] | 87,473,564,463,012 | 87,467,933,588,689 | **5,630,874,323** |
 | 2026-12-27 | Alexey Kravatskiy | [Two projections][920777b-projected] | 87,467,933,588,689 | 87,466,859,848,065 | **1,073,740,624** |
 | 2026-12-29 | Alexey Kravatskiy | [2 height layers][layers2] | 87,466,859,848,065 | 87,466,859,831,526 | **16,539** |
@@ -1650,7 +1650,7 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 | *formula* 1955-07 | R. A. Rankin | [Weighted spherical caps][rankin] | 192,594,777,530,809,024,429,440,652 | 2,213,025,237,565,736 | 192,594,777,528,595,999,191,874,916 |
 | *formula* 1978-09 | Coxeter / Böröczky | [Simplex density bound][simplex] | 2,213,025,237,565,736 | 1,653,195,722,120,373 | 559,829,515,445,363 |
 | *formula* 1979 | V. I. Levenshtein | [Universal LP bound][levenshtein] | 1,653,195,722,120,373 | 156,436,376,039,071 | 1,496,759,346,081,302 |
-| *comparison* 2026-08-29 | Two-point LP | [All-degree comparison][twopoint] | 156,436,376,039,071 | 119,511,470,125,888 | 36,924,905,913,183 |
+| *comparison* 2026-08-29 | Delsarte two-point LP | [Floor certified 26 Dec 2026][twopoint] | 156,436,376,039,071 | 119,511,470,125,888 | 36,924,905,913,183 |
 | 2026-12-26 | Alexey Kravatskiy | [Contact bands][56279d4-bands] | 119,511,470,125,888 | 119,500,747,905,924 | **10,722,219,964** |
 | 2026-12-27 | Alexey Kravatskiy | [Two projections][920777b-projected] | 119,500,747,905,924 | 119,498,870,109,665 | **1,877,796,259** |
 | 2026-12-29 | Alexey Kravatskiy | [Refitted height layers][2016adb-layered] | 119,498,870,109,665 | 119,498,868,119,115 | **1,990,550** |
@@ -1666,7 +1666,7 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 | *formula* 1955-07 | R. A. Rankin | [Weighted spherical caps][rankin] | 387,471,785,661,987,275,910,033,297 | 3,184,252,463,988,381 | 387,471,785,658,803,023,446,044,916 |
 | *formula* 1978-09 | Coxeter / Böröczky | [Simplex density bound][simplex] | 3,184,252,463,988,381 | 2,378,366,332,857,138 | 805,886,131,131,243 |
 | *formula* 1979 | V. I. Levenshtein | [Universal LP bound][levenshtein] | 2,378,366,332,857,138 | 212,168,776,125,903 | 2,166,197,556,731,235 |
-| *comparison* 2026-08-29 | Two-point LP | [All-degree comparison][twopoint] | 212,168,776,125,903 | 165,558,040,629,679 | 46,610,735,496,224 |
+| *comparison* 2026-08-29 | Delsarte two-point LP | [Floor certified 26 Dec 2026][twopoint] | 212,168,776,125,903 | 165,558,040,629,679 | 46,610,735,496,224 |
 | 2026-12-26 | Alexey Kravatskiy | [Contact bands][56279d4-bands] | 165,558,040,629,679 | 165,536,228,270,576 | **21,812,359,103** |
 | 2026-12-27 | Alexey Kravatskiy | [Two projections][920777b-projected] | 165,536,228,270,576 | 165,533,799,192,909 | **2,429,077,667** |
 | 2026-12-29 | Alexey Kravatskiy | [2 height layers][layers2] | 165,533,799,192,909 | 165,533,799,177,019 | **15,890** |
@@ -1683,7 +1683,7 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 | *formula* 1955-07 | R. A. Rankin | [Weighted spherical caps][rankin] | 779,481,288,583,355,890,554,741,256 | 4,580,816,900,821,759 | 779,481,288,578,775,073,653,919,497 |
 | *formula* 1978-09 | Coxeter / Böröczky | [Simplex density bound][simplex] | 4,580,816,900,821,759 | 3,420,966,935,152,549 | 1,159,849,965,669,210 |
 | *formula* 1979 | V. I. Levenshtein | [Universal LP bound][levenshtein] | 3,420,966,935,152,549 | 286,545,807,393,928 | 3,134,421,127,758,621 |
-| *comparison* 2026-08-29 | Two-point LP | [All-degree comparison][twopoint] | 286,545,807,393,928 | 233,333,161,506,162 | 53,212,645,887,766 |
+| *comparison* 2026-08-29 | Delsarte two-point LP | [Floor certified 26 Dec 2026][twopoint] | 286,545,807,393,928 | 233,333,161,506,162 | 53,212,645,887,766 |
 | 2026-12-26 | Alexey Kravatskiy | [Contact bands][56279d4-bands] | 233,333,161,506,162 | 233,254,970,856,366 | **78,190,649,796** |
 | 2026-12-27 | Alexey Kravatskiy | [Two projections][920777b-projected] | 233,254,970,856,366 | 233,244,657,776,127 | **10,313,080,239** |
 | 2026-12-29 | Alexey Kravatskiy | [2 height layers][layers2] | 233,244,657,776,127 | 233,244,657,735,789 | **40,338** |
@@ -1701,7 +1701,7 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 | *formula* 1955-07 | R. A. Rankin | [Weighted spherical caps][rankin] | 1,567,985,453,618,620,717,867,104,480 | 6,588,622,469,678,795 | 1,567,985,453,612,032,095,397,425,685 |
 | *formula* 1978-09 | Coxeter / Böröczky | [Simplex density bound][simplex] | 6,588,622,469,678,795 | 4,919,676,597,808,618 | 1,668,945,871,870,177 |
 | *formula* 1979 | V. I. Levenshtein | [Universal LP bound][levenshtein] | 4,919,676,597,808,618 | 386,912,621,717,708 | 4,532,763,976,090,910 |
-| *comparison* 2026-08-29 | Two-point LP | [All-degree comparison][twopoint] | 386,912,621,717,708 | 326,733,249,278,277 | 60,179,372,439,431 |
+| *comparison* 2026-08-29 | Delsarte two-point LP | [Floor certified 26 Dec 2026][twopoint] | 386,912,621,717,708 | 326,733,249,278,277 | 60,179,372,439,431 |
 | 2026-12-26 | Alexey Kravatskiy | [Contact bands][56279d4-bands] | 326,733,249,278,277 | 326,266,650,637,167 | **466,598,641,110** |
 | 2026-12-27 | Alexey Kravatskiy | [Two projections][920777b-projected] | 326,266,650,637,167 | 326,148,527,737,526 | **118,122,899,641** |
 | 2026-12-29 | Alexey Kravatskiy | [2 height layers][layers2] | 326,148,527,737,526 | 326,148,527,691,082 | **46,444** |
@@ -1718,7 +1718,7 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 | *formula* 1955-07 | R. A. Rankin | [Weighted spherical caps][rankin] | 3,153,913,350,350,240,236,226,249,931 | 9,474,677,503,653,433 | 3,153,913,350,340,765,558,722,596,498 |
 | *formula* 1978-09 | Coxeter / Böröczky | [Simplex density bound][simplex] | 9,474,677,503,653,433 | 7,073,650,810,971,761 | 2,401,026,692,681,672 |
 | *formula* 1979 | V. I. Levenshtein | [Universal LP bound][levenshtein] | 7,073,650,810,971,761 | 524,437,861,760,034 | 6,549,212,949,211,727 |
-| *comparison* 2026-08-29 | Two-point LP | [All-degree comparison][twopoint] | 524,437,861,760,034 | 448,985,879,580,729 | 75,451,982,179,305 |
+| *comparison* 2026-08-29 | Delsarte two-point LP | [Floor certified 26 Dec 2026][twopoint] | 524,437,861,760,034 | 448,985,879,580,729 | 75,451,982,179,305 |
 | 2026-12-26 | Alexey Kravatskiy | [Contact bands][56279d4-bands] | 448,985,879,580,729 | 442,329,888,945,642 | **6,655,990,635,087** |
 | 2026-12-27 | Alexey Kravatskiy | [Two projections][920777b-projected] | 442,329,888,945,642 | 441,960,861,223,019 | **369,027,722,623** |
 | 2026-12-29 | Alexey Kravatskiy | [2 height layers][layers2] | 441,960,861,223,019 | 441,960,861,214,897 | **8,122** |
@@ -1735,7 +1735,7 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 | *formula* 1955-07 | R. A. Rankin | [Weighted spherical caps][rankin] | 6,343,508,477,682,148,452,428,233,706 | 13,622,417,424,470,414 | 6,343,508,477,668,526,035,003,763,292 |
 | *formula* 1978-09 | Coxeter / Böröczky | [Simplex density bound][simplex] | 13,622,417,424,470,414 | 10,168,849,914,625,565 | 3,453,567,509,844,849 |
 | *formula* 1979 | V. I. Levenshtein | [Universal LP bound][levenshtein] | 10,168,849,914,625,565 | 716,867,095,317,946 | 9,451,982,819,307,619 |
-| *comparison* 2026-08-29 | Two-point LP | [All-degree comparison][twopoint] | 716,867,095,317,946 | 622,923,974,705,339 | 93,943,120,612,607 |
+| *comparison* 2026-08-29 | Delsarte two-point LP | [Floor certified 26 Dec 2026][twopoint] | 716,867,095,317,946 | 622,923,974,705,339 | 93,943,120,612,607 |
 | 2026-12-26 | Alexey Kravatskiy | [Contact bands][56279d4-bands] | 622,923,974,705,339 | 602,661,311,228,189 | **20,262,663,477,150** |
 | 2026-12-27 | Alexey Kravatskiy | [Two projections][920777b-projected] | 602,661,311,228,189 | 601,597,456,433,449 | **1,063,854,794,740** |
 | 2026-12-29 | Alexey Kravatskiy | [2 height layers][layers2] | 601,597,456,433,449 | 601,597,456,212,839 | **220,610** |
@@ -1752,7 +1752,7 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 | *formula* 1955-07 | R. A. Rankin | [Weighted spherical caps][rankin] | 12,757,981,114,848,159,146,921,992,018 | 19,582,386,437,951,709 | 12,757,981,114,828,576,760,484,040,309 |
 | *formula* 1978-09 | Coxeter / Böröczky | [Simplex density bound][simplex] | 19,582,386,437,951,709 | 14,615,811,428,505,939 | 4,966,575,009,445,770 |
 | *formula* 1979 | V. I. Levenshtein | [Universal LP bound][levenshtein] | 14,615,811,428,505,939 | 994,038,717,396,314 | 13,621,772,711,109,625 |
-| *comparison* 2026-08-29 | Two-point LP | [All-degree comparison][twopoint] | 994,038,717,396,314 | 850,500,547,811,701 | 143,538,169,584,613 |
+| *comparison* 2026-08-29 | Delsarte two-point LP | [Floor certified 26 Dec 2026][twopoint] | 994,038,717,396,314 | 850,500,547,811,701 | 143,538,169,584,613 |
 | 2026-12-26 | Alexey Kravatskiy | [Contact bands][56279d4-bands] | 850,500,547,811,701 | 828,567,189,216,862 | **21,933,358,594,839** |
 | 2026-12-27 | Alexey Kravatskiy | [Two projections][920777b-projected] | 828,567,189,216,862 | 826,134,055,117,888 | **2,433,134,098,974** |
 | 2026-12-29 | Alexey Kravatskiy | [2 height layers][layers2] | 826,134,055,117,888 | 826,134,054,925,794 | **192,094** |
@@ -1769,7 +1769,7 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 | *formula* 1955-07 | R. A. Rankin | [Weighted spherical caps][rankin] | 25,657,105,029,653,937,481,666,476,372 | 28,144,946,579,059,077 | 25,657,105,029,625,792,535,087,417,295 |
 | *formula* 1978-09 | Coxeter / Böröczky | [Simplex density bound][simplex] | 28,144,946,579,059,077 | 21,003,833,075,358,316 | 7,141,113,503,700,761 |
 | *formula* 1979 | V. I. Levenshtein | [Universal LP bound][levenshtein] | 21,003,833,075,358,316 | 1,410,042,538,682,401 | 19,593,790,536,675,915 |
-| *comparison* 2026-08-29 | Two-point LP | [All-degree comparison][twopoint] | 1,410,042,538,682,401 | 1,183,941,484,995,850 | 226,101,053,686,551 |
+| *comparison* 2026-08-29 | Delsarte two-point LP | [Floor certified 26 Dec 2026][twopoint] | 1,410,042,538,682,401 | 1,183,941,484,995,850 | 226,101,053,686,551 |
 | 2026-12-26 | Alexey Kravatskiy | [Contact bands][56279d4-bands] | 1,183,941,484,995,850 | 1,162,241,963,013,606 | **21,699,521,982,244** |
 | 2026-12-27 | Alexey Kravatskiy | [Two projections][920777b-projected] | 1,162,241,963,013,606 | 1,159,312,020,310,525 | **2,929,942,703,081** |
 | 2026-12-29 | Alexey Kravatskiy | [2 height layers][layers2] | 1,159,312,020,310,525 | 1,159,312,020,112,179 | **198,346** |
@@ -1786,7 +1786,7 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 | *formula* 1955-07 | R. A. Rankin | [Weighted spherical caps][rankin] | 51,594,950,433,977,612,898,475,436,490 | 40,444,573,477,379,647 | 51,594,950,433,937,168,324,998,056,843 |
 | *formula* 1978-09 | Coxeter / Böröczky | [Simplex density bound][simplex] | 40,444,573,477,379,647 | 30,178,685,918,118,944 | 10,265,887,559,260,703 |
 | *formula* 1979 | V. I. Levenshtein | [Universal LP bound][levenshtein] | 30,178,685,918,118,944 | 1,964,645,475,984,769 | 28,214,040,442,134,175 |
-| *comparison* 2026-08-29 | Two-point LP | [All-degree comparison][twopoint] | 1,964,645,475,984,769 | 1,606,771,678,994,076 | 357,873,796,990,693 |
+| *comparison* 2026-08-29 | Delsarte two-point LP | [Floor certified 26 Dec 2026][twopoint] | 1,964,645,475,984,769 | 1,606,771,678,994,076 | 357,873,796,990,693 |
 | 2026-12-26 | Alexey Kravatskiy | [Contact bands][56279d4-bands] | 1,606,771,678,994,076 | 1,606,752,717,476,364 | **18,961,517,712** |
 | 2026-12-27 | Alexey Kravatskiy | [Two projections][920777b-projected] | 1,606,752,717,476,364 | 1,606,750,269,236,043 | **2,448,240,321** |
 | 2026-12-29 | Alexey Kravatskiy | [2 height layers][layers2] | 1,606,750,269,236,043 | 1,606,750,268,653,082 | **582,961** |
@@ -1803,7 +1803,7 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 | *formula* 1955-07 | R. A. Rankin | [Weighted spherical caps][rankin] | 103,748,341,393,306,046,572,413,651,523 | 58,109,440,981,591,784 | 103,748,341,393,247,937,131,432,059,739 |
 | *formula* 1978-09 | Coxeter / Böröczky | [Simplex density bound][simplex] | 58,109,440,981,591,784 | 43,354,061,387,609,819 | 14,755,379,593,981,965 |
 | *formula* 1979 | V. I. Levenshtein | [Universal LP bound][levenshtein] | 43,354,061,387,609,819 | 2,738,382,228,505,823 | 40,615,679,159,103,996 |
-| *comparison* 2026-08-29 | Two-point LP | [All-degree comparison][twopoint] | 2,738,382,228,505,823 | 2,162,236,507,977,720 | 576,145,720,528,103 |
+| *comparison* 2026-08-29 | Delsarte two-point LP | [Floor certified 26 Dec 2026][twopoint] | 2,738,382,228,505,823 | 2,162,236,507,977,720 | 576,145,720,528,103 |
 | 2026-12-26 | Alexey Kravatskiy | [Contact bands][56279d4-bands] | 2,162,236,507,977,720 | 2,162,215,441,054,304 | **21,066,923,416** |
 | 2026-12-27 | Alexey Kravatskiy | [Two projections][920777b-projected] | 2,162,215,441,054,304 | 2,162,213,619,496,517 | **1,821,557,787** |
 | 2026-12-29 | Alexey Kravatskiy | [2 height layers][layers2] | 2,162,213,619,496,517 | 2,162,213,619,366,907 | **129,610** |
@@ -1820,7 +1820,7 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 | *formula* 1955-07 | R. A. Rankin | [Weighted spherical caps][rankin] | 208,607,581,149,312,761,500,129,286,878 | 83,475,932,552,080,499 | 208,607,581,149,229,285,567,577,206,379 |
 | *formula* 1978-09 | Coxeter / Böröczky | [Simplex density bound][simplex] | 83,475,932,552,080,499 | 62,271,374,840,273,113 | 21,204,557,711,807,386 |
 | *formula* 1979 | V. I. Levenshtein | [Universal LP bound][levenshtein] | 62,271,374,840,273,113 | 3,915,453,006,452,804 | 58,355,921,833,820,309 |
-| *comparison* 2026-08-29 | Two-point LP | [All-degree comparison][twopoint] | 3,915,453,006,452,804 | 2,899,676,456,438,364 | 1,015,776,550,014,440 |
+| *comparison* 2026-08-29 | Delsarte two-point LP | [Floor certified 26 Dec 2026][twopoint] | 3,915,453,006,452,804 | 2,899,676,456,438,364 | 1,015,776,550,014,440 |
 | 2026-12-26 | Alexey Kravatskiy | [Contact bands][56279d4-bands] | 2,899,676,456,438,364 | 2,899,670,827,433,828 | **5,629,004,536** |
 | 2026-12-27 | Alexey Kravatskiy | [Two projections][920777b-projected] | 2,899,670,827,433,828 | 2,899,670,179,818,553 | **647,615,275** |
 | 2026-12-29 | Alexey Kravatskiy | [2 height layers][layers2] | 2,899,670,179,818,553 | 2,899,670,179,749,818 | **68,735** |
@@ -1838,7 +1838,7 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 | *formula* 1955-07 | R. A. Rankin | [Weighted spherical caps][rankin] | 419,425,183,982,011,600,987,213,075,346 | 119,896,221,159,668,090 | 419,425,183,981,891,704,766,053,407,256 |
 | *formula* 1978-09 | Coxeter / Böröczky | [Simplex density bound][simplex] | 119,896,221,159,668,090 | 89,428,878,348,946,115 | 30,467,342,810,721,975 |
 | *formula* 1979 | V. I. Levenshtein | [Universal LP bound][levenshtein] | 89,428,878,348,946,115 | 5,320,817,606,287,946 | 84,108,060,742,658,169 |
-| *comparison* 2026-08-29 | Two-point LP | [All-degree comparison][twopoint] | 5,320,817,606,287,946 | 3,944,898,201,387,178 | 1,375,919,404,900,768 |
+| *comparison* 2026-08-29 | Delsarte two-point LP | [Floor certified 26 Dec 2026][twopoint] | 5,320,817,606,287,946 | 3,944,898,201,387,178 | 1,375,919,404,900,768 |
 | 2026-12-26 | Alexey Kravatskiy | [Contact bands][56279d4-bands] | 3,944,898,201,387,178 | 3,944,821,532,319,628 | **76,669,067,550** |
 | 2026-12-27 | Alexey Kravatskiy | [Two projections][920777b-projected] | 3,944,821,532,319,628 | 3,944,814,957,022,371 | **6,575,297,257** |
 | 2026-12-29 | Alexey Kravatskiy | [2 height layers][layers2] | 3,944,814,957,022,371 | 3,944,814,956,914,294 | **108,077** |
@@ -1856,7 +1856,7 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 | *formula* 1955-07 | R. A. Rankin | [Weighted spherical caps][rankin] | 843,247,231,924,066,873,042,294,651,806 | 172,179,241,008,314,716 | 843,247,231,923,894,693,801,286,337,090 |
 | *formula* 1978-09 | Coxeter / Böröczky | [Simplex density bound][simplex] | 172,179,241,008,314,716 | 128,410,102,311,064,685 | 43,769,138,697,250,031 |
 | *formula* 1979 | V. I. Levenshtein | [Universal LP bound][levenshtein] | 128,410,102,311,064,685 | 7,179,212,160,301,016 | 121,230,890,150,763,669 |
-| *comparison* 2026-08-29 | Two-point LP | [All-degree comparison][twopoint] | 7,179,212,160,301,016 | 5,452,873,172,126,473 | 1,726,338,988,174,543 |
+| *comparison* 2026-08-29 | Delsarte two-point LP | [Floor certified 26 Dec 2026][twopoint] | 7,179,212,160,301,016 | 5,452,873,172,126,473 | 1,726,338,988,174,543 |
 | 2026-12-26 | Alexey Kravatskiy | [Contact bands][56279d4-bands] | 5,452,873,172,126,473 | 5,452,866,716,034,046 | **6,456,092,427** |
 | 2026-12-27 | Alexey Kravatskiy | [Two projections][920777b-projected] | 5,452,866,716,034,046 | 5,452,865,596,357,624 | **1,119,676,422** |
 | 2026-12-29 | Alexey Kravatskiy | [Refitted height layers][2016adb-layered] | 5,452,865,596,357,624 | 5,452,865,595,861,910 | **495,714** |
@@ -1889,7 +1889,7 @@ The [bibliography](upper-literature.csv) records the dated external observations
 * 2024-04-29 · [de Laat, Leijenhorst & de Muinck Keizer, Four-point SDP][de-laat-leijenhorst-de-muinck-keizer-2024]. The 6D upper bound drops by one.
 * *by* 2026-08-26 · [Leijenhorst & de Laat, Cohn table · ref. 10][august]. Attribution per the archived 25–48D table. The cited paper tabulates results through 23D.
 * *by* 2026-08-26 · [H. Cohn (table), Archived 72D row][august72]. The archived integer equals the independently checked two-point LP floor.
-* *comparison* 2026-08-29 · [Two-point LP, All-degree comparison][twopoint]. Retrospective opening comparison in 49–96D. This repository released the certificates for those floors on 26 December 2026.
+* *comparison* 2026-08-29 · [Delsarte two-point LP, Floor certified 26 Dec 2026][twopoint]. This project used the [integer floors over all degrees](../upper_bounds/BANDS.md#sharp-integer-comparison-for-the-two-point-lp) retrospectively for the 29 August cutoff. Cohn’s table already covered 72D.
 * 2026-10-29 · [Alexey Kravatskiy, Conditional cap inequality][cap72]. Unrestricted conclusion. First certificate b9365ef4. The linked correction withdraws the literature priority claim. Here the comparison is the independently verified LP floor.
 * 2026-12-04 · [K. Hashimoto, Rational SDD-SOS certificates][hashimoto-2026-spherical-codes]. Tables 3 and 4.
 * 2026-12-14 · [Qiyuan Gu, Retained SDP terms][gu1]. First version. The next version retains all three integers.
