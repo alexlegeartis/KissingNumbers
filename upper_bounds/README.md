@@ -1,11 +1,16 @@
 # Unrestricted kissing bounds in 9–96D except 24D
 
+The [December 30 analysis](SYNTHESIS.md) proves 43 decreases from
+the December 29 table and tests which terms are needed at fixed coefficients.
+Every entry in [the table](bounds_9_96.csv) beats the [Delsarte LP with one
+Pfender function](PFENDER.md) in all degrees. A full replay checks both results.
+
 The [comparison table](../README.md#unrestricted-records) gives 39 strict decreases. The comparison uses Gu in 11D and 12D and Kremer in 9–10D and 13–48D, excluding 24D.
 The [extension](EXTENDED.md) lists 87 verified bounds, including the
 [9D upper bound of 360](NEIGHBORS.md),
 [adaptive bisector bounds in 10–23D](ADAPTIVE.md),
-[refined coupled bounds in 25–48D](REFINED.md) and
-[bounds using common neighbors at different heights](LAYERS.md) in 49–96D.
+[fixed-matrix bounds in 25–48D](SYNTHESIS.md#fixed-matrices) and
+[bounds using nested caps](SYNTHESIS.md#nested-cap-counts) in 49–96D.
 
 ## Replay
 
@@ -31,6 +36,7 @@ The [fast replay guide](FAST.md) explains the CPU budget, the optional
 24D control, and how to repeat the checks at full degree. The
 [earlier 9D search](COMMON.md#repeating-the-numerical-search) targets 361.
 Use `--initial 9` for that certificate and `9` for the new bound of 360.
+Use `--compact` to check the shorter coefficients, or `--before-ranks` for the December 29 bounds.
 Use `--before-layers` to replay the [December 27 bounds](PROJECTED.md) in 49–96D.
 Use `--before-projection` to replay the December 26 bounds in that range.
 Use `--before-refinement` for the earlier 25–96D bounds.

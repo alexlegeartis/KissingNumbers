@@ -30,6 +30,8 @@ METHODS = {
     "refined": "Refined coupled SDP",
     "projected": "Two projections",
     "layered": "Refitted height layers",
+    "ranked": "Nested cap counts",
+    "reused": "Fixed matrices at smaller sizes",
 }
 
 

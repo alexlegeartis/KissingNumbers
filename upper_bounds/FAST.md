@@ -11,6 +11,11 @@ python -B -S -m upper_bounds --jobs 40
 python -B -S -m upper_bounds --jobs 40 $(seq 9 96)
 ```
 
+A full current replay also checks the [87 Pfender comparisons](PFENDER.md).
+Add `--compact` to reconstruct the shorter global coefficients and replay
+the same bounds. Use `--before-ranks` for the December 29 targets.
+The [controlled tests](SYNTHESIS.md#replay) run separately.
+
 Choose a job count that fits the machine. The default is one. The
 [driver](__main__.py) compiles the integer checker once per run.
 It schedules the larger trees first. With $J$ jobs for $m$ rows, each

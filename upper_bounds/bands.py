@@ -187,8 +187,10 @@ def layer_peak(n, a, end, lo, hi, p, row, count, stationary_boxes, layers, origi
     return total / rest
 
 
-def evaluate(n, data):
+def evaluate(n, data, *, shared=False, narrow=False, joint=False):
     """Return the exact rational bound before the integer floor."""
+    from . import ranks
+
     if type(n) is not int or not 49 <= n <= 96:
         raise ValueError("bad dimension")
     c = dyadics(data["f"])
@@ -198,6 +200,9 @@ def evaluate(n, data):
     # The original archive omits mass. Keep its exact rounding and counts
     # for historical replay, even where we can now prove something stronger.
     refined = "mass" in data
+    intersection = ranks.two_coordinates if narrow else intersection_capacity
+    if (shared or narrow or joint) and not refined:
+        raise ValueError("rank bounds require the refined cap counts")
     layers = data.get("layers", 1)
     if type(layers) is not int or layers < 1 or (layers > 1 and not refined):
         raise ValueError("invalid layers")
@@ -270,7 +275,7 @@ def evaluate(n, data):
             if not 2 * a * a - 1 < t <= HALF:
                 raise ValueError("invalid range")
             common[t] = (
-                intersection_capacity(n, a, t) if refined
+                intersection(n, a, t) if refined
                 else capacity(n, 2 * a * a / (1 + t))
             )
         if HALF not in common:
@@ -297,6 +302,10 @@ def evaluate(n, data):
         if common and lo >= 2 * a * a - 1:
             end = min(t for t in common if t >= hi)
             m = common[end]
+            if narrow and hi < end:
+                # The actual cell may stop before the archived count interval.
+                end = hi
+                m = min(m, intersection(n, a, end))
             # A positive maximum in the projection interval is stationary
             # or occurs at a moving endpoint (possibly clipped at -1).
             rate = max([R(0)] + [k for q, r, k in z if 4 * lo < 1 + 3*r and hi > q])
@@ -309,7 +318,10 @@ def evaluate(n, data):
                 q = upper(p, (lo - h * h) / (1 - h * h), (hi - h * h) / (1 - h * h), d)
                 v = max(v, peak([x + m * y for x, y in zip(row, q)]))
             if layers > 1 and lo >= R(-1, 8) and m > 1 and v > (bonus if lo >= a else 0):
-                v = layer_peak(n, a, end, lo, hi, p, row, m, z, layers, v)
+                if joint:
+                    v = ranks.common_peak(n, a, end, lo, hi, p, row, m, z, layers, v, intersection)
+                else:
+                    v = layer_peak(n, a, end, lo, hi, p, row, m, z, layers, v)
         if lo >= a:
             v -= bonus
         v -= sum(price for limit, price in charges if hi <= limit)
@@ -323,6 +335,8 @@ def evaluate(n, data):
             else:
                 cap = None
             bounds.append((lo, hi, v, cap))
+    if shared:
+        bounds = ranks.shared_residuals(bounds)
     return residual_bound(cost, bounds, refined)
 
 

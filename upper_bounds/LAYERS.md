@@ -1,5 +1,8 @@
 # Common neighbors at different heights in 49–96D
 
+For the December 30 bounds using the same coefficients, see
+[the joint analysis](SYNTHESIS.md). The tables here retain the earlier targets.
+
 **29 December 2026.** We lowered 45 of our [December 27 upper bounds](PROJECTED.md).
 The integers in 49D, 72D and 75D are unchanged. The largest decrease is
 **46,164,199 in 88D**. The argument applies to every finite set of unit
@@ -197,7 +200,7 @@ Adjust the number of workers to suit the machine.
 
 ~~~sh
 python -B -S -m upper_bounds --jobs 20 --before-layers $(seq 49 96)
-python -B -S -m upper_bounds --jobs 20 $(seq 49 96)
+python -B -S -m upper_bounds --before-ranks --jobs 20 $(seq 49 96)
 python -B -S -m unittest upper_bounds.test_layers upper_bounds.test_bands
 ~~~
 

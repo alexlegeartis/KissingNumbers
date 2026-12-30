@@ -79,7 +79,7 @@ def build(n, blocks):
     return S, D, K
 
 
-def direct(n, blocks, denominator):
+def direct(n, blocks, denominator, *, allow_zero=False):
     """Read the upper triangles in ascending monomial order, with row i starting at column i."""
     ys = []
     for k, block in enumerate(blocks):
@@ -89,7 +89,8 @@ def direct(n, blocks, denominator):
         y = [[block[min(i, j)][abs(i - j)] for j in range(m)] for i in range(m)]
         if any(type(x) is not int for row in y for x in row):
             raise ValueError("noninteger matrix entry")
-        pd(y)
+        if not allow_zero or any(any(row) for row in y):
+            pd(y)
         ys.append((denominator, y))
     return expand(n, ys)
 

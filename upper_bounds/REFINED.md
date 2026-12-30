@@ -1,5 +1,8 @@
 # Refined coupled upper bounds in dimensions 25 through 48
 
+For the December 30 bounds using the same coefficients, see
+[the joint analysis](SYNTHESIS.md). The tables here retain the earlier targets.
+
 **27 December 2026.** The [new certificates](refined.json) improve all 24
 bounds in the [preceding coupled release](extension.json). For each $n$ we
 exclude $N$ unit vectors in $\mathbb R^n$ whose inner products on distinct pairs
@@ -44,7 +47,7 @@ commands run offline from the repository root. Choose a job count that fits
 the host.
 
 ```sh
-python -B -S -m upper_bounds --jobs 40 $(seq 25 48)
+python -B -S -m upper_bounds --before-ranks --jobs 40 $(seq 25 48)
 python -B -S -m upper_bounds --before-refinement --jobs 40 $(seq 25 48)
 ```
 

@@ -47,9 +47,11 @@ class HarmonicTests(unittest.TestCase):
         self.assertEqual(certs["9"]["N"] - 1, 360)
         self.assertEqual(set(certs), {str(n) for n in range(9, 49) if n != 24})
         from common.readme_bounds import project_rows
+        from .__main__ import current as current_certificates, read_bands
         published = project_rows(upper=True)
-        for dimension, cert in certs.items():
-            self.assertEqual(published[int(dimension)][0], cert["N"] - 1)
+        latest = current_certificates(certs | read_bands())
+        for dimension in certs:
+            self.assertEqual(published[int(dimension)][0], latest[dimension]["N"] - 1)
         readme = (HERE.parent / "RELEASE_COMPARISONS.md").read_text(encoding="utf-8")
         snapshot = json.loads((HERE.parent / "common/cohn_20261225.json").read_text())
         cohn = {x["dimension"]: x for x in snapshot["bounds"]}

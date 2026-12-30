@@ -15,6 +15,7 @@ from .__main__ import (
     band_archive,
     check_band,
     check_direct,
+    current,
     ADDITIONAL_PRIORS,
     read_adaptive,
     read_bands,
@@ -85,20 +86,21 @@ class ExtensionTests(unittest.TestCase):
         edges = read_edges(certs) | read_bisectors(certs)
         edges.update(read_adaptive(edges))
         edges.update(read_refined(edges))
+        latest = current(edges | self.rows)
         self.assertEqual(set(rows), set(range(9, 97)) - {24})
         for key, row in (certs | edges).items():
             n = int(key)
             prior = (certs[key]["N"] - 1 if key in certs else ADDITIONAL_PRIORS[key])
-            bound = row["N"] - 1
+            bound = latest[key]["N"] - 1
             self.assertEqual(rows[n], [prior, bound, prior - bound])
             if key in edges:
                 directory = NINE if row["blocks"].startswith(("neighbors_", "refined_")) else EXT
                 raw = lzma.decompress((directory / row["blocks"]).read_bytes())
                 data = json.loads(raw)
-                self.assertEqual((data["n"], data["N"]), (n, bound + 1))
+                self.assertEqual((data["n"], data["N"]), (n, row["N"]))
         for key, row in self.rows.items():
             n = int(key)
-            bound, lp = check_band(n, row)
+            bound, lp = check_band(n, latest[key])
             self.assertEqual(rows[n], [lp, bound, lp - bound])
 
     def test_csv(self):
@@ -111,6 +113,7 @@ class ExtensionTests(unittest.TestCase):
         certs.update(read_edges(certs) | read_bisectors(certs))
         certs.update(read_adaptive(certs))
         certs.update(read_refined(certs))
+        certs = current(certs | self.rows)
         refs = json.loads((RUN / "reference.json").read_text())
         for row in rows:
             key = row["dimension"]
@@ -118,7 +121,8 @@ class ExtensionTests(unittest.TestCase):
             bound = int(row["upper"])
             if n <= 48:
                 self.assertEqual(bound, certs[key]["N"] - 1)
-                self.assertEqual(row["evidence"], certs[key]["blocks"])
+                expected = "reused_25_48.json" if "original_N" in certs[key] else certs[key]["blocks"]
+                self.assertEqual(row["evidence"], expected)
                 prior = refs[key]["upper"] if key in refs else ADDITIONAL_PRIORS[key]
                 self.assertEqual(
                     row["comparison"],
@@ -127,8 +131,8 @@ class ExtensionTests(unittest.TestCase):
                     ),
                 )
             else:
-                self.assertEqual(bound, self.rows[key]["upper"])
-                self.assertEqual(row["evidence"], "layered_49_96.json.xz")
+                self.assertEqual(bound, certs[key]["upper"])
+                self.assertEqual(row["evidence"], "ranked_49_96.json")
                 prior = self.rows[key]["lp"]
                 self.assertEqual(row["comparison"], "optimal_two_point_LP_floor")
             self.assertEqual(int(row["previous_upper"]), prior)

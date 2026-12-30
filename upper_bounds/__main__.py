@@ -15,7 +15,7 @@ from pathlib import Path
 from . import bands, neighbors, two_point
 from .bounds import capacity, combine, pair_poly, pairbound, root, root_power
 from .common import capacities
-from .coupled import coupled
+from .coupled import compact_blocks, coupled
 from .kernel import build, cube, direct, dy, extra, increment
 from .wedges import price
 
@@ -78,10 +78,38 @@ def read_bands(earlier=False, *, before_layers=False):
 
 def check_band(n, row):
     lp = two_point.verify(n, row)
-    bound = bands.evaluate(n, row)
+    ranked = row.get("ranked", False)
+    bound = bands.evaluate(n, row, shared=ranked, narrow=ranked, joint=ranked)
     if type(row["upper"]) is not int or not 1 <= bound // 1 == row["upper"] < lp:
         raise ValueError("inconsistent integer bound or comparison")
     return row["upper"], lp
+
+
+def current(table):
+    """Apply the two December 30 indices without changing the historical witnesses."""
+    updated = table.copy()
+    targets = json.loads((HERE / "reused_25_48.json").read_text())
+    if not set(targets) <= {str(i) for i in range(25, 49)}:
+        raise ValueError("invalid reuse dimension")
+    for key, target in targets.items():
+        old = table[key]
+        if (set(target) != {"N"} or type(target["N"]) is not int
+                or not 3 <= target["N"] < old["N"]
+                or old["blocks"] != f"refined_{key}.json.xz"):
+            raise ValueError("invalid reused cardinality")
+        updated[key] = dict(old, original_N=old["N"], N=target["N"])
+    ranks = json.loads((HERE / "ranked_49_96.json").read_text())
+    if set(ranks) != {str(i) for i in range(49, 97)}:
+        raise ValueError("incomplete ranked index")
+    for key, target in ranks.items():
+        old = table[key]
+        if (set(target) != {"upper", "layers"} or type(target["upper"]) is not int
+                or not 1 <= target["upper"] <= old["upper"]
+                or type(target["layers"]) is not int
+                or target["layers"] not in {1 << i for i in range(12)}):
+            raise ValueError("invalid ranked index")
+        updated[key] = dict(old, **target, ranked=True)
+    return updated
 
 
 def read_edges(certs):
@@ -299,8 +327,17 @@ def check_direct(n, reference, cert, exe, threads=1):
         raise ValueError("block certificate hash mismatch")
     data = json.loads(raw)
     d = len(data["Y"]) - 1
+    if "original_N" in cert:
+        if not refined or data["N"] != cert["original_N"] or not 3 <= N < data["N"]:
+            raise ValueError("invalid reuse of a coupled certificate")
+        data["N"] = N
     if joint:
-        volume, axis, bits, margin = coupled(n, N, data)
+        compact = cert.get("compact", False)
+        if compact:
+            data = compact_blocks(data)
+        volume, axis, bits, margin = coupled(
+            n, N, data, compact=compact, reuse="original_N" in cert
+        )
         terms = neighborhood = None
         local = []
         if adaptive:
@@ -468,6 +505,14 @@ def main():
         help="Replay the 49–96D bounds before splitting common neighbors by height",
     )
     mode.add_argument(
+        "--before-ranks", action="store_true",
+        help="Replay the December 29 table before the cardinality and rank checks",
+    )
+    mode.add_argument(
+        "--compact", action="store_true",
+        help="Use the shorter 48-fractional-bit global coefficients in 9–48D",
+    )
+    mode.add_argument(
         "--previous",
         action="store_true",
         help="Replay the release before the coupled 48D improvement",
@@ -506,6 +551,7 @@ def main():
     }:
         raise ValueError("inconsistent dimension lists")
     table = refs if args.reference else certs
+    latest = False
     if not (args.initial or args.previous or args.reference or args.legacy):
         earlier = args.before_transfer or args.before_refinement or args.before_projection
         table = certs | read_edges(certs) | read_bisectors(certs)
@@ -514,6 +560,13 @@ def main():
             table.update(read_adaptive(table))
             if not args.before_refinement:
                 table.update(read_refined(table))
+        if not (earlier or args.before_layers or args.before_ranks):
+            table = current(table)
+            latest = True
+            if args.compact:
+                for key in table:
+                    if int(key) <= 48:
+                        table[key] = dict(table[key], compact=True)
     if args.initial and 9 in args.dimension:
         table["9"] = {
             "N": 362,
@@ -541,6 +594,9 @@ def main():
             for line in parallel_rows(tasks, args.jobs):
                 print(line, flush=True)
     print(f"PASS {len(dims)} unrestricted bounds")
+    if latest and set(range(9, 97)) - {24} <= set(dims):
+        from .pfender import verify
+        verify(table)
 
 
 if __name__ == "__main__":
