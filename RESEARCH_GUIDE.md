@@ -46,6 +46,8 @@ registry offline. The historical baselines used by `floor_for` remain unchanged.
 
 ## Construction notes by dimension
 
+30 December 2026 — [Eleven orthogonal lines in 45D](verifications/improved/dim45-eleven-lines/) give **7,672,868 points**. Refitting 969,003 directions adds 22 points to the nine-group construction, improving [Yingying Yu’s LoopOPT result](https://github.com/YUYING07/LoopOPT/releases/tag/kissing-45d-7672849) by **19**.
+
 30 December 2026 — [Exchanging root products on individual E8 lines](verifications/improved/dim36-e8-line-exchange/) raises **36D to 547,720** (+304). With 157,048 specified points fixed, this attains the maximum for four doubled E8 blocks and an arbitrary real four-dimensional tail.
 
 30 December 2026 — [Seventeen tail lines](verifications/improved/dim37-orthogonal-tails/) raise **37D to 602,192** (+836). The new frame supports 34 groups of 4,096 points. A separate [conditional bound](verifications/improved/dim37-orthogonal-tails/BOUND.md) permits simultaneous changes to 271,568 points.
@@ -297,7 +299,7 @@ common/                   shared modules and the two proofs
   PROOF-kpoint.md         the cross-section method, as numbered lemmas with proofs
 
 verifications/
-  improved/               all 70 claims, 351 packages with earlier constructions retained
+  improved/               all 70 claims, 352 packages with earlier constructions retained
                           available with their original proof data
   recovered/              values already published, re-derived here and claimed nowhere
   superseded/             claims this project made and then lost, and why
@@ -324,7 +326,7 @@ The [controlled tests](upper_bounds/SYNTHESIS.md#controlled-comparisons)
 measure the effect of individual terms with the other coefficients fixed.
 
 
-### `verifications/improved/` — 351 packages, 70 dimensions
+### `verifications/improved/` — 352 packages, 70 dimensions
 
 Every current claim is in this tier. The historical 96D ERS evaluation remains
 in `closed/dim96-ers-takeover/`; the new doubled-support construction is larger.
@@ -545,6 +547,7 @@ OPENBLAS_NUM_THREADS=1 python verifications/improved/dim42-eighteen-families/ver
 OPENBLAS_NUM_THREADS=1 python verifications/improved/dim43-45-wider-exchanges/verify.py 44 --workers 8
 OPENBLAS_NUM_THREADS=1 python verifications/improved/dim43-45-rebuilt-sections/verify43.py --workers 8
 OPENBLAS_NUM_THREADS=1 python verifications/improved/dim43-coupled-displacements/verify.py --workers 8
+OPENBLAS_NUM_THREADS=1 python verifications/improved/dim45-eleven-lines/verify.py --workers 8  # allow 50 GB scratch
 OPENBLAS_NUM_THREADS=1 python verifications/improved/dim45-nine-movable-groups/verify.py --workers 8  # allow 45 GB scratch
 python verifications/improved/dim36-e8-line-exchange/verify.py
 python verifications/improved/dim37-orthogonal-tails/verify.py
@@ -592,7 +595,7 @@ remain tied to its earlier registry scope until the deferred paper update.
 python run_all.py          # 276 scripts, including exact certificate replays
 python run_all.py --changed   # skip jobs whose inputs have not moved since they passed
 python run_all.py --only dim31 # just the jobs whose label or command matches
-python run_all.py --full   # 431 scripts: adds the all-pairs sweep, the
+python run_all.py --full   # 432 scripts: adds the all-pairs sweep, the
                            # negative controls, the class regeneration and the LP brackets
 python run_all.py --list   # what would run, and roughly how long each takes
 python run_all.py --only p48-heads  # October constructions: exact consistency replay

@@ -2,6 +2,8 @@
 
 > **77–85D correction, 29 December 2026.** [The original lifts](research/gamma72-distance-20261229/) contained pairs at 5/8. [Extra signed Γ72 triples](verifications/improved/dim77-84-gamma72-extra-triples/) in 77–84D and the [first correction](verifications/improved/dim77-85-gamma72-rebuilt/) in 85D now exceed all nine withdrawn figures. **85D reaches 6,300,121,943**.
 
+30 December 2026 — [Eleven orthogonal lines in 45D](verifications/improved/dim45-eleven-lines/) give **7,672,868 points**. Refitting 969,003 directions adds 22 points to the nine-group construction, improving [Yingying Yu’s LoopOPT result](https://github.com/YUYING07/LoopOPT/releases/tag/kissing-45d-7672849) by **19**.
+
 30 December 2026 — [Exchanging root products on individual E8 lines](verifications/improved/dim36-e8-line-exchange/) raises **36D to 547,720** (+304). With 157,048 specified points fixed, this attains the maximum for four doubled E8 blocks and an arbitrary real four-dimensional tail.
 
 30 December 2026 — [Seventeen tail lines](verifications/improved/dim37-orthogonal-tails/) raise **37D to 602,192** (+836). The new frame supports 34 groups of 4,096 points. A separate [conditional bound](verifications/improved/dim37-orthogonal-tails/BOUND.md) permits simultaneous changes to 271,568 points.
@@ -500,7 +502,7 @@ The 28 October fill/correct continuation gives 13290553536 in 96D (+294912 over 
 | 42 | 1 792 386 | **1 994 419** | 1.11 | `heads` | [Joint fit of 18 short-body families in the P48q section](verifications/improved/dim42-eighteen-families/) |
 | 43 | 2 553 792 | **2 947 230** | 1.15 | `heads` | [Ten new families and 104 individual points with 344,529 coupled displacements](verifications/improved/dim43-coupled-displacements/) |
 | 44 | 4 153 600 | **4 940 980** | 1.19 | `heads` | [Local exchanges and a larger rotation](verifications/improved/dim43-45-wider-exchanges/) |
-| 45 | 7 380 090 | **7 672 846** | 1.04 | `heads` | [Joint fit of nine groups with 3,483 new points and no deletions](verifications/improved/dim45-nine-movable-groups/) |
+| 45 | 7 380 090 | **7 672 868** | 1.04 | `heads` | [Eleven orthogonal lines and a joint refit of nine groups](verifications/improved/dim45-eleven-lines/) |
 | 46 | 12 309 600 | **13 387 797** | 1.09 | `heads` | [independently normalized P48n body families with rational heads, partial-family 43D points and coordinated 45D motion; angles and exact ranks replay using inherited body populations](verifications/improved/dim41-46-p48-heads/) |
 | 49 | 52 416 002 | **52 432 507** | 1.00 | `classes` | [P48p shell, a class of 16,505 and joint assignments](verifications/improved/dim49-59-p48-shell/) |
 | 50 | 52 416 006 | **52 465 521** | 1.00 | `classes` | [P48p shell, a class of 16,505 and joint assignments](verifications/improved/dim49-59-p48-shell/) |
@@ -588,7 +590,7 @@ bound is known in any dimension here, so no value below is known to be optimal -
 | `heads` | 42 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | Joint fit of 18 short-body families (dim42-eighteen-families/verify.py) |
 | `heads` | 43 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | Coupled displacements of 344,529 directions (dim43-coupled-displacements/verify.py) |
 | `heads` | 44 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | 19 rays and a common rotation (dim43-45-wider-exchanges/verify.py) |
-| `heads` | 45 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | A₃ section with nine jointly fitted groups (dim45-nine-movable-groups/verify.py) |
+| `heads` | 45 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | Eleven orthogonal lines in the A₃ section (dim45-eleven-lines/verify.py) |
 | `heads` | 46 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | independently normalized P48n body families with rational heads and pure head points; the latest angles and exact ranks replay, while populations inherit the supplied tables and modular-form derivation. Larger coupled family changes, partial families and new body models remain open; finite search optima are not global ceilings. The partial-family 43D and coordinated-motion 45D certificates are installed (dim41-46-p48-heads/README.md, verify.py, POPULATIONS.txt) |
 | `heads` | 69 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | actual D7 normals strengthen D4 slice populations by nested orientation averaging and exact moment duals; two independent profile and geometry proofs, with published Gamma72 premises; other normal systems and geometries remain open (dim68-69-gamma72-extended-moments/verify.py) |
 | `heads` | 70 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | D4-profile compression with anisotropic planar heads and independently replayed Gamma72 populations; other profiles and heads remain open; no global-optimality claim (dim70-gamma72-d4-planar-heads/verify.py) |
@@ -618,7 +620,7 @@ refreshed table, not more search.
 | 42 | `dim42-eighteen-families` | verify.py: joint fit of 18 short-body families and their neighbors |
 | 43 | `dim43-coupled-displacements` | verify.py: joint displacement bounds and integral contact tests |
 | 44 | `dim43-45-wider-exchanges` | verify.py: local exchanges and a common rotation with exact displacement bounds |
-| 45 | `dim45-nine-movable-groups` | verify.py: joint fit, angular bounds and integral contact tests |
+| 45 | `dim45-eleven-lines` | verify.py: orthogonal lines, angular bounds and integral pair tests |
 | 46 | `dim41-46-p48-heads` | verify.py (integer angles and exact ranks; inherited population tables, not a fresh body enumeration) |
 | 49-58 | `dim49-59-p48-shell` | verify.py: all signed assignments, isometries and tail constraints |
 | 59-68 | `dim59-68-sign-exchanges` | verify.py: support pairs, affine signs, translation orbits and 12-site layers |

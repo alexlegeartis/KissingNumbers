@@ -2,7 +2,7 @@
 """Run every verification in this repository and report a single verdict.
 
     python run_all.py              # 276 scripts, including large exact certificate replays
-    python run_all.py --full       # 431 scripts
+    python run_all.py --full       # 432 scripts
     python run_all.py --list       # just list what would run
     python run_all.py --changed    # do not re-run a job whose inputs have not moved
     python run_all.py --only dim31 # just the jobs whose label or command matches
@@ -655,6 +655,7 @@ JOBS.append(('dim94-e6-transversal: restricted D5 palette bound in 93D',
              os.path.join(V, 'improved', 'dim94-e6-transversal'), ['d5.py'], 3.0, False))
 
 _CERTIFICATE_REPLAYS = [
+    ('dim45-eleven-lines', [45], ('verify.py',), 'Check eleven orthogonal lines in 45D and the nine-group refit (50 GB scratch)'),
     ('dim36-e8-line-exchange', [36], ('verify.py',), 'Rebuild heavy-line triangles and check every product pair'),
     ('dim37-orthogonal-tails', [37], ('verify.py',), 'Test all dense differences, even and partial octads, stars and roots'),
     ('dim38-39-linked-qr48', [38, 39], ('verify.py',), 'Check centered QR48 translates and all double-circulant interfaces'),

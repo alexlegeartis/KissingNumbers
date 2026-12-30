@@ -1343,6 +1343,21 @@ if _changes != [dict(dimension=45, comparison=7669363, fixed=_fixed, refitted=_r
 else:
     add(45, _total, _package, 'verify.py: joint fit, angular bounds and integral contact tests')
 
+# Insert both signs on eleven orthogonal lines, retaining all original positions.
+_package = 'dim45-eleven-lines'
+with io.open(os.path.join(IMP, _package, 'claims.json'), encoding='utf-8') as _file:
+    _changes = json.load(_file)
+_fixed = 6656040 + 1161 + 3*9072 + 256 + 216 + 3*6318
+_refitted = 3*(133272+188568+1161)
+_parent = _fixed+_refitted
+_total = _parent+2*11
+if _changes != [dict(dimension=45, parent=_parent, fixed=_fixed, refitted=_refitted,
+                     inserted=22, removed=0, comparison=7672849, gain=_total-7672849,
+                     lower_bound=_total)]:
+    bad(_package + ': inconsistent 45D line counts')
+else:
+    add(45, _total, _package, 'verify.py: orthogonal lines, angular bounds and integral pair tests')
+
 # Start from the 41D projection, before the earlier polar exchange.
 _package = 'dim41-short-body-exchange'
 with io.open(os.path.join(IMP, _package, 'claims.json'), encoding='utf-8') as _file:
@@ -3917,6 +3932,7 @@ if '--write-results' in sys.argv and not fail:
         'dim33-38-joint-sign-exchanges': 'Joint changes to signed octads, stars and roots',
         'dim42-eighteen-families': 'Joint fit of 18 short-body families in the P48q section',
         'dim41-42-neighbor-exchanges': 'Joint exchange of short bodies and their neighbors on an affine section',
+        'dim45-eleven-lines': 'Eleven orthogonal lines and a joint refit of nine groups',
         'dim45-nine-movable-groups': 'Joint fit of nine groups with 3,483 new points and no deletions',
         'dim41-short-body-exchange': 'Joint fit of 27 short bodies and 72 neighbors with the polar exchange',
         'dim43-coupled-displacements': 'Ten new families and 104 individual points with 344,529 coupled displacements',
@@ -4039,6 +4055,8 @@ if '--write-results' in sys.argv and not fail:
     out.append("")
     out.append('> **77–85D correction, 29 December 2026.** [The original lifts](research/gamma72-distance-20261229/) contained pairs at 5/8. [Extra signed Γ72 triples](verifications/improved/dim77-84-gamma72-extra-triples/) in 77–84D and the [first correction](verifications/improved/dim77-85-gamma72-rebuilt/) in 85D now exceed all nine withdrawn figures. **85D reaches 6,300,121,943**.')
     out.append("")
+    out.append('30 December 2026 — [Eleven orthogonal lines in 45D](verifications/improved/dim45-eleven-lines/) give **7,672,868 points**. Refitting 969,003 directions adds 22 points to the nine-group construction, improving [Yingying Yu’s LoopOPT result](https://github.com/YUYING07/LoopOPT/releases/tag/kissing-45d-7672849) by **19**.')
+    out.append('')
     out.append('30 December 2026 — [Exchanging root products on individual E8 lines](verifications/improved/dim36-e8-line-exchange/) raises **36D to 547,720** (+304). With 157,048 specified points fixed, this attains the maximum for four doubled E8 blocks and an arbitrary real four-dimensional tail.')
     out.append('')
     out.append('30 December 2026 — [Seventeen tail lines](verifications/improved/dim37-orthogonal-tails/) raise **37D to 602,192** (+836). The new frame supports 34 groups of 4,096 points. A separate [conditional bound](verifications/improved/dim37-orthogonal-tails/BOUND.md) permits simultaneous changes to 271,568 points.')
