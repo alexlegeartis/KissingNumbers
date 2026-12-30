@@ -1,5 +1,9 @@
 # Research campaigns
 
+[Browse every research directory by method, dimension or status](CATALOG.md) · [Current bounds](../BOUNDS.md) · [Reproduction guide](../REPRODUCIBILITY.md)
+
+This page highlights selected studies. Each dated comparison uses the evidence available at the time.
+
 ## Independent triangle orientations in 32D
 
 [The 431,824-point family](dim32-independent-triangles/) contains $2^{1056}$ noncongruent antipodal examples and over $2^{2107}$ noncongruent examples with trivial symmetry group. For each member, [keeping 98,328 specified points](dim32-independent-triangles/completion.md) rules out any gain by replacing the other 333,496 on a refined shell of 5,202,169,910,043,264,960 vectors.

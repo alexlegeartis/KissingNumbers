@@ -159,7 +159,7 @@ and its stabiliser has order 64 512, so each support is realised by `64512 × 8 
 images — and those 256 differ in which 4-slot is taken inside each light coset, which no sign
 word can reach, because a sign word *translates* a slot.  Replacing every class by each of its
 256 same-support images, each scored over all 4096 sign words, is 44 million placements and
-**zero improvements** ([`research/collab2531/dim31/reslot31.py`](../../../../research/collab2531/dim31/reslot31.py)).
+**zero improvements** (see [research notes, section 149](../../../KNOWLEDGE.md) for the historical experiment with `reslot31.py`, which is absent from this checkout).
 So this family is optimal over a whole neighbourhood, not merely at the point a search stopped.
 
 *And the collisions are completely named.*  Every slot lies in a coset of one of the 30 extended
@@ -185,7 +185,7 @@ heavy classes whose codes are a line — makes the three conditions sum to `0 = 
 collision costs `|U ∩ V| = 2` lines, whatever the sign words and whatever the images.  This
 family has exactly one, a triangle at **octad 458 over classes 20, 22 and 28** — and octad 458 is
 one of the octads that loses two lines.  So **2 of the 88 cannot exist and 86 are search**
-([`research/collab2531/dim31/pg32.py`](../../../../research/collab2531/dim31/pg32.py)).
+(see [research notes, section 150](../../../KNOWLEDGE.md) for the historical experiment with `pg32.py`, which is absent from this checkout).
 
 *Two things that do not help, measured.*  The template asks only for 42 pairwise disjoint sets
 of compatible type-B lines, not for monomial images — but a shortened class cannot take a

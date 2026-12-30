@@ -33,7 +33,7 @@ self-contained; it was written first, as a stand-alone submission, and is left t
 The construction idea it embodies — that a class of cap heads may be shared by a **zero-sum
 triple** of cap directions, so the directions should be partitioned into triples rather than
 greedily grouped — is the same one that drives dimensions 73–95; see
-[`../dim73-95-gamma72-caps/`](../dim73-95-gamma72-caps/).*
+[`../../improved/dim73-95-gamma72-caps/`](../../improved/dim73-95-gamma72-caps/).*
 
 The most important file here is
 

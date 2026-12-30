@@ -4,7 +4,7 @@
 The continuation deletes 46 points from the preceding 3,408-point tiny layer
 and inserts 85, for a gain of **39**. The current 3,447 explicit tiny points
 are in `partial43/explicit_points_43.npz`; the predecessor and exact delta
-are retained in [continuation43/](continuation43/README.md).
+are retained in [the October snapshot](README.md).
 
 The 118 complete families and five pure heads retain their previous inputs.
 Both `partial43/verify.py` and `continuation43/verify_coordinates.py` pass

@@ -4,7 +4,7 @@ This exact tail module gives **58,636,594** over the pinned 58,631,571
 signed P48p ancestor. It also composes with a separate owner exchange if
 the exchange does not use any of the marked head lines.
 
-Start with the [classical 840-point antipodal palette](../dim54-60-p48-tail-antipodes/d60cube/),
+Start with the [classical 840-point antipodal palette](../../dim54-60-p48-tail-antipodes/d60cube/),
 used for both poles and old lift directions. This retains the 420 old
 classes and costs one pure pole. Use a literal 16-frame, rather than 14
 orthogonal heads, for the even 12-bit sign cube. Assign the 128 words in

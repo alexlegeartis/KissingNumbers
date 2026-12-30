@@ -12,7 +12,7 @@ This number is the whole game for dimensions 25–31: raising the maximum class 
 line gives +2, +8, +16, +32, +52, +96, +168 points in dimensions 25…31 respectively.
 (Per extra *vector* the figures are half of those, +1, +4, +8, +16, +26, +48, +84; a line is
 an antipodal pair, so mind which unit is meant.) See
-[`../../improved/dim25-cap-level/`](../../improved/dim25-cap-level/) and
+[`../../superseded/dim25-cap-level/`](../../superseded/dim25-cap-level/) and
 [`../../superseded/dim27-triple-partition/`](../../superseded/dim27-triple-partition/), both of
 which are +2 and +496 on *whatever* the best class turns out to be.
 

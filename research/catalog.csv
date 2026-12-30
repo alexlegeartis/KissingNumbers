@@ -1,0 +1,209 @@
+directory,dimensions,method,role,subject,entry
+13d_e7_e6_and_ze_caps_20261127,13,Local geometry,Negative result,13D — arbitrary-real cap bounds for PackingStar's E7 × E6 fibre product,README.md
+14d_nine_image_obstruction_20261105,14,Local geometry,Negative result,Exact obstruction for nine 14D group images,README.md
+14d_strict_group_orbit_20261105,14,Orbits and symmetry,Exploratory,An exact strict 504-point group orbit in 14D,README.md
+19d_masked_multilevel_head_20261127,19,Local geometry,Negative result,19D — exact radius barriers for masked and multilevel Golay heads,README.md
+2026-11-26-kissing-theory,Various,Tables and source checks,Reference,"Verified kissing-number theory notes, 26 November 2026",README.md
+20261204-dim26-owner-edge-charge,26,Leech layers and frames,Exploratory,"26D — charge individual midpoint edges, without selecting whole cycles",README.md
+20261204-dim26-signed-transplant-charge,26,Leech layers and frames,Negative result,26D — signing a single imported midpoint does not defeat the joint price,README.md
+20261204-dim40-arbitrary-qr-body-cosets,40,Sign codes and exchanges,Exploratory,"40D — optimal full-coset layer for the fixed QR48 body code, with arbitrary translates",README.md
+21d_line_hole_barriers_20261127,21,Local geometry,Negative result,Exact local barrier for Li's 21D line-hole construction,README.md
+25-27-centres-and-frames-20261212,25-27,Leech layers and frames,Exploratory,Changing split centres and frames in dimensions 25–27,README.md
+25-27-split-tests-20261212,25-27,Leech layers and frames,Exploratory,Splitting Leech points in dimensions 25–27,README.md
+25-31-mixed-search-20261212,25-31,Leech layers and frames,Exploratory,Searching dimensions 25 through 31 together,README.md
+25-31-quaternary-frames-20261212,25-31,Leech layers and frames,Exploratory,A shared construction for 25D–31D,README.md
+25-48-frame-limits-20261212,25-48,Leech layers and frames,Exploratory,Which frame improvements transfer from 25D–31D to 32D–48D?,README.md
+25_35_layer_rebuild_20261122,25-35,Leech layers and frames,Exploratory,Layer rebuilds in dimensions 25 through 35,README.md
+25d-circle-replacements-20261226,25,Local geometry,Exploratory,Testing every pair of equatorial sites in 25D,README.md
+26-27-coupled-rebuild-20261204,26-27,Leech layers and frames,Exploratory,Coupled replacements in dimensions 26 and 27,.
+26-27-head-retiling-20261204,26-27,Local geometry,Exploratory,Head retiling and continuous tail obstructions in 26D and 27D,README.md
+26-27-multiscale-rebuild-20261204,26-27,Leech layers and frames,Exploratory,Large coordinated rebuilds in 26D and 27D,README.md
+26-27-network-fold-20261204,26-27,Leech layers and frames,Exploratory,Rebuilding the midpoint network in 26D and 27D,README.md
+26-27-section-rebuild-20261204,26-27,Leech layers and frames,Exploratory,Rebuilding the central sections in 26 and 27 dimensions,README.md
+26-27-shell-redesign-20261204,26-27,Leech layers and frames,Exploratory,Rebuilding the Leech shell in 26D and 27D,README.md
+26-27-shell-transplants-20261205,26-27,Local geometry,Exploratory,Ambient guard motion and multi-frame transplants in 26D and 27D,README.md
+26-28-frame-rebuild-20261229,26-28,Leech layers and frames,Exploratory,Three nonisometric layer rebuilds matching the 26–28D lower bounds,README.md
+26-30-midpoint-obstruction-20261212,26,Local geometry,Negative result,No single Leech contact-midpoint insertion in four Takhanov configurations,README.md
+26-30-switch-families-20261212,26-30,Leech layers and frames,Exploratory,Independent exchanges in four of Takhanov’s configurations,README.md
+26-31-contact-completion-20261204,26-31,Leech layers and frames,Exploratory,Contact completion and antipodal recombination in 26–31D,README.md
+26-31-pole-layer-20261226,26,Local geometry,Exploratory,The price of replacing the pole layer in 26D–31D,README.md
+26_27_continuation_20261114,26-27,Leech layers and frames,Exploratory,"26D and 27D continuation checkpoint, 14 November 2026",README.md
+26_27_exchange_exclusions_20261114,26-27,Local geometry,Negative result,"Dimensions 26 and 27 — finite exchange exclusions, 14 November 2026",README.md
+26_27_native_projection_obstructions_20261118,26-27,Local geometry,Negative result,Native Leech fibre obstructions in dimensions 26 and 27,README.md
+27d-boundary-propagation-20261205,27,Leech layers and frames,Exploratory,Rebuilding the 27D carrier around eight-dimensional anchors,README.md
+27d-contracted-seams-20261205,27,Local geometry,Exploratory,Contracted projection seams in 27D,README.md
+27d-joint-midpoint-blocks-20261205,27,Leech layers and frames,Exploratory,Re-pairing the 27D midpoint layer in signed blocks,README.md
+27d-joint-square-import-20261205,27,Leech layers and frames,Exploratory,Joint import of contact squares in 27 dimensions,README.md
+27d-mobile-core-20261205,27,Leech layers and frames,Exploratory,Mobile cores and nonuniform growth in 27 dimensions,README.md
+27d-mobile-grid-20261205,27,Leech layers and frames,Exploratory,Moving the light frames in 27 dimensions,README.md
+27d-three-octad-gluing-20261205,27,Leech layers and frames,Exploratory,Three-octad gluing in 27 dimensions,README.md
+27d-variable-fibres-20261205,27,Local geometry,Exploratory,"Variable fibres, mixed heads, and midpoint phases in 27D",README.md
+28d_auxiliary_radius_owner_20261127,28,Local geometry,Exploratory,28D exact geometry of the octad-plus-tail core — why three new latitude routes cannot gain,README.md
+29-independent-switches-20261228,29,Sign codes and exchanges,Exploratory,"At least $2^{321}$ pairwise noncongruent configurations of 232,932 points in 29D",README.md
+29d_exact_union_matching_20261127,29,Local geometry,Negative result,29D exact union comparison — no gain from the two existing witnesses,README.md
+32_35_coded_layer_search_20261122,32-35,Sign codes and exchanges,Exploratory,Coded-layer search in dimensions 32 through 35,README.md
+32d_independent_fiber_parities_20261105,32-35,Sign codes and exchanges,Exploratory,Independent parity choices for the 32–35D signed-octad constructions,README.md
+32plus-second-pass-20261205,68,Sign codes and exchanges,Superseded,"Larger exchanges above 31D, 5 December 2026",README.md
+32plus-whole-bank-20261205,Various,Sign codes and exchanges,Exploratory,"Whole-bank continuation above 31D, 5 December 2026",README.md
+33d_neutral_signed_exchange_20261105,33,Sign codes and exchanges,Exploratory,A 33D neutral signed-line exchange,README.md
+33d_nine_coordinate_exchange_20261105,33,Sign codes and exchanges,Negative result,A nine-coordinate exclusion and 33D neighborhoods,README.md
+36d_ct_continuous_trines_20261127,36,Local geometry,Negative result,36D — exact real radial rigidity of the Coxeter–Todd two-block layers,README.md
+40_48_affine_exchanges_20261122,40-48,Sign codes and exchanges,Exploratory,P48 affine searches in dimensions 40–48,README.md
+40d_affine_hot_barrier_20261127,40,Local geometry,Negative result,Whole affine one-hot barrier in 40D,README.md
+40d_smart_sparse_faces_20261127,40,Local geometry,Exploratory,Exact 40D Smart-octad geometry — sparse radial and owned-face obstructions,README.md
+43d_head_exchange_20261104,43,Sign codes and exchanges,Exploratory,Coupled 43D head exchanges,README.md
+47d_cyclotomic_body_20261127,47,Sections and projections,Exploratory,47D — an exact cyclotomic shell join and a partial projection obstruction,README.md
+90d_halfangle_qr_cosets_20261127,90,Sign codes and exchanges,Exploratory,"90D dense QR45 torus phases, November 27, 2026",README.md
+96d_group_orbit_20261105,96,Orbits and symmetry,Exploratory,96D group-orbit exchange and an exact matching obstruction,README.md
+algebraic_switches_20261104,27 31,Sign codes and exchanges,Exploratory,Algebraic discovery in 27D and 31D,README.md
+arbitrary-phase-imported-midpoint-rays-26d,26,Leech layers and frames,Exploratory,Arbitrary phases for imported midpoint rays in 26D,.
+attack21_structured_20261104,21,Multi-method searches,Exploratory,"Structured 21D attack, 4 November 2026",README.md
+carder,Various,Tables and source checks,Reference,Philip Carder — offline construction archive,README.md
+character_families_20261104,Various,Orbits and symmetry,Exploratory,Coupled character-family discovery campaign,README.md
+common-tail-banks-27d,27,Leech layers and frames,Exploratory,27D — a common-radius bank with shared tail directions cannot reach Takhanov,README.md
+compute17_20_20261104,17 20,Multi-method searches,Exploratory,"Larger-compute search in dimensions 17 and 20, 4 November 2026",README.md
+compute19_21_20261104,19 21,Multi-method searches,Exploratory,"Larger-compute 19D and 21D campaign, 4 November 2026",README.md
+coupled13,13,Multi-method searches,Exploratory,Classified free-zone equators and coupled 13D exchanges,README.md
+cyclotomic_46d_contacts_20261127,46,Sections and projections,Exploratory,True cyclotomic contact shells in 46D,README.md
+d4-half-coset-phases-40d,40,Sign codes and exchanges,Exploratory,D4 half-coset phases in 40D,.
+dense-layer-exclusions-20261225,Various,Local geometry,Negative result,A uniform exclusion bound for six dense layers,README.md
+dense_index32_obstruction_20261105,32,Local geometry,Negative result,A large-replacement requirement for one binary subcode,README.md
+dense_subcode_cosets_20261105,32-35,Sign codes and exchanges,Exploratory,Larger binary-sign layers from subcode cosets,README.md
+dgls96_index8_20261105,96,Sign codes and exchanges,Exploratory,Conditional index-eight extension in 96D,README.md
+diagonal-triple-pair-banks-27d,27,Leech layers and frames,Exploratory,Diagonal triple and pair banks in 27D,.
+dim11_station_d11_body_fibres_20261128,11,Local geometry,Exploratory,"11D common D11 carrier, box sections and paid whole-body test",README.md
+dim12_contact_20261105,12,Multi-method searches,Exploratory,Contact-guided 12D search,README.md
+dim12_paper_audit_20261104,12,Tables and source checks,Reference,"Audit of Takhanov–Assylbekov–Yun, arXiv:2606.18984v2",README.md
+dim12_quaternionic_20261104,12,Orbits and symmetry,Exploratory,12D construction campaign — 4 November 2026,README.md
+dim12_quaternionic_frame_barriers_20261127,12,Local geometry,Negative result,12D — two exact structural barriers for prospective 842,README.md
+dim13_axial_scope_and_dim33_seven_high_charges_20261127,13 33,Local geometry,Negative result,Exact replacement limits in 13D and 33D,README.md
+dim13_ze99_two_octahedra_20261127,13,Local geometry,Negative result,Three scoped structural constraints on the Zinoviev–Ericson 13D cap,README.md
+dim16_e8_equal_complement_tetrads_20261127,16,Local geometry,Negative result,16D E8⊕E8 equal/complement tetrad obstruction (sharp),README.md
+dim16_quaternionic_scaffold_20261127,16,Local geometry,Negative result,16D — exact real scaffold rigidity and signed cheap-trade obstruction,README.md
+dim17_two_apertures_20261126,17,Local geometry,Exploratory,"Two genuinely different 17D apertures, 26 November 2026",README.md
+dim19_dim21_li_golay_gates_20261127,19 21,Local geometry,Negative result,"Golay replacement gates in 19D and 21D, 27 November 2026",README.md
+dim20_golay_affine_fan_tilts_20261128,20,Sign codes and exchanges,Exploratory,"A 2,304-direction punctured Golay layer in 20 dimensions",README.md
+dim20_leech_tetrad_triality_20261126,20,Local geometry,Exploratory,"20D — five tetrads, D₄ triality and a sharp 19,448 interface",README.md
+dim20_marked_shell_and_transversal_cluster_20261127,20,Local geometry,Exploratory,Dimension 20 — marked-shell trade costs and an exact transversal cluster,README.md
+dim20_two_favorite_fans_20261128,20,Local geometry,Exploratory,20D — 2336-ray dense fan code and precisely scoped pair replacement gate,README.md
+dim21_projective_quotient_covering_20261128,21,Local geometry,Exploratory,21D — projective Li layer fusions. no new kissing record,README.md
+dim22_dim23_leech_fibre_obstructions_20261127,22-23,Local geometry,Negative result,Exact obstructions for two low-dimensional Leech fibre constructions,README.md
+dim22_shared_head_polar_20261127,22,Local geometry,Negative result,22D — a shared real head-plane chamber is rigid through five ordinary coordinates,README.md
+dim22_ternary_checksum_and_retiling_20261128,22,Local geometry,Exploratory,22D ternary carrier and ordinary-column aperture,README.md
+dim26-noncongruent-201212-20261130,26,Leech layers and frames,Exploratory,"A noncongruent equal-size configuration of 201,212 kissing points in R²⁶",README.md
+dim26_33_axial_and_dense_cosets_20261127,26 33,Sign codes and exchanges,Exploratory,33D whole-coset bound and 26D axial/phase tests,README.md
+dim26_algebraic_twelve_exchange_20261130,26,Leech layers and frames,Exploratory,"An algebraic 12-for-12 exchange in a 201,212-point 26D code",README.md
+dim26_midpoint_tail_rigidity_20261127,26,Local geometry,Negative result,A fixed-body obstruction for the 26D Takhanov midpoint bank,README.md
+dim27_discrete_20261121,27,Leech layers and frames,Exploratory,Discrete exchanges in 27 dimensions,README.md
+dim27_released_chord_recolour_20261127,27,Local geometry,Negative result,Dimension 27 — obstruction to real chord lifts after the fixed Leech deletion,README.md
+dim29_bw_fibre_obstructions_20261127,29,Local geometry,Negative result,Exact BW16 fibre redesign obstructions in a 29D kissing construction,README.md
+dim29_tail_recombination_20261127,29,Local geometry,Negative result,"Limits of tail recombination for the 232,230-point 29D witness",README.md
+dim32-e8-ct-bound,32,Local geometry,Negative result,"A shell bound for 32 dimensions in blocks of 8, 12 and 12",README.md
+dim32-independent-triangles,32,Sign codes and exchanges,Exploratory,Independent triangle orientations in 32 dimensions,README.md
+dim32-integer-completion-20261229,32,Local geometry,Negative result,A sharp integer completion bound in 32 dimensions,README.md
+dim32plus_20261113,49-60 69,Multi-method searches,Superseded,Kissing-number search in dimensions 32 and above — 13 November 2026,README.md
+dim32plus_continue_20261113,32-48 61 67-69,Multi-method searches,Superseded,Continuation in dimensions 32–48 and 61 upward,README.md
+dim33_owner_injection_weighing_20261128,33,Sign codes and exchanges,Negative result,A 33D whole-bank obstruction and signed weighing-frame packets,README.md
+dim33_paid_nines_20261127,33,Sign codes and exchanges,Exploratory,Actual 33D paid octad trades and anisotropic nine-site layer,README.md
+dim33_real_four_mark_and_sparse_supports_20261127,33,Local geometry,Negative result,Exact 33D dense and sparse replacement constraints,README.md
+dim33_two_axis_dense_splits_20261128,33,Local geometry,Exploratory,Two-axis dense splits in the 33D kissing construction,README.md
+dim34_35_qr_and_split_gate_20261127,34-35,Sign codes and exchanges,Negative result,34D/35D — whole QR puncture obstruction and exact 35D split-phase gate,README.md
+dim34_two_block_rigidity_20261128,34,Local geometry,Negative result,34D — sharp obstruction to replacing the two-block layer by arbitrary real rows,README.md
+dim35-noncongruent-415364-20261130,35,Sign codes and exchanges,Exploratory,"A noncongruent 415,364-point kissing configuration in dimension 35",README.md
+dim35-tetrahedral-hotspot-gate-20261204,35,Local geometry,Negative result,A two-hotspot parity obstruction in dimension 35,README.md
+dim36-40-block-rebuild-20261227,36-40,Sign codes and exchanges,Exploratory,Two saturated 36D configurations and three-block extensions to 40D,README.md
+dim36-46-sign-banks-20261229,36-46,Sign codes and exchanges,Exploratory,When can a sixth sign bank fit in dimensions 36–46?,README.md
+dim37-40-dodecad-capacity-20261229,37-40,Local geometry,Exploratory,Exact sizes of the dense layers over the 36-bit dodecad code,README.md
+dim37-40-sign-limits-20261229,37-40,Sign codes and exchanges,Exploratory,Changing the signed layers in 37–40 dimensions,README.md
+dim37_qr_graded_rails_20261127,37,Sign codes and exchanges,Exploratory,37D — all equal-amplitude dense bodies with arbitrary real scalar head are blocked,README.md
+dim37_witt_line_obstruction_20261127,37,Local geometry,Negative result,A Witt-design obstruction to extending two fixed 37D coordinate lines,README.md
+dim39_dim41_fixed_stock_barriers_20261127,39 41,Local geometry,Negative result,Exact fixed-stock gates in 39D and 41D,README.md
+dim40-antipodal-bank-exchange-20261204,40,Sign codes and exchanges,Exploratory,An antipodal doubling test for the 40D QR layer,README.md
+dim40-qr48-bank-amplitudes-20261204,40,Sign codes and exchanges,Negative result,The fixed QR48 cut stays at nine banks under separate amplitude changes,README.md
+dim40-signed-octad-limits-20261225,40,Local geometry,Negative result,Two exact limits on signed octad exchanges in 40 dimensions,README.md
+dim40-two-dense-carrier-gates-20261204,40,Local geometry,Negative result,Two exact gates on dense-layer extensions in 40D,README.md
+dim40-two-star-packets-20261204,40,Sign codes and exchanges,Exploratory,"Four 40D repair targets, each worth eight net star/root directions",README.md
+dim41-43-projective-limits-20261227,41-43,Sign codes and exchanges,Exploratory,Extending the 40D projective octads to 41–43D,README.md
+dim41-46-class-relabeling-20261229,41-46,Sign codes and exchanges,Exploratory,Relabeling whole P48n families in 41–46 dimensions,README.md
+dim43-frozen-body-pure-maximum-20261130,43,Local geometry,Negative result,Four pure heads are optimal on the frozen 43D body,README.md
+dim43-interior-families-20261229,43,Sign codes and exchanges,Exploratory,A 43D cuboctahedral assignment with 42 interior families,README.md
+dim44-48-d4-shell-limits-20261227,44-48,Local geometry,Negative result,What complete D4 shells can do in dimensions 44–48,README.md
+dim44_p48_dim38_qr_planar_20261126,38 44,Local geometry,Exploratory,P48 exact ceiling and planar QR in 38D,README.md
+dim46-p48n-completion-20261229,46,Local geometry,Negative result,A sharp completion bound for the 46D P48n construction,README.md
+dim48_dyadic_shell_caps_20261127,48,Local geometry,Exploratory,"48D — dyadic periodic selections of the norm-8, norm-10 and norm-12 shells",README.md
+dim49-owner-sum-census,49,Local geometry,Exploratory,49D — exact blocker census for norm-8 sums of two incumbent owners,README.md
+dim64_two_mark_profile_capacity_20261127,64,Local geometry,Negative result,"64D — all full-DG, unrailed, two-body-site triples lose stock",README.md
+dim68_cubic_bch_atlas_20261127,68,Sign codes and exchanges,Exploratory,68D cubic-BCH body banks and atlas capacity,README.md
+dim69_gamma72_mixed_shell_torus_20261126,69,Sign codes and exchanges,Exploratory,69D Γ72 mixed shells on the D3/D4 discriminant torus,README.md
+dim71-bonly-two-block-trade-20261127,71,Local geometry,Negative result,"71D Γ72 — all 9,434,880 equal-residue two-block candidates blocked, and a complete-bank trade obstruction",README.md
+discovery_campaign_20261104,Various,Multi-method searches,Exploratory,Unified discovery campaign — 2026-11-04,README.md
+e7_frame_exchange_20261105,14,Sections and projections,Exploratory,14D E7 frame reassignment and a mixed-shell obstruction,README.md
+e7_projection13_20261105,13,Sections and projections,Exploratory,One projected E7-frame construction in 13D,README.md
+e7_projective13_20261105,13,Sections and projections,Exploratory,13-dimensional mixed-norm exchange experiment,README.md
+exceptional_tail_replacement_20261108,27-31,Multi-method searches,Exploratory,"Midrange whole-layer campaign, 8 November 2026",README.md
+family_recombination_20261105,32-35,Sign codes and exchanges,Exploratory,Whole-family GF(32) recombination in 32–35D,README.md
+flat-sign-inserts-33d-20261204,33,Local geometry,Negative result,33D — all uniform-body sign inserts fail against Carder's dense stock,README.md
+galois_kerdock_20261105,Various,Sign codes and exchanges,Exploratory,Galois-ring trace codes and nonlinear translate search,README.md
+gamma72-distance-20261229,77-85,Tables and source checks,Reference,Counterexamples to the distance condition in the original Γ72 lifts,README.md
+gamma72_half_phase_palette_and_qr48_chords_20261127,85,Sign codes and exchanges,Exploratory,Exact Γ72 phase palette and a design obstruction to 85D QR48 compression,README.md
+gamma72_rank2_cap_and_dim21_real_profiles_20261127,21 85,Sign codes and exchanges,Exploratory,Exact follow-up on the Γ72 half-phase palette and 21D Golay profiles,README.md
+generic_reflection_campaign_20261105,Various,Orbits and symmetry,Exploratory,"Reflection exchange campaign, 2026-11-05",README.md
+gf32_polynomial_octads_20261105,32,Sign codes and exchanges,Exploratory,Polynomial-image support search in 32D,README.md
+gray_block_isometries_20261105,Various,Orbits and symmetry,Exploratory,Conditional extensions by local Gray-block isometries,README.md
+group17_switch_20261105,17,Orbits and symmetry,Exploratory,"Three inequivalent 5,730-point configurations in 17D",README.md
+group_search_20261104,Various,Orbits and symmetry,Exploratory,"Group-representation discovery campaign, 4 November 2026",README.md
+guard-priced-transplants-26d,26,Leech layers and frames,Exploratory,Transplants and the cost of guards in 26D,.
+heads-and-rows,89-96,Sign codes and exchanges,Reference,Head and row witnesses transferred to the 89–96D verification package,PROOF.md
+highdim_characters_20261104,Various,Orbits and symmetry,Exploratory,High-dimensional coupled discovery,README.md
+joint_orbits_25_35_20261114,25-31 35,Multi-method searches,Exploratory,Joint exchanges across 25–31D and a 35D extension,README.md
+latin_caps_17d_20261127,17,Local geometry,Exploratory,"17D — Latin-cube equators, full-bank rigidity and an exact 512-sparse construction of a second profile",README.md
+li19_switchable_frames_20261126,19,Sign codes and exchanges,Exploratory,Switchable frames and a new cuboctahedral body in dimension 19,README.md
+li21_parity_flat_barrier_20261126,21,Local geometry,Negative result,21D — every improvement of Li’s Golay line-label lift requires six-dimensional hole spans on both parities,README.md
+lower101_z8_head_geometry_92d_95d_20261127,92 95,Sections and projections,Exploratory,"92D retained D4 cap, 95D one-block wall, and a constructive E7 carrier",README.md
+lower102_19d_cuboct_flow_20261127,19,Local geometry,Negative result,19D — freely placed dense real tails cannot rescue the closed cuboctahedral flow,README.md
+mixed-leech-shells-26d,26,Leech layers and frames,Exploratory,Mixed Leech shells in 26D,.
+mixed-norm6-norm8-leech-27d,27,Leech layers and frames,Exploratory,Combining Leech shells of squared norms six and eight in 27D,.
+mixed_tier17_20261104,17,Orbits and symmetry,Exploratory,Coupled 17D orbit search,README.md
+mixed_tier17_equator_exchange_20261105,17,Orbits and symmetry,Exploratory,Coupled equator and cap exchanges in 17D,README.md
+mixed_tier17_eval_subgroup_20261105,17,Orbits and symmetry,Exploratory,17D search with an evaluation-index subgroup,README.md
+mixed_tier17_four_flat_20261105,17,Local geometry,Negative result,Four-flat obstruction in the 17D mixed-tier family,README.md
+mixed_tier17_iterated_sums_20261105,17,Orbits and symmetry,Exploratory,Iterated 120-degree sums in the 17D joint search,README.md
+mixed_tier17_joint_layers_20261105,17,Orbits and symmetry,Exploratory,Joint 17D equator and cap replacement,README.md
+mixed_tier17_order4_20261105,17,Orbits and symmetry,Exploratory,Four-point orbit search in 17D,README.md
+mixed_tier17_order8_20261105,17,Orbits and symmetry,Exploratory,Joint order-eight orbit search in 17D,README.md
+mixed_tier17_root_sums_20261105,17,Orbits and symmetry,Exploratory,120-degree equator sums and joint 17D exchanges,README.md
+mixed_tier17_three_flat_20261105,17,Local geometry,Negative result,Three-flat obstruction in the 17D mixed-tier family,README.md
+mixed_tier17_two_flat_20261105,17,Local geometry,Negative result,Two-flat obstruction in the 17D mixed-tier family,README.md
+mixed_tier17_unconditional_tier_20261105,17,Local geometry,Negative result,Complete full-orbit obstruction for the 17D mixed-tier family,README.md
+nonisometric_kissing_atlas,Various,Orbits and symmetry,Reference,Exact non-isometric kissing configurations,README.md
+norm-restored-coordinate-projection-27d,27,Leech layers and frames,Exploratory,Norm restoration after a coordinate projection in 27D,.
+norm6-shell-27d,27,Leech layers and frames,Exploratory,Leech shell of squared norm six in 27D,.
+orbit_controls_20261104,1-24,Orbits and symmetry,Exploratory,Orbit proofs and gaps in dimensions 1–24,README.md
+owner-edge-lift-27d-20261204,27,Leech layers and frames,Exploratory,"27D — owner-edge compensation of a 28D coordinate cut has a 202,816 ceiling",README.md
+partial_orbits_20261104,Various,Orbits and symmetry,Exploratory,Coupled partial-orbit and rational-image continuation,README.md
+phase-carrier-33d,33,Sign codes and exchanges,Exploratory,Phase carriers in 33D,.
+qr40_hotspot_voltage_20261126,40,Local geometry,Negative result,"40D — exact limits of multi-parent QR splitting, including nonlinear four-coordinate heads",README.md
+qr48-all-linear-half-fibres-40d,40,Sign codes and exchanges,Exploratory,Linear half-fibers of QR48 in 40D,.
+quadratic_exchange13_20261105,13,Sections and projections,Exploratory,13D exchange over Q(sqrt(3)),README.md
+radial-dense-pricing-33d,33,Sign codes and exchanges,Exploratory,Radial costs for dense layers in 33D,.
+reclaim_26_31_20261112,26-31,Tables and source checks,Reference,Reclaiming 26–31D — November source review and construction campaign,README.md
+reclaim_26_31_20261113,26-31,Multi-method searches,Exploratory,Reclaiming PackingStar dimensions 26–31 — 13 November 2026,README.md
+root-safe-medium-layers-34d,34,Sign codes and exchanges,Exploratory,Middle layers subject to root constraints in 34D,.
+section47_20261105,47,Sections and projections,Exploratory,47D sections and projected layers from P48,README.md
+section96_isometries_20261105,90 92,Sections and projections,Exploratory,Section-first search for 90D and 92D,README.md
+signed-support-barriers-20261225,32-40,Local geometry,Negative result,Limits on signed support exchanges in 32–40 dimensions,README.md
+signed_equator_20261105,13,Multi-method searches,Exploratory,Signed equators and coupled 13D search,README.md
+sol_discovery_20261104,Various,Multi-method searches,Exploratory,"Sol continuation, 4 November 2026",README.md
+spectral_representation_20261105,Various,Orbits and symmetry,Exploratory,Spectral representation discovery,README.md
+takhanov26_shared_guard_bridge_20261126,26,Leech layers and frames,Exploratory,A seven-coordinate shared-guard bridge for two 26D chambers,README.md
+takhanov27_d4_e7_cap_transfer_20261126,27,Local geometry,Negative result,"An orientation-independent E7 test, and continuous transfers across the eight paired D4 carriers",README.md
+takhanov27_square_octagon_20261126,27,Local geometry,Negative result,An obstruction for real deformations of four linked squares in Takhanov’s 27D code,README.md
+takhanov29_fixed_support_and_packet_20261126,29,Local geometry,Exploratory,"29D phase certificate and an eight-row affine packet, 26 November 2026",README.md
+takhanov_26_27_20261203,26-27,Leech layers and frames,Exploratory,Kissing configurations in dimensions 26 and 27,README.md
+three-octad-swaps-40d-20261204,40,Sign codes and exchanges,Exploratory,40D — exact cap for three octad replacements and arbitrary star signs,README.md
+three-partial-octads-33d-20261204,33,Local geometry,Negative result,No improving three-support partial-octad trade in Carder's 33D witness,README.md
+triple-24cell-layers-34d,34,Local geometry,Negative result,34D — three-block 24-cell directions cannot extend the fixed stock,README.md
+upper21_certificate_20261104,21,Local geometry,Exploratory,Certified upper bound for the 21D line-profile family,README.md
+variable-midpoint-fibres-26d,26,Leech layers and frames,Exploratory,Variable midpoint fibers in 26D,.
+weighted_shell15_20261105,15,Multi-method searches,Exploratory,Weighted-shell and mixed-rotation search in 15D,README.md
+whole-midpoint-cycles-26d,27,Leech layers and frames,Exploratory,Whole cycles of midpoint exchanges in 26D,.

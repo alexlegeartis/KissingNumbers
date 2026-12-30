@@ -62,7 +62,7 @@ There k ≥ 2, triples exist and are worth more than pairs (a head class serves 
 instead of 2), so t = 2/3 is optimal; and at t = 2/3 the pole layer already attains its
 ceiling τ(k) = 6, 12, 24, 40, 72, 126. Dimension 25 is the unique place where the
 pair/triple trade-off is vacuous and the level can be raised for free. This was checked
-exhaustively — see [`../dim73-95-gamma72-caps/`](../dim73-95-gamma72-caps/), whose model
+exhaustively — see [`../../improved/dim73-95-gamma72-caps/`](../../improved/dim73-95-gamma72-caps/), whose model
 reproduces dimensions 26, 28, 29, 30, 31 *exactly*.
 
 ## History of the lower bound in dimension 25

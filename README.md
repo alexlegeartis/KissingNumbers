@@ -1,5 +1,7 @@
 # Kissing numbers in dimensions 9–96
 
+[Bounds in 1–96D](BOUNDS.md) &emsp; [Research catalog](research/CATALOG.md) &emsp; [Reproduce a result](REPRODUCIBILITY.md) &emsp; [Archive](archive/README.md)
+
 A kissing configuration is a set of unit vectors with every pairwise inner product at most 1/2. This repository lists constructions in **70 dimensions** and verified upper bounds in **87 dimensions from 9 to 96**, excluding 24D.
 
 [Lower bounds](#lower-bounds) &emsp; [Upper bounds](#upper-bounds) &emsp; [Recent highlights](#recent-updates) &emsp; [History](HISTORY.md) &emsp; [Verification guide](RESEARCH_GUIDE.md) &emsp; [Verification coverage](SOTA_VERIFY.md) &emsp; [Sphere-packing companion](https://github.com/alexlegeartis/SpherePackings)
