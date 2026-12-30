@@ -1,7 +1,7 @@
 # Dimension 39: Edel-Rains-Sloane with the 2026 constant-weight codes
 
 This is a **retained construction**. The current stronger certificate is in
-[`../dim39-root-replacements/`](../dim39-root-replacements/).
+[`../dim38-39-linked-qr48/`](../dim38-39-linked-qr48/).
 
 $$τ_{39} \ge 756116$$
 
@@ -132,9 +132,9 @@ As of 2026-08-19:
 | 32 | 345408 | 346432 | 346432 | Echols 2026 | **431 848** |
 | 33 | 360640 | 362048 | 362048 | Echols 2026 | **442 810** |
 | 34 | 380868 | 381124 | 381124 | Echols 2026 | **457 348** |
-| 37 | 494312 | 496232 | 496232 | Echols 2026 | **601 356** |
+| 37 | 494312 | 496232 | 496232 | Echols 2026 | **602 192** |
 | **38** | 566652 | 566652 | **591612** | this project, but by a different construction — the ERS value here is 570236 | **775 548** |
-| **39** | 755988 | 755988 | **756116** | this project | **1 016 212** |
+| **39** | 755988 | 755988 | **756116** | this project | **1 017 236** |
 
 The comparison and ERS counts above are historical. The 13 November 2026
 Coxeter–Todd orbit exchange gives **505,638** in dimension 37; see
