@@ -200,7 +200,10 @@ def table_row(d, r, upper, lower, links):
     dimension = f"[{d}](records/{page}.md#{d}d)"
     if upper:
         dimension += f"<br>[{lower[d]:,}](records/README.md#{d}d)"
-    method = links.get((upper, d, new.value), f"[{new.method}]({new.link})")
+    proof = new.link
+    if upper and new.method in {"Nested cap counts", "Fixed matrices at smaller sizes"}:
+        proof = "upper_bounds/SYNTHESIS.md"
+    method = links.get((upper, d, new.value), f"[{new.method}]({proof})")
     project = f"{value(new)}<br>{method}<br>{new.date}"
     outside = cited(ext) if ext else "—"
     for e in r.other_ties:
@@ -253,7 +256,10 @@ def section(name, rows, lower, links):
     coverage = f"all {count}" if count == len(rows) else f"{count} of {len(rows)}"
     matches = f" and matched it in {matched}" if matched else ""
     if upper:
-        note = ("Only reductions of at least one sphere count. **Gap closed** divides the project’s "
+        note = ("The [December 30 analysis](upper_bounds/SYNTHESIS.md) lowers 43 entries "
+                "from December 29. All 87 bounds beat the [Delsarte LP with one Pfender "
+                "function](upper_bounds/PFENDER.md) over all degrees.\n\n"
+                "Only reductions of at least one sphere count. **Gap closed** divides the project’s "
                 "reduction by the difference between the starting upper bound and the current lower "
                 "bound linked under the dimension.\n\n"
                 "For 49–96D we use the integer floor of the best Delsarte two-point linear "

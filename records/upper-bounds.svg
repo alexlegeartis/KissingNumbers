@@ -365,19 +365,19 @@
 <path d="M679.5 490.1L658.5 460.1" stroke="#b32b1d" stroke-width="1"/>
 <text x="662.5" y="453.1" text-anchor="end" font-size="19" fill="#b32b1d" font-weight="bold">53,013,286</text>
 <path d="M787.1 437.5L766.1 407.5" stroke="#b32b1d" stroke-width="1"/>
-<text x="770.1" y="400.5" text-anchor="end" font-size="19" fill="#b32b1d" font-weight="bold">834,570,813</text>
+<text x="770.1" y="400.5" text-anchor="end" font-size="19" fill="#b32b1d" font-weight="bold">834,569,616</text>
 <path d="M894.8 384.0L873.8 354.0" stroke="#b32b1d" stroke-width="1"/>
-<text x="877.8" y="347.0" text-anchor="end" font-size="19" fill="#b32b1d" font-weight="bold">13,655,019,217</text>
+<text x="877.8" y="347.0" text-anchor="end" font-size="19" fill="#b32b1d" font-weight="bold">13,655,019,216</text>
 <path d="M1002.3 333.5L981.3 303.5" stroke="#b32b1d" stroke-width="1"/>
-<text x="985.3" y="296.5" text-anchor="end" font-size="19" fill="#b32b1d" font-weight="bold">192,180,482,184</text>
+<text x="985.3" y="296.5" text-anchor="end" font-size="19" fill="#b32b1d" font-weight="bold">192,180,482,183</text>
 <path d="M1109.9 284.1L1088.9 254.1" stroke="#b32b1d" stroke-width="1"/>
-<text x="1092.9" y="247.1" text-anchor="end" font-size="19" fill="#b32b1d" font-weight="bold">2,545,567,277,226</text>
+<text x="1092.9" y="247.1" text-anchor="end" font-size="19" fill="#b32b1d" font-weight="bold">2,545,567,277,222</text>
 <path d="M1217.5 234.5L1196.5 204.5" stroke="#b32b1d" stroke-width="1"/>
-<text x="1200.5" y="197.5" text-anchor="end" font-size="19" fill="#b32b1d" font-weight="bold">34,241,474,511,226</text>
+<text x="1200.5" y="197.5" text-anchor="end" font-size="19" fill="#b32b1d" font-weight="bold">34,241,474,271,440</text>
 <path d="M1325.1 185.6L1304.1 155.6" stroke="#b32b1d" stroke-width="1"/>
-<text x="1308.1" y="148.6" text-anchor="end" font-size="19" fill="#b32b1d" font-weight="bold">441,960,815,058,820</text>
+<text x="1308.1" y="148.6" text-anchor="end" font-size="19" fill="#b32b1d" font-weight="bold">441,960,815,024,297</text>
 <path d="M1432.8 137.6L1411.8 107.6" stroke="#b32b1d" stroke-width="1"/>
-<text x="1415.8" y="100.6" text-anchor="end" font-size="19" fill="#b32b1d" font-weight="bold">5,452,865,595,861,910</text>
+<text x="1415.8" y="100.6" text-anchor="end" font-size="19" fill="#b32b1d" font-weight="bold">5,452,865,595,710,216</text>
 <path d="M358.8 683.0L358.8 704.0" stroke="#006c69" stroke-width="1"/>
 <text x="358.8" y="722.0" text-anchor="middle" font-size="18" fill="#006c69" font-weight="bold">4,320</text>
 <path d="M574.0 595.0L574.0 616.0" stroke="#006c69" stroke-width="1"/>
@@ -394,10 +394,10 @@
 <text x="178.0" y="135.0" text-anchor="start" font-size="25" fill="#142338" font-weight="bold">Largest percentage reductions</text>
 <text x="223.0" y="175.0" text-anchor="end" font-size="20" fill="#142338" font-weight="bold">48D</text>
 <rect x="237" y="162" width="218.0" height="14" fill="#b32b1d"/>
-<text x="466.0" y="175.0" text-anchor="start" font-size="19" fill="#b32b1d" font-weight="bold">3.8399%</text>
+<text x="466.0" y="175.0" text-anchor="start" font-size="19" fill="#b32b1d" font-weight="bold">3.8400%</text>
 <text x="223.0" y="209.0" text-anchor="end" font-size="20" fill="#142338" font-weight="bold">47D</text>
-<rect x="237" y="196" width="212.3" height="14" fill="#b32b1d"/>
-<text x="460.3" y="209.0" text-anchor="start" font-size="19" fill="#b32b1d" font-weight="bold">3.7387%</text>
+<rect x="237" y="196" width="212.2" height="14" fill="#b32b1d"/>
+<text x="460.2" y="209.0" text-anchor="start" font-size="19" fill="#b32b1d" font-weight="bold">3.7387%</text>
 <text x="223.0" y="243.0" text-anchor="end" font-size="20" fill="#142338" font-weight="bold">45D</text>
 <rect x="237" y="230" width="212.2" height="14" fill="#b32b1d"/>
 <text x="460.2" y="243.0" text-anchor="start" font-size="19" fill="#b32b1d" font-weight="bold">3.7385%</text>
@@ -430,8 +430,8 @@
 <rect x="749" y="611" width="681.0" height="25" fill="#f1f5f8"/>
 <text x="758.0" y="631.0" text-anchor="start" font-size="19" fill="#142338">This project</text>
 <text x="1042.0" y="631.0" text-anchor="end" font-size="19" fill="#142338">87</text>
-<text x="1195.0" y="631.0" text-anchor="end" font-size="19" fill="#b32b1d" font-weight="bold">21,430,357</text>
-<text x="1420.0" y="631.0" text-anchor="end" font-size="19" fill="#b32b1d" font-weight="bold">79,853,029,876,667</text>
+<text x="1195.0" y="631.0" text-anchor="end" font-size="19" fill="#b32b1d" font-weight="bold">21,431,567</text>
+<text x="1420.0" y="631.0" text-anchor="end" font-size="19" fill="#b32b1d" font-weight="bold">79,853,078,897,232</text>
 <text x="758.0" y="656.0" text-anchor="start" font-size="19" fill="#142338">Chance Kremer</text>
 <text x="1042.0" y="656.0" text-anchor="end" font-size="19" fill="#142338">41</text>
 <text x="1195.0" y="656.0" text-anchor="end" font-size="19" fill="#b32b1d" font-weight="bold">75,961,817</text>
@@ -462,8 +462,8 @@
 <path d="M749.0 786.0L1430.0 786.0" stroke="#142338" stroke-width="1"/>
 <text x="758.0" y="806.0" text-anchor="start" font-size="19" fill="#142338" font-weight="bold">All contributors</text>
 <text x="1042.0" y="806.0" text-anchor="end" font-size="19" fill="#142338" font-weight="bold">90</text>
-<text x="1195.0" y="806.0" text-anchor="end" font-size="19" fill="#142338" font-weight="bold">97,779,886</text>
-<text x="1420.0" y="806.0" text-anchor="end" font-size="19" fill="#142338" font-weight="bold">79,853,029,876,667</text>
+<text x="1195.0" y="806.0" text-anchor="end" font-size="19" fill="#142338" font-weight="bold">97,781,096</text>
+<text x="1420.0" y="806.0" text-anchor="end" font-size="19" fill="#142338" font-weight="bold">79,853,078,897,232</text>
 <path d="M749.0 812.0L1430.0 812.0" stroke="#142338" stroke-width="1"/>
 </g>
 </svg>

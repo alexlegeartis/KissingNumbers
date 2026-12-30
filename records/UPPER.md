@@ -10,20 +10,20 @@ Before the race, the chains contain **153** decreases from papers and tables, **
 
 ## Spheres excluded
 
-From 30 August 2026 through 30 December 2026 the race includes **397 decreases** in **90 dimensions**. A change from U to V earns U − V. A later proof of the same integer earns nothing. In [9D](#9d), Kremer took 363 to 361, and this project took 361 to 360.
+From 30 August 2026 through 30 December 2026 the race includes **440 decreases** in **90 dimensions**. A change from U to V earns U − V. A later proof of the same integer earns nothing. In [9D](#9d), Kremer took 363 to 361, and this project took 361 to 360.
 
 The opening comparisons use the [August table](UPPER_SOURCES.md#opening-comparisons) through 48D and a **retrospective** two-point linear programming (LP) calculation in 49–96D. The latter was certified in December. The totals depend on these comparisons and the order of the reports found. Worldwide priority is uncertain.
 
 | Contributor or team | Dimensions | Decreases | Excluded in 1–48D | Excluded in 49–96D | Total |
 |:--|--:|--:|--:|--:|--:|
-| This project | 87 | 300 | 21,430,357 | 79,853,029,876,667 | **79,853,051,307,024** |
+| This project | 87 | 343 | 21,431,567 | 79,853,078,897,232 | **79,853,100,328,799** |
 | Chance Kremer | 41 | 75 | 75,961,817 | 0 | **75,961,817** |
 | Qiyuan Gu | 6 | 6 | 387,672 | 0 | **387,672** |
 | Cai, Jiang, Luo & Yu | 5 | 7 | 27 | 0 | **27** |
 | K. Hashimoto | 3 | 3 | 6 | 0 | **6** |
 | T. S. Tomar | 3 | 3 | 4 | 0 | **4** |
 | U. Nyam-Osor | 3 | 3 | 3 | 0 | **3** |
-| **All contributors** | **90** | **397** | **97,779,886** | **79,853,029,876,667** | **79,853,127,656,553** |
+| **All contributors** | **90** | **440** | **97,781,096** | **79,853,078,897,232** | **79,853,176,678,328** |
 
 ## Largest percentage reductions
 
@@ -31,14 +31,14 @@ Ranked by the decrease divided by the opening upper bound in each dimension.
 
 | Dimension | Opening | Current | Excluded | Reduction |
 |--:|--:|--:|--:|--:|
-| [48](#48d) | 867,897,072 | 834,570,813 | 33,326,259 | **3.83989%** |
-| [47](#47d) | 621,658,419 | 598,416,566 | 23,241,853 | **3.73869%** |
-| [45](#45d) | 316,735,249 | 304,894,000 | 11,841,249 | **3.73853%** |
+| [48](#48d) | 867,897,072 | 834,569,616 | 33,327,456 | **3.84002%** |
+| [47](#47d) | 621,658,419 | 598,416,563 | 23,241,856 | **3.73869%** |
+| [45](#45d) | 316,735,249 | 304,893,999 | 11,841,250 | **3.73853%** |
 | [44](#44d) | 220,788,272 | 212,696,746 | 8,091,526 | **3.66484%** |
-| [89](#89d) | 622,923,974,705,339 | 601,597,427,012,275 | 21,326,547,693,064 | **3.42362%** |
+| [89](#89d) | 622,923,974,705,339 | 601,597,407,418,662 | 21,326,567,286,677 | **3.42362%** |
 | [7](#7d) | 134 | 130 | 4 | **2.98507%** |
-| [46](#46d) | 441,900,184 | 428,863,107 | 13,037,077 | **2.95023%** |
-| [90](#90d) | 850,500,547,811,701 | 826,134,009,232,537 | 24,366,538,579,164 | **2.86496%** |
+| [46](#46d) | 441,900,184 | 428,863,104 | 13,037,080 | **2.95023%** |
+| [90](#90d) | 850,500,547,811,701 | 826,133,989,954,386 | 24,366,557,857,315 | **2.86497%** |
 | [15](#15d) | 4,853 | 4,714 | 139 | **2.86421%** |
 | [78](#78d) | 18,391,454,457,794 | 17,880,787,883,210 | 510,666,574,584 | **2.77665%** |
 
@@ -88,62 +88,62 @@ Choose a dimension for the full chain. The gap is the current upper bound minus 
 | [38](#38d) | [775,548](README.md#38d) | **26,041,731** | 25,266,183 | 26,496,684 | 454,953 | 1.71702% |
 | [39](#39d) | [1,017,236](README.md#39d) | **37,253,746** | 36,236,510 | 37,826,766 | 573,020 | 1.51485% |
 | [40](#40d) | [1,355,696](README.md#40d) | **53,013,286** | 51,657,590 | 53,589,200 | 575,914 | 1.07468% |
-| [41](#41d) | [1,460,172](README.md#41d) | **75,150,848** | 73,690,676 | 76,287,040 | 1,136,192 | 1.48936% |
-| [42](#42d) | [1,994,419](README.md#42d) | **106,220,635** | 104,226,216 | 108,404,055 | 2,183,420 | 2.01415% |
+| [41](#41d) | [1,460,172](README.md#41d) | **75,150,845** | 73,690,673 | 76,287,040 | 1,136,195 | 1.48937% |
+| [42](#42d) | [1,994,419](README.md#42d) | **106,220,632** | 104,226,213 | 108,404,055 | 2,183,423 | 2.01415% |
 | [43](#43d) | [2,947,230](README.md#43d) | **150,915,410** | 147,968,180 | 153,813,582 | 2,898,172 | 1.88421% |
 | [44](#44d) | [4,940,980](README.md#44d) | **212,696,746** | 207,755,766 | 220,788,272 | 8,091,526 | 3.66484% |
-| [45](#45d) | [7,672,846](README.md#45d) | **304,894,000** | 297,221,154 | 316,735,249 | 11,841,249 | 3.73853% |
-| [46](#46d) | [13,387,797](README.md#46d) | **428,863,107** | 415,475,310 | 441,900,184 | 13,037,077 | 2.95023% |
-| [47](#47d) | [23,766,960](README.md#47d) | **598,416,566** | 574,649,606 | 621,658,419 | 23,241,853 | 3.73869% |
-| [48](#48d) | [52,416,000](README.md#48d) | **834,570,813** | 782,154,813 | 867,897,072 | 33,326,259 | 3.83989% |
+| [45](#45d) | [7,672,846](README.md#45d) | **304,893,999** | 297,221,153 | 316,735,249 | 11,841,250 | 3.73853% |
+| [46](#46d) | [13,387,797](README.md#46d) | **428,863,104** | 415,475,307 | 441,900,184 | 13,037,080 | 2.95023% |
+| [47](#47d) | [23,766,960](README.md#47d) | **598,416,563** | 574,649,603 | 621,658,419 | 23,241,856 | 3.73869% |
+| [48](#48d) | [52,416,000](README.md#48d) | **834,569,616** | 782,153,616 | 867,897,072 | 33,327,456 | 3.84002% |
 | [49](#49d) | [52,432,507](README.md#49d) | **1,265,670,214** | 1,213,237,707 | 1,266,000,146 | 329,932 | 0.02606% |
 | [50](#50d) | [52,465,521](README.md#50d) | **1,801,911,296** | 1,749,445,775 | 1,801,914,444 | 3,148 | 0.00017% |
 | [51](#51d) | [52,515,036](README.md#51d) | **2,508,696,021** | 2,456,180,985 | 2,508,698,400 | 2,379 | 0.00009% |
 | [52](#52d) | [52,613,990](README.md#52d) | **3,526,519,083** | 3,473,905,093 | 3,526,592,975 | 73,892 | 0.00210% |
 | [53](#53d) | [52,745,772](README.md#53d) | **5,036,790,681** | 4,984,044,909 | 5,037,931,328 | 1,140,647 | 0.02264% |
 | [54](#54d) | [53,009,145](README.md#54d) | **7,201,264,529** | 7,148,255,384 | 7,208,886,031 | 7,621,502 | 0.10572% |
-| [55](#55d) | [53,452,369](README.md#55d) | **9,869,443,000** | 9,815,990,631 | 9,994,015,688 | 124,572,688 | 1.24647% |
-| [56](#56d) | [54,383,079](README.md#56d) | **13,655,019,217** | 13,600,636,138 | 13,890,134,640 | 235,115,423 | 1.69268% |
+| [55](#55d) | [53,452,369](README.md#55d) | **9,869,442,999** | 9,815,990,630 | 9,994,015,688 | 124,572,689 | 1.24647% |
+| [56](#56d) | [54,383,079](README.md#56d) | **13,655,019,216** | 13,600,636,137 | 13,890,134,640 | 235,115,424 | 1.69268% |
 | [57](#57d) | [54,919,358](README.md#57d) | **18,819,922,868** | 18,765,003,510 | 18,892,931,453 | 73,008,585 | 0.38643% |
 | [58](#58d) | [56,562,233](README.md#58d) | **25,826,345,441** | 25,769,783,208 | 25,902,451,228 | 76,105,787 | 0.29382% |
 | [59](#59d) | [58,603,942](README.md#59d) | **36,137,346,713** | 36,078,742,771 | 36,226,627,636 | 89,280,923 | 0.24645% |
-| [60](#60d) | [91,455,752](README.md#60d) | **50,968,590,653** | 50,877,134,901 | 51,003,168,537 | 34,577,884 | 0.06780% |
-| [61](#61d) | [133,619,738](README.md#61d) | **70,203,569,349** | 70,069,949,611 | 70,233,864,561 | 30,295,212 | 0.04313% |
-| [62](#62d) | [192,253,092](README.md#62d) | **96,946,167,981** | 96,753,914,889 | 96,960,846,254 | 14,678,273 | 0.01514% |
-| [63](#63d) | [256,280,626](README.md#63d) | **135,737,939,174** | 135,481,658,548 | 135,764,403,104 | 26,463,930 | 0.01949% |
-| [64](#64d) | [449,150,112](README.md#64d) | **192,180,482,184** | 191,731,332,072 | 192,262,501,350 | 82,019,166 | 0.04266% |
-| [65](#65d) | [456,326,306](README.md#65d) | **270,626,860,070** | 270,170,533,764 | 270,809,537,041 | 182,676,971 | 0.06746% |
+| [60](#60d) | [91,455,752](README.md#60d) | **50,968,590,651** | 50,877,134,899 | 51,003,168,537 | 34,577,886 | 0.06780% |
+| [61](#61d) | [133,619,738](README.md#61d) | **70,203,569,331** | 70,069,949,593 | 70,233,864,561 | 30,295,230 | 0.04313% |
+| [62](#62d) | [192,253,092](README.md#62d) | **96,946,167,980** | 96,753,914,888 | 96,960,846,254 | 14,678,274 | 0.01514% |
+| [63](#63d) | [256,280,626](README.md#63d) | **135,737,939,173** | 135,481,658,547 | 135,764,403,104 | 26,463,931 | 0.01949% |
+| [64](#64d) | [449,150,112](README.md#64d) | **192,180,482,183** | 191,731,332,071 | 192,262,501,350 | 82,019,167 | 0.04266% |
+| [65](#65d) | [456,326,306](README.md#65d) | **270,626,858,121** | 270,170,531,815 | 270,809,537,041 | 182,678,920 | 0.06746% |
 | [66](#66d) | [468,221,094](README.md#66d) | **369,673,148,132** | 369,204,927,038 | 375,034,798,318 | 5,361,650,186 | 1.42964% |
-| [67](#67d) | [487,660,716](README.md#67d) | **509,254,683,126** | 508,767,022,410 | 519,917,479,617 | 10,662,796,491 | 2.05086% |
-| [68](#68d) | [523,992,248](README.md#68d) | **699,389,881,597** | 698,865,889,349 | 704,998,128,824 | 5,608,247,227 | 0.79550% |
-| [69](#69d) | [780,388,888](README.md#69d) | **966,345,622,317** | 965,565,233,429 | 972,378,142,553 | 6,032,520,236 | 0.62039% |
-| [70](#70d) | [1,361,151,808](README.md#70d) | **1,363,992,538,125** | 1,362,631,386,317 | 1,364,063,600,860 | 71,062,735 | 0.00521% |
-| [71](#71d) | [2,623,656,288](README.md#71d) | **1,869,085,043,762** | 1,866,461,387,474 | 1,869,091,941,986 | 6,898,224 | 0.00037% |
-| [72](#72d) | [6,218,175,600](README.md#72d) | **2,545,567,277,226** | 2,539,349,101,626 | 2,545,617,287,927 | 50,010,701 | 0.00196% |
-| [73](#73d) | [6,218,449,010](README.md#73d) | **3,491,823,908,850** | 3,485,605,459,840 | 3,491,984,930,941 | 161,022,091 | 0.00461% |
-| [74](#74d) | [6,218,995,830](README.md#74d) | **4,857,198,210,088** | 4,850,979,214,258 | 4,857,481,386,490 | 283,176,402 | 0.00583% |
-| [75](#75d) | [6,219,816,924](README.md#75d) | **6,852,628,694,261** | 6,846,408,877,337 | 6,852,831,275,159 | 202,580,898 | 0.00296% |
-| [76](#76d) | [6,221,459,976](README.md#76d) | **9,599,206,115,693** | 9,592,984,655,717 | 9,610,490,960,822 | 11,284,845,129 | 0.11742% |
-| [77](#77d) | [6,223,602,120](README.md#77d) | **13,065,886,504,983** | 13,059,662,902,863 | 13,271,027,619,478 | 205,141,114,495 | 1.54578% |
+| [67](#67d) | [487,660,716](README.md#67d) | **509,254,682,365** | 508,767,021,649 | 519,917,479,617 | 10,662,797,252 | 2.05086% |
+| [68](#68d) | [523,992,248](README.md#68d) | **699,389,877,109** | 698,865,884,861 | 704,998,128,824 | 5,608,251,715 | 0.79550% |
+| [69](#69d) | [780,388,888](README.md#69d) | **966,345,622,307** | 965,565,233,419 | 972,378,142,553 | 6,032,520,246 | 0.62039% |
+| [70](#70d) | [1,361,151,808](README.md#70d) | **1,363,992,538,089** | 1,362,631,386,281 | 1,364,063,600,860 | 71,062,771 | 0.00521% |
+| [71](#71d) | [2,623,656,288](README.md#71d) | **1,869,085,043,760** | 1,866,461,387,472 | 1,869,091,941,986 | 6,898,226 | 0.00037% |
+| [72](#72d) | [6,218,175,600](README.md#72d) | **2,545,567,277,222** | 2,539,349,101,622 | 2,545,617,287,927 | 50,010,705 | 0.00196% |
+| [73](#73d) | [6,218,449,010](README.md#73d) | **3,491,823,908,741** | 3,485,605,459,731 | 3,491,984,930,941 | 161,022,200 | 0.00461% |
+| [74](#74d) | [6,218,995,830](README.md#74d) | **4,857,198,210,079** | 4,850,979,214,249 | 4,857,481,386,490 | 283,176,411 | 0.00583% |
+| [75](#75d) | [6,219,816,924](README.md#75d) | **6,852,628,694,209** | 6,846,408,877,285 | 6,852,831,275,159 | 202,580,950 | 0.00296% |
+| [76](#76d) | [6,221,459,976](README.md#76d) | **9,599,206,115,675** | 9,592,984,655,699 | 9,610,490,960,822 | 11,284,845,147 | 0.11742% |
+| [77](#77d) | [6,223,602,120](README.md#77d) | **13,065,886,504,921** | 13,059,662,902,801 | 13,271,027,619,478 | 205,141,114,557 | 1.54578% |
 | [78](#78d) | [6,227,401,200](README.md#78d) | **17,880,787,883,210** | 17,874,560,482,010 | 18,391,454,457,794 | 510,666,574,584 | 2.77665% |
-| [79](#79d) | [6,233,904,106](README.md#79d) | **24,586,523,478,382** | 24,580,289,574,276 | 24,995,537,246,149 | 409,013,767,767 | 1.63635% |
-| [80](#80d) | [6,246,307,680](README.md#80d) | **34,241,474,511,226** | 34,235,228,203,546 | 34,701,084,083,393 | 459,609,572,167 | 1.32448% |
-| [81](#81d) | [6,252,789,569](README.md#81d) | **47,826,829,496,720** | 47,820,576,707,151 | 47,837,146,276,863 | 10,316,780,143 | 0.02157% |
-| [82](#82d) | [6,270,956,424](README.md#82d) | **64,793,173,732,458** | 64,786,902,776,034 | 64,804,865,871,430 | 11,692,138,972 | 0.01804% |
-| [83](#83d) | [6,279,504,178](README.md#83d) | **87,466,858,579,638** | 87,460,579,075,460 | 87,473,564,463,012 | 6,705,883,374 | 0.00767% |
-| [84](#84d) | [6,292,855,461](README.md#84d) | **119,498,868,119,115** | 119,492,575,263,654 | 119,511,470,125,888 | 12,602,006,773 | 0.01054% |
-| [85](#85d) | [6,300,121,943](README.md#85d) | **165,533,799,177,018** | 165,527,499,055,075 | 165,558,040,629,679 | 24,241,452,661 | 0.01464% |
-| [86](#86d) | [8,033,409,760](README.md#86d) | **233,244,620,328,777** | 233,236,586,919,017 | 233,333,161,506,162 | 88,541,177,385 | 0.03795% |
-| [87](#87d) | [8,186,967,312](README.md#87d) | **326,148,499,309,814** | 326,140,312,342,502 | 326,733,249,278,277 | 584,749,968,463 | 0.17897% |
-| [88](#88d) | [13,448,341,516](README.md#88d) | **441,960,815,058,820** | 441,947,366,717,304 | 448,985,879,580,729 | 7,025,064,521,909 | 1.56465% |
-| [89](#89d) | [15,187,022,354](README.md#89d) | **601,597,427,012,275** | 601,582,239,989,921 | 622,923,974,705,339 | 21,326,547,693,064 | 3.42362% |
-| [90](#90d) | [22,257,594,908](README.md#90d) | **826,134,009,232,537** | 826,111,751,637,629 | 850,500,547,811,701 | 24,366,538,579,164 | 2.86496% |
-| [91](#91d) | [25,924,645,212](README.md#91d) | **1,159,312,010,651,568** | 1,159,286,086,006,356 | 1,183,941,484,995,850 | 24,629,474,344,282 | 2.08029% |
-| [92](#92d) | [34,514,701,416](README.md#92d) | **1,606,750,267,078,869** | 1,606,715,752,377,453 | 1,606,771,678,994,076 | 21,411,915,207 | 0.00133% |
-| [93](#93d) | [49,547,941,880](README.md#93d) | **2,162,213,599,478,622** | 2,162,164,051,536,742 | 2,162,236,507,977,720 | 22,908,499,098 | 0.00106% |
-| [94](#94d) | [78,452,051,192](README.md#94d) | **2,899,670,179,669,552** | 2,899,591,727,618,360 | 2,899,676,456,438,364 | 6,276,768,812 | 0.00022% |
-| [95](#95d) | [117,106,757,232](README.md#95d) | **3,944,814,953,310,056** | 3,944,697,846,552,824 | 3,944,898,201,387,178 | 83,248,077,122 | 0.00211% |
-| [96](#96d) | [209,315,424,288](README.md#96d) | **5,452,865,595,861,910** | 5,452,656,280,437,622 | 5,452,873,172,126,473 | 7,576,264,563 | 0.00014% |
+| [79](#79d) | [6,233,904,106](README.md#79d) | **24,586,523,478,249** | 24,580,289,574,143 | 24,995,537,246,149 | 409,013,767,900 | 1.63635% |
+| [80](#80d) | [6,246,307,680](README.md#80d) | **34,241,474,271,440** | 34,235,227,963,760 | 34,701,084,083,393 | 459,609,811,953 | 1.32448% |
+| [81](#81d) | [6,252,789,569](README.md#81d) | **47,826,828,721,925** | 47,820,575,932,356 | 47,837,146,276,863 | 10,317,554,938 | 0.02157% |
+| [82](#82d) | [6,270,956,424](README.md#82d) | **64,793,173,597,336** | 64,786,902,640,912 | 64,804,865,871,430 | 11,692,274,094 | 0.01804% |
+| [83](#83d) | [6,279,504,178](README.md#83d) | **87,466,858,578,649** | 87,460,579,074,471 | 87,473,564,463,012 | 6,705,884,363 | 0.00767% |
+| [84](#84d) | [6,292,855,461](README.md#84d) | **119,498,868,114,331** | 119,492,575,258,870 | 119,511,470,125,888 | 12,602,011,557 | 0.01054% |
+| [85](#85d) | [6,300,121,943](README.md#85d) | **165,533,799,118,582** | 165,527,498,996,639 | 165,558,040,629,679 | 24,241,511,097 | 0.01464% |
+| [86](#86d) | [8,033,409,760](README.md#86d) | **233,244,617,772,573** | 233,236,584,362,813 | 233,333,161,506,162 | 88,543,733,589 | 0.03795% |
+| [87](#87d) | [8,186,967,312](README.md#87d) | **326,148,499,306,766** | 326,140,312,339,454 | 326,733,249,278,277 | 584,749,971,511 | 0.17897% |
+| [88](#88d) | [13,448,341,516](README.md#88d) | **441,960,815,024,297** | 441,947,366,682,781 | 448,985,879,580,729 | 7,025,064,556,432 | 1.56465% |
+| [89](#89d) | [15,187,022,354](README.md#89d) | **601,597,407,418,662** | 601,582,220,396,308 | 622,923,974,705,339 | 21,326,567,286,677 | 3.42362% |
+| [90](#90d) | [22,257,594,908](README.md#90d) | **826,133,989,954,386** | 826,111,732,359,478 | 850,500,547,811,701 | 24,366,557,857,315 | 2.86497% |
+| [91](#91d) | [25,924,645,212](README.md#91d) | **1,159,312,004,632,999** | 1,159,286,079,987,787 | 1,183,941,484,995,850 | 24,629,480,362,851 | 2.08030% |
+| [92](#92d) | [34,514,701,416](README.md#92d) | **1,606,750,267,076,411** | 1,606,715,752,374,995 | 1,606,771,678,994,076 | 21,411,917,665 | 0.00133% |
+| [93](#93d) | [49,547,941,880](README.md#93d) | **2,162,213,599,478,124** | 2,162,164,051,536,244 | 2,162,236,507,977,720 | 22,908,499,596 | 0.00106% |
+| [94](#94d) | [78,452,051,192](README.md#94d) | **2,899,670,179,653,557** | 2,899,591,727,602,365 | 2,899,676,456,438,364 | 6,276,784,807 | 0.00022% |
+| [95](#95d) | [117,106,757,232](README.md#95d) | **3,944,814,953,165,814** | 3,944,697,846,408,582 | 3,944,898,201,387,178 | 83,248,221,364 | 0.00211% |
+| [96](#96d) | [209,315,424,288](README.md#96d) | **5,452,865,595,710,216** | 5,452,656,280,285,928 | 5,452,873,172,126,473 | 7,576,416,257 | 0.00014% |
 
 ## History
 
@@ -906,7 +906,7 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 
 ### 41D
 
-**1,460,172 ≤ τ(41) ≤ 75,150,848** &emsp; [Initial upper bound of 15,309,067,993,775][caps] &emsp; [Lower history](README.md#41d)
+**1,460,172 ≤ τ(41) ≤ 75,150,845** &emsp; [Initial upper bound of 15,309,067,993,775][caps] &emsp; [Lower history](README.md#41d)
 
 | Date | Source or contributor | Method | Previous | Upper | Excluded |
 |:--|:--|:--|--:|--:|--:|
@@ -920,12 +920,13 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 | 2026-12-26 | Alexey Kravatskiy | [Three-point certificate][9a57e30-legacy] | 75,169,000 | 75,154,500 | **14,500** |
 | 2026-12-26 | Alexey Kravatskiy | [Coupled three-point SDP][56279d4-edges] | 75,154,500 | 75,153,373 | **1,127** |
 | 2026-12-27 | Alexey Kravatskiy | [Refined coupled SDP][642144d-refined] | 75,153,373 | 75,150,848 | **2,525** |
+| 2026-12-30 | Alexey Kravatskiy | [Fixed matrices at smaller sizes][a82fe18-reused] | 75,150,848 | 75,150,845 | **3** |
 
 [By dimension](#by-dimension) &emsp; [Contributors](#spheres-excluded) &emsp; [Sources](#sources)
 
 ### 42D
 
-**1,994,419 ≤ τ(42) ≤ 106,220,635** &emsp; [Initial upper bound of 30,988,252,994,317][caps] &emsp; [Lower history](README.md#42d)
+**1,994,419 ≤ τ(42) ≤ 106,220,632** &emsp; [Initial upper bound of 30,988,252,994,317][caps] &emsp; [Lower history](README.md#42d)
 
 | Date | Source or contributor | Method | Previous | Upper | Excluded |
 |:--|:--|:--|--:|--:|--:|
@@ -940,6 +941,7 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 | 2026-12-26 | Alexey Kravatskiy | [Three-point certificate][9a57e30-legacy] | 106,390,751 | 106,250,000 | **140,751** |
 | 2026-12-26 | Alexey Kravatskiy | [Coupled three-point SDP][56279d4-edges] | 106,250,000 | 106,242,035 | **7,965** |
 | 2026-12-27 | Alexey Kravatskiy | [Refined coupled SDP][642144d-refined] | 106,242,035 | 106,220,635 | **21,400** |
+| 2026-12-30 | Alexey Kravatskiy | [Fixed matrices at smaller sizes][a82fe18-reused] | 106,220,635 | 106,220,632 | **3** |
 
 [By dimension](#by-dimension) &emsp; [Contributors](#spheres-excluded) &emsp; [Sources](#sources)
 
@@ -983,7 +985,7 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 
 ### 45D
 
-**7,672,846 ≤ τ(45) ≤ 304,894,000** &emsp; [Initial upper bound of 256,583,469,129,206][caps] &emsp; [Lower history](README.md#45d)
+**7,672,846 ≤ τ(45) ≤ 304,893,999** &emsp; [Initial upper bound of 256,583,469,129,206][caps] &emsp; [Lower history](README.md#45d)
 
 | Date | Source or contributor | Method | Previous | Upper | Excluded |
 |:--|:--|:--|--:|--:|--:|
@@ -997,12 +999,13 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 | 2026-12-26 | Alexey Kravatskiy | [Three-point certificate][9a57e30-legacy] | 305,324,303 | 305,205,000 | **119,303** |
 | 2026-12-26 | Alexey Kravatskiy | [Coupled three-point SDP][56279d4-edges] | 305,205,000 | 305,045,000 | **160,000** |
 | 2026-12-27 | Alexey Kravatskiy | [Refined coupled SDP][642144d-refined] | 305,045,000 | 304,894,000 | **151,000** |
+| 2026-12-30 | Alexey Kravatskiy | [Fixed matrices at smaller sizes][a82fe18-reused] | 304,894,000 | 304,893,999 | **1** |
 
 [By dimension](#by-dimension) &emsp; [Contributors](#spheres-excluded) &emsp; [Sources](#sources)
 
 ### 46D
 
-**13,387,797 ≤ τ(46) ≤ 428,863,107** &emsp; [Initial upper bound of 518,822,655,063,388][caps] &emsp; [Lower history](README.md#46d)
+**13,387,797 ≤ τ(46) ≤ 428,863,104** &emsp; [Initial upper bound of 518,822,655,063,388][caps] &emsp; [Lower history](README.md#46d)
 
 | Date | Source or contributor | Method | Previous | Upper | Excluded |
 |:--|:--|:--|--:|--:|--:|
@@ -1016,12 +1019,13 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 | 2026-12-26 | Alexey Kravatskiy | [Three-point certificate][9a57e30-legacy] | 429,932,406 | 429,330,000 | **602,406** |
 | 2026-12-26 | Alexey Kravatskiy | [Coupled three-point SDP][56279d4-edges] | 429,330,000 | 429,008,107 | **321,893** |
 | 2026-12-27 | Alexey Kravatskiy | [Refined coupled SDP][642144d-refined] | 429,008,107 | 428,863,107 | **145,000** |
+| 2026-12-30 | Alexey Kravatskiy | [Fixed matrices at smaller sizes][a82fe18-reused] | 428,863,107 | 428,863,104 | **3** |
 
 [By dimension](#by-dimension) &emsp; [Contributors](#spheres-excluded) &emsp; [Sources](#sources)
 
 ### 47D
 
-**23,766,960 ≤ τ(47) ≤ 598,416,566** &emsp; [Initial upper bound of 1,048,834,531,796,411][caps] &emsp; [Lower history](README.md#47d)
+**23,766,960 ≤ τ(47) ≤ 598,416,563** &emsp; [Initial upper bound of 1,048,834,531,796,411][caps] &emsp; [Lower history](README.md#47d)
 
 | Date | Source or contributor | Method | Previous | Upper | Excluded |
 |:--|:--|:--|--:|--:|--:|
@@ -1035,12 +1039,13 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 | 2026-12-26 | Alexey Kravatskiy | [Three-point certificate][9a57e30-legacy] | 599,075,082 | 598,700,000 | **375,082** |
 | 2026-12-26 | Alexey Kravatskiy | [Coupled three-point SDP][56279d4-edges] | 598,700,000 | 598,589,566 | **110,434** |
 | 2026-12-27 | Alexey Kravatskiy | [Refined coupled SDP][642144d-refined] | 598,589,566 | 598,416,566 | **173,000** |
+| 2026-12-30 | Alexey Kravatskiy | [Fixed matrices at smaller sizes][a82fe18-reused] | 598,416,566 | 598,416,563 | **3** |
 
 [By dimension](#by-dimension) &emsp; [Contributors](#spheres-excluded) &emsp; [Sources](#sources)
 
 ### 48D
 
-**52,416,000 ≤ τ(48) ≤ 834,570,813** &emsp; [Initial upper bound of 2,119,810,850,666,181][caps] &emsp; [Lower history](README.md#48d)
+**52,416,000 ≤ τ(48) ≤ 834,569,616** &emsp; [Initial upper bound of 2,119,810,850,666,181][caps] &emsp; [Lower history](README.md#48d)
 
 | Date | Source or contributor | Method | Previous | Upper | Excluded |
 |:--|:--|:--|--:|--:|--:|
@@ -1056,6 +1061,7 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 | 2026-12-26 | Alexey Kravatskiy | [Three-point certificate][4c8060c-legacy] | 835,210,000 | 834,580,000 | **630,000** |
 | 2026-12-26 | Alexey Kravatskiy | [Coupled three-point SDP][56279d4-edges] | 834,580,000 | 834,573,813 | **6,187** |
 | 2026-12-27 | Alexey Kravatskiy | [Refined coupled SDP][642144d-refined] | 834,573,813 | 834,570,813 | **3,000** |
+| 2026-12-30 | Alexey Kravatskiy | [Fixed matrices at smaller sizes][a82fe18-reused] | 834,570,813 | 834,569,616 | **1,197** |
 
 [By dimension](#by-dimension) &emsp; [Contributors](#spheres-excluded) &emsp; [Sources](#sources)
 
@@ -1156,7 +1162,7 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 
 ### 55D
 
-**53,452,369 ≤ τ(55) ≤ 9,869,443,000** &emsp; [Initial upper bound of 290,400,189,543,971,828][caps] &emsp; [Lower history](README.md#55d)
+**53,452,369 ≤ τ(55) ≤ 9,869,442,999** &emsp; [Initial upper bound of 290,400,189,543,971,828][caps] &emsp; [Lower history](README.md#55d)
 
 | Date | Source or contributor | Method | Previous | Upper | Excluded |
 |:--|:--|:--|--:|--:|--:|
@@ -1167,12 +1173,13 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 | 2026-12-26 | Alexey Kravatskiy | [Contact bands][56279d4-bands] | 9,994,015,688 | 9,877,764,095 | **116,251,593** |
 | 2026-12-27 | Alexey Kravatskiy | [Two projections][920777b-projected] | 9,877,764,095 | 9,869,455,894 | **8,308,201** |
 | 2026-12-29 | Alexey Kravatskiy | [Refitted height layers][2016adb-layered] | 9,869,455,894 | 9,869,443,000 | **12,894** |
+| 2026-12-30 | Alexey Kravatskiy | [Nested cap counts][a82fe18-ranked] | 9,869,443,000 | 9,869,442,999 | **1** |
 
 [By dimension](#by-dimension) &emsp; [Contributors](#spheres-excluded) &emsp; [Sources](#sources)
 
 ### 56D
 
-**54,383,079 ≤ τ(56) ≤ 13,655,019,217** &emsp; [Initial upper bound of 586,044,591,005,243,516][caps] &emsp; [Lower history](README.md#56d)
+**54,383,079 ≤ τ(56) ≤ 13,655,019,216** &emsp; [Initial upper bound of 586,044,591,005,243,516][caps] &emsp; [Lower history](README.md#56d)
 
 | Date | Source or contributor | Method | Previous | Upper | Excluded |
 |:--|:--|:--|--:|--:|--:|
@@ -1183,6 +1190,7 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 | 2026-12-26 | Alexey Kravatskiy | [Contact bands][56279d4-bands] | 13,890,134,640 | 13,692,233,958 | **197,900,682** |
 | 2026-12-27 | Alexey Kravatskiy | [Two projections][920777b-projected] | 13,692,233,958 | 13,655,045,833 | **37,188,125** |
 | 2026-12-29 | Alexey Kravatskiy | [Refitted height layers][2016adb-layered] | 13,655,045,833 | 13,655,019,217 | **26,616** |
+| 2026-12-30 | Alexey Kravatskiy | [Nested cap counts][a82fe18-ranked] | 13,655,019,217 | 13,655,019,216 | **1** |
 
 [By dimension](#by-dimension) &emsp; [Contributors](#spheres-excluded) &emsp; [Sources](#sources)
 
@@ -1236,7 +1244,7 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 
 ### 60D
 
-**91,455,752 ≤ τ(60) ≤ 50,968,590,653** &emsp; [Initial upper bound of 9,705,082,331,732,865,394][caps] &emsp; [Lower history](README.md#60d)
+**91,455,752 ≤ τ(60) ≤ 50,968,590,651** &emsp; [Initial upper bound of 9,705,082,331,732,865,394][caps] &emsp; [Lower history](README.md#60d)
 
 | Date | Source or contributor | Method | Previous | Upper | Excluded |
 |:--|:--|:--|--:|--:|--:|
@@ -1248,12 +1256,13 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 | 2026-12-27 | Alexey Kravatskiy | [Two projections][920777b-projected] | 50,981,748,850 | 50,968,606,702 | **13,142,148** |
 | 2026-12-29 | Alexey Kravatskiy | [2 height layers][layers2] | 50,968,606,702 | 50,968,606,699 | **3** |
 | 2026-12-29 | Alexey Kravatskiy | [Refitted height layers][2016adb-layered] | 50,968,606,699 | 50,968,590,653 | **16,046** |
+| 2026-12-30 | Alexey Kravatskiy | [Nested cap counts][a82fe18-ranked] | 50,968,590,653 | 50,968,590,651 | **2** |
 
 [By dimension](#by-dimension) &emsp; [Contributors](#spheres-excluded) &emsp; [Sources](#sources)
 
 ### 61D
 
-**133,619,738 ≤ τ(61) ≤ 70,203,569,349** &emsp; [Initial upper bound of 19,570,901,912,072,712,819][caps] &emsp; [Lower history](README.md#61d)
+**133,619,738 ≤ τ(61) ≤ 70,203,569,331** &emsp; [Initial upper bound of 19,570,901,912,072,712,819][caps] &emsp; [Lower history](README.md#61d)
 
 | Date | Source or contributor | Method | Previous | Upper | Excluded |
 |:--|:--|:--|--:|--:|--:|
@@ -1264,12 +1273,13 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 | 2026-12-26 | Alexey Kravatskiy | [Contact bands][56279d4-bands] | 70,233,864,561 | 70,208,257,367 | **25,607,194** |
 | 2026-12-27 | Alexey Kravatskiy | [Two projections][920777b-projected] | 70,208,257,367 | 70,203,596,885 | **4,660,482** |
 | 2026-12-29 | Alexey Kravatskiy | [Refitted height layers][2016adb-layered] | 70,203,596,885 | 70,203,569,349 | **27,536** |
+| 2026-12-30 | Alexey Kravatskiy | [Nested cap counts][a82fe18-ranked] | 70,203,569,349 | 70,203,569,331 | **18** |
 
 [By dimension](#by-dimension) &emsp; [Contributors](#spheres-excluded) &emsp; [Sources](#sources)
 
 ### 62D
 
-**192,253,092 ≤ τ(62) ≤ 96,946,167,981** &emsp; [Initial upper bound of 39,460,656,533,807,727,532][caps] &emsp; [Lower history](README.md#62d)
+**192,253,092 ≤ τ(62) ≤ 96,946,167,980** &emsp; [Initial upper bound of 39,460,656,533,807,727,532][caps] &emsp; [Lower history](README.md#62d)
 
 | Date | Source or contributor | Method | Previous | Upper | Excluded |
 |:--|:--|:--|--:|--:|--:|
@@ -1280,12 +1290,13 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 | 2026-12-26 | Alexey Kravatskiy | [Contact bands][56279d4-bands] | 96,960,846,254 | 96,949,601,396 | **11,244,858** |
 | 2026-12-27 | Alexey Kravatskiy | [Two projections][920777b-projected] | 96,949,601,396 | 96,946,168,825 | **3,432,571** |
 | 2026-12-29 | Alexey Kravatskiy | [Refitted height layers][2016adb-layered] | 96,946,168,825 | 96,946,167,981 | **844** |
+| 2026-12-30 | Alexey Kravatskiy | [Nested cap counts][a82fe18-ranked] | 96,946,167,981 | 96,946,167,980 | **1** |
 
 [By dimension](#by-dimension) &emsp; [Contributors](#spheres-excluded) &emsp; [Sources](#sources)
 
 ### 63D
 
-**256,280,626 ≤ τ(63) ≤ 135,737,939,174** &emsp; [Initial upper bound of 79,553,901,272,786,072,510][caps] &emsp; [Lower history](README.md#63d)
+**256,280,626 ≤ τ(63) ≤ 135,737,939,173** &emsp; [Initial upper bound of 79,553,901,272,786,072,510][caps] &emsp; [Lower history](README.md#63d)
 
 | Date | Source or contributor | Method | Previous | Upper | Excluded |
 |:--|:--|:--|--:|--:|--:|
@@ -1296,12 +1307,13 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 | 2026-12-26 | Alexey Kravatskiy | [Contact bands][56279d4-bands] | 135,764,403,104 | 135,741,514,151 | **22,888,953** |
 | 2026-12-27 | Alexey Kravatskiy | [Two projections][920777b-projected] | 135,741,514,151 | 135,737,941,640 | **3,572,511** |
 | 2026-12-29 | Alexey Kravatskiy | [Refitted height layers][2016adb-layered] | 135,737,941,640 | 135,737,939,174 | **2,466** |
+| 2026-12-30 | Alexey Kravatskiy | [Nested cap counts][a82fe18-ranked] | 135,737,939,174 | 135,737,939,173 | **1** |
 
 [By dimension](#by-dimension) &emsp; [Contributors](#spheres-excluded) &emsp; [Sources](#sources)
 
 ### 64D
 
-**449,150,112 ≤ τ(64) ≤ 192,180,482,184** &emsp; [Initial upper bound of 160,362,987,250,788,592,138][caps] &emsp; [Lower history](README.md#64d)
+**449,150,112 ≤ τ(64) ≤ 192,180,482,183** &emsp; [Initial upper bound of 160,362,987,250,788,592,138][caps] &emsp; [Lower history](README.md#64d)
 
 | Date | Source or contributor | Method | Previous | Upper | Excluded |
 |:--|:--|:--|--:|--:|--:|
@@ -1313,12 +1325,13 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 | 2026-12-27 | Alexey Kravatskiy | [Two projections][920777b-projected] | 192,189,731,429 | 192,180,520,746 | **9,210,683** |
 | 2026-12-29 | Alexey Kravatskiy | [2 height layers][layers2] | 192,180,520,746 | 192,180,520,744 | **2** |
 | 2026-12-29 | Alexey Kravatskiy | [Refitted height layers][2016adb-layered] | 192,180,520,744 | 192,180,482,184 | **38,560** |
+| 2026-12-30 | Alexey Kravatskiy | [Nested cap counts][a82fe18-ranked] | 192,180,482,184 | 192,180,482,183 | **1** |
 
 [By dimension](#by-dimension) &emsp; [Contributors](#spheres-excluded) &emsp; [Sources](#sources)
 
 ### 65D
 
-**456,326,306 ≤ τ(65) ≤ 270,626,860,070** &emsp; [Initial upper bound of 323,216,827,041,956,533,951][caps] &emsp; [Lower history](README.md#65d)
+**456,326,306 ≤ τ(65) ≤ 270,626,858,121** &emsp; [Initial upper bound of 323,216,827,041,956,533,951][caps] &emsp; [Lower history](README.md#65d)
 
 | Date | Source or contributor | Method | Previous | Upper | Excluded |
 |:--|:--|:--|--:|--:|--:|
@@ -1331,6 +1344,7 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 | 2026-12-29 | Alexey Kravatskiy | [2 height layers][layers2] | 270,626,889,837 | 270,626,889,799 | **38** |
 | 2026-12-29 | Alexey Kravatskiy | [16 height layers][layers16] | 270,626,889,799 | 270,626,889,777 | **22** |
 | 2026-12-29 | Alexey Kravatskiy | [Refitted height layers][2016adb-layered] | 270,626,889,777 | 270,626,860,070 | **29,707** |
+| 2026-12-30 | Alexey Kravatskiy | [Nested cap counts][a82fe18-ranked] | 270,626,860,070 | 270,626,858,121 | **1,949** |
 
 [By dimension](#by-dimension) &emsp; [Contributors](#spheres-excluded) &emsp; [Sources](#sources)
 
@@ -1353,7 +1367,7 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 
 ### 67D
 
-**487,660,716 ≤ τ(67) ≤ 509,254,683,126** &emsp; [Initial upper bound of 1,312,567,036,672,957,268,975][caps] &emsp; [Lower history](README.md#67d)
+**487,660,716 ≤ τ(67) ≤ 509,254,682,365** &emsp; [Initial upper bound of 1,312,567,036,672,957,268,975][caps] &emsp; [Lower history](README.md#67d)
 
 | Date | Source or contributor | Method | Previous | Upper | Excluded |
 |:--|:--|:--|--:|--:|--:|
@@ -1364,12 +1378,13 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 | 2026-12-26 | Alexey Kravatskiy | [Contact bands][56279d4-bands] | 519,917,479,617 | 510,314,842,491 | **9,602,637,126** |
 | 2026-12-27 | Alexey Kravatskiy | [Two projections][920777b-projected] | 510,314,842,491 | 509,254,696,209 | **1,060,146,282** |
 | 2026-12-29 | Alexey Kravatskiy | [Refitted height layers][2016adb-layered] | 509,254,696,209 | 509,254,683,126 | **13,083** |
+| 2026-12-30 | Alexey Kravatskiy | [Nested cap counts][a82fe18-ranked] | 509,254,683,126 | 509,254,682,365 | **761** |
 
 [By dimension](#by-dimension) &emsp; [Contributors](#spheres-excluded) &emsp; [Sources](#sources)
 
 ### 68D
 
-**523,992,248 ≤ τ(68) ≤ 699,389,881,597** &emsp; [Initial upper bound of 2,644,613,488,847,394,612,792][caps] &emsp; [Lower history](README.md#68d)
+**523,992,248 ≤ τ(68) ≤ 699,389,877,109** &emsp; [Initial upper bound of 2,644,613,488,847,394,612,792][caps] &emsp; [Lower history](README.md#68d)
 
 | Date | Source or contributor | Method | Previous | Upper | Excluded |
 |:--|:--|:--|--:|--:|--:|
@@ -1382,12 +1397,13 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 | 2026-12-29 | Alexey Kravatskiy | [2 height layers][layers2] | 699,389,908,839 | 699,389,908,818 | **21** |
 | 2026-12-29 | Alexey Kravatskiy | [16 height layers][layers16] | 699,389,908,818 | 699,389,908,803 | **15** |
 | 2026-12-29 | Alexey Kravatskiy | [Refitted height layers][2016adb-layered] | 699,389,908,803 | 699,389,881,597 | **27,206** |
+| 2026-12-30 | Alexey Kravatskiy | [Nested cap counts][a82fe18-ranked] | 699,389,881,597 | 699,389,877,109 | **4,488** |
 
 [By dimension](#by-dimension) &emsp; [Contributors](#spheres-excluded) &emsp; [Sources](#sources)
 
 ### 69D
 
-**780,388,888 ≤ τ(69) ≤ 966,345,622,317** &emsp; [Initial upper bound of 5,327,900,681,361,680,899,921][caps] &emsp; [Lower history](README.md#69d)
+**780,388,888 ≤ τ(69) ≤ 966,345,622,307** &emsp; [Initial upper bound of 5,327,900,681,361,680,899,921][caps] &emsp; [Lower history](README.md#69d)
 
 | Date | Source or contributor | Method | Previous | Upper | Excluded |
 |:--|:--|:--|--:|--:|--:|
@@ -1398,12 +1414,13 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 | 2026-12-26 | Alexey Kravatskiy | [Contact bands][56279d4-bands] | 972,378,142,553 | 967,234,140,393 | **5,144,002,160** |
 | 2026-12-27 | Alexey Kravatskiy | [Two projections][920777b-projected] | 967,234,140,393 | 966,345,622,331 | **888,518,062** |
 | 2026-12-29 | Alexey Kravatskiy | [2 height layers][layers2] | 966,345,622,331 | 966,345,622,317 | **14** |
+| 2026-12-30 | Alexey Kravatskiy | [Nested cap counts][a82fe18-ranked] | 966,345,622,317 | 966,345,622,307 | **10** |
 
 [By dimension](#by-dimension) &emsp; [Contributors](#spheres-excluded) &emsp; [Sources](#sources)
 
 ### 70D
 
-**1,361,151,808 ≤ τ(70) ≤ 1,363,992,538,125** &emsp; [Initial upper bound of 10,732,590,865,635,307,316,227][caps] &emsp; [Lower history](README.md#70d)
+**1,361,151,808 ≤ τ(70) ≤ 1,363,992,538,089** &emsp; [Initial upper bound of 10,732,590,865,635,307,316,227][caps] &emsp; [Lower history](README.md#70d)
 
 | Date | Source or contributor | Method | Previous | Upper | Excluded |
 |:--|:--|:--|--:|--:|--:|
@@ -1414,12 +1431,13 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 | 2026-12-26 | Alexey Kravatskiy | [Contact bands][56279d4-bands] | 1,364,063,600,860 | 1,364,022,340,069 | **41,260,791** |
 | 2026-12-27 | Alexey Kravatskiy | [Two projections][920777b-projected] | 1,364,022,340,069 | 1,363,992,540,132 | **29,799,937** |
 | 2026-12-29 | Alexey Kravatskiy | [Refitted height layers][2016adb-layered] | 1,363,992,540,132 | 1,363,992,538,125 | **2,007** |
+| 2026-12-30 | Alexey Kravatskiy | [Nested cap counts][a82fe18-ranked] | 1,363,992,538,125 | 1,363,992,538,089 | **36** |
 
 [By dimension](#by-dimension) &emsp; [Contributors](#spheres-excluded) &emsp; [Sources](#sources)
 
 ### 71D
 
-**2,623,656,288 ≤ τ(71) ≤ 1,869,085,043,762** &emsp; [Initial upper bound of 21,617,668,749,200,104,227,609][caps] &emsp; [Lower history](README.md#71d)
+**2,623,656,288 ≤ τ(71) ≤ 1,869,085,043,760** &emsp; [Initial upper bound of 21,617,668,749,200,104,227,609][caps] &emsp; [Lower history](README.md#71d)
 
 | Date | Source or contributor | Method | Previous | Upper | Excluded |
 |:--|:--|:--|--:|--:|--:|
@@ -1431,12 +1449,13 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 | 2026-12-27 | Alexey Kravatskiy | [Two projections][920777b-projected] | 1,869,085,625,085 | 1,869,085,044,336 | **580,749** |
 | 2026-12-29 | Alexey Kravatskiy | [2 height layers][layers2] | 1,869,085,044,336 | 1,869,085,044,016 | **320** |
 | 2026-12-29 | Alexey Kravatskiy | [Refitted height layers][2016adb-layered] | 1,869,085,044,016 | 1,869,085,043,762 | **254** |
+| 2026-12-30 | Alexey Kravatskiy | [Nested cap counts][a82fe18-ranked] | 1,869,085,043,762 | 1,869,085,043,760 | **2** |
 
 [By dimension](#by-dimension) &emsp; [Contributors](#spheres-excluded) &emsp; [Sources](#sources)
 
 ### 72D
 
-**6,218,175,600 ≤ τ(72) ≤ 2,545,567,277,226** &emsp; [Initial upper bound of 43,538,173,527,787,742,357,079][caps] &emsp; [Lower history](README.md#72d)
+**6,218,175,600 ≤ τ(72) ≤ 2,545,567,277,222** &emsp; [Initial upper bound of 43,538,173,527,787,742,357,079][caps] &emsp; [Lower history](README.md#72d)
 
 | Date | Source or contributor | Method | Previous | Upper | Excluded |
 |:--|:--|:--|--:|--:|--:|
@@ -1447,12 +1466,13 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 | 2026-10-29 | Alexey Kravatskiy | [Conditional cap inequality][cap72] | 2,545,617,287,927 | 2,545,610,861,876 | **6,426,051** |
 | 2026-12-26 | Alexey Kravatskiy | [Contact bands][56279d4-bands] | 2,545,610,861,876 | 2,545,570,257,244 | **40,604,632** |
 | 2026-12-27 | Alexey Kravatskiy | [Two projections][920777b-projected] | 2,545,570,257,244 | 2,545,567,277,226 | **2,980,018** |
+| 2026-12-30 | Alexey Kravatskiy | [Nested cap counts][a82fe18-ranked] | 2,545,567,277,226 | 2,545,567,277,222 | **4** |
 
 [By dimension](#by-dimension) &emsp; [Contributors](#spheres-excluded) &emsp; [Sources](#sources)
 
 ### 73D
 
-**6,218,449,010 ≤ τ(73) ≤ 3,491,823,908,850** &emsp; [Initial upper bound of 87,677,831,857,125,206,293,785][caps] &emsp; [Lower history](README.md#73d)
+**6,218,449,010 ≤ τ(73) ≤ 3,491,823,908,741** &emsp; [Initial upper bound of 87,677,831,857,125,206,293,785][caps] &emsp; [Lower history](README.md#73d)
 
 | Date | Source or contributor | Method | Previous | Upper | Excluded |
 |:--|:--|:--|--:|--:|--:|
@@ -1464,12 +1484,13 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 | 2026-12-27 | Alexey Kravatskiy | [Two projections][920777b-projected] | 3,491,829,371,978 | 3,491,823,908,852 | **5,463,126** |
 | 2026-12-29 | Alexey Kravatskiy | [2 height layers][layers2] | 3,491,823,908,852 | 3,491,823,908,851 | **1** |
 | 2026-12-29 | Alexey Kravatskiy | [16 height layers][layers16] | 3,491,823,908,851 | 3,491,823,908,850 | **1** |
+| 2026-12-30 | Alexey Kravatskiy | [Nested cap counts][a82fe18-ranked] | 3,491,823,908,850 | 3,491,823,908,741 | **109** |
 
 [By dimension](#by-dimension) &emsp; [Contributors](#spheres-excluded) &emsp; [Sources](#sources)
 
 ### 74D
 
-**6,218,995,830 ≤ τ(74) ≤ 4,857,198,210,088** &emsp; [Initial upper bound of 176,550,430,253,020,258,474,980][caps] &emsp; [Lower history](README.md#74d)
+**6,218,995,830 ≤ τ(74) ≤ 4,857,198,210,079** &emsp; [Initial upper bound of 176,550,430,253,020,258,474,980][caps] &emsp; [Lower history](README.md#74d)
 
 | Date | Source or contributor | Method | Previous | Upper | Excluded |
 |:--|:--|:--|--:|--:|--:|
@@ -1481,12 +1502,13 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 | 2026-12-27 | Alexey Kravatskiy | [Two projections][920777b-projected] | 4,857,206,414,111 | 4,857,198,210,162 | **8,203,949** |
 | 2026-12-29 | Alexey Kravatskiy | [2 height layers][layers2] | 4,857,198,210,162 | 4,857,198,210,102 | **60** |
 | 2026-12-29 | Alexey Kravatskiy | [16 height layers][layers16] | 4,857,198,210,102 | 4,857,198,210,088 | **14** |
+| 2026-12-30 | Alexey Kravatskiy | [Nested cap counts][a82fe18-ranked] | 4,857,198,210,088 | 4,857,198,210,079 | **9** |
 
 [By dimension](#by-dimension) &emsp; [Contributors](#spheres-excluded) &emsp; [Sources](#sources)
 
 ### 75D
 
-**6,219,816,924 ≤ τ(75) ≤ 6,852,628,694,261** &emsp; [Initial upper bound of 355,474,318,804,601,060,532,646][caps] &emsp; [Lower history](README.md#75d)
+**6,219,816,924 ≤ τ(75) ≤ 6,852,628,694,209** &emsp; [Initial upper bound of 355,474,318,804,601,060,532,646][caps] &emsp; [Lower history](README.md#75d)
 
 | Date | Source or contributor | Method | Previous | Upper | Excluded |
 |:--|:--|:--|--:|--:|--:|
@@ -1496,12 +1518,13 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 | *comparison* 2026-08-29 | Delsarte two-point LP | [Floor certified 26 Dec 2026][twopoint] | 8,191,221,581,275 | 6,852,831,275,159 | 1,338,390,306,116 |
 | 2026-12-26 | Alexey Kravatskiy | [Contact bands][56279d4-bands] | 6,852,831,275,159 | 6,852,637,837,118 | **193,438,041** |
 | 2026-12-27 | Alexey Kravatskiy | [Two projections][920777b-projected] | 6,852,637,837,118 | 6,852,628,694,261 | **9,142,857** |
+| 2026-12-30 | Alexey Kravatskiy | [Nested cap counts][a82fe18-ranked] | 6,852,628,694,261 | 6,852,628,694,209 | **52** |
 
 [By dimension](#by-dimension) &emsp; [Contributors](#spheres-excluded) &emsp; [Sources](#sources)
 
 ### 76D
 
-**6,221,459,976 ≤ τ(76) ≤ 9,599,206,115,693** &emsp; [Initial upper bound of 715,664,045,322,199,608,730,111][caps] &emsp; [Lower history](README.md#76d)
+**6,221,459,976 ≤ τ(76) ≤ 9,599,206,115,675** &emsp; [Initial upper bound of 715,664,045,322,199,608,730,111][caps] &emsp; [Lower history](README.md#76d)
 
 | Date | Source or contributor | Method | Previous | Upper | Excluded |
 |:--|:--|:--|--:|--:|--:|
@@ -1513,12 +1536,13 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 | 2026-12-27 | Alexey Kravatskiy | [Two projections][920777b-projected] | 9,599,302,420,233 | 9,599,206,170,281 | **96,249,952** |
 | 2026-12-29 | Alexey Kravatskiy | [2 height layers][layers2] | 9,599,206,170,281 | 9,599,206,169,205 | **1,076** |
 | 2026-12-29 | Alexey Kravatskiy | [Refitted height layers][2016adb-layered] | 9,599,206,169,205 | 9,599,206,115,693 | **53,512** |
+| 2026-12-30 | Alexey Kravatskiy | [Nested cap counts][a82fe18-ranked] | 9,599,206,115,693 | 9,599,206,115,675 | **18** |
 
 [By dimension](#by-dimension) &emsp; [Contributors](#spheres-excluded) &emsp; [Sources](#sources)
 
 ### 77D
 
-**6,223,602,120 ≤ τ(77) ≤ 13,065,886,504,983** &emsp; [Initial upper bound of 1,440,697,127,622,805,631,617,814][caps] &emsp; [Lower history](README.md#77d)
+**6,223,602,120 ≤ τ(77) ≤ 13,065,886,504,921** &emsp; [Initial upper bound of 1,440,697,127,622,805,631,617,814][caps] &emsp; [Lower history](README.md#77d)
 
 | Date | Source or contributor | Method | Previous | Upper | Excluded |
 |:--|:--|:--|--:|--:|--:|
@@ -1531,6 +1555,7 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 | 2026-12-29 | Alexey Kravatskiy | [2 height layers][layers2] | 13,065,886,510,331 | 13,065,886,510,017 | **314** |
 | 2026-12-29 | Alexey Kravatskiy | [16 height layers][layers16] | 13,065,886,510,017 | 13,065,886,510,016 | **1** |
 | 2026-12-29 | Alexey Kravatskiy | [Refitted height layers][2016adb-layered] | 13,065,886,510,016 | 13,065,886,504,983 | **5,033** |
+| 2026-12-30 | Alexey Kravatskiy | [Nested cap counts][a82fe18-ranked] | 13,065,886,504,983 | 13,065,886,504,921 | **62** |
 
 [By dimension](#by-dimension) &emsp; [Contributors](#spheres-excluded) &emsp; [Sources](#sources)
 
@@ -1553,7 +1578,7 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 
 ### 79D
 
-**6,233,904,106 ≤ τ(79) ≤ 24,586,523,478,382** &emsp; [Initial upper bound of 5,837,018,498,841,561,120,031,520][caps] &emsp; [Lower history](README.md#79d)
+**6,233,904,106 ≤ τ(79) ≤ 24,586,523,478,249** &emsp; [Initial upper bound of 5,837,018,498,841,561,120,031,520][caps] &emsp; [Lower history](README.md#79d)
 
 | Date | Source or contributor | Method | Previous | Upper | Excluded |
 |:--|:--|:--|--:|--:|--:|
@@ -1566,12 +1591,13 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 | 2026-12-29 | Alexey Kravatskiy | [2 height layers][layers2] | 24,586,524,114,298 | 24,586,524,087,569 | **26,729** |
 | 2026-12-29 | Alexey Kravatskiy | [16 height layers][layers16] | 24,586,524,087,569 | 24,586,524,068,308 | **19,261** |
 | 2026-12-29 | Alexey Kravatskiy | [Refitted height layers][2016adb-layered] | 24,586,524,068,308 | 24,586,523,478,382 | **589,926** |
+| 2026-12-30 | Alexey Kravatskiy | [Nested cap counts][a82fe18-ranked] | 24,586,523,478,382 | 24,586,523,478,249 | **133** |
 
 [By dimension](#by-dimension) &emsp; [Contributors](#spheres-excluded) &emsp; [Sources](#sources)
 
 ### 80D
 
-**6,246,307,680 ≤ τ(80) ≤ 34,241,474,511,226** &emsp; [Initial upper bound of 11,747,562,959,505,662,822,807,779][caps] &emsp; [Lower history](README.md#80d)
+**6,246,307,680 ≤ τ(80) ≤ 34,241,474,271,440** &emsp; [Initial upper bound of 11,747,562,959,505,662,822,807,779][caps] &emsp; [Lower history](README.md#80d)
 
 | Date | Source or contributor | Method | Previous | Upper | Excluded |
 |:--|:--|:--|--:|--:|--:|
@@ -1584,12 +1610,13 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 | 2026-12-29 | Alexey Kravatskiy | [2 height layers][layers2] | 34,241,475,255,213 | 34,241,475,248,162 | **7,051** |
 | 2026-12-29 | Alexey Kravatskiy | [16 height layers][layers16] | 34,241,475,248,162 | 34,241,475,248,096 | **66** |
 | 2026-12-29 | Alexey Kravatskiy | [Refitted height layers][2016adb-layered] | 34,241,475,248,096 | 34,241,474,511,226 | **736,870** |
+| 2026-12-30 | Alexey Kravatskiy | [Nested cap counts][a82fe18-ranked] | 34,241,474,511,226 | 34,241,474,271,440 | **239,786** |
 
 [By dimension](#by-dimension) &emsp; [Contributors](#spheres-excluded) &emsp; [Sources](#sources)
 
 ### 81D
 
-**6,252,789,569 ≤ τ(81) ≤ 47,826,829,496,720** &emsp; [Initial upper bound of 23,641,262,563,979,038,219,547,765][caps] &emsp; [Lower history](README.md#81d)
+**6,252,789,569 ≤ τ(81) ≤ 47,826,828,721,925** &emsp; [Initial upper bound of 23,641,262,563,979,038,219,547,765][caps] &emsp; [Lower history](README.md#81d)
 
 | Date | Source or contributor | Method | Previous | Upper | Excluded |
 |:--|:--|:--|--:|--:|--:|
@@ -1602,12 +1629,13 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 | 2026-12-29 | Alexey Kravatskiy | [2 height layers][layers2] | 47,826,839,373,184 | 47,826,839,365,612 | **7,572** |
 | 2026-12-29 | Alexey Kravatskiy | [16 height layers][layers16] | 47,826,839,365,612 | 47,826,839,352,296 | **13,316** |
 | 2026-12-29 | Alexey Kravatskiy | [Refitted height layers][2016adb-layered] | 47,826,839,352,296 | 47,826,829,496,720 | **9,855,576** |
+| 2026-12-30 | Alexey Kravatskiy | [Nested cap counts][a82fe18-ranked] | 47,826,829,496,720 | 47,826,828,721,925 | **774,795** |
 
 [By dimension](#by-dimension) &emsp; [Contributors](#spheres-excluded) &emsp; [Sources](#sources)
 
 ### 82D
 
-**6,270,956,424 ≤ τ(82) ≤ 64,793,173,732,458** &emsp; [Initial upper bound of 47,573,001,642,630,528,971,191,465][caps] &emsp; [Lower history](README.md#82d)
+**6,270,956,424 ≤ τ(82) ≤ 64,793,173,597,336** &emsp; [Initial upper bound of 47,573,001,642,630,528,971,191,465][caps] &emsp; [Lower history](README.md#82d)
 
 | Date | Source or contributor | Method | Previous | Upper | Excluded |
 |:--|:--|:--|--:|--:|--:|
@@ -1620,12 +1648,13 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 | 2026-12-29 | Alexey Kravatskiy | [2 height layers][layers2] | 64,793,187,662,273 | 64,793,187,651,776 | **10,497** |
 | 2026-12-29 | Alexey Kravatskiy | [16 height layers][layers16] | 64,793,187,651,776 | 64,793,187,637,087 | **14,689** |
 | 2026-12-29 | Alexey Kravatskiy | [Refitted height layers][2016adb-layered] | 64,793,187,637,087 | 64,793,173,732,458 | **13,904,629** |
+| 2026-12-30 | Alexey Kravatskiy | [Nested cap counts][a82fe18-ranked] | 64,793,173,732,458 | 64,793,173,597,336 | **135,122** |
 
 [By dimension](#by-dimension) &emsp; [Contributors](#spheres-excluded) &emsp; [Sources](#sources)
 
 ### 83D
 
-**6,279,504,178 ≤ τ(83) ≤ 87,466,858,579,638** &emsp; [Initial upper bound of 95,723,428,274,239,652,953,671,052][caps] &emsp; [Lower history](README.md#83d)
+**6,279,504,178 ≤ τ(83) ≤ 87,466,858,578,649** &emsp; [Initial upper bound of 95,723,428,274,239,652,953,671,052][caps] &emsp; [Lower history](README.md#83d)
 
 | Date | Source or contributor | Method | Previous | Upper | Excluded |
 |:--|:--|:--|--:|--:|--:|
@@ -1638,12 +1667,13 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 | 2026-12-29 | Alexey Kravatskiy | [2 height layers][layers2] | 87,466,859,848,065 | 87,466,859,831,526 | **16,539** |
 | 2026-12-29 | Alexey Kravatskiy | [16 height layers][layers16] | 87,466,859,831,526 | 87,466,859,829,133 | **2,393** |
 | 2026-12-29 | Alexey Kravatskiy | [Refitted height layers][2016adb-layered] | 87,466,859,829,133 | 87,466,858,579,638 | **1,249,495** |
+| 2026-12-30 | Alexey Kravatskiy | [Nested cap counts][a82fe18-ranked] | 87,466,858,579,638 | 87,466,858,578,649 | **989** |
 
 [By dimension](#by-dimension) &emsp; [Contributors](#spheres-excluded) &emsp; [Sources](#sources)
 
 ### 84D
 
-**6,292,855,461 ≤ τ(84) ≤ 119,498,868,119,115** &emsp; [Initial upper bound of 192,594,777,530,809,024,429,440,652][caps] &emsp; [Lower history](README.md#84d)
+**6,292,855,461 ≤ τ(84) ≤ 119,498,868,114,331** &emsp; [Initial upper bound of 192,594,777,530,809,024,429,440,652][caps] &emsp; [Lower history](README.md#84d)
 
 | Date | Source or contributor | Method | Previous | Upper | Excluded |
 |:--|:--|:--|--:|--:|--:|
@@ -1654,12 +1684,13 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 | 2026-12-26 | Alexey Kravatskiy | [Contact bands][56279d4-bands] | 119,511,470,125,888 | 119,500,747,905,924 | **10,722,219,964** |
 | 2026-12-27 | Alexey Kravatskiy | [Two projections][920777b-projected] | 119,500,747,905,924 | 119,498,870,109,665 | **1,877,796,259** |
 | 2026-12-29 | Alexey Kravatskiy | [Refitted height layers][2016adb-layered] | 119,498,870,109,665 | 119,498,868,119,115 | **1,990,550** |
+| 2026-12-30 | Alexey Kravatskiy | [Nested cap counts][a82fe18-ranked] | 119,498,868,119,115 | 119,498,868,114,331 | **4,784** |
 
 [By dimension](#by-dimension) &emsp; [Contributors](#spheres-excluded) &emsp; [Sources](#sources)
 
 ### 85D
 
-**6,300,121,943 ≤ τ(85) ≤ 165,533,799,177,018** &emsp; [Initial upper bound of 387,471,785,661,987,275,910,033,297][caps] &emsp; [Lower history](README.md#85d)
+**6,300,121,943 ≤ τ(85) ≤ 165,533,799,118,582** &emsp; [Initial upper bound of 387,471,785,661,987,275,910,033,297][caps] &emsp; [Lower history](README.md#85d)
 
 | Date | Source or contributor | Method | Previous | Upper | Excluded |
 |:--|:--|:--|--:|--:|--:|
@@ -1671,12 +1702,13 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 | 2026-12-27 | Alexey Kravatskiy | [Two projections][920777b-projected] | 165,536,228,270,576 | 165,533,799,192,909 | **2,429,077,667** |
 | 2026-12-29 | Alexey Kravatskiy | [2 height layers][layers2] | 165,533,799,192,909 | 165,533,799,177,019 | **15,890** |
 | 2026-12-29 | Alexey Kravatskiy | [16 height layers][layers16] | 165,533,799,177,019 | 165,533,799,177,018 | **1** |
+| 2026-12-30 | Alexey Kravatskiy | [Nested cap counts][a82fe18-ranked] | 165,533,799,177,018 | 165,533,799,118,582 | **58,436** |
 
 [By dimension](#by-dimension) &emsp; [Contributors](#spheres-excluded) &emsp; [Sources](#sources)
 
 ### 86D
 
-**8,033,409,760 ≤ τ(86) ≤ 233,244,620,328,777** &emsp; [Initial upper bound of 779,481,288,583,355,890,554,741,256][caps] &emsp; [Lower history](README.md#86d)
+**8,033,409,760 ≤ τ(86) ≤ 233,244,617,772,573** &emsp; [Initial upper bound of 779,481,288,583,355,890,554,741,256][caps] &emsp; [Lower history](README.md#86d)
 
 | Date | Source or contributor | Method | Previous | Upper | Excluded |
 |:--|:--|:--|--:|--:|--:|
@@ -1689,12 +1721,13 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 | 2026-12-29 | Alexey Kravatskiy | [2 height layers][layers2] | 233,244,657,776,127 | 233,244,657,735,789 | **40,338** |
 | 2026-12-29 | Alexey Kravatskiy | [16 height layers][layers16] | 233,244,657,735,789 | 233,244,657,735,777 | **12** |
 | 2026-12-29 | Alexey Kravatskiy | [Refitted height layers][2016adb-layered] | 233,244,657,735,777 | 233,244,620,328,777 | **37,407,000** |
+| 2026-12-30 | Alexey Kravatskiy | [Nested cap counts][a82fe18-ranked] | 233,244,620,328,777 | 233,244,617,772,573 | **2,556,204** |
 
 [By dimension](#by-dimension) &emsp; [Contributors](#spheres-excluded) &emsp; [Sources](#sources)
 
 ### 87D
 
-**8,186,967,312 ≤ τ(87) ≤ 326,148,499,309,814** &emsp; [Initial upper bound of 1,567,985,453,618,620,717,867,104,480][caps] &emsp; [Lower history](README.md#87d)
+**8,186,967,312 ≤ τ(87) ≤ 326,148,499,306,766** &emsp; [Initial upper bound of 1,567,985,453,618,620,717,867,104,480][caps] &emsp; [Lower history](README.md#87d)
 
 | Date | Source or contributor | Method | Previous | Upper | Excluded |
 |:--|:--|:--|--:|--:|--:|
@@ -1706,12 +1739,13 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 | 2026-12-27 | Alexey Kravatskiy | [Two projections][920777b-projected] | 326,266,650,637,167 | 326,148,527,737,526 | **118,122,899,641** |
 | 2026-12-29 | Alexey Kravatskiy | [2 height layers][layers2] | 326,148,527,737,526 | 326,148,527,691,082 | **46,444** |
 | 2026-12-29 | Alexey Kravatskiy | [Refitted height layers][2016adb-layered] | 326,148,527,691,082 | 326,148,499,309,814 | **28,381,268** |
+| 2026-12-30 | Alexey Kravatskiy | [Nested cap counts][a82fe18-ranked] | 326,148,499,309,814 | 326,148,499,306,766 | **3,048** |
 
 [By dimension](#by-dimension) &emsp; [Contributors](#spheres-excluded) &emsp; [Sources](#sources)
 
 ### 88D
 
-**13,448,341,516 ≤ τ(88) ≤ 441,960,815,058,820** &emsp; [Initial upper bound of 3,153,913,350,350,240,236,226,249,931][caps] &emsp; [Lower history](README.md#88d)
+**13,448,341,516 ≤ τ(88) ≤ 441,960,815,024,297** &emsp; [Initial upper bound of 3,153,913,350,350,240,236,226,249,931][caps] &emsp; [Lower history](README.md#88d)
 
 | Date | Source or contributor | Method | Previous | Upper | Excluded |
 |:--|:--|:--|--:|--:|--:|
@@ -1723,12 +1757,13 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 | 2026-12-27 | Alexey Kravatskiy | [Two projections][920777b-projected] | 442,329,888,945,642 | 441,960,861,223,019 | **369,027,722,623** |
 | 2026-12-29 | Alexey Kravatskiy | [2 height layers][layers2] | 441,960,861,223,019 | 441,960,861,214,897 | **8,122** |
 | 2026-12-29 | Alexey Kravatskiy | [Refitted height layers][2016adb-layered] | 441,960,861,214,897 | 441,960,815,058,820 | **46,156,077** |
+| 2026-12-30 | Alexey Kravatskiy | [Nested cap counts][a82fe18-ranked] | 441,960,815,058,820 | 441,960,815,024,297 | **34,523** |
 
 [By dimension](#by-dimension) &emsp; [Contributors](#spheres-excluded) &emsp; [Sources](#sources)
 
 ### 89D
 
-**15,187,022,354 ≤ τ(89) ≤ 601,597,427,012,275** &emsp; [Initial upper bound of 6,343,508,477,682,148,452,428,233,706][caps] &emsp; [Lower history](README.md#89d)
+**15,187,022,354 ≤ τ(89) ≤ 601,597,407,418,662** &emsp; [Initial upper bound of 6,343,508,477,682,148,452,428,233,706][caps] &emsp; [Lower history](README.md#89d)
 
 | Date | Source or contributor | Method | Previous | Upper | Excluded |
 |:--|:--|:--|--:|--:|--:|
@@ -1740,12 +1775,13 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 | 2026-12-27 | Alexey Kravatskiy | [Two projections][920777b-projected] | 602,661,311,228,189 | 601,597,456,433,449 | **1,063,854,794,740** |
 | 2026-12-29 | Alexey Kravatskiy | [2 height layers][layers2] | 601,597,456,433,449 | 601,597,456,212,839 | **220,610** |
 | 2026-12-29 | Alexey Kravatskiy | [Refitted height layers][2016adb-layered] | 601,597,456,212,839 | 601,597,427,012,275 | **29,200,564** |
+| 2026-12-30 | Alexey Kravatskiy | [Nested cap counts][a82fe18-ranked] | 601,597,427,012,275 | 601,597,407,418,662 | **19,593,613** |
 
 [By dimension](#by-dimension) &emsp; [Contributors](#spheres-excluded) &emsp; [Sources](#sources)
 
 ### 90D
 
-**22,257,594,908 ≤ τ(90) ≤ 826,134,009,232,537** &emsp; [Initial upper bound of 12,757,981,114,848,159,146,921,992,018][caps] &emsp; [Lower history](README.md#90d)
+**22,257,594,908 ≤ τ(90) ≤ 826,133,989,954,386** &emsp; [Initial upper bound of 12,757,981,114,848,159,146,921,992,018][caps] &emsp; [Lower history](README.md#90d)
 
 | Date | Source or contributor | Method | Previous | Upper | Excluded |
 |:--|:--|:--|--:|--:|--:|
@@ -1757,12 +1793,13 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 | 2026-12-27 | Alexey Kravatskiy | [Two projections][920777b-projected] | 828,567,189,216,862 | 826,134,055,117,888 | **2,433,134,098,974** |
 | 2026-12-29 | Alexey Kravatskiy | [2 height layers][layers2] | 826,134,055,117,888 | 826,134,054,925,794 | **192,094** |
 | 2026-12-29 | Alexey Kravatskiy | [Refitted height layers][2016adb-layered] | 826,134,054,925,794 | 826,134,009,232,537 | **45,693,257** |
+| 2026-12-30 | Alexey Kravatskiy | [Nested cap counts][a82fe18-ranked] | 826,134,009,232,537 | 826,133,989,954,386 | **19,278,151** |
 
 [By dimension](#by-dimension) &emsp; [Contributors](#spheres-excluded) &emsp; [Sources](#sources)
 
 ### 91D
 
-**25,924,645,212 ≤ τ(91) ≤ 1,159,312,010,651,568** &emsp; [Initial upper bound of 25,657,105,029,653,937,481,666,476,372][caps] &emsp; [Lower history](README.md#91d)
+**25,924,645,212 ≤ τ(91) ≤ 1,159,312,004,632,999** &emsp; [Initial upper bound of 25,657,105,029,653,937,481,666,476,372][caps] &emsp; [Lower history](README.md#91d)
 
 | Date | Source or contributor | Method | Previous | Upper | Excluded |
 |:--|:--|:--|--:|--:|--:|
@@ -1774,12 +1811,13 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 | 2026-12-27 | Alexey Kravatskiy | [Two projections][920777b-projected] | 1,162,241,963,013,606 | 1,159,312,020,310,525 | **2,929,942,703,081** |
 | 2026-12-29 | Alexey Kravatskiy | [2 height layers][layers2] | 1,159,312,020,310,525 | 1,159,312,020,112,179 | **198,346** |
 | 2026-12-29 | Alexey Kravatskiy | [Refitted height layers][2016adb-layered] | 1,159,312,020,112,179 | 1,159,312,010,651,568 | **9,460,611** |
+| 2026-12-30 | Alexey Kravatskiy | [Nested cap counts][a82fe18-ranked] | 1,159,312,010,651,568 | 1,159,312,004,632,999 | **6,018,569** |
 
 [By dimension](#by-dimension) &emsp; [Contributors](#spheres-excluded) &emsp; [Sources](#sources)
 
 ### 92D
 
-**34,514,701,416 ≤ τ(92) ≤ 1,606,750,267,078,869** &emsp; [Initial upper bound of 51,594,950,433,977,612,898,475,436,490][caps] &emsp; [Lower history](README.md#92d)
+**34,514,701,416 ≤ τ(92) ≤ 1,606,750,267,076,411** &emsp; [Initial upper bound of 51,594,950,433,977,612,898,475,436,490][caps] &emsp; [Lower history](README.md#92d)
 
 | Date | Source or contributor | Method | Previous | Upper | Excluded |
 |:--|:--|:--|--:|--:|--:|
@@ -1791,12 +1829,13 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 | 2026-12-27 | Alexey Kravatskiy | [Two projections][920777b-projected] | 1,606,752,717,476,364 | 1,606,750,269,236,043 | **2,448,240,321** |
 | 2026-12-29 | Alexey Kravatskiy | [2 height layers][layers2] | 1,606,750,269,236,043 | 1,606,750,268,653,082 | **582,961** |
 | 2026-12-29 | Alexey Kravatskiy | [Refitted height layers][2016adb-layered] | 1,606,750,268,653,082 | 1,606,750,267,078,869 | **1,574,213** |
+| 2026-12-30 | Alexey Kravatskiy | [Nested cap counts][a82fe18-ranked] | 1,606,750,267,078,869 | 1,606,750,267,076,411 | **2,458** |
 
 [By dimension](#by-dimension) &emsp; [Contributors](#spheres-excluded) &emsp; [Sources](#sources)
 
 ### 93D
 
-**49,547,941,880 ≤ τ(93) ≤ 2,162,213,599,478,622** &emsp; [Initial upper bound of 103,748,341,393,306,046,572,413,651,523][caps] &emsp; [Lower history](README.md#93d)
+**49,547,941,880 ≤ τ(93) ≤ 2,162,213,599,478,124** &emsp; [Initial upper bound of 103,748,341,393,306,046,572,413,651,523][caps] &emsp; [Lower history](README.md#93d)
 
 | Date | Source or contributor | Method | Previous | Upper | Excluded |
 |:--|:--|:--|--:|--:|--:|
@@ -1808,12 +1847,13 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 | 2026-12-27 | Alexey Kravatskiy | [Two projections][920777b-projected] | 2,162,215,441,054,304 | 2,162,213,619,496,517 | **1,821,557,787** |
 | 2026-12-29 | Alexey Kravatskiy | [2 height layers][layers2] | 2,162,213,619,496,517 | 2,162,213,619,366,907 | **129,610** |
 | 2026-12-29 | Alexey Kravatskiy | [Refitted height layers][2016adb-layered] | 2,162,213,619,366,907 | 2,162,213,599,478,622 | **19,888,285** |
+| 2026-12-30 | Alexey Kravatskiy | [Nested cap counts][a82fe18-ranked] | 2,162,213,599,478,622 | 2,162,213,599,478,124 | **498** |
 
 [By dimension](#by-dimension) &emsp; [Contributors](#spheres-excluded) &emsp; [Sources](#sources)
 
 ### 94D
 
-**78,452,051,192 ≤ τ(94) ≤ 2,899,670,179,669,552** &emsp; [Initial upper bound of 208,607,581,149,312,761,500,129,286,878][caps] &emsp; [Lower history](README.md#94d)
+**78,452,051,192 ≤ τ(94) ≤ 2,899,670,179,653,557** &emsp; [Initial upper bound of 208,607,581,149,312,761,500,129,286,878][caps] &emsp; [Lower history](README.md#94d)
 
 | Date | Source or contributor | Method | Previous | Upper | Excluded |
 |:--|:--|:--|--:|--:|--:|
@@ -1826,12 +1866,13 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 | 2026-12-29 | Alexey Kravatskiy | [2 height layers][layers2] | 2,899,670,179,818,553 | 2,899,670,179,749,818 | **68,735** |
 | 2026-12-29 | Alexey Kravatskiy | [16 height layers][layers16] | 2,899,670,179,749,818 | 2,899,670,179,694,923 | **54,895** |
 | 2026-12-29 | Alexey Kravatskiy | [Refitted height layers][2016adb-layered] | 2,899,670,179,694,923 | 2,899,670,179,669,552 | **25,371** |
+| 2026-12-30 | Alexey Kravatskiy | [Nested cap counts][a82fe18-ranked] | 2,899,670,179,669,552 | 2,899,670,179,653,557 | **15,995** |
 
 [By dimension](#by-dimension) &emsp; [Contributors](#spheres-excluded) &emsp; [Sources](#sources)
 
 ### 95D
 
-**117,106,757,232 ≤ τ(95) ≤ 3,944,814,953,310,056** &emsp; [Initial upper bound of 419,425,183,982,011,600,987,213,075,346][caps] &emsp; [Lower history](README.md#95d)
+**117,106,757,232 ≤ τ(95) ≤ 3,944,814,953,165,814** &emsp; [Initial upper bound of 419,425,183,982,011,600,987,213,075,346][caps] &emsp; [Lower history](README.md#95d)
 
 | Date | Source or contributor | Method | Previous | Upper | Excluded |
 |:--|:--|:--|--:|--:|--:|
@@ -1844,12 +1885,13 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 | 2026-12-29 | Alexey Kravatskiy | [2 height layers][layers2] | 3,944,814,957,022,371 | 3,944,814,956,914,294 | **108,077** |
 | 2026-12-29 | Alexey Kravatskiy | [16 height layers][layers16] | 3,944,814,956,914,294 | 3,944,814,956,821,118 | **93,176** |
 | 2026-12-29 | Alexey Kravatskiy | [Refitted height layers][2016adb-layered] | 3,944,814,956,821,118 | 3,944,814,953,310,056 | **3,511,062** |
+| 2026-12-30 | Alexey Kravatskiy | [Nested cap counts][a82fe18-ranked] | 3,944,814,953,310,056 | 3,944,814,953,165,814 | **144,242** |
 
 [By dimension](#by-dimension) &emsp; [Contributors](#spheres-excluded) &emsp; [Sources](#sources)
 
 ### 96D
 
-**209,315,424,288 ≤ τ(96) ≤ 5,452,865,595,861,910** &emsp; [Initial upper bound of 843,247,231,924,066,873,042,294,651,806][caps] &emsp; [Lower history](README.md#96d)
+**209,315,424,288 ≤ τ(96) ≤ 5,452,865,595,710,216** &emsp; [Initial upper bound of 843,247,231,924,066,873,042,294,651,806][caps] &emsp; [Lower history](README.md#96d)
 
 | Date | Source or contributor | Method | Previous | Upper | Excluded |
 |:--|:--|:--|--:|--:|--:|
@@ -1860,6 +1902,7 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 | 2026-12-26 | Alexey Kravatskiy | [Contact bands][56279d4-bands] | 5,452,873,172,126,473 | 5,452,866,716,034,046 | **6,456,092,427** |
 | 2026-12-27 | Alexey Kravatskiy | [Two projections][920777b-projected] | 5,452,866,716,034,046 | 5,452,865,596,357,624 | **1,119,676,422** |
 | 2026-12-29 | Alexey Kravatskiy | [Refitted height layers][2016adb-layered] | 5,452,865,596,357,624 | 5,452,865,595,861,910 | **495,714** |
+| 2026-12-30 | Alexey Kravatskiy | [Nested cap counts][a82fe18-ranked] | 5,452,865,595,861,910 | 5,452,865,595,710,216 | **151,694** |
 
 [By dimension](#by-dimension) &emsp; [Contributors](#spheres-excluded) &emsp; [Sources](#sources)
 
@@ -1910,6 +1953,8 @@ The [source table](upper-literature.csv) records dated reports and project calcu
 [920777b-projected]: https://github.com/alexlegeartis/KissingNumbers/commit/920777bec7fc341cd4c8e95486ba46356c91a21b
 [9a57e30-legacy]: https://github.com/alexlegeartis/KissingNumbers/commit/9a57e30599e05fd9de2f8ebcccc20bdb23c82bbd
 [a122e8f-legacy]: https://github.com/alexlegeartis/KissingNumbers/commit/a122e8f908327298260004860d03dac68a5907d0
+[a82fe18-ranked]: https://github.com/alexlegeartis/KissingNumbers/commit/a82fe18c3e82c482485c02ea62c1858d8ce4cc99
+[a82fe18-reused]: https://github.com/alexlegeartis/KissingNumbers/commit/a82fe18c3e82c482485c02ea62c1858d8ce4cc99
 [august]: https://github.com/alexlegeartis/KissingNumbers/blob/75a4047263135c4b4a84b9dd58c4bbbbf03177bd/verifications/closed/dim32-44-ers-audit/data/cohn_kissing.html#L439-L605
 [august72]: https://github.com/alexlegeartis/KissingNumbers/blob/75a4047263135c4b4a84b9dd58c4bbbbf03177bd/verifications/closed/dim32-44-ers-audit/data/cohn_kissing.html#L606-L612
 [bachoc-vallentin-2008]: https://arxiv.org/abs/math/0608426v1
