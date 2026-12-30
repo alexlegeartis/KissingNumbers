@@ -400,7 +400,7 @@ The project is available under the [MIT licence](LICENSE). For the constructions
 upper-bound certificates, tables or verification code, cite the snapshot you used.
 GitHub uses [CITATION.cff](CITATION.cff) for “Cite this repository”.
 
-> A. Kravatskiy. *Lower and upper bounds for kissing numbers in dimensions 9–96*. Version 2026.12.31, 31 December 2026. [GitHub](https://github.com/alexlegeartis/KissingNumbers).
+> A. Kravatskiy. *Lower and upper bounds for kissing numbers in dimensions 9–96*. Version 2026.12.31, 31 December 2026. [GitHub, commit `4289878`](https://github.com/alexlegeartis/KissingNumbers/tree/428987890e0671425d59b319597162daa0b07728).
 
 For an individual bound, cite the commit containing its [construction](verifications/README.md)
 or [upper-bound certificate](upper_bounds/README.md). For results by other authors,
