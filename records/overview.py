@@ -37,11 +37,7 @@ class Entry:
             stamp = date.fromisoformat(self.when + "-01").strftime("%b %Y")
         else:
             stamp = self.when
-        if "2511.13391" in self.source:
-            return f"Table 2 ({stamp})"
-        if self.kind == "by":
-            if "2607.20359v4#S5" in self.source:
-                return f"Table 5 ({stamp})"
+        if self.kind == "by" and not self.source.startswith("https://arxiv.org/"):
             action = {"Brouwer’s table": "Last modified", "H. Cohn (table)": "Archived",
                       "Conway & Sloane tables": "Third edition",
                       "Y. Yu · LoopOPT": "First run recorded"}.get(self.who, "Documented")

@@ -58,6 +58,7 @@ class Comparisons(unittest.TestCase):
     def test_visible_sources_and_dates(self):
         self.assertNotIn("·", self.block)
         self.assertNotRegex(self.block, r"\bby \d")
+        self.assertNotRegex(self.block, r"\bTable \d")
         for label, url in re.findall(r"\[([^\]]+)\]\((https://arxiv\.org/[^)]+)\)", self.block):
             revision = re.search(r"v\d+(?=#|$)", url)
             self.assertIsNotNone(revision, url)
@@ -67,7 +68,8 @@ class Comparisons(unittest.TestCase):
             version, page, day = (1, 6, "17 Nov 2025") if d <= 30 else (2, 7, "21 Jan 2026")
             self.assertIn(f"[Ma et al., PackingStar v{version}]"
                           f"(https://arxiv.org/pdf/2511.13391v{version}#page={page})"
-                          f"<br>Table 2 ({day})", row)
+                          f"<br>{day}", row)
+        self.assertIn("2607.20359v4#S5)<br>29 Aug 2026", self.block)
 
     def test_integer_exclusions(self):
         r = self.tables["upper"][9][TEAM]
