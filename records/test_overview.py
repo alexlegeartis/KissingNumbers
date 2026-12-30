@@ -31,7 +31,8 @@ class Comparisons(unittest.TestCase):
         for kind in ("sum", "derived"):
             entry = Entry(52416604, "Direct sum", "2026-08-29", "link", kind, "48D ⊕ 11D")
             self.assertEqual(entry.date, "2026 inputs")
-        self.assertIn("48D ⊕ 11D](records/CHRONOLOGY.md#direct-sums) · 2026 inputs", self.block)
+        row = next(line for line in self.block.splitlines() if line.startswith("| [59]("))
+        self.assertIn("2026 inputs", row.split("|")[2])
 
     def test_change_of_leader(self):
         def event(n, who):
