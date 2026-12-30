@@ -6,7 +6,7 @@ Each dimension traces the earlier constructions and the 2026 race in one table. 
 
 ## Spheres added
 
-From 30 August 2026 through 30 December 2026, the sources below record **1,255 increases** in **72 dimensions**. Each new record earns just the difference from the best earlier bound in that dimension. For example, going from 197,586 to 197,601 in [25D](#25d) earned **one** sphere because Ma had already reached 197,600.
+From 30 August 2026 through 30 December 2026, the sources below record **1,257 increases** in **72 dimensions**. Each new record earns just the difference from the best earlier bound in that dimension. For example, going from 197,586 to 197,601 in [25D](#25d) earned **one** sphere because Ma had already reached 197,600.
 
 [Race events (CSV)](events.csv) &emsp; [Attribution and sources](SOURCES.md) &emsp; [Update instructions](SOURCES.md#updating-the-history) &emsp; [Current constructions](../README.md#results-and-construction-history)
 
@@ -14,7 +14,7 @@ This project includes the joint work with H. Cohn and B. Lindow in 25–31D. The
 
 | Contributor or team | 9–48D | 49–96D | Total | Dimensions | Increases |
 |:--|--:|--:|--:|--:|--:|
-| This project | 3,879,189 | 277,059,181,734 | **277,063,060,923** | 70 | 1,091 |
+| This project | 3,879,208 | 277,059,181,734 | **277,063,060,942** | 70 | 1,092 |
 | S. Ma (LLMCoSolver) | 19,301 | 549,486 | **568,787** | 22 | 22 |
 | Hyeongbin Park | 156,988 | 0 | **156,988** | 6 | 6 |
 | Chance Kremer | 63,850 | 0 | **63,850** | 11 | 15 |
@@ -24,7 +24,7 @@ This project includes the joint work with H. Cohn and B. Lindow in 25–31D. The
 | Smart + ERS | 12,755 | 0 | **12,755** | 1 | 1 |
 | Rustem Takhanov | 7,282 | 0 | **7,282** | 7 | 15 |
 | Kevin Li | 6,070 | 0 | **6,070** | 6 | 14 |
-| Y. Yu (LoopOPT) | 5,464 | 0 | **5,464** | 5 | 8 |
+| Y. Yu (LoopOPT) | 5,467 | 0 | **5,467** | 6 | 9 |
 | Joshua Smandych | 0 | 2,865 | **2,865** | 6 | 7 |
 | Philip Carder | 2,829 | 0 | **2,829** | 10 | 16 |
 | Carder + project lift | 2,244 | 0 | **2,244** | 1 | 1 |
@@ -35,7 +35,7 @@ This project includes the joint work with H. Cohn and B. Lindow in 25–31D. The
 | Takhanov & Yun | 93 | 0 | **93** | 5 | 5 |
 | Ben Lindow | 57 | 0 | **57** | 1 | 1 |
 | David Shan | 8 | 0 | **8** | 1 | 1 |
-| **All** | **4,250,277** | **277,059,737,273** | **277,063,987,550** | | **1,255** |
+| **All** | **4,250,299** | **277,059,737,273** | **277,063,987,572** | | **1,257** |
 
 ## By dimension
 
@@ -87,7 +87,7 @@ Choose a dimension for its complete sequence in this archive. Opening means the 
 | [42](#42d) | 1,792,386 | 1,994,419 | +202,033 | +11.272% | This project |
 | [43](#43d) | 2,545,056 | 2,947,230 | +402,174 | +15.802% | This project |
 | [44](#44d) | 4,153,600 | 4,940,980 | +787,380 | +18.957% | This project |
-| [45](#45d) | 7,379,838 | 7,672,846 | +293,008 | +3.970% | This project |
+| [45](#45d) | 7,379,838 | 7,672,868 | +293,030 | +3.971% | This project |
 | [46](#46d) | 12,309,600 | 13,387,797 | +1,078,197 | +8.759% | This project |
 | [47](#47d) | 23,766,960 | 23,766,960 | 0 | 0% | — |
 | [48](#48d) | 52,416,000 | 52,416,000 | 0 | 0% | — |
@@ -1467,9 +1467,9 @@ The [historical guide](CHRONOLOGY.md) distinguishes construction dates, publicat
 
 ### 45D
 
-**τ(45) ≥ 7,672,846**
+**τ(45) ≥ 7,672,868**
 
-**Race contributions**  This project **+292,033**, Chance Kremer **+698**, Yang et al. **+252**, Philip Carder **+25**
+**Race contributions**  This project **+292,052**, Chance Kremer **+698**, Yang et al. **+252**, Philip Carder **+25**, Y. Yu (LoopOPT) **+3**
 
 | Date | Construction or contributor | Previous | New bound | Increase | Source |
 |:--|:--|--:|--:|--:|:--|
@@ -1504,6 +1504,8 @@ The [historical guide](CHRONOLOGY.md) distinguishes construction dates, publicat
 | 2026-12-27 | Alexey Kravatskiy | 7,656,159 | 7,668,879 | **+12,720** | [090eda46][] |
 | 2026-12-27 | Alexey Kravatskiy | 7,668,879 | 7,669,363 | **+484** | [1efb7993][] |
 | 2026-12-27 | Alexey Kravatskiy | 7,669,363 | 7,672,846 | **+3,483** | [33009df5][] |
+| 2026-12-30 | Y. Yu (LoopOPT) | 7,672,846 | 7,672,849 | **+3** | [45D result](https://github.com/YUYING07/LoopOPT/blob/b09c9f1772ee7ac9a811a730c6bdb40ef839b9e3/assets/kissing-numbers/45D/README.md) |
+| 2026-12-30 | Alexey Kravatskiy | 7,672,849 | 7,672,868 | **+19** | [bbef37b5][] |
 
 [All dimensions](#by-dimension) &emsp; [Historical sources](CHRONOLOGY.md) &emsp; [Contributors](#spheres-added) &emsp; [Upper history](UPPER.md#45d)
 
@@ -3649,6 +3651,7 @@ The [2001 conditional count](CHRONOLOGY.md#chua) became applicable in 2010. The 
 [badfa2ce]: https://github.com/alexlegeartis/KissingNumbers/commit/badfa2ceb42a8e5241114ccc9a61524e09e1d593 "2026-11-22 10:21:53 MSK — Adapt dodecad sign kernels to active overlap constraints"
 [bb74920d]: https://github.com/alexlegeartis/KissingNumbers/commit/bb74920d798cca5776d282dee5b22a0039b5ff0b "2026-12-26 00:16:40 MSK — Raise the 38D lower bound to 685,644 by exchanging nine octads and four stars"
 [bbcf221e]: https://github.com/alexlegeartis/KissingNumbers/commit/bbcf221e82e73052f68883bfee7ef4d7e524e4a6 "2026-11-28 19:48:45 MSK — Verify 86,423,592 kissing points in dimension 60 via joint sign phases"
+[bbef37b5]: https://github.com/alexlegeartis/KissingNumbers/commit/bbef37b595a50e23929363f284e981042b281167 "2026-12-30 23:28:33 MSK — Raise the 45D kissing lower bound to 7,672,868 with eleven orthogonal lines"
 [bcc38fa9]: https://github.com/alexlegeartis/KissingNumbers/commit/bcc38fa95896ee2de135ea198c0418227a570bb9 "2026-11-20 08:39:20 MSK — Raise 34D kissing lower bound to 391004 with paired octad switches"
 [bd6b15e6]: https://github.com/alexlegeartis/KissingNumbers/commit/bd6b15e682b9122b2693197eee0b680a790cd255 "2026-12-05 01:49:25 MSK — Raise the verified 26D kissing bound to 201214"
 [bede564f]: https://github.com/alexlegeartis/KissingNumbers/commit/bede564fdf5ee8a07e79715736f1fe9fa4253750 "2026-11-10 13:28:38 MSK — Improve 88–94D bounds with support-adapted sign codes [skip ci]"

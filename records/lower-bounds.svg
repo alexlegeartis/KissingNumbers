@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1500" height="930" viewBox="0 0 1500 930" role="img" aria-labelledby="title description">
 <title id="title">Kissing number lower bounds in dimensions 11–48</title>
-<desc id="description">Logarithmic scale. From 30 August 2026 through 30 December 2026, 4,250,277 spheres were added across 25 dimensions. Only increases over the previous best count. See records/README.md for the data.</desc>
+<desc id="description">Logarithmic scale. From 30 August 2026 through 30 December 2026, 4,250,299 spheres were added across 25 dimensions. Only increases over the previous best count. See records/README.md for the data.</desc>
 <rect width="1500" height="930" fill="white"/>
 <g font-family="'Times New Roman','Liberation Serif',serif">
 <text x="46.0" y="53.0" text-anchor="start" font-size="36" fill="#142338" font-weight="bold">Kissing number lower bounds in dimensions 11–48</text>
@@ -166,7 +166,7 @@
 <path d="M233.0 153.0L233.0 321.0" stroke="#142338" stroke-width="1"/>
 <text x="174.0" y="348.0" text-anchor="start" font-size="17" fill="#50657d">Percentage increase over each opening bound</text>
 <path d="M593.0 111.0L593.0 323.0" stroke="#cdd9e4" stroke-width="1.5"/>
-<text x="627.0" y="147.0" text-anchor="start" font-size="42" fill="#b32b1d" font-weight="bold">+4,250,277</text>
+<text x="627.0" y="147.0" text-anchor="start" font-size="42" fill="#b32b1d" font-weight="bold">+4,250,299</text>
 <text x="627.0" y="178.0" text-anchor="start" font-size="22" fill="#142338">spheres above the opening bounds</text>
 <text x="627.0" y="221.0" text-anchor="start" font-size="20" fill="#142338" font-weight="bold">Last increase in each dimension</text>
 <polygon points="638.0,235.0 641.1,242.7 649.4,243.3 643.0,248.6 645.1,256.7 638.0,252.3 630.9,256.7 633.0,248.6 626.6,243.3 634.9,242.7" fill="#b32b1d" stroke="white"/>
@@ -269,7 +269,7 @@
 <text x="1246.8" y="242.4" text-anchor="middle" font-size="17" fill="#b32b1d" font-weight="bold">4,940,980</text>
 <polygon points="1315.4,257.2 1318.5,264.9 1326.8,265.5 1320.4,270.8 1322.5,278.9 1315.4,274.5 1308.3,278.9 1310.4,270.8 1304.0,265.5 1312.3,264.9" fill="#b32b1d" stroke="white"/>
 <path d="M1322.2 281.2L1349.4 312.2" stroke="#94a9be" stroke-width="1"/>
-<text x="1349.4" y="333.2" text-anchor="middle" font-size="17" fill="#b32b1d" font-weight="bold">7,672,846</text>
+<text x="1349.4" y="333.2" text-anchor="middle" font-size="17" fill="#b32b1d" font-weight="bold">7,672,868</text>
 <polygon points="1350.0,225.3 1353.1,233.0 1361.4,233.6 1355.0,238.9 1357.1,247.0 1350.0,242.6 1342.9,247.0 1345.0,238.9 1338.6,233.6 1346.9,233.0" fill="#b32b1d" stroke="white"/>
 <path d="M1343.2 225.3L1316.0 192.3" stroke="#94a9be" stroke-width="1"/>
 <text x="1316.0" y="185.3" text-anchor="middle" font-size="17" fill="#b32b1d" font-weight="bold">13,387,797</text>
@@ -289,8 +289,8 @@
 <rect x="587" y="551" width="422.0" height="25" fill="#f1f5f8"/>
 <text x="592.0" y="569.8" text-anchor="start" font-size="17" fill="#142338">This project</text>
 <text x="809.0" y="569.8" text-anchor="end" font-size="17" fill="#142338">23</text>
-<text x="855.0" y="569.8" text-anchor="end" font-size="17" fill="#142338">316</text>
-<text x="942.0" y="569.8" text-anchor="end" font-size="17" fill="#b32b1d" font-weight="bold">+3,879,189</text>
+<text x="855.0" y="569.8" text-anchor="end" font-size="17" fill="#142338">317</text>
+<text x="942.0" y="569.8" text-anchor="end" font-size="17" fill="#b32b1d" font-weight="bold">+3,879,208</text>
 <text x="1003.0" y="569.8" text-anchor="end" font-size="17" fill="#142338">91.27%</text>
 <text x="592.0" y="594.8" text-anchor="start" font-size="17" fill="#142338">Hyeongbin Park</text>
 <text x="809.0" y="594.8" text-anchor="end" font-size="17" fill="#142338">6</text>
@@ -350,9 +350,9 @@
 <path d="M1027.0 550.0L1449.0 550.0" stroke="#142338" stroke-width="1"/>
 <rect x="1027" y="551" width="422.0" height="25" fill="#f1f5f8"/>
 <text x="1032.0" y="569.8" text-anchor="start" font-size="17" fill="#142338">Y. Yu (LoopOPT)</text>
-<text x="1249.0" y="569.8" text-anchor="end" font-size="17" fill="#142338">5</text>
-<text x="1295.0" y="569.8" text-anchor="end" font-size="17" fill="#142338">8</text>
-<text x="1382.0" y="569.8" text-anchor="end" font-size="17" fill="#b32b1d" font-weight="bold">+5,464</text>
+<text x="1249.0" y="569.8" text-anchor="end" font-size="17" fill="#142338">6</text>
+<text x="1295.0" y="569.8" text-anchor="end" font-size="17" fill="#142338">9</text>
+<text x="1382.0" y="569.8" text-anchor="end" font-size="17" fill="#b32b1d" font-weight="bold">+5,467</text>
 <text x="1443.0" y="569.8" text-anchor="end" font-size="17" fill="#142338">0.13%</text>
 <text x="1032.0" y="594.8" text-anchor="start" font-size="17" fill="#142338">Philip Carder</text>
 <text x="1249.0" y="594.8" text-anchor="end" font-size="17" fill="#142338">10</text>
@@ -405,6 +405,6 @@
 <text x="1443.0" y="794.8" text-anchor="end" font-size="17" fill="#142338">&lt;0.01%</text>
 <path d="M1027.0 801.0L1449.0 801.0" stroke="#142338" stroke-width="1"/>
 <text x="589.0" y="826.0" text-anchor="start" font-size="18" fill="#142338" font-weight="bold">All contributors</text>
-<text x="1444.0" y="826.0" text-anchor="end" font-size="18" fill="#142338" font-weight="bold">25 dimensions, 455 increases, +4,250,277 spheres</text>
+<text x="1444.0" y="826.0" text-anchor="end" font-size="18" fill="#142338" font-weight="bold">25 dimensions, 457 increases, +4,250,299 spheres</text>
 </g>
 </svg>

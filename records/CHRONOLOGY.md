@@ -72,7 +72,7 @@ The second column links to the earliest direct source located for each dimension
 | [42D](README.md#42d) | [G. J. Flores’s table](#f42)<br>Documented 2010 | 1,792,386 | [**1,994,419**](README.md#42d) |
 | [43D](README.md#43d) | [Cohn / Brouwer tables (via Sun & Wang v1)](#code43)<br>Documented 2026-07-22 | 2,545,056 | [**2,947,230**](README.md#43d) |
 | [44D](README.md#44d) | [Gabriele Nebe (via ERS v1)](#mw)<br>Documented 1998 | 4,153,600 | [**4,940,980**](README.md#44d) |
-| [45D](README.md#45d) | [Cohn / Brouwer tables](#codes)<br>Documented 2026-08-26 | 7,379,838 | [**7,672,846**](README.md#45d) |
+| [45D](README.md#45d) | [Cohn / Brouwer tables](#codes)<br>Documented 2026-08-26 | 7,379,838 | [**7,672,868**](README.md#45d) |
 | [46D](README.md#46d) | [Sun & Wang v3](#sw46)<br>2026-08-18 | 12,309,600 | [**13,387,797**](README.md#46d) |
 | [47D](README.md#47d) | [Munemasa & Venkov](#mv47)<br>Documented 2006 | 23,766,960 | [**23,766,960**](README.md#47d) |
 | [48D](README.md#48d) | [Leech & Sloane](#ls71)<br>1971 | 52,416,000 | [**52,416,000**](README.md#48d) |

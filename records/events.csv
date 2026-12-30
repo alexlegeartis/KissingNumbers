@@ -510,6 +510,8 @@ dimension,when_msk,credit,count,previous_best,added,best,status,reference,source
 45,2026-12-27 10:53:20,Alexey Kravatskiy,7668879,7656159,12720,7668879,record,090eda46,https://github.com/alexlegeartis/KissingNumbers/commit/090eda46f181a500734e1fceb658944181205c4a
 45,2026-12-27 11:44:41,Alexey Kravatskiy,7669363,7668879,484,7669363,record,1efb7993,https://github.com/alexlegeartis/KissingNumbers/commit/1efb79937966279805df3ffe43f4406b66507b84
 45,2026-12-27 13:46:07,Alexey Kravatskiy,7672846,7669363,3483,7672846,record,33009df5,https://github.com/alexlegeartis/KissingNumbers/commit/33009df5fd2898e97b5eb5cd5c2dcc9666a6a8c4
+45,2026-12-30 17:37:12,Y. Yu · LoopOPT,7672849,7672846,3,7672849,record,45D result,https://github.com/YUYING07/LoopOPT/blob/b09c9f1772ee7ac9a811a730c6bdb40ef839b9e3/assets/kissing-numbers/45D/README.md
+45,2026-12-30 23:28:33,Alexey Kravatskiy,7672868,7672849,19,7672868,record,bbef37b5,https://github.com/alexlegeartis/KissingNumbers/commit/bbef37b595a50e23929363f284e981042b281167
 46,,,12309600,,0,12309600,opening,Baseline,SOURCES.md
 46,2026-10-23 19:08:36,Alexey Kravatskiy,13387797,12309600,1078197,13387797,record,5bed8515,https://github.com/alexlegeartis/KissingNumbers/commit/5bed85153ae20cd22f7df11e40631f184573ef1a
 47,,,23766960,,0,23766960,opening,Baseline,SOURCES.md

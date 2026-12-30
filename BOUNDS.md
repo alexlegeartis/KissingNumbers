@@ -50,7 +50,7 @@ Both bounds apply to unrestricted configurations. Select a value for its sources
 | <a id="d42"></a>42 | [1,994,419](records/README.md#42d) | [106,220,632](records/UPPER.md#42d) | 104,226,213 |
 | <a id="d43"></a>43 | [2,947,230](records/README.md#43d) | [150,915,410](records/UPPER.md#43d) | 147,968,180 |
 | <a id="d44"></a>44 | [4,940,980](records/README.md#44d) | [212,696,746](records/UPPER.md#44d) | 207,755,766 |
-| <a id="d45"></a>45 | [7,672,846](records/README.md#45d) | [304,893,999](records/UPPER.md#45d) | 297,221,153 |
+| <a id="d45"></a>45 | [7,672,868](records/README.md#45d) | [304,893,999](records/UPPER.md#45d) | 297,221,131 |
 | <a id="d46"></a>46 | [13,387,797](records/README.md#46d) | [428,863,104](records/UPPER.md#46d) | 415,475,307 |
 | <a id="d47"></a>47 | [23,766,960](records/README.md#47d) | [598,416,563](records/UPPER.md#47d) | 574,649,603 |
 | <a id="d48"></a>48 | [52,416,000](records/README.md#48d) | [834,569,616](records/UPPER.md#48d) | 782,153,616 |
