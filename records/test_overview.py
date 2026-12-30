@@ -55,6 +55,38 @@ class Comparisons(unittest.TestCase):
         self.assertIn("**201,236**<br>[Rustem Takhanov]", self.block)
         self.assertNotIn("Kravatskiy", self.block)
 
+    def test_priority_comes_from_strict_changes(self):
+        # Same displayed dates. The record chain, not tie order, decides priority.
+        def result(n, who):
+            return Entry(n, who, "2026-12-01", "link", "reported", "test")
+
+        old, first = result(110, "A"), result(108, TEAM)
+        outside, match = result(105, "B"), result(105, TEAM)
+        observations = [old, first, outside, match]
+        r = compare([old, first, outside], observations, 105, floor=100)
+        self.assertTrue(r.matched)
+        self.assertFalse(r.project_first)
+        self.assertEqual(r.amounts, {TEAM: 2, "B": 3})
+        r = compare([old, first, match], observations, 105, floor=100)
+        self.assertTrue(r.project_first)
+        self.assertFalse(r.matched)
+        self.assertEqual(r.amounts, {TEAM: 5})
+
+    def test_matches_in_both_columns(self):
+        rows = project_rows()
+        self.assertEqual({d for d, (_, first) in rows.items() if not first}, {26, 27, 28})
+        self.assertTrue(all(current for _, current in project_rows(include_matches=True).values()))
+        lower = self.block.split("## Upper bounds")[0]
+        for d in (18, 26, 27, 28):
+            line = next(s for s in lower.splitlines() if s.startswith(f"| [{d}]("))
+            project, outside = [s.split("<br>")[0] for s in line.split(" | ")[2:4]]
+            first, matched = (project, outside) if d == 18 else (outside, project)
+            self.assertEqual(first, f"**{rows[d][0]:,}**")
+            self.assertEqual(matched, f"{rows[d][0]:,} *matched*")
+            with self.assertRaises(ValueError):
+                project_rows(line.replace(matched, first))
+        self.assertIn("Matched by this project", (HERE / "lower-comparison.svg").read_text())
+
     def test_visible_sources_and_dates(self):
         self.assertNotIn("·", self.block)
         self.assertNotRegex(self.block, r"\bby \d")

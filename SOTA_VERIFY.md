@@ -559,9 +559,10 @@ The [previous 38D certificate](verifications/improved/dim33-38-joint-sign-exchan
 
 25 December 2026 — [A class of 16,462 signed P48p heads](verifications/improved/dim49-59-p48-reassignment/) improves all eleven of [Ma’s 49–59D bounds](common/llmcosolver_20261225.json) by 120 to 48,548 points. [Three layer changes in 89–96D](verifications/improved/dim89-96-heads-and-rows/PROOF.md) improve eight earlier repository bounds. The P48p verifier rechecks the full common class, the signed images and every tail family. The 89–96D verifier checks the changes and inherits old pair bounds. It requires a C++17 compiler.
 
-As of 29 December 2026, `--sota` selects the **70** constructions marked **SOTA**
-in the [results table](README.md#results-and-construction-history) (18D, 25–46D,
-49–71D and 73–96D). The verification notes also cover earlier results.
+As of 30 December 2026, `--sota` selects the **70** constructions that attain the
+current lower bounds in the [results table](README.md#results-and-construction-history)
+(18D, 25–46D, 49–71D and 73–96D). This includes 26–28D, where the project
+matched Rustem Takhanov’s records. Verification covers both original records and matches.
 All 70 registered counts remain in [RESULTS.md](RESULTS.md). The 31D three-octad certificate and the earlier 25–31D variants all reconstruct offline. An optional comparison reads the original public coordinate files to check how each variant differs.
 
 From this repository's root:

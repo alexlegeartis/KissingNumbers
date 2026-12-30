@@ -7,8 +7,10 @@
 <text x="1395.0" y="50.0" fill="#50657d" text-anchor="end" font-size="24">30 December 2026</text>
 <path d="M43.0 73.0L1395.0 73.0" stroke="#142338" stroke-width="1.6"/>
 <text x="43.0" y="111.0" fill="#142338" text-anchor="start" font-size="24" font-weight="bold">Spheres (log scale)</text>
-<circle cx="850.0" cy="103.0" r="5.1" fill="#006c69" stroke="#006c69" stroke-width="2.3"/>
-<text x="867.0" y="111.0" fill="#006c69" text-anchor="start" font-size="22" font-weight="bold">This project</text>
+<circle cx="600.0" cy="103.0" r="5.1" fill="#006c69" stroke="#006c69" stroke-width="2.3"/>
+<text x="617.0" y="111.0" fill="#006c69" text-anchor="start" font-size="22" font-weight="bold">This project</text>
+<circle cx="835.0" cy="103.0" r="5.1" fill="white" stroke="#006c69" stroke-width="2.3"/>
+<text x="852.0" y="111.0" fill="#006c69" text-anchor="start" font-size="22" font-weight="bold">Matched by this project</text>
 <circle cx="1170.0" cy="103.0" r="5.1" fill="#798da0" stroke="#798da0" stroke-width="2.3"/>
 <text x="1187.0" y="111.0" fill="#50657d" text-anchor="start" font-size="22" font-weight="bold">Other bounds</text>
 <text x="86.0" y="691.0" fill="#50657d" text-anchor="end" font-size="21">1</text>
@@ -280,9 +282,9 @@
 <circle cx="403.7" cy="462.5" r="5.1" fill="#798da0" stroke="#798da0" stroke-width="2.3"/>
 <circle cx="417.1" cy="448.0" r="5.1" fill="#798da0" stroke="#798da0" stroke-width="2.3"/>
 <circle cx="430.4" cy="447.9" r="5.1" fill="#006c69" stroke="#006c69" stroke-width="2.3"/>
-<circle cx="443.8" cy="447.5" r="5.1" fill="#006c69" stroke="#006c69" stroke-width="2.3"/>
-<circle cx="457.1" cy="446.7" r="5.1" fill="#006c69" stroke="#006c69" stroke-width="2.3"/>
-<circle cx="470.4" cy="445.4" r="5.1" fill="#006c69" stroke="#006c69" stroke-width="2.3"/>
+<circle cx="443.8" cy="447.5" r="5.1" fill="white" stroke="#006c69" stroke-width="2.3"/>
+<circle cx="457.1" cy="446.7" r="5.1" fill="white" stroke="#006c69" stroke-width="2.3"/>
+<circle cx="470.4" cy="445.4" r="5.1" fill="white" stroke="#006c69" stroke-width="2.3"/>
 <circle cx="483.8" cy="444.7" r="5.1" fill="#006c69" stroke="#006c69" stroke-width="2.3"/>
 <circle cx="497.1" cy="443.4" r="5.1" fill="#006c69" stroke="#006c69" stroke-width="2.3"/>
 <circle cx="510.5" cy="441.3" r="5.1" fill="#006c69" stroke="#006c69" stroke-width="2.3"/>

@@ -10,6 +10,8 @@ The race starts with the [first repository release on 30 August 2026](https://gi
 
 The [main comparisons](../README.md) start a separate count in each dimension just before the first strict project improvement. The [lower](lower-shares.csv) and [upper](upper-shares.csv) exports give each contributor’s share over that interval. Gain compares our best with that starting value. Share counts only the steps credited to us, divided by the entire change through the latest record. The denominators differ from those in the full race below.
 
+The last strict improvement determines whose value appears in bold. A later *matched* result earns zero spheres. In [26D](README.md#26d), Rustem Takhanov reached 201,236 on 8 December. This project matched it on 27 December and retained credit for its earlier 2,520 spheres. In [18D](README.md#18d), this project reached 8,358 first and Kevin Li matched it later.
+
 For example, the [32D](README.md#32d) race begins at 346,432. By the first project increase, Lin had reached 352,320. From there, 79,480 of the 79,528 additional spheres came from this project. A match at 431,840 earned zero.
 
 Each dimension starts at its own opening bound. A valid report of `n` points earns `max(0, n − previous best)` spheres. The next comparison uses the best valid count seen so far, regardless of who posted it. A later improvement leaves earlier credit intact. A tie, a lower result or a withdrawn claim earns zero and leaves the comparison unchanged.

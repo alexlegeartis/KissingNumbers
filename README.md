@@ -4,7 +4,7 @@ A kissing configuration is a set of unit vectors with every pairwise inner produ
 
 [Lower bounds](#lower-bounds) &emsp; [Upper bounds](#upper-bounds) &emsp; [Recent highlights](#recent-updates) &emsp; [History](HISTORY.md) &emsp; [Verification guide](RESEARCH_GUIDE.md) &emsp; [Verification coverage](SOTA_VERIFY.md) &emsp; [Sphere-packing companion](https://github.com/alexlegeartis/SpherePackings)
 
-**Bold values** mark the current record in the reviewed sources. Each dimension links to its full history. The **starting record** is the bound just before this project first improved it, including joint work with H. Cohn and B. Lindow. The two middle columns show the best results on each side, even after a tie or a change of leader. Version numbers identify the cited arXiv revision. Archive dates refer to the evidence we found.
+**Bold** marks the first result in our history to reach the current bound. *Matched* marks a later result at the same value. Each dimension links to its full history. The **starting record** is the bound just before this project first improved it, including joint work with H. Cohn and B. Lindow. The two middle columns show the best results on each side. Version numbers identify the cited arXiv revision. Archive dates refer to the evidence we found.
 
 **Gain** measures the change from the starting record to this project’s best result. **Project share** credits only the spheres added or excluded by strict improvements, divided by the total change from that start to the current record. Matching a record earns zero.
 
@@ -20,7 +20,7 @@ In [25D](records/README.md#25d) the lower bound rose from 197,056 to 197,601. Th
 
 ## Lower bounds
 
-**This project holds the record in all 70 dimensions (including 4 ties)**
+**This project set the current record in 67 of 70 dimensions and matched it in 3.**
 
 [Full history](records/README.md#by-dimension) &emsp; [CSV](records/chronology.csv) &emsp; [Contributors](records/README.md#spheres-added) &emsp; [Shares by dimension](records/lower-shares.csv)
 
@@ -30,11 +30,11 @@ Dates marked *inputs* refer to the ingredients of a derived construction. In [96
 
 | n | Starting record | This project | Best external | Gain | Project share<br>Spheres added |
 |--:|:--|:--|:--|--:|--:|
-| [18](records/README.md#18d) | 7,654<br>[Cohn & Li v1](https://arxiv.org/pdf/2411.04916v1)<br>7 Nov 2024 | **8,358**<br>[BW16](verifications/improved/dim18-bent-hexagon/)<br>17 Sep 2026 | **8,358**<br>[Kevin Li](https://github.com/Felpix-Studios/kissing-number/blob/7f472ecd9af7e529d55b330039438f09f81fd2c6/README.md)<br>15 Oct 2026 | 9.197805% | 100%<br>704 |
+| [18](records/README.md#18d) | 7,654<br>[Cohn & Li v1](https://arxiv.org/pdf/2411.04916v1)<br>7 Nov 2024 | **8,358**<br>[BW16](verifications/improved/dim18-bent-hexagon/)<br>17 Sep 2026 | 8,358 *matched*<br>[Kevin Li](https://github.com/Felpix-Studios/kissing-number/blob/7f472ecd9af7e529d55b330039438f09f81fd2c6/README.md)<br>15 Oct 2026 | 9.197805% | 100%<br>704 |
 | [25](records/README.md#25d) | 197,056<br>[Ma et al., PackingStar v1](https://arxiv.org/pdf/2511.13391v1#page=6)<br>17 Nov 2025 | **197,601**<br>[Orbit replacement on the Leech shell](verifications/improved/dim25-orbit-replacement/)<br>28 Dec 2026 | 197,600<br>[S. Ma (LLMCoSolver)](https://github.com/seanmamasde/llmcosolver/blob/2d4f6188f254d92d7dce4a47151230ec098d0829/examples/gemma4_kissing/README.md)<br>24 Dec 2026 | 0.276571% | 96.697248%<br>527 |
-| [26](records/README.md#26d) | 198,550<br>[Ma et al., PackingStar v1](https://arxiv.org/pdf/2511.13391v1#page=6)<br>17 Nov 2025 | **201,236**<br>[Guard exchanges and independent heights](verifications/improved/dim25-31-leech-recombinations/)<br>27 Dec 2026 | **201,236**<br>[Rustem Takhanov](https://github.com/k-nic/KissingNumbers/blob/fde032ddd235aa146bfc1ad37e8f46ba8250c08c/version3/README.md)<br>8 Dec 2026 | 1.352808% | 93.819806%<br>2,520 |
-| [27](records/README.md#27d) | 200,044<br>[Ma et al., PackingStar v1](https://arxiv.org/pdf/2511.13391v1#page=6)<br>17 Nov 2025 | **210,108**<br>[Head exchanges and signed components](verifications/improved/dim25-31-leech-recombinations/)<br>27 Dec 2026 | **210,108**<br>[Rustem Takhanov](https://github.com/k-nic/KissingNumbers/blob/dadcb2940f7c3c3bd478b0543931d3eef9f4bd65/version1/README.md)<br>17 Nov 2026 | 5.030893% | 94.485294%<br>9,509 |
-| [28](records/README.md#28d) | 204,520<br>[Ma et al., PackingStar v1](https://arxiv.org/pdf/2511.13391v1#page=6)<br>17 Nov 2025 | **225,072**<br>[Signed exchanges and eight movable points](verifications/improved/dim25-31-leech-recombinations/)<br>27 Dec 2026 | **225,072**<br>[Rustem Takhanov](https://github.com/k-nic/KissingNumbers/blob/4d5d41f36788a476bc7b8314aab6ef46b98d24c1/version4/README.md)<br>12 Dec 2026 | 10.048895% | 64.295446%<br>13,214 |
+| [26](records/README.md#26d) | 198,550<br>[Ma et al., PackingStar v1](https://arxiv.org/pdf/2511.13391v1#page=6)<br>17 Nov 2025 | 201,236 *matched*<br>[Guard exchanges and independent heights](verifications/improved/dim25-31-leech-recombinations/)<br>27 Dec 2026 | **201,236**<br>[Rustem Takhanov](https://github.com/k-nic/KissingNumbers/blob/fde032ddd235aa146bfc1ad37e8f46ba8250c08c/version3/README.md)<br>8 Dec 2026 | 1.352808% | 93.819806%<br>2,520 |
+| [27](records/README.md#27d) | 200,044<br>[Ma et al., PackingStar v1](https://arxiv.org/pdf/2511.13391v1#page=6)<br>17 Nov 2025 | 210,108 *matched*<br>[Head exchanges and signed components](verifications/improved/dim25-31-leech-recombinations/)<br>27 Dec 2026 | **210,108**<br>[Rustem Takhanov](https://github.com/k-nic/KissingNumbers/blob/dadcb2940f7c3c3bd478b0543931d3eef9f4bd65/version1/README.md)<br>17 Nov 2026 | 5.030893% | 94.485294%<br>9,509 |
+| [28](records/README.md#28d) | 204,520<br>[Ma et al., PackingStar v1](https://arxiv.org/pdf/2511.13391v1#page=6)<br>17 Nov 2025 | 225,072 *matched*<br>[Signed exchanges and eight movable points](verifications/improved/dim25-31-leech-recombinations/)<br>27 Dec 2026 | **225,072**<br>[Rustem Takhanov](https://github.com/k-nic/KissingNumbers/blob/4d5d41f36788a476bc7b8314aab6ef46b98d24c1/version4/README.md)<br>12 Dec 2026 | 10.048895% | 64.295446%<br>13,214 |
 | [29](records/README.md#29d) | 209,496<br>[Ma et al., PackingStar v1](https://arxiv.org/pdf/2511.13391v1#page=6)<br>17 Nov 2025 | **232,936**<br>[Sign orbits in a 13-dimensional section](verifications/improved/dim29-sign-orbits/)<br>28 Dec 2026 | 232,932<br>[Rustem Takhanov](https://github.com/k-nic/KissingNumbers/blob/c532a4d478076fa2c3eabc0fdc120cc8911d8343/version7/README.md)<br>23 Dec 2026 | 11.188758% | 71.386519%<br>16,733 |
 | [30](records/README.md#30d) | 220,440<br>[Ma et al., PackingStar v1](https://arxiv.org/pdf/2511.13391v1#page=6)<br>17 Nov 2025 | **249,860**<br>[Joint exchange and antipodal completion](verifications/improved/dim30-antipodal-exchange/)<br>28 Dec 2026 | 249,856<br>[Rustem Takhanov](https://github.com/k-nic/KissingNumbers/blob/9478341e6dc8777b125f2e775f434b6d917e3d46/version6/README.md)<br>22 Dec 2026 | 13.346035% | 60.747791%<br>17,872 |
 | [31](records/README.md#31d) | 238,350<br>[Ma et al., PackingStar v2](https://arxiv.org/pdf/2511.13391v2#page=7)<br>21 Jan 2026 | **277,618**<br>[Signed cycles in the E7 section](verifications/improved/dim31-35-e8-signed-cycles/)<br>29 Dec 2026 | 277,606<br>[Y. Yu (LoopOPT)](https://github.com/YUYING07/LoopOPT/blob/2b988c1d7127a49767b2a64466d7b45f3e04d2b1/assets/kissing-numbers/comparison.md)<br>29 Dec 2026 | 16.474932% | 74.248752%<br>29,156 |
@@ -107,7 +107,7 @@ Dates marked *inputs* refer to the ingredients of a derived construction. In [96
 
 ## Upper bounds
 
-**This project holds the record in all 87 dimensions**
+**This project set the current record in all 87 dimensions.**
 
 [Full history](records/UPPER.md#by-dimension) &emsp; [CSV](records/upper-chronology.csv) &emsp; [Contributors](records/UPPER.md#spheres-excluded) &emsp; [Shares by dimension](records/upper-shares.csv)
 
@@ -241,7 +241,7 @@ For the lower bounds and construction registry, run the following commands from 
 ```bash
 python common/check_cohn.py       # dated table, registry and README comparison
 python audit.py --repository-only  # registry and repository consistency
-python run_all.py --sota           # replay constructions marked SOTA
+python run_all.py --sota           # replay current constructions, including matches
 ```
 
 These commands have different verification scopes. See [coverage and inherited inputs](SOTA_VERIFY.md), [full reproduction instructions](RESEARCH_GUIDE.md#reproducing-everything), and [requirements](RESEARCH_GUIDE.md#reproducing-everything). Use `--skip-paper` for the documented deferred-manuscript workflow; do not interpret a quick audit as a complete geometric replay.

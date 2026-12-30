@@ -62,11 +62,23 @@ class Comparison:
     previous: Entry
     result: Entry
     external: Entry | None
-    latest: int
+    record: Entry
     amounts: dict[str, int]
     percent: Decimal
     gap: Decimal | None
     other_ties: tuple[Entry, ...]
+
+    @property
+    def latest(self):
+        return self.record.value
+
+    @property
+    def project_first(self):
+        return self.record.who == TEAM
+
+    @property
+    def matched(self):
+        return not self.project_first and self.result.value == self.latest
 
     @property
     def shares(self):
@@ -108,7 +120,9 @@ def compare(records, observations, latest, floor=None):
         raise ValueError("Contributions do not reconcile")
     gain = Decimal(100)*direction*(project.value-old.value)
     gap = gain/(old.value-floor) if floor is not None else None
-    return Comparison(old, project, other, latest, dict(amounts), gain/old.value, gap, tuple(tied.values()))
+    # The last strict change establishes priority, even if a later report
+    # has the same value or both dates display the same calendar day.
+    return Comparison(old, project, other, records[-1], dict(amounts), gain/old.value, gap, tuple(tied.values()))
 
 
 def lower_rows(past, history, latest):
@@ -163,7 +177,9 @@ def percent(p):
 def table_row(d, r, upper, lower, links):
     def value(e):
         v = f"{e.value:,}"
-        return f"**{v}**" if e.value == r.latest else v
+        if e.value != r.latest:
+            return v
+        return f"**{v}**" if e.who == r.record.who else f"{v} *matched*"
 
     def cited(e):
         if e.kind == "cutoff":
@@ -215,10 +231,10 @@ def section(name, rows, lower, links):
     anchor = "unrestricted-records" if upper else "results-and-construction-history"
     page = "UPPER" if upper else "README"
     verb = "excluded" if upper else "added"
-    count = sum(r.latest == r.result.value for r in rows.values())
-    tied = sum(bool(r.external and r.latest == r.result.value == r.external.value) for r in rows.values())
+    count = sum(r.project_first for r in rows.values())
+    matched = sum(r.matched for r in rows.values())
     coverage = f"all {count}" if count == len(rows) else f"{count} of {len(rows)}"
-    ties = f" (including {tied} ties)" if tied else ""
+    matches = f" and matched it in {matched}" if matched else ""
     if upper:
         note = ("Only reductions of at least one sphere count. **Gap closed** divides the project’s "
                 "reduction by the difference between the starting upper bound and the current lower "
@@ -236,7 +252,7 @@ def section(name, rows, lower, links):
                 "retain the original baselines, methods and record periods.")
     stem = "upper-chronology" if upper else "chronology"
     out = [f'<a id="{anchor}"></a>', "", f"## {name.title()} bounds", "",
-           f"**This project holds the record in {coverage} dimensions{ties}**", "",
+           f"**This project set the current record in {coverage} dimensions{matches}.**", "",
            f"[Full history](records/{page}.md#by-dimension) &emsp; [CSV](records/{stem}.csv) &emsp; "
            f"[Contributors](records/{page}.md#spheres-{verb}) &emsp; [Shares by dimension](records/{name}-shares.csv)",
            "", note, "",

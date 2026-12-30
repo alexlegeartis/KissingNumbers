@@ -8,7 +8,7 @@
     python run_all.py --only dim31 # just the jobs whose label or command matches
     python run_all.py --skip-paper --repository-only # leave the manuscript snapshot alone
 
-    python run_all.py --sota --quick # short replays for the results labelled SOTA in README.md
+    python run_all.py --sota --quick # short replays for current bounds, including matches
     python run_all.py --sota         # also replay the slow coset and binary-code checks
 
 The SOTA profile omits historical constructions, searches and manuscript checks. Its
@@ -1047,13 +1047,13 @@ def _sota_records():
             registry[dimension] = (value, package.group(1))
     from common.readme_bounds import project_rows
     records = {}
-    rows = project_rows()
+    rows = project_rows(include_matches=True)
     if rows.keys() != registry.keys():
         raise ValueError('README and verification registry dimensions differ')
-    for dimension, (value, leading) in rows.items():
+    for dimension, (value, current) in rows.items():
         if registry[dimension][0] != value:
             raise ValueError('SOTA/registry mismatch in dimension %d' % dimension)
-        if leading:
+        if current:
             records[dimension] = registry[dimension]
     if not records:
         raise ValueError('README.md contains no recognised SOTA rows')
@@ -1348,7 +1348,7 @@ def _sota_coverage(jobs, results=None):
         verdicts = {lab: verdict for verdict, lab, _ in results}
         audit_label = next(lab for lab, d, argv, _, _ in JOBS if d == HERE and argv == ['audit.py'])
         common_label = next(lab for lab, d, argv, _, _ in JOBS if os.path.basename(d) == 'common' and argv == ['capalgebra.py'])
-    print('\nVerification scope for %d results labelled SOTA in README.md:' % len(records))
+    print('\nVerification scope for %d current constructions in README.md (including matches)' % len(records))
     for package, dimensions, commands, scope in groups:
         states = []
         for command in commands:

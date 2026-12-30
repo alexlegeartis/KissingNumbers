@@ -12,7 +12,7 @@ def draw(name, rows, latest, day):
     upper = name == "upper"
     color = RED if upper else TEAL
     change = "reduction" if upper else "increase"
-    ranking = sorted(rows, key=lambda d: -rows[d].percent)
+    ranking = sorted((d for d, r in rows.items() if not r.matched), key=lambda d: -rows[d].percent)
     title = f"Kissing number {name} bounds in dimensions 1–96"
     svg = [
         '<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="CANVAS" viewBox="0 0 1440 CANVAS" '
@@ -38,8 +38,8 @@ def draw(name, rows, latest, day):
         svg.append(f'<rect x="{x}" y="{y}" width="{width:.2f}" height="{height}" fill="{fill}"/>')
 
     def dot(x, y, style):
-        ink = "#798da0" if style == "other" else color
-        fill = "white" if style == "later" else ink
+        ink = "#798da0" if style in {"other", "later"} else color
+        fill = "white" if style in {"matched", "later"} else ink
         svg.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="5.1" fill="{fill}" '
                    f'stroke="{ink}" stroke-width="2.3"/>')
 
@@ -55,13 +55,18 @@ def draw(name, rows, latest, day):
     text(1395, 50, day.strftime("%d %B %Y"), 24, SLATE, "end")
     line(43, 73, 1395, 73, INK, 1.6)
     text(43, 111, "Spheres (log scale)", 24, bold=True)
-    keys = [("leading", "This project"), ("later", "Later result by others"), ("other", "Other bounds")]
-    if all(r.result.value == r.latest for r in rows.values()):
-        keys.pop(1)
-    positions = (600, 835, 1170) if len(keys) == 3 else (850, 1170)
+    styles = {d: "leading" if r.project_first else "matched" if r.matched else "later"
+              for d, r in rows.items()}
+    keys = [("leading", "This project")]
+    if "matched" in styles.values():
+        keys.append(("matched", "Matched by this project"))
+    if "later" in styles.values():
+        keys.append(("later", "Later result by others"))
+    keys.append(("other", "Other bounds"))
+    positions = {2: (850, 1170), 3: (600, 835, 1170), 4: (340, 540, 860, 1170)}[len(keys)]
     for pos, (style, label) in zip(positions, keys, strict=True):
         dot(pos, 103, style)
-        text(pos+17, 111, label, 22, SLATE if style == "other" else color, bold=True)
+        text(pos+17, 111, label, 22, SLATE if style in {"other", "later"} else color, bold=True)
 
     for k in range(0, 17 if upper else 13, 2):
         v = 684 - scale*k
@@ -80,8 +85,7 @@ def draw(name, rows, latest, day):
         if d > 1:
             line(x(d-1), y(d-1), x(d), y(d), LINE, 2.4)
     for d in DIMENSIONS:
-        style = "other" if d not in rows else "leading" if rows[d].result.value == rows[d].latest else "later"
-        dot(x(d), y(d), style)
+        dot(x(d), y(d), styles.get(d, "other"))
 
     for d, dx, dy in [(8, 23, 55), (24, 35, 54), (48, -32, -53), (72, -35, -53), (96, -40, 67)]:
         line(x(d), y(d)+(9 if dy > 0 else -9), x(d)+dx, y(d)+dy+(-22 if dy > 0 else 8))
