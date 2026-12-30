@@ -16,8 +16,9 @@ authors:
       MIRIAI (Moscow Independent Research Institute of Artificial
       Intelligence), Moscow, Russia
 repository-code: "https://github.com/alexlegeartis/KissingNumbers"
-url: "https://github.com/alexlegeartis/KissingNumbers"
+url: "https://github.com/alexlegeartis/KissingNumbers/tree/30a85dfe7efc03e360b5154d5800534cf43e33ad"
 version: "2026.12.31"
+commit: "30a85dfe7efc03e360b5154d5800534cf43e33ad"
 date-released: "2026-12-31"
 license: MIT
 keywords:

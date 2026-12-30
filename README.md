@@ -402,7 +402,7 @@ The project is available under the [MIT licence](LICENSE). For the constructions
 upper-bound certificates, tables or verification code, cite the snapshot you used.
 GitHub uses [CITATION.cff](CITATION.cff) for “Cite this repository”. A [BibTeX entry](CITATION.bib) is also available.
 
-> A. Kravatskiy. *Low-Hanging Spheres I: New Lower and Upper Bounds on Kissing Numbers Obtained by Frontier AI Models*. Version 2026.12.31, 31 December 2026. [GitHub](https://github.com/alexlegeartis/KissingNumbers).
+> A. Kravatskiy. *Low-Hanging Spheres I: New Lower and Upper Bounds on Kissing Numbers Obtained by Frontier AI Models*. Version 2026.12.31, 31 December 2026. [GitHub, commit `30a85df`](https://github.com/alexlegeartis/KissingNumbers/tree/30a85dfe7efc03e360b5154d5800534cf43e33ad).
 
 For an individual bound, cite the commit containing its [construction](verifications/README.md)
 or [upper-bound certificate](upper_bounds/README.md). For results by other authors,
