@@ -407,11 +407,20 @@ or [upper-bound certificate](upper_bounds/README.md). For results by other autho
 follow the links in the [table for dimensions 1–96](BOUNDS.md) to the original sources.
 The [manuscript](paper/kissing46.pdf) covers [an earlier set of lower bounds](common/manuscript_scope.json).
 
-The author worked with **Claude Code** (Anthropic), **ChatGPT Pro (GPT 6)** and
-**Astra & Sol 6.1 in Codex** to develop the constructions and upper-bound proofs,
-write the verification code and prepare the documentation. The [reproduction guide](REPRODUCIBILITY.md)
-explains how to check both kinds of bounds. [KNOWLEDGE.md](KNOWLEDGE.md) records
-the research process, including approaches that failed.
+### AI-assisted development
+
+**Claude Opus 5** (Anthropic) found an early 27D construction in a conversation
+with the author. The author also used **Claude Code** to develop lower bounds.
+See [“Use of AI assistance” in the manuscript, p. 51](paper/kissing46.pdf#page=51).
+
+The author worked with **ChatGPT Pro (GPT-6)** and **OpenAI Codex** to search
+for kissing configurations, derive upper bounds, write verification code and
+document the results. The Codex models included **Astra 6**, **Astra 6.2**,
+**Astra 6.3**, **Sol 6.1** and **Sol 6.2**.
+
+The [reproduction guide](REPRODUCIBILITY.md) explains how to check both kinds
+of bounds. [KNOWLEDGE.md](KNOWLEDGE.md) records the research process, including
+approaches that failed.
 
 Alexey Kravatskiy, MIRIAI (Moscow Independent Research Institute of Artificial Intelligence),
 Moscow, Russia. [kravatskii.a@miriai.org](mailto:kravatskii.a@miriai.org)
