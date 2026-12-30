@@ -6,7 +6,7 @@ Each dimension traces the earlier constructions and the 2026 race in one table. 
 
 ## Spheres added
 
-From 30 August 2026 through 30 December 2026, the sources below record **1,252 increases** in **72 dimensions**. Each new record earns just the difference from the best earlier bound in that dimension. For example, going from 197,586 to 197,601 in [25D](#25d) earned **one** sphere because Ma had already reached 197,600.
+From 30 August 2026 through 30 December 2026, the sources below record **1,255 increases** in **72 dimensions**. Each new record earns just the difference from the best earlier bound in that dimension. For example, going from 197,586 to 197,601 in [25D](#25d) earned **one** sphere because Ma had already reached 197,600.
 
 [Race events (CSV)](events.csv) &emsp; [Attribution and sources](SOURCES.md) &emsp; [Update instructions](SOURCES.md#updating-the-history) &emsp; [Current constructions](../README.md#results-and-construction-history)
 
@@ -14,7 +14,7 @@ This project includes the joint work with H. Cohn and B. Lindow in 25–31D. The
 
 | Contributor or team | 9–48D | 49–96D | Total | Dimensions | Increases |
 |:--|--:|--:|--:|--:|--:|
-| This project | 3,877,025 | 277,059,181,734 | **277,063,058,759** | 70 | 1,088 |
+| This project | 3,879,189 | 277,059,181,734 | **277,063,060,923** | 70 | 1,091 |
 | S. Ma (LLMCoSolver) | 19,301 | 549,486 | **568,787** | 22 | 22 |
 | Hyeongbin Park | 156,988 | 0 | **156,988** | 6 | 6 |
 | Chance Kremer | 63,850 | 0 | **63,850** | 11 | 15 |
@@ -35,7 +35,7 @@ This project includes the joint work with H. Cohn and B. Lindow in 25–31D. The
 | Takhanov & Yun | 93 | 0 | **93** | 5 | 5 |
 | Ben Lindow | 57 | 0 | **57** | 1 | 1 |
 | David Shan | 8 | 0 | **8** | 1 | 1 |
-| **All** | **4,248,113** | **277,059,737,273** | **277,063,985,386** | | **1,252** |
+| **All** | **4,250,277** | **277,059,737,273** | **277,063,987,550** | | **1,255** |
 
 ## By dimension
 
@@ -78,10 +78,10 @@ Choose a dimension for its complete sequence in this archive. Opening means the 
 | [33](#33d) | 362,048 | 442,810 | +80,762 | +22.307% | This project |
 | [34](#34d) | 381,124 | 457,348 | +76,224 | +20.000% | This project |
 | [35](#35d) | 409,548 | 486,996 | +77,448 | +18.911% | This project |
-| [36](#36d) | 484,568 | 547,416 | +62,848 | +12.970% | This project |
-| [37](#37d) | 496,232 | 601,356 | +105,124 | +21.184% | This project |
+| [36](#36d) | 484,568 | 547,720 | +63,152 | +13.033% | This project |
+| [37](#37d) | 496,232 | 602,192 | +105,960 | +21.353% | This project |
 | [38](#38d) | 566,652 | 775,548 | +208,896 | +36.865% | This project |
-| [39](#39d) | 755,988 | 1,016,212 | +260,224 | +34.422% | This project |
+| [39](#39d) | 755,988 | 1,017,236 | +261,248 | +34.557% | This project |
 | [40](#40d) | 1,092,000 | 1,355,696 | +263,696 | +24.148% | This project |
 | [41](#41d) | 1,324,472 | 1,460,172 | +135,700 | +10.246% | This project |
 | [42](#42d) | 1,792,386 | 1,994,419 | +202,033 | +11.272% | This project |
@@ -1088,9 +1088,9 @@ The [historical guide](CHRONOLOGY.md) distinguishes construction dates, publicat
 
 ### 36D
 
-**τ(36) ≥ 547,416**
+**τ(36) ≥ 547,720**
 
-**Race contributions**  This project **+31,806**, Hyeongbin Park **+18,797**, Chance Kremer **+10,240**, Philip Carder **+981**, S. Ma (LLMCoSolver) **+832**, Yang et al. **+192**
+**Race contributions**  This project **+32,110**, Hyeongbin Park **+18,797**, Chance Kremer **+10,240**, Philip Carder **+981**, S. Ma (LLMCoSolver) **+832**, Yang et al. **+192**
 
 | Date | Construction or contributor | Previous | New bound | Increase | Source |
 |:--|:--|--:|--:|--:|:--|
@@ -1132,6 +1132,7 @@ The [historical guide](CHRONOLOGY.md) distinguishes construction dates, publicat
 | 2026-12-29 | Alexey Kravatskiy | 546,456 | 546,904 | **+448** | [542b0c14][] |
 | 2026-12-29 | Alexey Kravatskiy | 546,904 | 547,288 | **+384** | [762e5f31][] |
 | 2026-12-29 | Alexey Kravatskiy | 547,288 | 547,416 | **+128** | [fcad4706][] |
+| 2026-12-30 | Alexey Kravatskiy | 547,416 | 547,720 | **+304** | [d375aeda][] |
 
 **Other early comparisons with no increase**  [Conway & Sloane tables (1999), 274,944](CHRONOLOGY.md#qext)
 
@@ -1139,9 +1140,9 @@ The [historical guide](CHRONOLOGY.md) distinguishes construction dates, publicat
 
 ### 37D
 
-**τ(37) ≥ 601,356**
+**τ(37) ≥ 602,192**
 
-**Race contributions**  This project **+51,574**, Chance Kremer **+32,188**, Hyeongbin Park **+15,050**, Yang et al. **+1,792**, Qihong Lin **+1,792**, Philip Carder **+1,600**, S. Ma (LLMCoSolver) **+928**, Antoine Olivier **+192**, David Shan **+8**
+**Race contributions**  This project **+52,410**, Chance Kremer **+32,188**, Hyeongbin Park **+15,050**, Yang et al. **+1,792**, Qihong Lin **+1,792**, Philip Carder **+1,600**, S. Ma (LLMCoSolver) **+928**, Antoine Olivier **+192**, David Shan **+8**
 
 | Date | Construction or contributor | Previous | New bound | Increase | Source |
 |:--|:--|--:|--:|--:|:--|
@@ -1185,6 +1186,7 @@ The [historical guide](CHRONOLOGY.md) distinguishes construction dates, publicat
 | 2026-12-26 | Alexey Kravatskiy | 599,636 | 600,728 | **+1,092** | [c6cfb1eb][] |
 | 2026-12-26 | Alexey Kravatskiy | 600,728 | 601,108 | **+380** | [c69e8e54][] |
 | 2026-12-27 | Alexey Kravatskiy | 601,108 | 601,356 | **+248** | [8d6f714a][] |
+| 2026-12-30 | Alexey Kravatskiy | 601,356 | 602,192 | **+836** | [d375aeda][] |
 
 **Other early comparisons with no increase**  [Conway & Sloane tables (1999), 284,160](CHRONOLOGY.md#qext)
 
@@ -1247,9 +1249,9 @@ The [historical guide](CHRONOLOGY.md) distinguishes construction dates, publicat
 
 ### 39D
 
-**τ(39) ≥ 1,016,212**
+**τ(39) ≥ 1,017,236**
 
-**Race contributions**  This project **+240,904**, Yang et al. **+7,552**, S. Ma (LLMCoSolver) **+6,516**, Qihong Lin **+5,248**, Philip Carder **+4**
+**Race contributions**  This project **+241,928**, Yang et al. **+7,552**, S. Ma (LLMCoSolver) **+6,516**, Qihong Lin **+5,248**, Philip Carder **+4**
 
 | Date | Construction or contributor | Previous | New bound | Increase | Source |
 |:--|:--|--:|--:|--:|:--|
@@ -1287,6 +1289,7 @@ The [historical guide](CHRONOLOGY.md) distinguishes construction dates, publicat
 | 2026-12-27 | Alexey Kravatskiy | 885,964 | 950,676 | **+64,712** | [9749fea8][] |
 | 2026-12-27 | Alexey Kravatskiy | 950,676 | 951,700 | **+1,024** | [8d6f714a][] |
 | 2026-12-29 | Alexey Kravatskiy | 951,700 | 1,016,212 | **+64,512** | [1d3ddab7][] |
+| 2026-12-30 | Alexey Kravatskiy | 1,016,212 | 1,017,236 | **+1,024** | [d375aeda][] |
 
 **Other early comparisons with no increase**  [Conway & Sloane tables (1999), 333,696](CHRONOLOGY.md#qext)
 
@@ -3677,6 +3680,7 @@ The [2001 conditional count](CHRONOLOGY.md#chua) became applicable in 2010. The 
 [cfea9797]: https://github.com/alexlegeartis/KissingNumbers/commit/cfea979701c547454298f3b13a61b198f4ffc60b "2026-11-04 22:32:31 MSK — Discover and certify algebraic completions in 27D and 31D"
 [d21336d4]: https://github.com/alexlegeartis/KissingNumbers/commit/d21336d488b917059c216632f10f6630d434a65c "2026-11-28 01:25:24 MSK — Refresh November 28 comparisons and certify new 94D–96D layers"
 [d24da3f7]: https://github.com/alexlegeartis/KissingNumbers/commit/d24da3f78b65d26e7e697f47057cbcfb8aac5922 "2026-11-23 17:19:34 MSK — Add exact Delsarte–Goethals spike layers in 60D and 61D"
+[d375aeda]: https://github.com/alexlegeartis/KissingNumbers/commit/d375aeda10c47f1f0d0ca03c50b856b82865ff1b "2026-12-30 15:25:13 MSK — Raise the 36D, 37D and 39D kissing bounds and center the 38D QR48 construction"
 [d400b55e]: https://github.com/alexlegeartis/KissingNumbers/commit/d400b55e7e015cb08e62d1518d987c5031397c8e "2026-11-22 07:23:02 MSK — Improve 65–67D kissing lower bounds with exterior BCH caps"
 [d4049249]: https://github.com/alexlegeartis/KissingNumbers/commit/d404924970822c60e81cf617733ab579e78e4c25 "2026-11-17 13:04:50 MSK — Add audited three-crosspolytope-alphabet kissing bounds in dimensions 93 through 96"
 [d4c7815d]: https://github.com/alexlegeartis/KissingNumbers/commit/d4c7815d8be6db7b491385326bb6010f4afcbef1 "2026-10-25 14:25:40 MSK — Update 26D, 27D and high-dimensional records and manuscript"

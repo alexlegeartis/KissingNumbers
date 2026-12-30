@@ -63,10 +63,10 @@ The second column links to the earliest direct source located for each dimension
 | [33D](README.md#33d) | [Conway & Sloane tables](#qext)<br>Documented 1999 | 362,048 | [**442,810**](README.md#33d) |
 | [34D](README.md#34d) | [Conway & Sloane tables](#qext)<br>Documented 1999 | 381,124 | [**457,348**](README.md#34d) |
 | [35D](README.md#35d) | [Conway & Sloane tables](#qext)<br>Documented 1999 | 409,548 | [**486,996**](README.md#35d) |
-| [36D](README.md#36d) | [Leech & Sloane](#ls71)<br>1971 | 484,568 | [**547,416**](README.md#36d) |
-| [37D](README.md#37d) | [Conway & Sloane tables](#qext)<br>Documented 1999 | 496,232 | [**601,356**](README.md#37d) |
+| [36D](README.md#36d) | [Leech & Sloane](#ls71)<br>1971 | 484,568 | [**547,720**](README.md#36d) |
+| [37D](README.md#37d) | [Conway & Sloane tables](#qext)<br>Documented 1999 | 496,232 | [**602,192**](README.md#37d) |
 | [38D](README.md#38d) | [Conway & Sloane tables](#qext)<br>Documented 1999 | 566,652 | [**775,548**](README.md#38d) |
-| [39D](README.md#39d) | [Conway & Sloane tables](#qext)<br>Documented 1999 | 755,988 | [**1,016,212**](README.md#39d) |
+| [39D](README.md#39d) | [Conway & Sloane tables](#qext)<br>Documented 1999 | 755,988 | [**1,017,236**](README.md#39d) |
 | [40D](README.md#40d) | [Leech & Sloane](#ls71)<br>1971 | 1,092,000 | [**1,355,696**](README.md#40d) |
 | [41D](README.md#41d) | [Cohn / Brouwer tables](#codes)<br>Documented 2026-08-26 | 1,324,472 | [**1,460,172**](README.md#41d) |
 | [42D](README.md#42d) | [G. J. Flores’s table](#f42)<br>Documented 2010 | 1,792,386 | [**1,994,419**](README.md#42d) |

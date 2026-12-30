@@ -343,6 +343,7 @@ dimension,when_msk,credit,count,previous_best,added,best,status,reference,source
 36,2026-12-29 11:56:12,Alexey Kravatskiy,546904,546456,448,546904,record,542b0c14,https://github.com/alexlegeartis/KissingNumbers/commit/542b0c14fb975c59ae6a5799a64b87df2d69e887
 36,2026-12-29 12:38:38,Alexey Kravatskiy,547288,546904,384,547288,record,762e5f31,https://github.com/alexlegeartis/KissingNumbers/commit/762e5f310f1e78264a707dfb2569b141d9c0a32d
 36,2026-12-29 12:57:54,Alexey Kravatskiy,547416,547288,128,547416,record,fcad4706,https://github.com/alexlegeartis/KissingNumbers/commit/fcad47064b5db2695f85beaeec0aae2c003cdb5a
+36,2026-12-30 15:25:13,Alexey Kravatskiy,547720,547416,304,547720,record,d375aeda,https://github.com/alexlegeartis/KissingNumbers/commit/d375aeda10c47f1f0d0ca03c50b856b82865ff1b
 37,,,496232,,0,496232,opening,Baseline,SOURCES.md
 37,2026-09-28,Yang et al.,498024,496232,1792,498024,record,Table 1,https://arxiv.org/html/2609.35051v1#S1.T1
 37,2026-10-22 07:02:53,Qihong Lin,499816,498024,1792,499816,record,Octads,https://github.com/QH-Lin/kissing-numbers-33-39/blob/57924f852d37d703493110cb7d24091d336c1037/README.md
@@ -371,6 +372,7 @@ dimension,when_msk,credit,count,previous_best,added,best,status,reference,source
 37,2026-12-26 14:32:00,Alexey Kravatskiy,600728,599636,1092,600728,record,c6cfb1eb,https://github.com/alexlegeartis/KissingNumbers/commit/c6cfb1ebf82103817e7bca361462e238772bc8bb
 37,2026-12-26 14:49:47,Alexey Kravatskiy,601108,600728,380,601108,record,c69e8e54,https://github.com/alexlegeartis/KissingNumbers/commit/c69e8e54749c292e9db4447169a82c7229c5c1a1
 37,2026-12-27 11:12:18,Alexey Kravatskiy,601356,601108,248,601356,record,8d6f714a,https://github.com/alexlegeartis/KissingNumbers/commit/8d6f714ab2d517e90a9d94f7ca66b196d0c9bb67
+37,2026-12-30 15:25:13,Alexey Kravatskiy,602192,601356,836,602192,record,d375aeda,https://github.com/alexlegeartis/KissingNumbers/commit/d375aeda10c47f1f0d0ca03c50b856b82865ff1b
 38,,,566652,,0,566652,opening,Baseline,SOURCES.md
 38,2026-08-30,Alexey Kravatskiy,570236,566652,3584,570236,record,ERS layers,../verifications/superseded/dim38-ers-constant-weight/
 38,2026-08-30 18:33:02,Alexey Kravatskiy,591612,570236,21376,591612,record,75a40472,https://github.com/alexlegeartis/KissingNumbers/commit/75a4047263135c4b4a84b9dd58c4bbbbf03177bd
@@ -427,6 +429,7 @@ dimension,when_msk,credit,count,previous_best,added,best,status,reference,source
 39,2026-12-27 10:23:33,Alexey Kravatskiy,950676,885964,64712,950676,record,9749fea8,https://github.com/alexlegeartis/KissingNumbers/commit/9749fea85cc0c82f93b04a833970a633cf743e42
 39,2026-12-27 11:12:18,Alexey Kravatskiy,951700,950676,1024,951700,record,8d6f714a,https://github.com/alexlegeartis/KissingNumbers/commit/8d6f714ab2d517e90a9d94f7ca66b196d0c9bb67
 39,2026-12-29 13:58:05,Alexey Kravatskiy,1016212,951700,64512,1016212,record,1d3ddab7,https://github.com/alexlegeartis/KissingNumbers/commit/1d3ddab71d5462f788bbeb560689eb9319d8a109
+39,2026-12-30 15:25:13,Alexey Kravatskiy,1017236,1016212,1024,1017236,record,d375aeda,https://github.com/alexlegeartis/KissingNumbers/commit/d375aeda10c47f1f0d0ca03c50b856b82865ff1b
 40,,,1092000,,0,1092000,opening,Baseline,SOURCES.md
 40,2026-10-26 01:37:58,Alexey Kravatskiy,1126314,1092000,34314,1126314,record,927dd0c0,https://github.com/alexlegeartis/KissingNumbers/commit/927dd0c0d6776eee13d9e034b49729864e7753e6
 40,2026-11-20 17:09:15,Alexey Kravatskiy,1126322,1126314,8,1126322,record,b709e39e,https://github.com/alexlegeartis/KissingNumbers/commit/b709e39e0a7c2295ccc4a2caf0077772a31a88d7

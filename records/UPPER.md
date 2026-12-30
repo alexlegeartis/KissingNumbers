@@ -83,10 +83,10 @@ Choose a dimension for the full chain. The gap is the current upper bound minus 
 | [33](#33d) | [442,810](README.md#33d) | **4,486,196** | 4,043,386 | 4,494,570 | 8,374 | 0.18631% |
 | [34](#34d) | [457,348](README.md#34d) | **6,401,118** | 5,943,770 | 6,422,593 | 21,475 | 0.33437% |
 | [35](#35d) | [486,996](README.md#35d) | **9,108,359** | 8,621,363 | 9,162,403 | 54,044 | 0.58985% |
-| [36](#36d) | [547,416](README.md#36d) | **12,912,106** | 12,364,690 | 13,017,098 | 104,992 | 0.80657% |
-| [37](#37d) | [601,356](README.md#37d) | **18,292,870** | 17,691,514 | 18,498,316 | 205,446 | 1.11062% |
+| [36](#36d) | [547,720](README.md#36d) | **12,912,106** | 12,364,386 | 13,017,098 | 104,992 | 0.80657% |
+| [37](#37d) | [602,192](README.md#37d) | **18,292,870** | 17,690,678 | 18,498,316 | 205,446 | 1.11062% |
 | [38](#38d) | [775,548](README.md#38d) | **26,041,731** | 25,266,183 | 26,496,684 | 454,953 | 1.71702% |
-| [39](#39d) | [1,016,212](README.md#39d) | **37,253,746** | 36,237,534 | 37,826,766 | 573,020 | 1.51485% |
+| [39](#39d) | [1,017,236](README.md#39d) | **37,253,746** | 36,236,510 | 37,826,766 | 573,020 | 1.51485% |
 | [40](#40d) | [1,355,696](README.md#40d) | **53,013,286** | 51,657,590 | 53,589,200 | 575,914 | 1.07468% |
 | [41](#41d) | [1,460,172](README.md#41d) | **75,150,848** | 73,690,676 | 76,287,040 | 1,136,192 | 1.48936% |
 | [42](#42d) | [1,994,419](README.md#42d) | **106,220,635** | 104,226,216 | 108,404,055 | 2,183,420 | 2.01415% |
@@ -815,7 +815,7 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 
 ### 36D
 
-**547,416 ≤ τ(36) ≤ 12,912,106** &emsp; [Initial upper bound of 448,372,630,098][caps] &emsp; [Lower history](README.md#36d)
+**547,720 ≤ τ(36) ≤ 12,912,106** &emsp; [Initial upper bound of 448,372,630,098][caps] &emsp; [Lower history](README.md#36d)
 
 | Date | Source or contributor | Method | Previous | Upper | Excluded |
 |:--|:--|:--|--:|--:|--:|
@@ -833,7 +833,7 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 
 ### 37D
 
-**601,356 ≤ τ(37) ≤ 18,292,870** &emsp; [Initial upper bound of 909,078,034,484][caps] &emsp; [Lower history](README.md#37d)
+**602,192 ≤ τ(37) ≤ 18,292,870** &emsp; [Initial upper bound of 909,078,034,484][caps] &emsp; [Lower history](README.md#37d)
 
 | Date | Source or contributor | Method | Previous | Upper | Excluded |
 |:--|:--|:--|--:|--:|--:|
@@ -869,7 +869,7 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 
 ### 39D
 
-**1,016,212 ≤ τ(39) ≤ 37,253,746** &emsp; [Initial upper bound of 3,733,013,871,501][caps] &emsp; [Lower history](README.md#39d)
+**1,017,236 ≤ τ(39) ≤ 37,253,746** &emsp; [Initial upper bound of 3,733,013,871,501][caps] &emsp; [Lower history](README.md#39d)
 
 | Date | Source or contributor | Method | Previous | Upper | Excluded |
 |:--|:--|:--|--:|--:|--:|
