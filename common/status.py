@@ -725,9 +725,14 @@ for _d in range(77, 85):
     STATUS[_d] = ('cosets', 'Select more compatible Leech triples on nearby tails (dim77-84-gamma72-extra-triples/verify.py)')
 
 for _d in range(59, 69):
-    STATUS[_d] = ('codes', 'Binary projections and affine sign codes (dim59-68-binary-projections/verify.py)')
+    STATUS[_d] = ('codes', 'Exchange supports and reassign shared parity checks (dim59-68-sign-exchanges/verify.py)')
 
-for _d in range(94, 97):
+for _d in (86, 87, 88, 90):
+    STATUS[_d] = ('codes', 'Ternary phases and outer supports (dim86-90-ternary-phases/verify.py)')
+
+STATUS[94] = ('codes', 'All 72 E6 heads and the inherited sparse layers (dim94-e6-transversal/verify.py)')
+
+for _d in (95, 96):
     STATUS[_d] = ('codes', 'Parity checks for the signed dodecacode (dim94-96-dodecacode-parity/verify.py)')
 
 for _d in (89, 91, 92, 93):

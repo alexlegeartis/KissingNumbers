@@ -1,5 +1,11 @@
 # Verification of repository constructions
 
+30 December 2026 — [Binary support and sign exchanges](verifications/improved/dim59-68-sign-exchanges/) raise all ten bounds in **59–68D**. The largest relative gain is **7.238% in 63D**, reaching **256,280,626**. The new 68D construction has **523,992,248** points.
+
+30 December 2026 — [Ternary phases from Meadows codes](verifications/improved/dim86-90-ternary-phases/) improve **86–88D and 90D**. With 10,206 phases on each of 130,944 supports, **90D** reaches **22,257,594,908** after rechecking the smaller layers.
+
+30 December 2026 — [All 72 E6 heads](verifications/improved/dim94-e6-transversal/) fit in **94D**. Four additional fibres give **4,294,967,296** more points, bringing the lower bound to **78,452,051,192**.
+
 29 December 2026 — [Binary projections and affine sign codes](verifications/improved/dim59-68-binary-projections/) improve **59–68D**. In 59D a 23-label projection replaces the P48p lift and gives **57,519,558** points. In 62D the gain is **6,688,680**, reaching **180,421,948**. Run `python3 -B verifications/improved/dim59-68-binary-projections/verify.py` for the ten bounds. The replay checks every support intersection, sign constraint and dense projection.
 
 29 December 2026 — [Parity checks for the signed dodecacode](verifications/improved/dim94-96-dodecacode-parity/) improve **94–96D**. An inner code of 1,052,672 points adds **4,165,632** in both 94D and 95D and **11,354,112** in 96D. Run `python3 -B verifications/improved/dim94-96-dodecacode-parity/verify.py` to check the signed inner code and all changed interfaces.
@@ -596,18 +602,18 @@ not a new mathematical verification. All commands require assertions enabled.
 | 45 | 70 shells in 19 groups, exact angular bounds for 969,003 movable directions and direct tests of all remaining close pairs | Earlier 45D geometry and calibrated shell counts |
 | 46 | Exact head ranks and angles | Complete-family population identities and tables are inherited; the latest large shells have not all been freshly enumerated |
 | 49–58 | Replay all eleven P48p dimensions including historical 59D. Check 971 classes, all 15,832,582 signed assignments, every tail and all exceptional families. Use `verify.py --expanded` for direct within-class checks. | Python and NumPy. Inherited P48p Gram identification, minimum and shell size |
-| 59–68 | [Binary projections and affine sign codes](verifications/improved/dim59-68-binary-projections/) with exhaustive support pairs and exact products | Python 3.10+, SymPy and C++17 |
+| 59–68 | [Binary support and sign exchanges](verifications/improved/dim59-68-sign-exchanges/) with every support intersection, affine sign counts, the 12-site extension and fixed-check bounds | Python 3.10+, SymPy, C++17 and the binary projection inputs |
 | 69 | Two independent exact D7 population and D4 geometry proofs; complete 162,969-profile domain, rational duals, integer ceiling and two 69D poles | Published Gamma72 minimum, shell population and spherical 11-design; no ambient shell enumeration |
 | 70–71 | Exact moment/LP certificates and exhibited section Grams | Published Gamma72 minimum and design theorem |
 | 73 | Completed lattice certificate, int64 cap surgery, 7663 norm-ten heads in two exact arithmetics and non-lattice witness (`verify73.py`) | Published Gamma72 parent facts; `verify73.py --rebuild` regenerates the block enumerations |
 | 77–84 | [Extra signed Γ72 triples](verifications/improved/dim77-84-gamma72-extra-triples/) with exact new-to-old and new-to-new products, including the replacement 500-point tail code in 82D | Same published lattice facts as in 85D. The checker uses C++17 and OpenMP |
 | 85 | [Rebuilt Γ72 layers](verifications/improved/dim77-85-gamma72-rebuilt/) with exact signed products, all additional offsets, all three horizontal profiles and extra tails | Published Γ72 minimum and shell count, and Leech lattice facts as in the 73–82D parent |
-| 87 | Exact theta coefficients, shell moments, mixed-tail ranks/products and rational weighted-priority bound (`verify_norm10.py`; `verify_weighted_norm10.py` covers only 77–79D) | Published Gamma72 minimum and Venkov all-shell 11-design theorem; existence proof without a full selected head list |
-| 74–76, 86 | Nearest-subset checks, integral isometries, tail ranks and all retained cross-head inequalities | Deferred in quick mode; about an hour for the full replay. The 21 completed block lists and completion metadata are inputs; the original enumerations are not rerun |
-| 88 | Complete CPU replay of the compact class certificate, direction partitions, axis geometry and counts | Published Gamma72 minimum and shell size |
+| 74–76 | Nearest-subset checks, integral isometries, tail ranks and all retained cross-head inequalities | Deferred in quick mode; about an hour for the full replay. The 21 completed block lists and completion metadata are inputs; the original enumerations are not rerun |
+| 86–88 | [Ternary phases from Meadows codes](verifications/improved/dim86-90-ternary-phases/) with all phase distances and changed contributions | Inherited marked Pless geometries and outer counts, Python 3.10+ and C++17 |
 | 89, 91–93 | [Punctured axes and Julin signs](verifications/improved/dim89-93-julin-projections/) with all Golay patterns | Python 3.10+ and inherited parent geometry |
-| 90 | [Multiple ternary phases](verifications/improved/dim89-96-heads-and-rows/) | Inherited parent geometry and changed-layer replay |
-| 94–96 | [Signed dodecacode](verifications/improved/dim94-96-dodecacode-parity/) with all sign projections and changed row interfaces | Python 3.10+ and the unchanged part of the six-row construction |
+| 90 | [Ternary phases from Meadows codes](verifications/improved/dim86-90-ternary-phases/) with the shortened QR48 core, small layers and surviving QR16 words | Python 3.10+ and C++17 |
+| 94 | [All 72 E6 heads](verifications/improved/dim94-e6-transversal/) with the Z8 minimum, head products, shifted modes and sparse transfer | Earlier sparse pairs are inherited. Python 3.10+, NumPy and threadpoolctl |
+| 95–96 | [Signed dodecacode](verifications/improved/dim94-96-dodecacode-parity/) with all sign projections and changed row interfaces | Python 3.10+ and the unchanged part of the six-row construction |
 
 The SOTA profile is validated against both README.md and RESULTS.md. A new SOTA
 dimension or changed package without a matching verification route causes an

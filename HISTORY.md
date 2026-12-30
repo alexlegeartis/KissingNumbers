@@ -4,6 +4,12 @@ Dated milestones and comparison history retained from the main README. [Current 
 
 ## Recent updates
 
+30 December 2026 — [Binary support and sign exchanges](verifications/improved/dim59-68-sign-exchanges/) raise all ten bounds in **59–68D**. The largest relative gain is **7.238% in 63D**, reaching **256,280,626**. The new 68D construction has **523,992,248** points.
+
+30 December 2026 — [Ternary phases from Meadows codes](verifications/improved/dim86-90-ternary-phases/) improve **86–88D and 90D**. With 10,206 phases on each of 130,944 supports, **90D** reaches **22,257,594,908** after rechecking the smaller layers.
+
+30 December 2026 — [All 72 E6 heads](verifications/improved/dim94-e6-transversal/) fit in **94D**. Four additional fibres give **4,294,967,296** more points, bringing the lower bound to **78,452,051,192**.
+
 29 December 2026 — [Punctured axes and Julin sign projections](verifications/improved/dim89-93-julin-projections/) add **1,111,040** points in each of **89D and 91–93D** on the same 993 Golay patterns.
 
 29 December 2026 — [Parity checks for the signed dodecacode](verifications/improved/dim94-96-dodecacode-parity/) improve **94–96D**. An inner code of 1,052,672 points adds **4,165,632** in both 94D and 95D and **11,354,112** in 96D.

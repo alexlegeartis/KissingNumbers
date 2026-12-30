@@ -27,9 +27,9 @@ HOW TO IMPROVE A BOUND.  RESULTS.md's status column says what would have to chan
 
     cosets     dimensions 73-85. Larger phase codes, nearest subsets,
                or compatible tail assignments remain open; no construction ceiling is claimed.
-    heads      dimensions 25-30, 41-46, 69-71 and 86. Joint layer and family/head searches and partial families
+    heads      dimensions 25-30, 41-46 and 69-71. Joint layer and family/head searches and partial families
                remain open. Complete-family populations retain their documented assumptions.
-    codes      dimensions 31-40, 59-68 and 87-96. Improve the explicit input codes,
+    codes      dimensions 31-40, 59-68 and 86-96. Improve the explicit input codes,
                sparse support layers, compression maps or central sections.
     classes    dimensions 49-58. Better pairwise-disjoint class
                families improve the corresponding cap constructions. The October P48

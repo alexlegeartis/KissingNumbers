@@ -1,0 +1,10 @@
+{
+  "dimension": 94,
+  "comparison": 74157083896,
+  "dense": 77309411328,
+  "shifted": 1115684864,
+  "with_shifted": 78425096192,
+  "sparse_including_shifted": 1142639864,
+  "lower_bound": 78452051192,
+  "gain": 4294967296
+}

@@ -209,6 +209,8 @@ For 49–96D we use the integer floor of the best Delsarte two-point linear prog
 
 ## Recent updates
 
+**30 December 2026.** The new constructions improve 15 lower bounds. [Binary support and sign exchanges](verifications/improved/dim59-68-sign-exchanges/) give gains of 1.89% to 7.24% across **59–68D**. [Ternary phases from Meadows codes](verifications/improved/dim86-90-ternary-phases/) improve **86–88D and 90D**. [All 72 E6 heads](verifications/improved/dim94-e6-transversal/) raise **94D** to **78,452,051,192** (+5.79%).
+
 [December results and release comparisons](RELEASE_COMPARISONS.md) · [All recent updates](RELEASE_COMPARISONS.md#recent-updates) · [Earlier history](HISTORY.md) · [Construction registry](RESULTS.md)
 
 > **77–85D correction, 29 December 2026.** [The original lifts](research/gamma72-distance-20261229/) contained pairs at 5/8. [Extra signed Γ72 triples](verifications/improved/dim77-84-gamma72-extra-triples/) in 77–84D and the [first correction](verifications/improved/dim77-85-gamma72-rebuilt/) in 85D now exceed all nine withdrawn figures. **85D reaches 6,300,121,943**.

@@ -2,8 +2,8 @@
 
 | Dimension | Verified incumbent | New lower bound | Gain | Current registry |
 |---|---:|---:|---:|---:|
-| 67 | 454,416,648 | **454,420,744** | 4,096 | 458,812,292 |
-| 68 | 486,065,946 | **486,115,098** | 49,152 | 488,940,680 |
+| 67 | 454,416,648 | **454,420,744** | 4,096 | 487,660,716 |
+| 68 | 486,065,946 | **486,115,098** | 49,152 | 523,992,248 |
 
 Use zero-based indices throughout. In [67D](../dim66-68-dg-rephased-banks/)
 remove the two active old fibres on atlas row 38 and the signed sparse

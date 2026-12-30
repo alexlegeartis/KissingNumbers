@@ -7,13 +7,16 @@ shows where the doors are shut.
 
 ## [`improved/`](improved/) — all 70 claims, including retained historical records
 
-345 packages, one per **construction idea** rather than one per dimension, because several
+348 packages, one per **construction idea** rather than one per dimension, because several
 ideas each cover a range. Each package reports its own construction. Earlier results are retained constructions.
 For the strongest registered bound in each dimension see [RESULTS.md](../RESULTS.md). The index also links
 to replay scripts and helpers omitted from those documents, including frozen proofs.
 
 | package | dims | status |
 |---|---|---|
+| [`dim59-68-sign-exchanges`](improved/dim59-68-sign-exchanges/) | 59–68 | Exchange 16-site supports and shared parity checks, add translation orbits and a 12-site layer |
+| [`dim86-90-ternary-phases`](improved/dim86-90-ternary-phases/) | 86–88, 90 | Replace the length-15 and length-12 phase codes and retest QR16 words in 90D |
+| [`dim94-e6-transversal`](improved/dim94-e6-transversal/) | 94 | Label all 72 E6 roots across three alphabets and retain the sparse layers |
 | [`dim31-35-e8-signed-cycles`](improved/dim31-35-e8-signed-cycles/) | 31, 34–35 | Choose signs within root products and refill the triangles and hexagons on each heavy line |
 | [`dim34-35-e8-tail-exchange`](improved/dim34-35-e8-tail-exchange/) | 34–35 | Replace two 34D poles with 128 points and rebuild the 35D code from a planar section |
 | [`dim33-35-e8-joint-exchanges`](improved/dim33-35-e8-joint-exchanges/) | 33–35 | Exchange four-root words and tail triples together, then count surviving edges and verify every distance |

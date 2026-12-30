@@ -2,6 +2,12 @@
 
 > **77–85D correction, 29 December 2026.** [The original lifts](research/gamma72-distance-20261229/) contained pairs at 5/8. [Extra signed Γ72 triples](verifications/improved/dim77-84-gamma72-extra-triples/) in 77–84D and the [first correction](verifications/improved/dim77-85-gamma72-rebuilt/) in 85D now exceed all nine withdrawn figures. **85D reaches 6,300,121,943**.
 
+30 December 2026 — [Binary support and sign exchanges](verifications/improved/dim59-68-sign-exchanges/) raise all ten bounds in **59–68D**. The largest relative gain is **7.238% in 63D**, reaching **256,280,626**. The new 68D construction has **523,992,248** points.
+
+30 December 2026 — [Ternary phases from Meadows codes](verifications/improved/dim86-90-ternary-phases/) improve **86–88D and 90D**. With 10,206 phases on each of 130,944 supports, **90D** reaches **22,257,594,908** after rechecking the smaller layers.
+
+30 December 2026 — [All 72 E6 heads](verifications/improved/dim94-e6-transversal/) fit in **94D**. Four additional fibres give **4,294,967,296** more points, bringing the lower bound to **78,452,051,192**.
+
 29 December 2026 — [Binary projections and affine sign codes](verifications/improved/dim59-68-binary-projections/) improve **59–68D**. In 59D a 23-label projection replaces the P48p lift and gives **57,519,558** points. In 62D the gain is **6,688,680**, reaching **180,421,948**.
 
 29 December 2026 — [Parity checks for the signed dodecacode](verifications/improved/dim94-96-dodecacode-parity/) improve **94–96D**. An inner code of 1,052,672 points adds **4,165,632** in both 94D and 95D and **11,354,112** in 96D.
@@ -500,16 +506,16 @@ The 28 October fill/correct continuation gives 13290553536 in 96D (+294912 over 
 | 56 | 52 416 240 | **54 383 079** | 1.04 | `classes` | [P48p shell, a class of 16,505 and joint assignments](verifications/improved/dim49-59-p48-shell/) |
 | 57 | 52 416 306 | **54 919 358** | 1.05 | `classes` | [P48p shell, a class of 16,505 and joint assignments](verifications/improved/dim49-59-p48-shell/) |
 | 58 | 52 416 510 | **56 562 233** | 1.08 | `classes` | [P48p shell, a class of 16,505 and joint assignments](verifications/improved/dim49-59-p48-shell/) |
-| 59 | 52 416 604 | **57 519 558** | 1.10 | `codes` | [Binary projections and affine sign codes](verifications/improved/dim59-68-binary-projections/) |
-| 60 | 52 416 841 | **89 222 196** | 1.70 | `codes` | [Binary projections and affine sign codes](verifications/improved/dim59-68-binary-projections/) |
-| 61 | 52 417 154 | **126 880 538** | 2.42 | `codes` | [Binary projections and affine sign codes](verifications/improved/dim59-68-binary-projections/) |
-| 62 | 52 417 932 | **180 421 948** | 3.44 | `codes` | [Binary projections and affine sign codes](verifications/improved/dim59-68-binary-projections/) |
-| 63 | 52 418 564 | **238 983 330** | 4.56 | `codes` | [Binary projections and affine sign codes](verifications/improved/dim59-68-binary-projections/) |
-| 64 | 331 737 984 | **426 059 560** | 1.28 | `codes` | [Binary projections and affine sign codes](verifications/improved/dim59-68-binary-projections/) |
-| 65 | 331 737 986 | **431 368 730** | 1.30 | `codes` | [Binary projections and affine sign codes](verifications/improved/dim59-68-binary-projections/) |
-| 66 | 331 737 990 | **441 815 362** | 1.33 | `codes` | [Binary projections and affine sign codes](verifications/improved/dim59-68-binary-projections/) |
-| 67 | 331 737 996 | **458 812 292** | 1.38 | `codes` | [Binary projections and affine sign codes](verifications/improved/dim59-68-binary-projections/) |
-| 68 | 331 737 984 | **488 940 680** | 1.47 | `codes` | [Binary projections and affine sign codes](verifications/improved/dim59-68-binary-projections/) |
+| 59 | 52 416 604 | **58 603 942** | 1.12 | `codes` | [Binary support and sign exchanges](verifications/improved/dim59-68-sign-exchanges/) |
+| 60 | 52 416 841 | **91 455 752** | 1.74 | `codes` | [Binary support and sign exchanges](verifications/improved/dim59-68-sign-exchanges/) |
+| 61 | 52 417 154 | **133 619 738** | 2.55 | `codes` | [Binary support and sign exchanges](verifications/improved/dim59-68-sign-exchanges/) |
+| 62 | 52 417 932 | **192 253 092** | 3.67 | `codes` | [Binary support and sign exchanges](verifications/improved/dim59-68-sign-exchanges/) |
+| 63 | 52 418 564 | **256 280 626** | 4.89 | `codes` | [Binary support and sign exchanges](verifications/improved/dim59-68-sign-exchanges/) |
+| 64 | 331 737 984 | **449 150 112** | 1.35 | `codes` | [Binary support and sign exchanges](verifications/improved/dim59-68-sign-exchanges/) |
+| 65 | 331 737 986 | **456 326 306** | 1.38 | `codes` | [Binary support and sign exchanges](verifications/improved/dim59-68-sign-exchanges/) |
+| 66 | 331 737 990 | **468 221 094** | 1.41 | `codes` | [Binary support and sign exchanges](verifications/improved/dim59-68-sign-exchanges/) |
+| 67 | 331 737 996 | **487 660 716** | 1.47 | `codes` | [Binary support and sign exchanges](verifications/improved/dim59-68-sign-exchanges/) |
+| 68 | 331 737 984 | **523 992 248** | 1.58 | `codes` | [Binary support and sign exchanges](verifications/improved/dim59-68-sign-exchanges/) |
 | 69 | 331 737 984 | **780 388 888** | 2.35 | `heads` | [mixed norm-8/norm-10 sections and antipodal ternary QR48 head compression with XOR-zero sparse layers; independent finite checks with explicit published source premises](verifications/improved/dim68-91-lattice-code-continuation/) |
 | 70 | 331 737 984 | **1 361 151 808** | 4.10 | `heads` | [Mixed Γ72 A2 normal embedding](verifications/improved/dim70-gamma72-mixed-a2-normals/) |
 | 71 | 331 737 984 | **2 623 656 288** | 7.91 | `heads` | [Single-block Γ72 refill](verifications/improved/dim71-gamma72-single-block-refill/) |
@@ -526,15 +532,15 @@ The 28 October fill/correct continuation gives 13290553536 in 96D (+294912 over 
 | 83 | 6 218 176 204 | **6 279 504 178** | 1.01 | `cosets` | [Extra signed Γ72 triples on nearby tails](verifications/improved/dim77-84-gamma72-extra-triples/) |
 | 84 | 6 218 176 441 | **6 292 855 461** | 1.01 | `cosets` | [Extra signed Γ72 triples on nearby tails](verifications/improved/dim77-84-gamma72-extra-triples/) |
 | 85 | 6 218 176 754 | **6 300 121 943** | 1.01 | `cosets` | [Rebuilt Γ72 layers with signed distance checks](verifications/improved/dim77-85-gamma72-rebuilt/) |
-| 86 | 6 218 177 532 | **8 009 440 206** | 1.29 | `heads` | [Larger ternary QR–Pless phases](verifications/improved/dim86-90-qr-pless-phase7906/) |
-| 87 | 6 218 178 164 | **8 161 875 776** | 1.31 | `codes` | [Larger ternary QR–Pless phases](verifications/improved/dim86-90-qr-pless-phase7906/) |
-| 88 | 6 218 179 920 | **13 361 878 540** | 2.15 | `codes` | [Larger ternary QR–Pless phases](verifications/improved/dim86-90-qr-pless-phase7906/) |
+| 86 | 6 218 177 532 | **8 033 409 760** | 1.29 | `codes` | [Ternary phases from Meadows codes](verifications/improved/dim86-90-ternary-phases/) |
+| 87 | 6 218 178 164 | **8 186 967 312** | 1.32 | `codes` | [Ternary phases from Meadows codes](verifications/improved/dim86-90-ternary-phases/) |
+| 88 | 6 218 179 920 | **13 448 341 516** | 2.16 | `codes` | [Ternary phases from Meadows codes](verifications/improved/dim86-90-ternary-phases/) |
 | 89 | 6 218 181 330 | **15 187 022 354** | 2.44 | `codes` | [Punctured axes and Julin sign projections](verifications/improved/dim89-93-julin-projections/) |
-| 90 | 6 218 183 254 | **21 956 429 442** | 3.53 | `codes` | [Signed heads, multiple ternary phases and six-row replacements](verifications/improved/dim89-96-heads-and-rows/) |
+| 90 | 6 218 183 254 | **22 257 594 908** | 3.58 | `codes` | [Ternary phases from Meadows codes](verifications/improved/dim86-90-ternary-phases/) |
 | 91 | 6 218 187 548 | **25 924 645 212** | 4.17 | `codes` | [Punctured axes and Julin sign projections](verifications/improved/dim89-93-julin-projections/) |
 | 92 | 8 589 934 592 | **34 514 701 416** | 4.02 | `codes` | [Punctured axes and Julin sign projections](verifications/improved/dim89-93-julin-projections/) |
 | 93 | 17 179 869 184 | **49 547 941 880** | 2.88 | `codes` | [Punctured axes and Julin sign projections](verifications/improved/dim89-93-julin-projections/) |
-| 94 | 34 359 738 368 | **74 157 083 896** | 2.16 | `codes` | [Parity checks for the signed dodecacode](verifications/improved/dim94-96-dodecacode-parity/) |
+| 94 | 34 359 738 368 | **78 452 051 192** | 2.28 | `codes` | [All 72 E6 heads](verifications/improved/dim94-e6-transversal/) |
 | 95 | 68 719 476 736 | **117 106 757 232** | 1.70 | `codes` | [Parity checks for the signed dodecacode](verifications/improved/dim94-96-dodecacode-parity/) |
 | 96 | 137 438 953 472 | **209 315 424 288** | 1.52 | `codes` | [Parity checks for the signed dodecacode](verifications/improved/dim94-96-dodecacode-parity/) |
 
@@ -557,12 +563,11 @@ bound is known in any dimension here, so no value below is known to be optimal -
 | `codes` | 38 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | 40 translates of a shortened QR48 code (dim38-39-dodecad/verify.py) |
 | `codes` | 39 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | 56 translates of a shortened QR48 code (dim38-39-dodecad/verify.py) |
 | `codes` | 40 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | Projective octads and 4,096 additional sign vectors (dim38-40-projective-sign-layers/verify.py) |
-| `codes` | 59-68 (10) | larger input codes or different layer and section geometry can improve these explicit constructions | Binary projections and affine sign codes (dim59-68-binary-projections/verify.py) |
-| `codes` | 87 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | compressed ternary fibers with nonlinear hexagonal phases and pure-head roots; exact union proof with inherited parent minima |
-| `codes` | 88 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | twelve punctured Z8 prefix fibers; exact population, all pair types and full inherited parent replay; 89D by zero-coordinate embedding |
+| `codes` | 59-68 (10) | larger input codes or different layer and section geometry can improve these explicit constructions | Exchange supports and reassign shared parity checks (dim59-68-sign-exchanges/verify.py) |
+| `codes` | 86-88, 90 (4) | larger input codes or different layer and section geometry can improve these explicit constructions | Ternary phases and outer supports (dim86-90-ternary-phases/verify.py) |
 | `codes` | 89, 91-93 (4) | larger input codes or different layer and section geometry can improve these explicit constructions | Punctured axes and Julin sign projections (dim89-93-julin-projections/verify.py) |
-| `codes` | 90 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | simultaneous phase choices on marked QR words (dim89-96-heads-and-rows/verify.py) |
-| `codes` | 94-96 (3) | larger input codes or different layer and section geometry can improve these explicit constructions | Parity checks for the signed dodecacode (dim94-96-dodecacode-parity/verify.py) |
+| `codes` | 94 (1) | larger input codes or different layer and section geometry can improve these explicit constructions | All 72 E6 heads and the inherited sparse layers (dim94-e6-transversal/verify.py) |
+| `codes` | 95-96 (2) | larger input codes or different layer and section geometry can improve these explicit constructions | Parity checks for the signed dodecacode (dim94-96-dodecacode-parity/verify.py) |
 | `cosets` | 73-76 (4) | larger phase codes, nearest subsets or improved compatible tail assignments remain open | nearest Gamma72 subsets and repaired group images; exact geometry and the inherited nearestness certificates are replayed (dim73-88-gamma72-cosets/verify.py) |
 | `cosets` | 77-84 (8) | larger phase codes, nearest subsets or improved compatible tail assignments remain open | Select more compatible Leech triples on nearby tails (dim77-84-gamma72-extra-triples/verify.py) |
 | `cosets` | 85 (1) | larger phase codes, nearest subsets or improved compatible tail assignments remain open | Reassign the 338 shifts and optimize signs of Leech blocks (dim77-85-gamma72-rebuilt/verify.py) |
@@ -582,7 +587,6 @@ bound is known in any dimension here, so no value below is known to be optimal -
 | `heads` | 69 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | actual D7 normals strengthen D4 slice populations by nested orientation averaging and exact moment duals; two independent profile and geometry proofs, with published Gamma72 premises; other normal systems and geometries remain open (dim68-69-gamma72-extended-moments/verify.py) |
 | `heads` | 70 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | D4-profile compression with anisotropic planar heads and independently replayed Gamma72 populations; other profiles and heads remain open; no global-optimality claim (dim70-gamma72-d4-planar-heads/verify.py) |
 | `heads` | 71 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | four normalized slices from two Gamma72 shells; other sections remain open, no global optimality claim |
-| `heads` | 86 (1) | joint body-family and head searches remain open; no construction ceiling is claimed | joint source moments, local triangle bounds and tail families can improve this existence construction; no optimality claim (dim79-86-norm10-triangle-layers/verify.py) |
 
 So the 10 `classes` dimensions all improve together when a better family of pairwise-disjoint
 classes is found -- which is where compute pays -- and the other 60 need a new idea or a
@@ -611,17 +615,18 @@ refreshed table, not more search.
 | 45 | `dim45-nine-movable-groups` | verify.py: joint fit, angular bounds and integral contact tests |
 | 46 | `dim41-46-p48-heads` | verify.py (integer angles and exact ranks; inherited population tables, not a fresh body enumeration) |
 | 49-58 | `dim49-59-p48-shell` | verify.py: all signed assignments, isometries and tail constraints |
-| 59-68 | `dim59-68-binary-projections` | verify.py: binary distances, support intersections, affine checks and mixed products |
+| 59-68 | `dim59-68-sign-exchanges` | verify.py: support pairs, affine signs, translation orbits and 12-site layers |
 | 69 | `dim68-91-lattice-code-continuation` | verify.py: exact slice/head geometry, code ranks, design moments and sparse counts; published source minima retained |
 | 70 | `dim70-gamma72-mixed-a2-normals` | verify.py: exact mixed A2 link and harmonic population counts |
 | 71 | `dim71-gamma72-single-block-refill` | verify.py: single-Leech-block replacement of 4600 with 81952 |
 | 73-76 | `dim73-82-gamma72-depth6-lattice` | verify.py: explicit depth-six lattice and exact shortest shell |
 | 77-84 | `dim77-84-gamma72-extra-triples` | verify.py and check.cpp: all signed triple products and retained layers |
 | 85 | `dim77-85-gamma72-rebuilt` | verify.py: signed Leech distances and cross-color root products |
-| 86-88 | `dim86-90-qr-pless-phase7906` | verify.py: all ternary phase pairs, exact mixed-layer gates and pinned counts |
+| 86-88 | `dim86-90-ternary-phases` | verify.py: ternary phase distances and inherited Pless counts |
 | 89, 91-93 | `dim89-93-julin-projections` | verify.py: punctured axes and missing Julin projections |
-| 90 | `dim89-96-heads-and-rows` | verify.py: changed layers and exact population ledger |
-| 94-96 | `dim94-96-dodecacode-parity` | verify.py: signed dodecacode, projected distances and changed interfaces |
+| 90 | `dim86-90-ternary-phases` | verify.py: shortened QR48, small layers and surviving QR16 phases |
+| 94 | `dim94-e6-transversal` | verify.py: Z8 source, 72 E6 heads and sparse transfer |
+| 95-96 | `dim94-96-dodecacode-parity` | verify.py: signed dodecacode, projected distances and changed interfaces |
 
 ## Where the previously published figures come from
 

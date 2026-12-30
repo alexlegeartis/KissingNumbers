@@ -1118,6 +1118,65 @@ for _r, _old in zip(_entries, [15185911314, 25923534172, 34513590376, 4954683084
         bad(_package + ': inconsistent ledger for %dD' % _d)
     add(_d, _size, _package, 'verify.py: punctured axes and missing Julin projections')
 
+# Compare each replacement to its own registered parent, even when another
+# package has since overtaken that parent in a different dimension.
+def _improved_claims(name):
+    with io.open(os.path.join(IMP, name, 'claims.json'), encoding='utf-8') as f:
+        return json.load(f)
+
+
+_package = 'dim59-68-sign-exchanges'
+_entries = _improved_claims(_package)
+_parents = _improved_claims('dim59-68-binary-projections')
+if [r['dimension'] for r in _entries] != list(range(59, 69)):
+    bad(_package + ': missing or repeated dimensions')
+for _r, _parent in zip(_entries, _parents):
+    _d = _r['dimension']
+    _old = _parent['lower_bound']
+    _size = sum(_r[k] for k in ('dense', 'extra', 'sparse', 'attached', 'four', 'pure', 'weight12'))
+    if (_d != _parent['dimension'] or _r['comparison'] != _old or _r['lower_bound'] != _size
+            or any(_r[k] != _parent[k] for k in ('dense', 'extra', 'four', 'pure'))
+            or _r['weight12'] != {67: 480*128*6, 68: 480*2048}.get(_d, 0)
+            or _r['gain'] != _size - _old or _r['gain'] <= 0):
+        bad(_package + ': inconsistent ledger for %dD' % _d)
+    add(_d, _size, _package, 'verify.py: support pairs, affine signs, translation orbits and 12-site layers')
+
+_package = 'dim86-90-ternary-phases'
+_entries = _improved_claims(_package)
+if [r['dimension'] for r in _entries] != [86, 87, 88, 90]:
+    bad(_package + ': missing or repeated dimensions')
+_stock = _improved_claims('dim86-90-qr-pless-phase7906')['lower_bounds']
+_hist = _improved_claims('dim86-87-remarked-square') + [_improved_claims('dim88-full-pless-chord-marks')]
+for _r, _parent in zip(_entries, _hist):
+    _d = _r['dimension']
+    _old = _stock[str(_d)]
+    _n15, _n12 = _parent['histogram'][0], _parent['histogram'][3]
+    _size = _old + _n15*(10206 - 7906) + _n12*(756 - 729)
+    if (_d != _parent['dimension'] or (_r['outer15'], _r['outer12']) != (_n15, _n12)
+            or _r['comparison'] != _old or _r['lower_bound'] != _size
+            or not _r['inherited'] or _r['gain'] != _size - _old):
+        bad(_package + ': inconsistent ledger for %dD' % _d)
+    add(_d, _size, _package, 'verify.py: ternary phase distances and inherited Pless counts')
+_r = _entries[-1]
+_old, = [r['lower_bound'] for r in _improved_claims('dim89-96-heads-and-rows') if r['dimension'] == 90]
+_size = 2*3**21 + 130944*10206 + _r['small'] + 2*1793
+if (_r['comparison'] != _old or _r['core'] != 2*3**21 + 130944*10206
+        or _r['qr16'] != 2*1793 or _old != 2*3**21 + 130944*7906 + _r['small'] + 9320
+        or _r['lower_bound'] != _size or _r['gain'] != _size - _old):
+    bad(_package + ': inconsistent ledger for 90D')
+add(90, _size, _package, 'verify.py: shortened QR48, small layers and surviving QR16 phases')
+
+_package = 'dim94-e6-transversal'
+_r = _improved_claims(_package)
+_old, = [r['lower_bound'] for r in _improved_claims('dim94-96-dodecacode-parity') if r['dimension'] == 94]
+_size = _old + (72 - 68)*8**10
+if (_r['dimension'] != 94 or _r['comparison'] != _old or _r['dense'] != 72*8**10
+        or _r['sparse_including_shifted'] != _old - 68*8**10 or _r['shifted'] != 1064*4096*256
+        or _r['with_shifted'] != _r['dense'] + _r['shifted']
+        or _r['lower_bound'] != _size or _r['gain'] != _size - _old):
+    bad(_package + ': inconsistent ledger for 94D')
+add(94, _size, _package, 'verify.py: Z8 source, 72 E6 heads and sparse transfer')
+
 # Check the seven Leech variants against both the preceding registry and the public inputs.
 _package = 'dim25-31-leech-recombinations'
 with io.open(os.path.join(IMP, _package, 'claims.json'), encoding='utf-8') as _file:
@@ -3629,6 +3688,9 @@ if '--write-results' in sys.argv and not fail:
         'dim39-binary-orthoplex-cosets-834460': 'Orthoplex of affine binary cosets',
         'dim40-joint-octad-star-rebuild': 'Joint octad and star rebuild',
         'dim49-59-p48-reassignment': 'Signed class of 16,462 P48p heads and disjoint ownership',
+        'dim59-68-sign-exchanges': 'Binary support and sign exchanges',
+        'dim86-90-ternary-phases': 'Ternary phases from Meadows codes',
+        'dim94-e6-transversal': 'All 72 E6 heads',
         'dim59-68-binary-projections': 'Binary projections and affine sign codes',
         'dim94-96-dodecacode-parity': 'Parity checks for the signed dodecacode',
         'dim89-93-julin-projections': 'Punctured axes and Julin sign projections',
@@ -3927,6 +3989,12 @@ if '--write-results' in sys.argv and not fail:
     out.append("")
     out.append('> **77–85D correction, 29 December 2026.** [The original lifts](research/gamma72-distance-20261229/) contained pairs at 5/8. [Extra signed Γ72 triples](verifications/improved/dim77-84-gamma72-extra-triples/) in 77–84D and the [first correction](verifications/improved/dim77-85-gamma72-rebuilt/) in 85D now exceed all nine withdrawn figures. **85D reaches 6,300,121,943**.')
     out.append("")
+    out.append('30 December 2026 — [Binary support and sign exchanges](verifications/improved/dim59-68-sign-exchanges/) raise all ten bounds in **59–68D**. The largest relative gain is **7.238% in 63D**, reaching **256,280,626**. The new 68D construction has **523,992,248** points.')
+    out.append('')
+    out.append('30 December 2026 — [Ternary phases from Meadows codes](verifications/improved/dim86-90-ternary-phases/) improve **86–88D and 90D**. With 10,206 phases on each of 130,944 supports, **90D** reaches **22,257,594,908** after rechecking the smaller layers.')
+    out.append('')
+    out.append('30 December 2026 — [All 72 E6 heads](verifications/improved/dim94-e6-transversal/) fit in **94D**. Four additional fibres give **4,294,967,296** more points, bringing the lower bound to **78,452,051,192**.')
+    out.append('')
     out.append('29 December 2026 — [Binary projections and affine sign codes](verifications/improved/dim59-68-binary-projections/) improve **59–68D**. In 59D a 23-label projection replaces the P48p lift and gives **57,519,558** points. In 62D the gain is **6,688,680**, reaching **180,421,948**.')
     out.append('')
     out.append('29 December 2026 — [Parity checks for the signed dodecacode](verifications/improved/dim94-96-dodecacode-parity/) improve **94–96D**. An inner code of 1,052,672 points adds **4,165,632** in both 94D and 95D and **11,354,112** in 96D.')

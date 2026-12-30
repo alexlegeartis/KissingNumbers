@@ -2,7 +2,7 @@
 """Run every verification in this repository and report a single verdict.
 
     python run_all.py              # 276 scripts, including large exact certificate replays
-    python run_all.py --full       # 423 scripts
+    python run_all.py --full       # 428 scripts
     python run_all.py --list       # just list what would run
     python run_all.py --changed    # do not re-run a job whose inputs have not moved
     python run_all.py --only dim31 # just the jobs whose label or command matches
@@ -649,7 +649,15 @@ JOBS.append(('dim77-85-gamma72-rebuilt: nine withdrawn pairs and distance thresh
 JOBS.append(('dim77-84-gamma72-extra-triples: integer thresholds and tail regressions',
              os.path.join(V, 'improved', 'dim77-84-gamma72-extra-triples'), ['test_verify.py'], 0.01, True))
 
+JOBS.append(('dim86-90-ternary-phases: restricted five-dimensional block bound in 87D',
+             os.path.join(V, 'improved', 'dim86-90-ternary-phases'), ['block.py'], 3.0, False))
+JOBS.append(('dim94-e6-transversal: restricted D5 palette bound in 93D',
+             os.path.join(V, 'improved', 'dim94-e6-transversal'), ['d5.py'], 3.0, False))
+
 _CERTIFICATE_REPLAYS = [
+    ('dim59-68-sign-exchanges', list(range(59, 69)), ('verify.py',), 'Rebuild translation orbits, verify sign exchanges, 12-site layers and fixed-check bounds'),
+    ('dim86-90-ternary-phases', [86, 87, 88, 90], ('verify.py',), 'Check both Meadows codes, inherited Pless counts and the shortened QR48 layers'),
+    ('dim94-e6-transversal', [94], ('verify.py',), 'Check the Z8 source, all 72 E6 heads and the inherited sparse layers'),
     ('dim89-93-julin-projections', [89, 91, 92, 93], ('verify.py',), 'Punctured axes, permuted Julin signs and all Golay interfaces'),
     ('dim94-96-dodecacode-parity', [94, 95, 96], ('verify.py',), 'Signed dodecacode, projected distances and changed interfaces'),
     ('dim59-68-binary-projections', list(range(59, 69)), ('verify.py',), 'Rebuild all binary projections and affine sign codes and check every support intersection'),

@@ -1,0 +1,38 @@
+[
+  {
+    "dimension": 86,
+    "comparison": 8009440206,
+    "outer15": 9446,
+    "outer12": 83102,
+    "lower_bound": 8033409760,
+    "gain": 23969554,
+    "inherited": true
+  },
+  {
+    "dimension": 87,
+    "comparison": 8161875776,
+    "outer15": 9440,
+    "outer12": 125168,
+    "lower_bound": 8186967312,
+    "gain": 25091536,
+    "inherited": true
+  },
+  {
+    "dimension": 88,
+    "comparison": 13361878540,
+    "outer15": 37392,
+    "outer12": 17088,
+    "lower_bound": 13448341516,
+    "gain": 86462976,
+    "inherited": true
+  },
+  {
+    "dimension": 90,
+    "comparison": 21956429442,
+    "core": 22257120870,
+    "small": 470452,
+    "qr16": 3586,
+    "lower_bound": 22257594908,
+    "gain": 301165466
+  }
+]
