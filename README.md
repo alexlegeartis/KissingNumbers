@@ -1,10 +1,12 @@
-# Kissing numbers in dimensions 9–96
+<a id="kissing-numbers-in-dimensions-996"></a>
+
+# Low-Hanging Spheres I: New Lower and Upper Bounds on Kissing Numbers Obtained by Frontier AI Models
 
 [Bounds in 1–96D](BOUNDS.md) &emsp; [Research catalog](research/CATALOG.md) &emsp; [Reproduce a result](REPRODUCIBILITY.md) &emsp; [Archive](archive/README.md)
 
 A kissing configuration is a set of unit vectors with every pairwise inner product at most 1/2. This repository lists constructions in **70 dimensions** and verified upper bounds in **87 dimensions from 9 to 96**, excluding 24D.
 
-[Lower bounds](#lower-bounds) &emsp; [Upper bounds](#upper-bounds) &emsp; [Recent highlights](#recent-updates) &emsp; [History](HISTORY.md) &emsp; [Verification guide](RESEARCH_GUIDE.md) &emsp; [Verification coverage](SOTA_VERIFY.md) &emsp; [Sphere-packing companion](https://github.com/alexlegeartis/SpherePackings)
+[Lower bounds](#lower-bounds) &emsp; [Upper bounds](#upper-bounds) &emsp; [Recent highlights](#recent-updates) &emsp; [History](HISTORY.md) &emsp; [Verification guide](RESEARCH_GUIDE.md) &emsp; [Verification coverage](SOTA_VERIFY.md) &emsp; [Part II · Sphere packing density](https://github.com/alexlegeartis/SpherePackings)
 
 **Bold** marks the first result in our history to reach the current bound. *Matched* marks a later result at the same value. Each dimension links to its full history. The **starting record** is the bound just before this project first improved it, including joint work with H. Cohn and B. Lindow. The two middle columns show the best results on each side. Version numbers identify the cited arXiv revision. Archive dates refer to the evidence we found.
 
@@ -398,9 +400,9 @@ These commands have different verification scopes. See [coverage and inherited i
 
 The project is available under the [MIT licence](LICENSE). For the constructions,
 upper-bound certificates, tables or verification code, cite the snapshot you used.
-GitHub uses [CITATION.cff](CITATION.cff) for “Cite this repository”.
+GitHub uses [CITATION.cff](CITATION.cff) for “Cite this repository”. A [BibTeX entry](CITATION.bib) is also available.
 
-> A. Kravatskiy. *Lower and upper bounds for kissing numbers in dimensions 9–96*. Version 2026.12.31, 31 December 2026. [GitHub, commit `4289878`](https://github.com/alexlegeartis/KissingNumbers/tree/428987890e0671425d59b319597162daa0b07728).
+> A. Kravatskiy. *Low-Hanging Spheres I: New Lower and Upper Bounds on Kissing Numbers Obtained by Frontier AI Models*. Version 2026.12.31, 31 December 2026. [GitHub](https://github.com/alexlegeartis/KissingNumbers).
 
 For an individual bound, cite the commit containing its [construction](verifications/README.md)
 or [upper-bound certificate](upper_bounds/README.md). For results by other authors,
@@ -413,7 +415,8 @@ The [manuscript](paper/kissing46.pdf) covers [an earlier set of lower bounds](co
 with the author. The author also used **Claude Code** to develop lower bounds.
 See [“Use of AI assistance” in the manuscript, p. 51](paper/kissing46.pdf#page=51).
 
-The author worked with **ChatGPT Pro (GPT-6)** and **OpenAI Codex** to search
+Alexey Kravatskiy set the research goals and chose which problems to pursue.
+He worked with **ChatGPT Pro (GPT-6)** and **OpenAI Codex** to search
 for kissing configurations, derive upper bounds, write verification code and
 document the results. The Codex models included **Astra 6**, **Astra 6.2**,
 **Astra 6.3**, **Sol 6.1** and **Sol 6.2**.
