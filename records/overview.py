@@ -29,12 +29,12 @@ class Entry:
 
     @property
     def date(self):
+        if self.kind in ("sum", "derived"):
+            return f"{self.when[:4]} inputs"
         if len(self.when) >= 10 and self.when[:4] == "2026":
             stamp = date.fromisoformat(self.when[:10]).strftime("%d %b %Y").lstrip("0")
         else:
             stamp = self.when[:4]
-        if self.kind in ("sum", "derived"):
-            return f"{stamp[:4]} inputs"
         return "by " + stamp if self.kind == "by" else stamp
 
     @property

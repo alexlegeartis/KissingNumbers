@@ -27,6 +27,12 @@ class Comparisons(unittest.TestCase):
                     rows[int(r["dimension"])][r["contributor"]] = r
             cls.tables[name] = rows
 
+    def test_input_year_from_full_date(self):
+        for kind in ("sum", "derived"):
+            entry = Entry(52416604, "Direct sum", "2026-08-29", "link", kind, "48D ⊕ 11D")
+            self.assertEqual(entry.date, "2026 inputs")
+        self.assertIn("48D ⊕ 11D](records/CHRONOLOGY.md#direct-sums) · 2026 inputs", self.block)
+
     def test_change_of_leader(self):
         def event(n, who):
             return Entry(n, who, "2026", "link", "reported", "test")

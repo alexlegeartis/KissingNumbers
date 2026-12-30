@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1440" height="898" viewBox="0 0 1440 898" role="img" aria-labelledby="title description">
 <title id="title">Kissing number upper bounds in dimensions 1–96</title>
-<desc id="description">Latest integer bounds as of 2026-12-29. The largest project reduction is in 89D. See the table for sources.</desc>
+<desc id="description">Latest integer bounds as of 2026-12-30. The largest project reduction is in 89D. See the table for sources.</desc>
 <rect width="1440" height="898" fill="white"/>
 <g font-family="'Times New Roman','Liberation Serif',serif">
 <text x="43.0" y="52.0" fill="#142338" text-anchor="start" font-size="38" font-weight="bold">Kissing number upper bounds in dimensions 1–96</text>
-<text x="1395.0" y="50.0" fill="#50657d" text-anchor="end" font-size="24">29 December 2026</text>
+<text x="1395.0" y="50.0" fill="#50657d" text-anchor="end" font-size="24">30 December 2026</text>
 <path d="M43.0 73.0L1395.0 73.0" stroke="#142338" stroke-width="1.6"/>
 <text x="43.0" y="111.0" fill="#142338" text-anchor="start" font-size="24" font-weight="bold">Spheres   ·   log scale</text>
 <circle cx="850.0" cy="103.0" r="5.1" fill="#b32b1d" stroke="#b32b1d" stroke-width="2.3"/>

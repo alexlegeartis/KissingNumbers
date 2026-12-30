@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1500" height="930" viewBox="0 0 1500 930" role="img" aria-labelledby="title description">
 <title id="title">Kissing number lower bounds in dimensions 11–48</title>
-<desc id="description">Logarithmic scale. From 30 August 2026 through 29 December 2026, 4,248,113 spheres were added across 25 dimensions. Only increases over the previous best count. See records/README.md for the data.</desc>
+<desc id="description">Logarithmic scale. From 30 August 2026 through 30 December 2026, 4,248,113 spheres were added across 25 dimensions. Only increases over the previous best count. See records/README.md for the data.</desc>
 <rect width="1500" height="930" fill="white"/>
 <g font-family="'Times New Roman','Liberation Serif',serif">
 <text x="46.0" y="53.0" text-anchor="start" font-size="36" fill="#142338" font-weight="bold">Kissing number lower bounds in dimensions 11–48</text>
-<text x="1453.0" y="52.0" text-anchor="end" font-size="21" fill="#50657d">30 August 2026 – 29 December 2026</text>
+<text x="1453.0" y="52.0" text-anchor="end" font-size="21" fill="#50657d">30 August 2026 – 30 December 2026</text>
 <path d="M46.0 74.0L1454.0 74.0" stroke="#142338" stroke-width="1.6"/>
 <path d="M115.0 834.5L118.0 834.5" stroke="#50657d" stroke-width="1"/>
 <path d="M115.0 821.7L118.0 821.7" stroke="#50657d" stroke-width="1"/>

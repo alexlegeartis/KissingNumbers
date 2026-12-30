@@ -1,6 +1,6 @@
 # A history of kissing number lower bounds, 1–96D
 
-Through 29 December 2026 · [All dimensions](#dimension-index) · [Source notes](#source-notes) · [Full data](chronology.csv) · [The 2026 race](README.md#spheres-added) · [Upper bounds](UPPER.md)
+Through 30 December 2026 · [All dimensions](#dimension-index) · [Source notes](#source-notes) · [Full data](chronology.csv) · [The 2026 race](README.md#spheres-added) · [Upper bounds](UPPER.md)
 
 The question asks how many non-overlapping unit spheres can touch one central sphere. A configuration of N points with pairwise angles at least 60° proves **τ(d) ≥ N**. An improvement to a packing density or an upper bound does not raise this number.
 
@@ -86,16 +86,16 @@ The second column links to the earliest direct source located for each dimension
 | [56D](README.md#56d) | *Derived only* · [2026-08-30 · Alexey Kravatskiy](https://github.com/alexlegeartis/KissingNumbers/commit/75a4047263135c4b4a84b9dd58c4bbbbf03177bd) | 52,416,240 | [**54,383,079**](README.md#56d) |
 | [57D](README.md#57d) | *Derived only* · [2026-08-30 · Alexey Kravatskiy](https://github.com/alexlegeartis/KissingNumbers/commit/75a4047263135c4b4a84b9dd58c4bbbbf03177bd) | 52,416,306 | [**54,919,358**](README.md#57d) |
 | [58D](README.md#58d) | *Derived only* · [2026-08-30 · Alexey Kravatskiy](https://github.com/alexlegeartis/KissingNumbers/commit/75a4047263135c4b4a84b9dd58c4bbbbf03177bd) | 52,416,510 | [**56,562,233**](README.md#58d) |
-| [59D](README.md#59d) | *Derived only* · [2026-08-30 · Alexey Kravatskiy](https://github.com/alexlegeartis/KissingNumbers/commit/75a4047263135c4b4a84b9dd58c4bbbbf03177bd) | 52,416,604 | [**57,519,558**](README.md#59d) |
-| [60D](README.md#60d) | [1971 · Leech & Sloane](#ls71) | 52,416,841 | [**89,222,196**](README.md#60d) |
-| [61D](README.md#61d) | *Derived only* · [2026-08-30 · Alexey Kravatskiy](https://github.com/alexlegeartis/KissingNumbers/commit/75a4047263135c4b4a84b9dd58c4bbbbf03177bd) | 52,417,154 | [**126,880,538**](README.md#61d) |
-| [62D](README.md#62d) | *Derived only* · [2026-08-30 · Alexey Kravatskiy](https://github.com/alexlegeartis/KissingNumbers/commit/75a4047263135c4b4a84b9dd58c4bbbbf03177bd) | 67,108,864 | [**180,421,948**](README.md#62d) |
-| [63D](README.md#63d) | *Derived only* · [2026-08-30 · Alexey Kravatskiy](https://github.com/alexlegeartis/KissingNumbers/commit/75a4047263135c4b4a84b9dd58c4bbbbf03177bd) | 134,217,728 | [**238,983,330**](README.md#63d) |
-| [64D](README.md#64d) | [1959 · Barnes & Wall](#bw) | 331,737,984 | [**426,059,560**](README.md#64d) |
-| [65D](README.md#65d) | *Derived only* · [2026-10-24 · Alexey Kravatskiy](https://github.com/alexlegeartis/KissingNumbers/commit/a778f43186470a322cebc5687aab97f13973aedc) | 331,743,186 | [**431,368,730**](README.md#65d) |
-| [66D](README.md#66d) | *Derived only* · [2026-10-24 · Alexey Kravatskiy](https://github.com/alexlegeartis/KissingNumbers/commit/9858be443af4040db139e6cc0e61aa75cc40088a) | 331,754,020 | [**441,815,362**](README.md#66d) |
-| [67D](README.md#67d) | *Derived only* · [2026-10-24 · Alexey Kravatskiy](https://github.com/alexlegeartis/KissingNumbers/commit/9858be443af4040db139e6cc0e61aa75cc40088a) | 331,760,006 | [**458,812,292**](README.md#67d) |
-| [68D](README.md#68d) | *Derived only* · [2026-08-30 · Alexey Kravatskiy](https://github.com/alexlegeartis/KissingNumbers/commit/75a4047263135c4b4a84b9dd58c4bbbbf03177bd) | 331,771,800 | [**488,940,680**](README.md#68d) |
+| [59D](README.md#59d) | *Derived only* · [2026-08-30 · Alexey Kravatskiy](https://github.com/alexlegeartis/KissingNumbers/commit/75a4047263135c4b4a84b9dd58c4bbbbf03177bd) | 52,416,604 | [**58,603,942**](README.md#59d) |
+| [60D](README.md#60d) | [1971 · Leech & Sloane](#ls71) | 52,416,841 | [**91,455,752**](README.md#60d) |
+| [61D](README.md#61d) | *Derived only* · [2026-08-30 · Alexey Kravatskiy](https://github.com/alexlegeartis/KissingNumbers/commit/75a4047263135c4b4a84b9dd58c4bbbbf03177bd) | 52,417,154 | [**133,619,738**](README.md#61d) |
+| [62D](README.md#62d) | *Derived only* · [2026-08-30 · Alexey Kravatskiy](https://github.com/alexlegeartis/KissingNumbers/commit/75a4047263135c4b4a84b9dd58c4bbbbf03177bd) | 67,108,864 | [**192,253,092**](README.md#62d) |
+| [63D](README.md#63d) | *Derived only* · [2026-08-30 · Alexey Kravatskiy](https://github.com/alexlegeartis/KissingNumbers/commit/75a4047263135c4b4a84b9dd58c4bbbbf03177bd) | 134,217,728 | [**256,280,626**](README.md#63d) |
+| [64D](README.md#64d) | [1959 · Barnes & Wall](#bw) | 331,737,984 | [**449,150,112**](README.md#64d) |
+| [65D](README.md#65d) | *Derived only* · [2026-10-24 · Alexey Kravatskiy](https://github.com/alexlegeartis/KissingNumbers/commit/a778f43186470a322cebc5687aab97f13973aedc) | 331,743,186 | [**456,326,306**](README.md#65d) |
+| [66D](README.md#66d) | *Derived only* · [2026-10-24 · Alexey Kravatskiy](https://github.com/alexlegeartis/KissingNumbers/commit/9858be443af4040db139e6cc0e61aa75cc40088a) | 331,754,020 | [**468,221,094**](README.md#66d) |
+| [67D](README.md#67d) | *Derived only* · [2026-10-24 · Alexey Kravatskiy](https://github.com/alexlegeartis/KissingNumbers/commit/9858be443af4040db139e6cc0e61aa75cc40088a) | 331,760,006 | [**487,660,716**](README.md#67d) |
+| [68D](README.md#68d) | *Derived only* · [2026-08-30 · Alexey Kravatskiy](https://github.com/alexlegeartis/KissingNumbers/commit/75a4047263135c4b4a84b9dd58c4bbbbf03177bd) | 331,771,800 | [**523,992,248**](README.md#68d) |
 | [69D](README.md#69d) | *Derived only* · [2026-08-30 · Alexey Kravatskiy](https://github.com/alexlegeartis/KissingNumbers/commit/75a4047263135c4b4a84b9dd58c4bbbbf03177bd) | 331,777,786 | [**780,388,888**](README.md#69d) |
 | [70D](README.md#70d) | *Derived only* · [2026-08-30 · Alexey Kravatskiy](https://github.com/alexlegeartis/KissingNumbers/commit/75a4047263135c4b4a84b9dd58c4bbbbf03177bd) | 331,790,300 | [**1,361,151,808**](README.md#70d) |
 | [71D](README.md#71d) | [2010-08-17 · K. S. Chua / G. Nebe](#chua) | 2,603,658,750 | [**2,623,656,288**](README.md#71d) |
@@ -113,15 +113,15 @@ The second column links to the earliest direct source located for each dimension
 | [83D](README.md#83d) | *Derived only* · [2026-08-30 · Alexey Kravatskiy](https://github.com/alexlegeartis/KissingNumbers/commit/75a4047263135c4b4a84b9dd58c4bbbbf03177bd) | 6,218,176,204 | [**6,279,504,178**](README.md#83d) |
 | [84D](README.md#84d) | *Derived only* · [2026-08-30 · Alexey Kravatskiy](https://github.com/alexlegeartis/KissingNumbers/commit/75a4047263135c4b4a84b9dd58c4bbbbf03177bd) | 6,218,176,441 | [**6,292,855,461**](README.md#84d) |
 | [85D](README.md#85d) | *Derived only* · [2026-08-30 · Alexey Kravatskiy](https://github.com/alexlegeartis/KissingNumbers/commit/75a4047263135c4b4a84b9dd58c4bbbbf03177bd) | 6,218,176,754 | [**6,300,121,943**](README.md#85d) |
-| [86D](README.md#86d) | *Derived only* · [2026-08-30 · Alexey Kravatskiy](https://github.com/alexlegeartis/KissingNumbers/commit/75a4047263135c4b4a84b9dd58c4bbbbf03177bd) | 6,218,177,532 | [**8,009,440,206**](README.md#86d) |
-| [87D](README.md#87d) | *Derived only* · [2026-08-30 · Alexey Kravatskiy](https://github.com/alexlegeartis/KissingNumbers/commit/75a4047263135c4b4a84b9dd58c4bbbbf03177bd) | 6,218,178,164 | [**8,161,875,776**](README.md#87d) |
-| [88D](README.md#88d) | *Derived only* · [2026-08-30 · Alexey Kravatskiy](https://github.com/alexlegeartis/KissingNumbers/commit/75a4047263135c4b4a84b9dd58c4bbbbf03177bd) | 6,218,179,920 | [**13,361,878,540**](README.md#88d) |
+| [86D](README.md#86d) | *Derived only* · [2026-08-30 · Alexey Kravatskiy](https://github.com/alexlegeartis/KissingNumbers/commit/75a4047263135c4b4a84b9dd58c4bbbbf03177bd) | 6,218,177,532 | [**8,033,409,760**](README.md#86d) |
+| [87D](README.md#87d) | *Derived only* · [2026-08-30 · Alexey Kravatskiy](https://github.com/alexlegeartis/KissingNumbers/commit/75a4047263135c4b4a84b9dd58c4bbbbf03177bd) | 6,218,178,164 | [**8,186,967,312**](README.md#87d) |
+| [88D](README.md#88d) | *Derived only* · [2026-08-30 · Alexey Kravatskiy](https://github.com/alexlegeartis/KissingNumbers/commit/75a4047263135c4b4a84b9dd58c4bbbbf03177bd) | 6,218,179,920 | [**13,448,341,516**](README.md#88d) |
 | [89D](README.md#89d) | *Derived only* · [2026-08-30 · Alexey Kravatskiy](https://github.com/alexlegeartis/KissingNumbers/commit/75a4047263135c4b4a84b9dd58c4bbbbf03177bd) | 6,218,181,330 | [**15,187,022,354**](README.md#89d) |
-| [90D](README.md#90d) | *Derived only* · [2026-08-30 · Alexey Kravatskiy](https://github.com/alexlegeartis/KissingNumbers/commit/75a4047263135c4b4a84b9dd58c4bbbbf03177bd) | 6,218,183,254 | [**21,956,429,442**](README.md#90d) |
+| [90D](README.md#90d) | *Derived only* · [2026-08-30 · Alexey Kravatskiy](https://github.com/alexlegeartis/KissingNumbers/commit/75a4047263135c4b4a84b9dd58c4bbbbf03177bd) | 6,218,183,254 | [**22,257,594,908**](README.md#90d) |
 | [91D](README.md#91d) | *Derived only* · [2026-08-30 · Alexey Kravatskiy](https://github.com/alexlegeartis/KissingNumbers/commit/75a4047263135c4b4a84b9dd58c4bbbbf03177bd) | 6,218,187,548 | [**25,924,645,212**](README.md#91d) |
 | [92D](README.md#92d) | *Derived only* · [2026-08-30 · Alexey Kravatskiy](https://github.com/alexlegeartis/KissingNumbers/commit/75a4047263135c4b4a84b9dd58c4bbbbf03177bd) | 8,589,934,592 | [**34,514,701,416**](README.md#92d) |
 | [93D](README.md#93d) | *Derived only* · [2026-08-30 · Alexey Kravatskiy](https://github.com/alexlegeartis/KissingNumbers/commit/75a4047263135c4b4a84b9dd58c4bbbbf03177bd) | 17,179,869,184 | [**49,547,941,880**](README.md#93d) |
-| [94D](README.md#94d) | *Derived only* · [2026-08-30 · Alexey Kravatskiy](https://github.com/alexlegeartis/KissingNumbers/commit/75a4047263135c4b4a84b9dd58c4bbbbf03177bd) | 34,359,738,368 | [**74,157,083,896**](README.md#94d) |
+| [94D](README.md#94d) | *Derived only* · [2026-08-30 · Alexey Kravatskiy](https://github.com/alexlegeartis/KissingNumbers/commit/75a4047263135c4b4a84b9dd58c4bbbbf03177bd) | 34,359,738,368 | [**78,452,051,192**](README.md#94d) |
 | [95D](README.md#95d) | *Derived only* · [2026-08-30 · Alexey Kravatskiy](https://github.com/alexlegeartis/KissingNumbers/commit/75a4047263135c4b4a84b9dd58c4bbbbf03177bd) | 68,719,476,736 | [**117,106,757,232**](README.md#95d) |
 | [96D](README.md#96d) | *Derived only* · [2026-08-30 · Alexey Kravatskiy](https://github.com/alexlegeartis/KissingNumbers/commit/75a4047263135c4b4a84b9dd58c4bbbbf03177bd) | 141,736,018,112 | [**209,315,424,288**](README.md#96d) |
 

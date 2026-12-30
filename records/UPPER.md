@@ -1,6 +1,6 @@
 # Kissing number upper bounds in dimensions 1–96
 
-Through 29 December 2026 · [By dimension](#by-dimension) · [Contributors](#spheres-excluded) · [Methods and sources](UPPER_SOURCES.md) · [All decreases](upper-chronology.csv) · [Current intervals](upper-summary.csv) · [Lower bounds](CHRONOLOGY.md)
+Through 30 December 2026 · [By dimension](#by-dimension) · [Contributors](#spheres-excluded) · [Methods and sources](UPPER_SOURCES.md) · [All decreases](upper-chronology.csv) · [Current intervals](upper-summary.csv) · [Lower bounds](CHRONOLOGY.md)
 
 An upper bound U rules out every configuration of U + 1 spheres. Each table follows the **smallest integer upper bound** in the sources reviewed here. Only a decrease of at least one sphere enters the history. Each starting value is given separately.
 
@@ -10,7 +10,7 @@ Before the race, the chains contain **153** decreases from papers and tables, **
 
 ## Spheres excluded
 
-From 30 August 2026 through 29 December 2026 the race includes **397 decreases** in **90 dimensions**. A change from U to V earns U − V. A later proof of the same integer earns nothing. In [9D](#9d), Kremer took 363 to 361, and this project took 361 to 360.
+From 30 August 2026 through 30 December 2026 the race includes **397 decreases** in **90 dimensions**. A change from U to V earns U − V. A later proof of the same integer earns nothing. In [9D](#9d), Kremer took 363 to 361, and this project took 361 to 360.
 
 The opening comparisons use the [August table](UPPER_SOURCES.md#opening-comparisons) through 48D and a **retrospective** two-point linear programming (LP) calculation in 49–96D. The latter was certified in December. The totals depend on these comparisons and the order of the reports found. Worldwide priority is uncertain.
 
@@ -106,16 +106,16 @@ Choose a dimension for the full chain. The gap is the current upper bound minus 
 | [56](#56d) | [54,383,079](README.md#56d) | **13,655,019,217** | 13,600,636,138 | 13,890,134,640 | 235,115,423 | 1.69268% |
 | [57](#57d) | [54,919,358](README.md#57d) | **18,819,922,868** | 18,765,003,510 | 18,892,931,453 | 73,008,585 | 0.38643% |
 | [58](#58d) | [56,562,233](README.md#58d) | **25,826,345,441** | 25,769,783,208 | 25,902,451,228 | 76,105,787 | 0.29382% |
-| [59](#59d) | [57,519,558](README.md#59d) | **36,137,346,713** | 36,079,827,155 | 36,226,627,636 | 89,280,923 | 0.24645% |
-| [60](#60d) | [89,222,196](README.md#60d) | **50,968,590,653** | 50,879,368,457 | 51,003,168,537 | 34,577,884 | 0.06780% |
-| [61](#61d) | [126,880,538](README.md#61d) | **70,203,569,349** | 70,076,688,811 | 70,233,864,561 | 30,295,212 | 0.04313% |
-| [62](#62d) | [180,421,948](README.md#62d) | **96,946,167,981** | 96,765,746,033 | 96,960,846,254 | 14,678,273 | 0.01514% |
-| [63](#63d) | [238,983,330](README.md#63d) | **135,737,939,174** | 135,498,955,844 | 135,764,403,104 | 26,463,930 | 0.01949% |
-| [64](#64d) | [426,059,560](README.md#64d) | **192,180,482,184** | 191,754,422,624 | 192,262,501,350 | 82,019,166 | 0.04266% |
-| [65](#65d) | [431,368,730](README.md#65d) | **270,626,860,070** | 270,195,491,340 | 270,809,537,041 | 182,676,971 | 0.06746% |
-| [66](#66d) | [441,815,362](README.md#66d) | **369,673,148,132** | 369,231,332,770 | 375,034,798,318 | 5,361,650,186 | 1.42964% |
-| [67](#67d) | [458,812,292](README.md#67d) | **509,254,683,126** | 508,795,870,834 | 519,917,479,617 | 10,662,796,491 | 2.05086% |
-| [68](#68d) | [488,940,680](README.md#68d) | **699,389,881,597** | 698,900,940,917 | 704,998,128,824 | 5,608,247,227 | 0.79550% |
+| [59](#59d) | [58,603,942](README.md#59d) | **36,137,346,713** | 36,078,742,771 | 36,226,627,636 | 89,280,923 | 0.24645% |
+| [60](#60d) | [91,455,752](README.md#60d) | **50,968,590,653** | 50,877,134,901 | 51,003,168,537 | 34,577,884 | 0.06780% |
+| [61](#61d) | [133,619,738](README.md#61d) | **70,203,569,349** | 70,069,949,611 | 70,233,864,561 | 30,295,212 | 0.04313% |
+| [62](#62d) | [192,253,092](README.md#62d) | **96,946,167,981** | 96,753,914,889 | 96,960,846,254 | 14,678,273 | 0.01514% |
+| [63](#63d) | [256,280,626](README.md#63d) | **135,737,939,174** | 135,481,658,548 | 135,764,403,104 | 26,463,930 | 0.01949% |
+| [64](#64d) | [449,150,112](README.md#64d) | **192,180,482,184** | 191,731,332,072 | 192,262,501,350 | 82,019,166 | 0.04266% |
+| [65](#65d) | [456,326,306](README.md#65d) | **270,626,860,070** | 270,170,533,764 | 270,809,537,041 | 182,676,971 | 0.06746% |
+| [66](#66d) | [468,221,094](README.md#66d) | **369,673,148,132** | 369,204,927,038 | 375,034,798,318 | 5,361,650,186 | 1.42964% |
+| [67](#67d) | [487,660,716](README.md#67d) | **509,254,683,126** | 508,767,022,410 | 519,917,479,617 | 10,662,796,491 | 2.05086% |
+| [68](#68d) | [523,992,248](README.md#68d) | **699,389,881,597** | 698,865,889,349 | 704,998,128,824 | 5,608,247,227 | 0.79550% |
 | [69](#69d) | [780,388,888](README.md#69d) | **966,345,622,317** | 965,565,233,429 | 972,378,142,553 | 6,032,520,236 | 0.62039% |
 | [70](#70d) | [1,361,151,808](README.md#70d) | **1,363,992,538,125** | 1,362,631,386,317 | 1,364,063,600,860 | 71,062,735 | 0.00521% |
 | [71](#71d) | [2,623,656,288](README.md#71d) | **1,869,085,043,762** | 1,866,461,387,474 | 1,869,091,941,986 | 6,898,224 | 0.00037% |
@@ -133,15 +133,15 @@ Choose a dimension for the full chain. The gap is the current upper bound minus 
 | [83](#83d) | [6,279,504,178](README.md#83d) | **87,466,858,579,638** | 87,460,579,075,460 | 87,473,564,463,012 | 6,705,883,374 | 0.00767% |
 | [84](#84d) | [6,292,855,461](README.md#84d) | **119,498,868,119,115** | 119,492,575,263,654 | 119,511,470,125,888 | 12,602,006,773 | 0.01054% |
 | [85](#85d) | [6,300,121,943](README.md#85d) | **165,533,799,177,018** | 165,527,499,055,075 | 165,558,040,629,679 | 24,241,452,661 | 0.01464% |
-| [86](#86d) | [8,009,440,206](README.md#86d) | **233,244,620,328,777** | 233,236,610,888,571 | 233,333,161,506,162 | 88,541,177,385 | 0.03795% |
-| [87](#87d) | [8,161,875,776](README.md#87d) | **326,148,499,309,814** | 326,140,337,434,038 | 326,733,249,278,277 | 584,749,968,463 | 0.17897% |
-| [88](#88d) | [13,361,878,540](README.md#88d) | **441,960,815,058,820** | 441,947,453,180,280 | 448,985,879,580,729 | 7,025,064,521,909 | 1.56465% |
+| [86](#86d) | [8,033,409,760](README.md#86d) | **233,244,620,328,777** | 233,236,586,919,017 | 233,333,161,506,162 | 88,541,177,385 | 0.03795% |
+| [87](#87d) | [8,186,967,312](README.md#87d) | **326,148,499,309,814** | 326,140,312,342,502 | 326,733,249,278,277 | 584,749,968,463 | 0.17897% |
+| [88](#88d) | [13,448,341,516](README.md#88d) | **441,960,815,058,820** | 441,947,366,717,304 | 448,985,879,580,729 | 7,025,064,521,909 | 1.56465% |
 | [89](#89d) | [15,187,022,354](README.md#89d) | **601,597,427,012,275** | 601,582,239,989,921 | 622,923,974,705,339 | 21,326,547,693,064 | 3.42362% |
-| [90](#90d) | [21,956,429,442](README.md#90d) | **826,134,009,232,537** | 826,112,052,803,095 | 850,500,547,811,701 | 24,366,538,579,164 | 2.86496% |
+| [90](#90d) | [22,257,594,908](README.md#90d) | **826,134,009,232,537** | 826,111,751,637,629 | 850,500,547,811,701 | 24,366,538,579,164 | 2.86496% |
 | [91](#91d) | [25,924,645,212](README.md#91d) | **1,159,312,010,651,568** | 1,159,286,086,006,356 | 1,183,941,484,995,850 | 24,629,474,344,282 | 2.08029% |
 | [92](#92d) | [34,514,701,416](README.md#92d) | **1,606,750,267,078,869** | 1,606,715,752,377,453 | 1,606,771,678,994,076 | 21,411,915,207 | 0.00133% |
 | [93](#93d) | [49,547,941,880](README.md#93d) | **2,162,213,599,478,622** | 2,162,164,051,536,742 | 2,162,236,507,977,720 | 22,908,499,098 | 0.00106% |
-| [94](#94d) | [74,157,083,896](README.md#94d) | **2,899,670,179,669,552** | 2,899,596,022,585,656 | 2,899,676,456,438,364 | 6,276,768,812 | 0.00022% |
+| [94](#94d) | [78,452,051,192](README.md#94d) | **2,899,670,179,669,552** | 2,899,591,727,618,360 | 2,899,676,456,438,364 | 6,276,768,812 | 0.00022% |
 | [95](#95d) | [117,106,757,232](README.md#95d) | **3,944,814,953,310,056** | 3,944,697,846,552,824 | 3,944,898,201,387,178 | 83,248,077,122 | 0.00211% |
 | [96](#96d) | [209,315,424,288](README.md#96d) | **5,452,865,595,861,910** | 5,452,656,280,437,622 | 5,452,873,172,126,473 | 7,576,264,563 | 0.00014% |
 
@@ -1220,7 +1220,7 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 
 ### 59D
 
-**57,519,558 ≤ τ(59) ≤ 36,137,346,713** · [Initial upper bound of 4,812,020,901,912,932,034][caps] · [Lower history](README.md#59d)
+**58,603,942 ≤ τ(59) ≤ 36,137,346,713** · [Initial upper bound of 4,812,020,901,912,932,034][caps] · [Lower history](README.md#59d)
 
 | Date | Source or contributor | Method | Previous | Upper | Excluded |
 |:--|:--|:--|--:|--:|--:|
@@ -1236,7 +1236,7 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 
 ### 60D
 
-**89,222,196 ≤ τ(60) ≤ 50,968,590,653** · [Initial upper bound of 9,705,082,331,732,865,394][caps] · [Lower history](README.md#60d)
+**91,455,752 ≤ τ(60) ≤ 50,968,590,653** · [Initial upper bound of 9,705,082,331,732,865,394][caps] · [Lower history](README.md#60d)
 
 | Date | Source or contributor | Method | Previous | Upper | Excluded |
 |:--|:--|:--|--:|--:|--:|
@@ -1253,7 +1253,7 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 
 ### 61D
 
-**126,880,538 ≤ τ(61) ≤ 70,203,569,349** · [Initial upper bound of 19,570,901,912,072,712,819][caps] · [Lower history](README.md#61d)
+**133,619,738 ≤ τ(61) ≤ 70,203,569,349** · [Initial upper bound of 19,570,901,912,072,712,819][caps] · [Lower history](README.md#61d)
 
 | Date | Source or contributor | Method | Previous | Upper | Excluded |
 |:--|:--|:--|--:|--:|--:|
@@ -1269,7 +1269,7 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 
 ### 62D
 
-**180,421,948 ≤ τ(62) ≤ 96,946,167,981** · [Initial upper bound of 39,460,656,533,807,727,532][caps] · [Lower history](README.md#62d)
+**192,253,092 ≤ τ(62) ≤ 96,946,167,981** · [Initial upper bound of 39,460,656,533,807,727,532][caps] · [Lower history](README.md#62d)
 
 | Date | Source or contributor | Method | Previous | Upper | Excluded |
 |:--|:--|:--|--:|--:|--:|
@@ -1285,7 +1285,7 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 
 ### 63D
 
-**238,983,330 ≤ τ(63) ≤ 135,737,939,174** · [Initial upper bound of 79,553,901,272,786,072,510][caps] · [Lower history](README.md#63d)
+**256,280,626 ≤ τ(63) ≤ 135,737,939,174** · [Initial upper bound of 79,553,901,272,786,072,510][caps] · [Lower history](README.md#63d)
 
 | Date | Source or contributor | Method | Previous | Upper | Excluded |
 |:--|:--|:--|--:|--:|--:|
@@ -1301,7 +1301,7 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 
 ### 64D
 
-**426,059,560 ≤ τ(64) ≤ 192,180,482,184** · [Initial upper bound of 160,362,987,250,788,592,138][caps] · [Lower history](README.md#64d)
+**449,150,112 ≤ τ(64) ≤ 192,180,482,184** · [Initial upper bound of 160,362,987,250,788,592,138][caps] · [Lower history](README.md#64d)
 
 | Date | Source or contributor | Method | Previous | Upper | Excluded |
 |:--|:--|:--|--:|--:|--:|
@@ -1318,7 +1318,7 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 
 ### 65D
 
-**431,368,730 ≤ τ(65) ≤ 270,626,860,070** · [Initial upper bound of 323,216,827,041,956,533,951][caps] · [Lower history](README.md#65d)
+**456,326,306 ≤ τ(65) ≤ 270,626,860,070** · [Initial upper bound of 323,216,827,041,956,533,951][caps] · [Lower history](README.md#65d)
 
 | Date | Source or contributor | Method | Previous | Upper | Excluded |
 |:--|:--|:--|--:|--:|--:|
@@ -1336,7 +1336,7 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 
 ### 66D
 
-**441,815,362 ≤ τ(66) ≤ 369,673,148,132** · [Initial upper bound of 651,377,222,724,253,480,038][caps] · [Lower history](README.md#66d)
+**468,221,094 ≤ τ(66) ≤ 369,673,148,132** · [Initial upper bound of 651,377,222,724,253,480,038][caps] · [Lower history](README.md#66d)
 
 | Date | Source or contributor | Method | Previous | Upper | Excluded |
 |:--|:--|:--|--:|--:|--:|
@@ -1353,7 +1353,7 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 
 ### 67D
 
-**458,812,292 ≤ τ(67) ≤ 509,254,683,126** · [Initial upper bound of 1,312,567,036,672,957,268,975][caps] · [Lower history](README.md#67d)
+**487,660,716 ≤ τ(67) ≤ 509,254,683,126** · [Initial upper bound of 1,312,567,036,672,957,268,975][caps] · [Lower history](README.md#67d)
 
 | Date | Source or contributor | Method | Previous | Upper | Excluded |
 |:--|:--|:--|--:|--:|--:|
@@ -1369,7 +1369,7 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 
 ### 68D
 
-**488,940,680 ≤ τ(68) ≤ 699,389,881,597** · [Initial upper bound of 2,644,613,488,847,394,612,792][caps] · [Lower history](README.md#68d)
+**523,992,248 ≤ τ(68) ≤ 699,389,881,597** · [Initial upper bound of 2,644,613,488,847,394,612,792][caps] · [Lower history](README.md#68d)
 
 | Date | Source or contributor | Method | Previous | Upper | Excluded |
 |:--|:--|:--|--:|--:|--:|
@@ -1676,7 +1676,7 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 
 ### 86D
 
-**8,009,440,206 ≤ τ(86) ≤ 233,244,620,328,777** · [Initial upper bound of 779,481,288,583,355,890,554,741,256][caps] · [Lower history](README.md#86d)
+**8,033,409,760 ≤ τ(86) ≤ 233,244,620,328,777** · [Initial upper bound of 779,481,288,583,355,890,554,741,256][caps] · [Lower history](README.md#86d)
 
 | Date | Source or contributor | Method | Previous | Upper | Excluded |
 |:--|:--|:--|--:|--:|--:|
@@ -1694,7 +1694,7 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 
 ### 87D
 
-**8,161,875,776 ≤ τ(87) ≤ 326,148,499,309,814** · [Initial upper bound of 1,567,985,453,618,620,717,867,104,480][caps] · [Lower history](README.md#87d)
+**8,186,967,312 ≤ τ(87) ≤ 326,148,499,309,814** · [Initial upper bound of 1,567,985,453,618,620,717,867,104,480][caps] · [Lower history](README.md#87d)
 
 | Date | Source or contributor | Method | Previous | Upper | Excluded |
 |:--|:--|:--|--:|--:|--:|
@@ -1711,7 +1711,7 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 
 ### 88D
 
-**13,361,878,540 ≤ τ(88) ≤ 441,960,815,058,820** · [Initial upper bound of 3,153,913,350,350,240,236,226,249,931][caps] · [Lower history](README.md#88d)
+**13,448,341,516 ≤ τ(88) ≤ 441,960,815,058,820** · [Initial upper bound of 3,153,913,350,350,240,236,226,249,931][caps] · [Lower history](README.md#88d)
 
 | Date | Source or contributor | Method | Previous | Upper | Excluded |
 |:--|:--|:--|--:|--:|--:|
@@ -1745,7 +1745,7 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 
 ### 90D
 
-**21,956,429,442 ≤ τ(90) ≤ 826,134,009,232,537** · [Initial upper bound of 12,757,981,114,848,159,146,921,992,018][caps] · [Lower history](README.md#90d)
+**22,257,594,908 ≤ τ(90) ≤ 826,134,009,232,537** · [Initial upper bound of 12,757,981,114,848,159,146,921,992,018][caps] · [Lower history](README.md#90d)
 
 | Date | Source or contributor | Method | Previous | Upper | Excluded |
 |:--|:--|:--|--:|--:|--:|
@@ -1813,7 +1813,7 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 
 ### 94D
 
-**74,157,083,896 ≤ τ(94) ≤ 2,899,670,179,669,552** · [Initial upper bound of 208,607,581,149,312,761,500,129,286,878][caps] · [Lower history](README.md#94d)
+**78,452,051,192 ≤ τ(94) ≤ 2,899,670,179,669,552** · [Initial upper bound of 208,607,581,149,312,761,500,129,286,878][caps] · [Lower history](README.md#94d)
 
 | Date | Source or contributor | Method | Previous | Upper | Excluded |
 |:--|:--|:--|--:|--:|--:|

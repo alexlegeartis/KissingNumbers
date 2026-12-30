@@ -6,7 +6,7 @@ Each dimension traces the earlier constructions and the 2026 race in one table. 
 
 ## Spheres added
 
-From 30 August 2026 through 29 December 2026, the sources below record **1,237 increases** in **72 dimensions**. Each new record earns just the difference from the best earlier bound in that dimension. For example, going from 197,586 to 197,601 in [25D](#25d) earned **one** sphere because Ma had already reached 197,600.
+From 30 August 2026 through 30 December 2026, the sources below record **1,252 increases** in **72 dimensions**. Each new record earns just the difference from the best earlier bound in that dimension. For example, going from 197,586 to 197,601 in [25D](#25d) earned **one** sphere because Ma had already reached 197,600.
 
 [Race events (CSV)](events.csv) · [Attribution and sources](SOURCES.md) · [Update instructions](SOURCES.md#updating-the-history) · [Current constructions](../README.md#results-and-construction-history)
 
@@ -14,7 +14,7 @@ This project includes the joint work with H. Cohn and B. Lindow in 25–31D. The
 
 | Contributor or team | 9–48D | 49–96D | Total | Dimensions | Increases |
 |:--|--:|--:|--:|--:|--:|
-| This project | 3,877,025 | 272,149,985,474 | **272,153,862,499** | 70 | 1,073 |
+| This project | 3,877,025 | 277,059,181,734 | **277,063,058,759** | 70 | 1,088 |
 | S. Ma · LLMCoSolver | 19,301 | 549,486 | **568,787** | 22 | 22 |
 | Hyeongbin Park | 156,988 | 0 | **156,988** | 6 | 6 |
 | Chance Kremer | 63,850 | 0 | **63,850** | 11 | 15 |
@@ -35,7 +35,7 @@ This project includes the joint work with H. Cohn and B. Lindow in 25–31D. The
 | Takhanov & Yun | 93 | 0 | **93** | 5 | 5 |
 | Ben Lindow | 57 | 0 | **57** | 1 | 1 |
 | David Shan | 8 | 0 | **8** | 1 | 1 |
-| **All** | **4,248,113** | **272,150,541,013** | **272,154,789,126** | | **1,237** |
+| **All** | **4,248,113** | **277,059,737,273** | **277,063,985,386** | | **1,252** |
 
 ## By dimension
 
@@ -101,16 +101,16 @@ Choose a dimension for its complete sequence in this archive. Opening means the 
 | [56](#56d) | 52,416,240 | 54,383,079 | +1,966,839 | +3.752% | This project |
 | [57](#57d) | 52,416,306 | 54,919,358 | +2,503,052 | +4.775% | This project |
 | [58](#58d) | 52,416,510 | 56,562,233 | +4,145,723 | +7.909% | This project |
-| [59](#59d) | 52,416,604 | 57,519,558 | +5,102,954 | +9.735% | This project |
-| [60](#60d) | 52,416,841 | 89,222,196 | +36,805,355 | +70.217% | This project |
-| [61](#61d) | 52,417,154 | 126,880,538 | +74,463,384 | +142.059% | This project |
-| [62](#62d) | 67,108,864 | 180,421,948 | +113,313,084 | +168.850% | This project |
-| [63](#63d) | 134,217,728 | 238,983,330 | +104,765,602 | +78.056% | This project |
-| [64](#64d) | 331,737,984 | 426,059,560 | +94,321,576 | +28.433% | This project |
-| [65](#65d) | 331,743,186 | 431,368,730 | +99,625,544 | +30.031% | This project |
-| [66](#66d) | 331,754,020 | 441,815,362 | +110,061,342 | +33.176% | This project |
-| [67](#67d) | 331,760,006 | 458,812,292 | +127,052,286 | +38.296% | This project |
-| [68](#68d) | 331,771,800 | 488,940,680 | +157,168,880 | +47.373% | This project |
+| [59](#59d) | 52,416,604 | 58,603,942 | +6,187,338 | +11.804% | This project |
+| [60](#60d) | 52,416,841 | 91,455,752 | +39,038,911 | +74.478% | This project |
+| [61](#61d) | 52,417,154 | 133,619,738 | +81,202,584 | +154.916% | This project |
+| [62](#62d) | 67,108,864 | 192,253,092 | +125,144,228 | +186.479% | This project |
+| [63](#63d) | 134,217,728 | 256,280,626 | +122,062,898 | +90.944% | This project |
+| [64](#64d) | 331,737,984 | 449,150,112 | +117,412,128 | +35.393% | This project |
+| [65](#65d) | 331,743,186 | 456,326,306 | +124,583,120 | +37.554% | This project |
+| [66](#66d) | 331,754,020 | 468,221,094 | +136,467,074 | +41.135% | This project |
+| [67](#67d) | 331,760,006 | 487,660,716 | +155,900,710 | +46.992% | This project |
+| [68](#68d) | 331,771,800 | 523,992,248 | +192,220,448 | +57.938% | This project |
 | [69](#69d) | 331,777,786 | 780,388,888 | +448,611,102 | +135.214% | This project |
 | [70](#70d) | 331,790,300 | 1,361,151,808 | +1,029,361,508 | +310.245% | This project |
 | [71](#71d) | 2,603,658,750 | 2,623,656,288 | +19,997,538 | +0.768% | This project |
@@ -128,15 +128,15 @@ Choose a dimension for its complete sequence in this archive. Opening means the 
 | [83](#83d) | 6,218,176,204 | 6,279,504,178 | +61,327,974 | +0.986% | This project |
 | [84](#84d) | 6,218,176,441 | 6,292,855,461 | +74,679,020 | +1.201% | This project |
 | [85](#85d) | 6,218,176,754 | 6,300,121,943 | +81,945,189 | +1.318% | This project |
-| [86](#86d) | 6,218,177,532 | 8,009,440,206 | +1,791,262,674 | +28.807% | This project |
-| [87](#87d) | 6,218,178,164 | 8,161,875,776 | +1,943,697,612 | +31.258% | This project |
-| [88](#88d) | 6,218,179,920 | 13,361,878,540 | +7,143,698,620 | +114.884% | This project |
+| [86](#86d) | 6,218,177,532 | 8,033,409,760 | +1,815,232,228 | +29.192% | This project |
+| [87](#87d) | 6,218,178,164 | 8,186,967,312 | +1,968,789,148 | +31.662% | This project |
+| [88](#88d) | 6,218,179,920 | 13,448,341,516 | +7,230,161,596 | +116.275% | This project |
 | [89](#89d) | 6,218,181,330 | 15,187,022,354 | +8,968,841,024 | +144.236% | This project |
-| [90](#90d) | 6,218,183,254 | 21,956,429,442 | +15,738,246,188 | +253.100% | This project |
+| [90](#90d) | 6,218,183,254 | 22,257,594,908 | +16,039,411,654 | +257.944% | This project |
 | [91](#91d) | 6,218,187,548 | 25,924,645,212 | +19,706,457,664 | +316.916% | This project |
 | [92](#92d) | 8,589,934,592 | 34,514,701,416 | +25,924,766,824 | +301.804% | This project |
 | [93](#93d) | 17,179,869,184 | 49,547,941,880 | +32,368,072,696 | +188.407% | This project |
-| [94](#94d) | 34,359,738,368 | 74,157,083,896 | +39,797,345,528 | +115.826% | This project |
+| [94](#94d) | 34,359,738,368 | 78,452,051,192 | +44,092,312,824 | +128.326% | This project |
 | [95](#95d) | 68,719,476,736 | 117,106,757,232 | +48,387,280,496 | +70.413% | This project |
 | [96](#96d) | 141,736,018,112 | 209,315,424,288 | +67,579,406,176 | +47.680% | This project |
 
@@ -1904,9 +1904,9 @@ Race contributions · This project **+4,004,782** · S. Ma · LLMCoSolver **+140
 
 ### 59D
 
-**τ(59) ≥ 57,519,558**
+**τ(59) ≥ 58,603,942**
 
-Race contributions · This project **+4,944,550** · S. Ma · LLMCoSolver **+158,404**
+Race contributions · This project **+6,028,934** · S. Ma · LLMCoSolver **+158,404**
 
 | Date | Construction or contributor | Previous | New bound | Increase | Source |
 |:--|:--|--:|--:|--:|:--|
@@ -1942,14 +1942,15 @@ Race contributions · This project **+4,944,550** · S. Ma · LLMCoSolver **+158
 | 2026-12-27 | Alexey Kravatskiy | 57,176,118 | 57,311,506 | **+135,388** | [b4a8d930][] |
 | 2026-12-29 | Alexey Kravatskiy | 57,311,506 | 57,314,009 | **+2,503** | [b2a0658d][] |
 | 2026-12-29 | Alexey Kravatskiy | 57,314,009 | 57,519,558 | **+205,549** | [f19cbbbc][] |
+| 2026-12-30 | Alexey Kravatskiy | 57,519,558 | 58,603,942 | **+1,084,384** | [8104c815][] |
 
 [All dimensions](#by-dimension) · [Historical sources](CHRONOLOGY.md) · [Contributors](#spheres-added) · [Upper history](UPPER.md#59d)
 
 ### 60D
 
-**τ(60) ≥ 89,222,196**
+**τ(60) ≥ 91,455,752**
 
-Race contributions · This project **+36,805,355**
+Race contributions · This project **+39,038,911**
 
 | Date | Construction or contributor | Previous | New bound | Increase | Source |
 |:--|:--|--:|--:|--:|:--|
@@ -1986,14 +1987,15 @@ Race contributions · This project **+36,805,355**
 | 2026-11-28 | Alexey Kravatskiy | 82,821,160 | 82,853,928 | **+32,768** | [02256cb5][] |
 | 2026-11-28 | Alexey Kravatskiy | 82,853,928 | 86,423,592 | **+3,569,664** | [bbcf221e][] |
 | 2026-12-29 | Alexey Kravatskiy | 86,423,592 | 89,222,196 | **+2,798,604** | [f19cbbbc][] |
+| 2026-12-30 | Alexey Kravatskiy | 89,222,196 | 91,455,752 | **+2,233,556** | [8104c815][] |
 
 [All dimensions](#by-dimension) · [Historical sources](CHRONOLOGY.md) · [Contributors](#spheres-added) · [Upper history](UPPER.md#60d)
 
 ### 61D
 
-**τ(61) ≥ 126,880,538**
+**τ(61) ≥ 133,619,738**
 
-Race contributions · This project **+74,463,384**
+Race contributions · This project **+81,202,584**
 
 | Date | Construction or contributor | Previous | New bound | Increase | Source |
 |:--|:--|--:|--:|--:|:--|
@@ -2026,14 +2028,15 @@ Race contributions · This project **+74,463,384**
 | 2026-11-23 | Alexey Kravatskiy | 118,850,346 | 120,324,786 | **+1,474,440** | [d24da3f7][] |
 | 2026-11-28 | Alexey Kravatskiy | 120,324,786 | 122,604,210 | **+2,279,424** | [e1be958f][] |
 | 2026-12-29 | Alexey Kravatskiy | 122,604,210 | 126,880,538 | **+4,276,328** | [f19cbbbc][] |
+| 2026-12-30 | Alexey Kravatskiy | 126,880,538 | 133,619,738 | **+6,739,200** | [8104c815][] |
 
 [All dimensions](#by-dimension) · [Historical sources](CHRONOLOGY.md) · [Contributors](#spheres-added) · [Upper history](UPPER.md#61d)
 
 ### 62D
 
-**τ(62) ≥ 180,421,948**
+**τ(62) ≥ 192,253,092**
 
-Race contributions · This project **+113,313,084**
+Race contributions · This project **+125,144,228**
 
 | Date | Construction or contributor | Previous | New bound | Increase | Source |
 |:--|:--|--:|--:|--:|:--|
@@ -2070,14 +2073,15 @@ Race contributions · This project **+113,313,084**
 | 2026-11-23 | Alexey Kravatskiy | 172,734,988 | 173,717,908 | **+982,920** | [0dbefcc8][] |
 | 2026-11-23 | Alexey Kravatskiy | 173,717,908 | 173,733,268 | **+15,360** | [907f9b1f][] |
 | 2026-12-29 | Alexey Kravatskiy | 173,733,268 | 180,421,948 | **+6,688,680** | [f19cbbbc][] |
+| 2026-12-30 | Alexey Kravatskiy | 180,421,948 | 192,253,092 | **+11,831,144** | [8104c815][] |
 
 [All dimensions](#by-dimension) · [Historical sources](CHRONOLOGY.md) · [Contributors](#spheres-added) · [Upper history](UPPER.md#62d)
 
 ### 63D
 
-**τ(63) ≥ 238,983,330**
+**τ(63) ≥ 256,280,626**
 
-Race contributions · This project **+104,765,602**
+Race contributions · This project **+122,062,898**
 
 | Date | Construction or contributor | Previous | New bound | Increase | Source |
 |:--|:--|--:|--:|--:|:--|
@@ -2112,14 +2116,15 @@ Race contributions · This project **+104,765,602**
 | 2026-11-23 | Alexey Kravatskiy | 230,159,620 | 232,191,236 | **+2,031,616** | [9c4c317d][] |
 | 2026-11-27 | Alexey Kravatskiy | 232,191,236 | 234,222,852 | **+2,031,616** | [d53024af][] |
 | 2026-12-29 | Alexey Kravatskiy | 234,222,852 | 238,983,330 | **+4,760,478** | [f19cbbbc][] |
+| 2026-12-30 | Alexey Kravatskiy | 238,983,330 | 256,280,626 | **+17,297,296** | [8104c815][] |
 
 [All dimensions](#by-dimension) · [Historical sources](CHRONOLOGY.md) · [Contributors](#spheres-added) · [Upper history](UPPER.md#63d)
 
 ### 64D
 
-**τ(64) ≥ 426,059,560**
+**τ(64) ≥ 449,150,112**
 
-Race contributions · This project **+94,321,576**
+Race contributions · This project **+117,412,128**
 
 | Date | Construction or contributor | Previous | New bound | Increase | Source |
 |:--|:--|--:|--:|--:|:--|
@@ -2149,6 +2154,7 @@ Race contributions · This project **+94,321,576**
 | 2026-11-29 | Alexey Kravatskiy | 422,673,152 | 423,592,704 | **+919,552** | [6c2d2126][] |
 | 2026-11-29 | Alexey Kravatskiy | 423,592,704 | 423,994,112 | **+401,408** | [47cb2c32][] |
 | 2026-12-29 | Alexey Kravatskiy | 423,994,112 | 426,059,560 | **+2,065,448** | [f19cbbbc][] |
+| 2026-12-30 | Alexey Kravatskiy | 426,059,560 | 449,150,112 | **+23,090,552** | [8104c815][] |
 
 Other early comparisons with no increase · [1998 · Gabriele Nebe · 138,458,880](CHRONOLOGY.md#n64)
 
@@ -2156,9 +2162,9 @@ Other early comparisons with no increase · [1998 · Gabriele Nebe · 138,458,88
 
 ### 65D
 
-**τ(65) ≥ 431,368,730**
+**τ(65) ≥ 456,326,306**
 
-Race contributions · This project **+99,625,544**
+Race contributions · This project **+124,583,120**
 
 | Date | Construction or contributor | Previous | New bound | Increase | Source |
 |:--|:--|--:|--:|--:|:--|
@@ -2200,14 +2206,15 @@ Race contributions · This project **+99,625,544**
 | 2026-11-29 | Alexey Kravatskiy | 425,170,770 | 428,888,834 | **+3,718,064** | [6ac69d63][] |
 | 2026-11-29 | Alexey Kravatskiy | 428,888,834 | 429,784,834 | **+896,000** | [159afcca][] |
 | 2026-12-29 | Alexey Kravatskiy | 429,784,834 | 431,368,730 | **+1,583,896** | [f19cbbbc][] |
+| 2026-12-30 | Alexey Kravatskiy | 431,368,730 | 456,326,306 | **+24,957,576** | [8104c815][] |
 
 [All dimensions](#by-dimension) · [Historical sources](CHRONOLOGY.md) · [Contributors](#spheres-added) · [Upper history](UPPER.md#65d)
 
 ### 66D
 
-**τ(66) ≥ 441,815,362**
+**τ(66) ≥ 468,221,094**
 
-Race contributions · This project **+110,061,342**
+Race contributions · This project **+136,467,074**
 
 | Date | Construction or contributor | Previous | New bound | Increase | Source |
 |:--|:--|--:|--:|--:|:--|
@@ -2247,14 +2254,15 @@ Race contributions · This project **+110,061,342**
 | 2026-11-29 | Alexey Kravatskiy | 434,471,332 | 436,988,678 | **+2,517,346** | [6ac69d63][] |
 | 2026-11-29 | Alexey Kravatskiy | 436,988,678 | 437,862,150 | **+873,472** | [159afcca][] |
 | 2026-12-29 | Alexey Kravatskiy | 437,862,150 | 441,815,362 | **+3,953,212** | [f19cbbbc][] |
+| 2026-12-30 | Alexey Kravatskiy | 441,815,362 | 468,221,094 | **+26,405,732** | [8104c815][] |
 
 [All dimensions](#by-dimension) · [Historical sources](CHRONOLOGY.md) · [Contributors](#spheres-added) · [Upper history](UPPER.md#66d)
 
 ### 67D
 
-**τ(67) ≥ 458,812,292**
+**τ(67) ≥ 487,660,716**
 
-Race contributions · This project **+127,052,286**
+Race contributions · This project **+155,900,710**
 
 | Date | Construction or contributor | Previous | New bound | Increase | Source |
 |:--|:--|--:|--:|--:|:--|
@@ -2292,14 +2300,15 @@ Race contributions · This project **+127,052,286**
 | 2026-12-05 | Alexey Kravatskiy | 454,682,888 | 454,697,992 | **+15,104** | [4781e3f6][] |
 | 2026-12-05 | Alexey Kravatskiy | 454,697,992 | 454,699,272 | **+1,280** | [9585dce1][] |
 | 2026-12-29 | Alexey Kravatskiy | 454,699,272 | 458,812,292 | **+4,113,020** | [f19cbbbc][] |
+| 2026-12-30 | Alexey Kravatskiy | 458,812,292 | 487,660,716 | **+28,848,424** | [8104c815][] |
 
 [All dimensions](#by-dimension) · [Historical sources](CHRONOLOGY.md) · [Contributors](#spheres-added) · [Upper history](UPPER.md#67d)
 
 ### 68D
 
-**τ(68) ≥ 488,940,680**
+**τ(68) ≥ 523,992,248**
 
-Race contributions · This project **+157,168,880**
+Race contributions · This project **+192,220,448**
 
 | Date | Construction or contributor | Previous | New bound | Increase | Source |
 |:--|:--|--:|--:|--:|:--|
@@ -2331,6 +2340,7 @@ Race contributions · This project **+157,168,880**
 | 2026-12-05 | Alexey Kravatskiy | 486,115,098 | 487,214,874 | **+1,099,776** | [Hyperplanes](../verifications/improved/dim67-68-expanded-hyperplane-palette/) |
 | 2026-12-05 | Alexey Kravatskiy | 487,214,874 | 487,243,034 | **+28,160** | [cd2bfe5d][] |
 | 2026-12-29 | Alexey Kravatskiy | 487,243,034 | 488,940,680 | **+1,697,646** | [f19cbbbc][] |
+| 2026-12-30 | Alexey Kravatskiy | 488,940,680 | 523,992,248 | **+35,051,568** | [8104c815][] |
 
 [All dimensions](#by-dimension) · [Historical sources](CHRONOLOGY.md) · [Contributors](#spheres-added) · [Upper history](UPPER.md#68d)
 
@@ -2916,9 +2926,9 @@ Race contributions · This project **+81,945,189**
 
 ### 86D
 
-**τ(86) ≥ 8,009,440,206**
+**τ(86) ≥ 8,033,409,760**
 
-Race contributions · This project **+1,791,262,674**
+Race contributions · This project **+1,815,232,228**
 
 | Date | Construction or contributor | Previous | New bound | Increase | Source |
 |:--|:--|--:|--:|--:|:--|
@@ -2944,14 +2954,15 @@ Race contributions · This project **+1,791,262,674**
 | 2026-11-22 | Alexey Kravatskiy | 8,008,206,430 | 8,008,545,838 | **+339,408** | [4d02fe73][] |
 | 2026-11-22 | Alexey Kravatskiy | 8,008,545,838 | 8,008,552,282 | **+6,444** | [93623bc1][] |
 | 2026-11-23 | Alexey Kravatskiy | 8,008,552,282 | 8,009,440,206 | **+887,924** | [06943cf8][] |
+| 2026-12-30 | Alexey Kravatskiy | 8,009,440,206 | 8,033,409,760 | **+23,969,554** | [8104c815][] |
 
 [All dimensions](#by-dimension) · [Historical sources](CHRONOLOGY.md) · [Contributors](#spheres-added) · [Upper history](UPPER.md#86d)
 
 ### 87D
 
-**τ(87) ≥ 8,161,875,776**
+**τ(87) ≥ 8,186,967,312**
 
-Race contributions · This project **+1,943,697,612**
+Race contributions · This project **+1,968,789,148**
 
 | Date | Construction or contributor | Previous | New bound | Increase | Source |
 |:--|:--|--:|--:|--:|:--|
@@ -2978,14 +2989,15 @@ Race contributions · This project **+1,943,697,612**
 | 2026-11-22 | Alexey Kravatskiy | 8,160,632,946 | 8,160,981,972 | **+349,026** | [4d02fe73][] |
 | 2026-11-22 | Alexey Kravatskiy | 8,160,981,972 | 8,160,988,416 | **+6,444** | [93623bc1][] |
 | 2026-11-23 | Alexey Kravatskiy | 8,160,988,416 | 8,161,875,776 | **+887,360** | [06943cf8][] |
+| 2026-12-30 | Alexey Kravatskiy | 8,161,875,776 | 8,186,967,312 | **+25,091,536** | [8104c815][] |
 
 [All dimensions](#by-dimension) · [Historical sources](CHRONOLOGY.md) · [Contributors](#spheres-added) · [Upper history](UPPER.md#87d)
 
 ### 88D
 
-**τ(88) ≥ 13,361,878,540**
+**τ(88) ≥ 13,448,341,516**
 
-Race contributions · This project **+7,143,698,620**
+Race contributions · This project **+7,230,161,596**
 
 | Date | Construction or contributor | Previous | New bound | Increase | Source |
 |:--|:--|--:|--:|--:|:--|
@@ -3017,6 +3029,7 @@ Race contributions · This project **+7,143,698,620**
 | 2026-11-22 | Alexey Kravatskiy | 13,357,769,652 | 13,357,793,920 | **+24,268** | [176e435e][] |
 | 2026-11-22 | Alexey Kravatskiy | 13,357,793,920 | 13,358,363,692 | **+569,772** | [f5414696][] |
 | 2026-11-23 | Alexey Kravatskiy | 13,358,363,692 | 13,361,878,540 | **+3,514,848** | [06943cf8][] |
+| 2026-12-30 | Alexey Kravatskiy | 13,361,878,540 | 13,448,341,516 | **+86,462,976** | [8104c815][] |
 
 [All dimensions](#by-dimension) · [Historical sources](CHRONOLOGY.md) · [Contributors](#spheres-added) · [Upper history](UPPER.md#88d)
 
@@ -3065,9 +3078,9 @@ Race contributions · This project **+8,968,841,024**
 
 ### 90D
 
-**τ(90) ≥ 21,956,429,442**
+**τ(90) ≥ 22,257,594,908**
 
-Race contributions · This project **+15,738,246,188**
+Race contributions · This project **+16,039,411,654**
 
 | Date | Construction or contributor | Previous | New bound | Increase | Source |
 |:--|:--|--:|--:|--:|:--|
@@ -3098,6 +3111,7 @@ Race contributions · This project **+15,738,246,188**
 | 2026-11-27 | Alexey Kravatskiy | 21,956,420,122 | 21,956,420,880 | **+758** | [cbac8084][] |
 | 2026-11-27 | Alexey Kravatskiy | 21,956,420,880 | 21,956,424,500 | **+3,620** | [167bdc80][] |
 | 2026-12-25 | Alexey Kravatskiy | 21,956,424,500 | 21,956,429,442 | **+4,942** | [9f3425dc][] |
+| 2026-12-30 | Alexey Kravatskiy | 21,956,429,442 | 22,257,594,908 | **+301,165,466** | [8104c815][] |
 
 [All dimensions](#by-dimension) · [Historical sources](CHRONOLOGY.md) · [Contributors](#spheres-added) · [Upper history](UPPER.md#90d)
 
@@ -3239,9 +3253,9 @@ Race contributions · This project **+32,368,072,696**
 
 ### 94D
 
-**τ(94) ≥ 74,157,083,896**
+**τ(94) ≥ 78,452,051,192**
 
-Race contributions · This project **+39,797,345,528**
+Race contributions · This project **+44,092,312,824**
 
 | Date | Construction or contributor | Previous | New bound | Increase | Source |
 |:--|:--|--:|--:|--:|:--|
@@ -3285,6 +3299,7 @@ Race contributions · This project **+39,797,345,528**
 | 2026-11-28 | Alexey Kravatskiy | 74,147,456,772 | 74,147,571,308 | **+114,536** | [d21336d4][] |
 | 2026-12-25 | Alexey Kravatskiy | 74,147,571,308 | 74,152,918,264 | **+5,346,956** | [9f3425dc][] |
 | 2026-12-29 | Alexey Kravatskiy | 74,152,918,264 | 74,157,083,896 | **+4,165,632** | [f19cbbbc][] |
+| 2026-12-30 | Alexey Kravatskiy | 74,157,083,896 | 78,452,051,192 | **+4,294,967,296** | [8104c815][] |
 
 [All dimensions](#by-dimension) · [Historical sources](CHRONOLOGY.md) · [Contributors](#spheres-added) · [Upper history](UPPER.md#94d)
 
@@ -3554,6 +3569,7 @@ Race contributions · This project **+67,579,406,176**
 [7f87934a]: https://github.com/alexlegeartis/KissingNumbers/commit/7f87934a3dd755229baa8f3f45688d0b6037b8ce "2026-11-20 16:32:57 MSK · Certify 201202 kissing points in dimension 26"
 [802de202]: https://github.com/alexlegeartis/KissingNumbers/commit/802de2023b8cd4cd4b6c3f36cccd42e1d6130650 "2026-12-27 12:07:42 MSK · Raise 31D to 256,516 using three active octads"
 [80de7da1]: https://github.com/alexlegeartis/KissingNumbers/commit/80de7da187ec3959a6f2fc908b2395ac5358c09b "2026-11-23 21:18:50 MSK · Improve dimensions 59 and 66–68 with signed tails and D4 donors"
+[8104c815]: https://github.com/alexlegeartis/KissingNumbers/commit/8104c8159f199d34b0a3b6098ee7f84c7bf35f0f "2026-12-30 12:08:29 MSK · Raise 15 kissing bounds in 59–68D, 86–88D, 90D and 94D"
 [81161ed4]: https://github.com/alexlegeartis/KissingNumbers/commit/81161ed4a3a200ac17c278a804712b37d3cb466a "2026-11-19 14:31:43 MSK · Add two marked-axis poles to the 37D QR construction"
 [85a43bc1]: https://github.com/alexlegeartis/KissingNumbers/commit/85a43bc1754d721a3a828eca9167c0af78312721 "2026-12-04 13:30:42 MSK · Raise the verified 33D kissing bound to 370,590"
 [8643e605]: https://github.com/alexlegeartis/KissingNumbers/commit/8643e60588aa63d85930c4e92a8aab125dce2d96 "2026-11-22 07:43:59 MSK · Reach 15,184,866,834 in 89D with a stronger inner code"
