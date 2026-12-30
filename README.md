@@ -253,7 +253,7 @@ These dimensions have at least two contributors. Shares count strict changes fro
 
 [Full history](records/UPPER.md#by-dimension) &emsp; [CSV](records/upper-chronology.csv) &emsp; [Contributors](records/UPPER.md#spheres-excluded) &emsp; [Shares CSV](records/upper-shares.csv)
 
-The [current table](upper_bounds/EXTENDED.md) includes [43 improvements since December 29](upper_bounds/SYNTHESIS.md). All 87 bounds beat the [Delsarte LP with one Pfender function](upper_bounds/PFENDER.md) over all degrees.
+The [December 30 analysis](upper_bounds/SYNTHESIS.md) shows how we lowered 43 [upper bounds](upper_bounds/EXTENDED.md) from December 29. All 87 bounds beat the [Delsarte LP with one Pfender function](upper_bounds/PFENDER.md) over all degrees.
 
 Only reductions of at least one sphere count. **Gap closed** divides the project’s reduction by the difference between the starting upper bound and the current lower bound linked under the dimension.
 

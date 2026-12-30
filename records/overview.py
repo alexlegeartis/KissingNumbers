@@ -256,8 +256,8 @@ def section(name, rows, lower, links):
     coverage = f"all {count}" if count == len(rows) else f"{count} of {len(rows)}"
     matches = f" and matched it in {matched}" if matched else ""
     if upper:
-        note = ("The [current table](upper_bounds/EXTENDED.md) includes "
-                "[43 improvements since December 29](upper_bounds/SYNTHESIS.md). "
+        note = ("The [December 30 analysis](upper_bounds/SYNTHESIS.md) shows how we lowered "
+                "43 [upper bounds](upper_bounds/EXTENDED.md) from December 29. "
                 "All 87 bounds beat the [Delsarte LP with one Pfender "
                 "function](upper_bounds/PFENDER.md) over all degrees.\n\n"
                 "Only reductions of at least one sphere count. **Gap closed** divides the project’s "
