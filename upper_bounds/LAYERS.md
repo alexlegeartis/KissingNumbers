@@ -100,6 +100,39 @@ its integer scale. All other terms and the [residual rule](BANDS.md#continuous-c
 are unchanged. Skipping any piece where no improvement is needed retains
 the original rigorous majorant.
 
+## Fixed coefficients
+
+The [history](../records/UPPER.md#by-dimension) records two steps before
+the refit. Both use the [December 27 coefficients](projected_49_96.json.xz).
+Splitting the height interval into two equal parts lowers 29 integer bounds.
+Using sixteen parts lowers 14 of those bounds again. For example, in
+[73D](../records/UPPER.md#73d) the successive integers are
+3,491,823,908,852, 3,491,823,908,851 and 3,491,823,908,850.
+
+The two-layer step first reaches the final integer in 52D and 69D.
+The sixteen-layer step first reaches it in 73D, 74D and 85D. The refit
+improves 40 other dimensions. The [December 29 archive](layered_49_96.json.xz)
+stores the final witnesses, all evaluated with sixteen layers.
+
+To reproduce the intermediate bounds from the repository root, run the
+following with Python 3.10 or later. The [reader](__main__.py) checks
+the input archive. The [evaluator](bands.py) uses rational arithmetic.
+
+~~~sh
+python -B -S - <<'PY'
+from upper_bounds.__main__ import read_bands
+from upper_bounds.bands import evaluate
+
+rows = read_bands(before_layers=True)
+print("dimension december_27 two_layers sixteen_layers")
+for n in range(49, 97):
+    row = rows[str(n)]
+    two = evaluate(n, dict(row, layers=2)) // 1
+    sixteen = evaluate(n, dict(row, layers=16)) // 1
+    print(n, row["upper"], two, sixteen)
+PY
+~~~
+
 ## Comparison with December 27
 
 The decrease here is relative to the preceding release. The

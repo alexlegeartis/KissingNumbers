@@ -338,7 +338,7 @@ def guide(initial, rows, lower, start, upper, date):
         lines += ["", "[By dimension](#by-dimension) &emsp; [Contributors](#spheres-excluded) &emsp; "
                   "[Sources](#sources)"]
     lines += ["", "## Sources", "",
-              "The [bibliography](upper-literature.csv) records the dated external observations. "
+              "The [source table](upper-literature.csv) records dated reports and project calculations. "
               "See [calculation and release notes](UPPER_SOURCES.md) for formulas and Git replay.", ""]
     for r in sorted(references.values(), key=lambda item: item.when):
         if r.notes:

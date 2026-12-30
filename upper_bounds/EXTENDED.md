@@ -114,7 +114,7 @@ and the [height argument](LAYERS.md) gives the upper bound from the
 [current witnesses](layered_49_96.json.xz).
 The largest relative reduction from the LP floor
 is **3.423620% in 89D**. The largest absolute decrease is in **91D**.
-In 72D the result also lowers the [earlier bound](https://github.com/alexlegeartis/KissingUpperBounds/blob/main/research/conditional_cap_72_20261029/README.md)
+In 72D the result also lowers the [bound reported in October](../records/UPPER_SOURCES.md#october-72d-bound)
 of 2,545,610,861,876 by **43,584,650**.
 
 | n | Two-point LP floor | Current upper | Decrease |

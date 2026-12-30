@@ -203,8 +203,6 @@ def table_row(d, r, upper, lower, links):
     method = links.get((upper, d, new.value), f"[{new.method}]({new.link})")
     project = f"{value(new)}<br>{method}<br>{new.date}"
     outside = cited(ext) if ext else "—"
-    if ext == old:
-        outside = f"{value(ext)}<br>At start"
     for e in r.other_ties:
         outside += f"<br>[{e.label}]({e.link})<br>{e.date}"
     share = f"{percent(r.shares[TEAM])}<br>{r.amounts[TEAM]:,}"

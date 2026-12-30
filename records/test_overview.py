@@ -108,6 +108,13 @@ class Comparisons(unittest.TestCase):
         self.assertNotIn("·", self.block)
         self.assertNotRegex(self.block, r"\bby \d")
         self.assertNotRegex(self.block, r"\bTable \d")
+        for line in self.block.splitlines():
+            if line.startswith("| [") and "](records/" in line:
+                # The external result needs its own citation even when it
+                # coincides with the starting record.
+                external = line.split(" | ")[3]
+                if external != "—":
+                    self.assertRegex(external, r"\]\([^)]+\)<br>[^<]*\b\d{4}\b")
         for label, url in re.findall(r"\[([^\]]+)\]\((https://arxiv\.org/[^)]+)\)", self.block):
             revision = re.search(r"v\d+(?=#|$)", url)
             self.assertIsNotNone(revision, url)

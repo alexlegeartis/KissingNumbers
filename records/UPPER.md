@@ -1865,7 +1865,7 @@ In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) discussed whether a thirteent
 
 ## Sources
 
-The [bibliography](upper-literature.csv) records the dated external observations. See [calculation and release notes](UPPER_SOURCES.md) for formulas and Git replay.
+The [source table](upper-literature.csv) records dated reports and project calculations. See [calculation and release notes](UPPER_SOURCES.md) for formulas and Git replay.
 
 * *formula* 1943 [L. Fejes Tóth (via Musin & Tarasov v2), Separation of 14 points][fejes]. Musin and Tarasov, page 3 and refs. 13–14. The maximum minimum angle for 14 points is below 58.681°, hence below 60°.
 * 1953 [Schütte & van der Waerden, Exclusion of 13 points][schutte-van-der-waerden-1953]. Das Problem der dreizehn Kugeln. Together with the icosahedral arrangement this settles 3D.
@@ -1890,12 +1890,12 @@ The [bibliography](upper-literature.csv) records the dated external observations
 * *documented* 2026-08-26 [Leijenhorst & de Laat, Cohn table, ref. 10][august]. Attribution per the archived 25–48D table. The cited paper tabulates results through 23D.
 * *documented* 2026-08-26 [H. Cohn (table), Archived 72D row][august72]. The archived integer equals the independently checked two-point LP floor.
 * *comparison* 2026-08-29 [Delsarte two-point LP, Floor certified 26 Dec 2026][twopoint]. This project used the [integer floors over all degrees](../upper_bounds/BANDS.md#sharp-integer-comparison-for-the-two-point-lp) retrospectively for the 29 August cutoff. Cohn’s table already covered 72D.
-* 2026-10-29 [Alexey Kravatskiy, Conditional cap inequality][cap72]. Unrestricted conclusion. First certificate b9365ef4. The linked correction withdraws the literature priority claim. Here the comparison is the independently verified LP floor.
+* 2026-10-29 [Alexey Kravatskiy, Conditional cap inequality][cap72]. Reported in October and cited in the December release. The project withdrew its claim of literature priority. The comparison uses the independently verified LP floor.
 * 2026-12-04 [K. Hashimoto, Rational SDD-SOS certificates][hashimoto-2026-spherical-codes]. Tables 3 and 4.
 * 2026-12-14 [Qiyuan Gu, Retained SDP terms][gu1]. First version. The next version retains all three integers.
 * 2026-12-14 [Qiyuan Gu, Extended SDP results][gu2]. Second version. Three additional dimensions. The 15 December paper reports the same six bounds.
-* 2026-12-29 [Alexey Kravatskiy, 2 height layers][layers2]. Fixed coefficients. Both stages are documented in the same commit, in order of refinement.
-* 2026-12-29 [Alexey Kravatskiy, 16 height layers][layers16]. Fixed coefficients. Both stages are documented in the same commit, in order of refinement.
+* 2026-12-29 [Alexey Kravatskiy, 2 height layers][layers2]. December 27 coefficients. Two height layers improve 29 bounds.
+* 2026-12-29 [Alexey Kravatskiy, 16 height layers][layers16]. The same coefficients with sixteen layers improve 14 of those bounds again.
 
 [1062b11-bisectors]: https://github.com/alexlegeartis/KissingNumbers/commit/1062b1127e9b40c4aa026bae298661bb6e13fb91
 [1c50ed2-neighbors]: https://github.com/alexlegeartis/KissingNumbers/commit/1c50ed22c4793b03df49020c7115eaac16ab45e1
@@ -1925,7 +1925,7 @@ The [bibliography](upper-literature.csv) records the dated external observations
 [cai17d25]: https://github.com/jyyskywalker/Kissing_Number_Numeric_Upper_Bound/blob/5a4d431c9a48925a7ed6627f6715459f6e702107/README.md
 [cai18d25]: https://github.com/jyyskywalker/Kissing_Number_Numeric_Upper_Bound/blob/37d9e5e0f24accbd16a8c9fc115e4af9b15dbe8f/README.md
 [cai19d25]: https://github.com/jyyskywalker/Kissing_Number_Numeric_Upper_Bound/blob/04f163a0db97f115d509cc054aa6af3528bf7a3f/README.md
-[cap72]: https://github.com/alexlegeartis/KissingUpperBounds/blob/b4746bf9576c3ff4ae281f04fc38615b943c973d/research/conditional_cap_72_20261029/README.md
+[cap72]: UPPER_SOURCES.md#october-72d-bound
 [caps]: UPPER_SOURCES.md#caps
 [d25fe7b-legacy]: https://github.com/alexlegeartis/KissingNumbers/commit/d25fe7b7db4f14b952f51755eeb5bd345bcd44d2
 [d8cac52-legacy]: https://github.com/alexlegeartis/KissingNumbers/commit/d8cac5216df9114c57b650f5dde6931104c9411a
@@ -1939,8 +1939,8 @@ The [bibliography](upper-literature.csv) records the dated external observations
 [gu2]: https://doi.org/10.5281/zenodo.25202749
 [hashimoto-2026-spherical-codes]: https://github.com/ramuza0113-sketch/kissing-spherical-lean4
 [initial]: https://github.com/calistra-labs/calistra-math-proofs/blob/27d4beef47cc59a830c546b7035c412a6ad0578f/README.md
-[layers16]: https://github.com/alexlegeartis/KissingUpperBounds/blob/cc5a2a966e92fddd01129b25daed415bcbe22a9d/research/signed_harmonic/runs/20261229/layers_49_96.json
-[layers2]: https://github.com/alexlegeartis/KissingUpperBounds/blob/cc5a2a966e92fddd01129b25daed415bcbe22a9d/research/signed_harmonic/runs/20261229/layers_49_96.json
+[layers16]: ../upper_bounds/LAYERS.md#fixed-coefficients
+[layers2]: ../upper_bounds/LAYERS.md#fixed-coefficients
 [leijenhorst-de-laat-2022]: https://arxiv.org/abs/2202.12077v1
 [levenshtein]: https://arxiv.org/pdf/1507.03631v1#page=5
 [machado-oliveira-2018]: https://arxiv.org/abs/1609.05167v1

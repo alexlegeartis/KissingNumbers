@@ -312,12 +312,12 @@ KNOWLEDGE.md              the full working record, 160 sections, including every
 32+ search, restricted-family certificates and unsuccessful searches.
 Its index lists the results and compact evidence replays.
 
-Dimension-five upper-bound research is maintained separately in
-[KissingUpperBounds](https://github.com/alexlegeartis/KissingUpperBounds).
-The former `dim5upper/` snapshot was transferred to that repository's
-`legacy/dim5upper-public-snapshot-20261023/` package, with its original files
-and SHA-256 inventory, before being removed here. The unrestricted bound remains
-`40 <= tau(5) <= 44`.
+The [5D history](records/UPPER.md#5d) records the unrestricted interval
+`40 <= tau(5) <= 43`. The upper endpoint comes from
+[Tomar’s preprint](https://doi.org/10.5281/zenodo.23638109).
+The former `dim5upper/` research snapshot and its SHA-256 inventory are
+maintained separately. The [certificate archive](upper_bounds/) covers
+9–96D except 24D.
 
 
 ### `verifications/improved/` — 351 packages, 70 dimensions

@@ -88,6 +88,15 @@ class UpperHistoryTests(unittest.TestCase):
         self.assertEqual([(r.source.credit, r.upper) for r in self.rows[9] if r.race][:2],
                          [("Chance Kremer", 361), (PROJECT, 360)])
 
+    def test_project_calculations_have_local_sources(self):
+        sources = {r.id: r.source for r in self.inputs}
+        for key in ("cap72", "layers2", "layers16"):
+            path, _, fragment = sources[key].partition("#")
+            text = (HERE / path).read_text(encoding="utf-8")
+            anchors = {line.lstrip("# ").lower().replace(" ", "-")
+                       for line in text.splitlines() if line.startswith("##")}
+            self.assertIn(fragment, anchors, key)
+
     def test_historical_and_release_order(self):
         self.assertEqual([s.upper for s in self.rows[3]], [13, 12])
         self.assertEqual([s.upper for s in self.rows[4]], [32, 26, 25, 24])
