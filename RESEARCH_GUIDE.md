@@ -4,6 +4,8 @@ Detailed methods, verification scope and reproduction instructions. [Current res
 
 ## Reading the results table
 
+The [main tables](README.md) start with the record preceding our first improvement in each dimension. The definitions below describe the [release comparisons](RELEASE_COMPARISONS.md#results-and-construction-history).
+
 The **recorded comparison** is the historical baseline used when each result was
 obtained. **Comparison method / source** names its construction and links to the
 paper or certificate supporting that baseline. Entries marked *derived* are
@@ -565,7 +567,7 @@ For 43D, `verify43.py` recounts the 438 parent families. The coupled displacemen
 For this repository update, use `python run_all.py --skip-paper` or
 `python update.py --skip-paper --repository-only`. The manuscript checks
 remain tied to its earlier registry scope until the deferred paper update.
-`python run_all.py --sota` selects the constructions marked **SOTA** in the README.
+`python run_all.py --sota` selects the constructions with bold project counts in the README lower table.
 
 ```bash
 python run_all.py          # 276 scripts, including exact certificate replays

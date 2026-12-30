@@ -1,0 +1,853 @@
+dimension,when_msk,period,kind,previous_upper,upper,reduction,credit,method,id,source
+3,1943,earlier,derived,14,13,1,L. Fejes Tóth,Separation of 14 points,fejes,https://arxiv.org/pdf/1410.2536#page=3
+3,1953,earlier,published,13,12,1,Schütte & van der Waerden,Exclusion of 13 points,schutte-van-der-waerden-1953,https://doi.org/10.1007/BF01343127
+4,1955-07,earlier,derived,34,32,2,R. A. Rankin,Weighted spherical caps,rankin,https://doi.org/10.1017/S2040618500033219
+4,1978-09,earlier,published,32,26,6,Coxeter / Böröczky,Simplex density bound,boroczky-1978,https://doi.org/10.1007/BF01902361
+4,1979,earlier,published,26,25,1,Odlyzko & Sloane,Linear programming,odlyzko-sloane-1979,https://doi.org/10.1016/0097-3165(79)90074-8
+4,2003-09-26,earlier,published,25,24,1,O. R. Musin,Extended LP method,musin-2003,https://arxiv.org/abs/math/0309430
+5,1955-07,earlier,derived,77,60,17,R. A. Rankin,Weighted spherical caps,rankin,https://doi.org/10.1017/S2040618500033219
+5,1978-09,earlier,published,60,48,12,Coxeter / Böröczky,Simplex density bound,boroczky-1978,https://doi.org/10.1007/BF01902361
+5,1979,earlier,published,48,46,2,Odlyzko & Sloane,Linear programming,odlyzko-sloane-1979,https://doi.org/10.1016/0097-3165(79)90074-8
+5,2006-08-16,earlier,published,46,45,1,Bachoc & Vallentin,Three-point SDP,bachoc-vallentin-2008,https://arxiv.org/abs/math/0608426
+5,2009-05-04,earlier,published,45,44,1,Mittelmann & Vallentin,SDP through degree 14,mittelmann-vallentin-2009,https://arxiv.org/abs/0902.1105v2
+5,2026-10-27,race,reported,44,43,1,T. S. Tomar,Zenodo preprint,tomar-2026-kissing,https://doi.org/10.5281/zenodo.23638109
+6,1955-07,earlier,derived,170,107,63,R. A. Rankin,Weighted spherical caps,rankin,https://doi.org/10.1017/S2040618500033219
+6,1978-09,earlier,published,107,85,22,Coxeter / Böröczky,Simplex density bound,boroczky-1978,https://doi.org/10.1007/BF01902361
+6,1979,earlier,derived,85,84,1,V. I. Levenshtein,Universal LP bound,levenshtein,https://arxiv.org/pdf/1507.03631#page=5
+6,1979,earlier,published,84,82,2,Odlyzko & Sloane,Linear programming,odlyzko-sloane-1979,https://doi.org/10.1016/0097-3165(79)90074-8
+6,2006-08-16,earlier,published,82,78,4,Bachoc & Vallentin,Three-point SDP,bachoc-vallentin-2008,https://arxiv.org/abs/math/0608426
+6,2024-04-29,earlier,published,78,77,1,"de Laat, Leijenhorst & de Muinck Keizer",Four-point SDP,de-laat-leijenhorst-de-muinck-keizer-2024,https://arxiv.org/abs/2404.18794
+6,2026-11-12,race,reported,77,76,1,T. S. Tomar,Zenodo preprint,tomar-2026-kissing-c,https://doi.org/10.5281/zenodo.24093811
+6,2026-12-12 16:43:26,race,reported,76,75,1,Chance Kremer,Three-point SDP · wave 5,wave5,https://github.com/calistra-labs/calistra-math-proofs/blob/81edfc84dfdf82e794148a087cc53072f03b4689/README.md
+7,1955-07,earlier,derived,368,184,184,R. A. Rankin,Weighted spherical caps,rankin,https://doi.org/10.1017/S2040618500033219
+7,1978-09,earlier,published,184,146,38,Coxeter / Böröczky,Simplex density bound,boroczky-1978,https://doi.org/10.1007/BF01902361
+7,1979,earlier,derived,146,142,4,V. I. Levenshtein,Universal LP bound,levenshtein,https://arxiv.org/pdf/1507.03631#page=5
+7,1979,earlier,published,142,140,2,Odlyzko & Sloane,Linear programming,odlyzko-sloane-1979,https://doi.org/10.1016/0097-3165(79)90074-8
+7,2006-08-16,earlier,published,140,135,5,Bachoc & Vallentin,Three-point SDP,bachoc-vallentin-2008,https://arxiv.org/abs/math/0608426
+7,2009-02-06,earlier,published,135,134,1,Mittelmann & Vallentin,SDP of degree 12,mittelmann-vallentin-2009-v1,https://arxiv.org/abs/0902.1105v1
+7,2026-11-06,race,reported,134,132,2,T. S. Tomar,Zenodo preprint,tomar-2026-kissing-b,https://doi.org/10.5281/zenodo.23992400
+7,2026-12-12 16:43:26,race,reported,132,130,2,Chance Kremer,Three-point SDP · wave 5,wave5,https://github.com/calistra-labs/calistra-math-proofs/blob/81edfc84dfdf82e794148a087cc53072f03b4689/README.md
+8,1955-07,earlier,derived,788,309,479,R. A. Rankin,Weighted spherical caps,rankin,https://doi.org/10.1017/S2040618500033219
+8,1978-09,earlier,published,309,244,65,Coxeter / Böröczky,Simplex density bound,boroczky-1978,https://doi.org/10.1007/BF01902361
+8,1979,earlier,published,244,240,4,Levenshtein and Odlyzko & Sloane,Independent linear programming proofs,exact,https://arxiv.org/pdf/1507.03631#page=5
+9,1955-07,earlier,derived,1673,508,1165,R. A. Rankin,Weighted spherical caps,rankin,https://doi.org/10.1017/S2040618500033219
+9,1978-09,earlier,published,508,401,107,Coxeter / Böröczky,Simplex density bound,boroczky-1978,https://doi.org/10.1007/BF01902361
+9,1979,earlier,derived,401,384,17,V. I. Levenshtein,Universal LP bound,levenshtein,https://arxiv.org/pdf/1507.03631#page=5
+9,1979,earlier,published,384,380,4,Odlyzko & Sloane,Linear programming,odlyzko-sloane-1979,https://doi.org/10.1016/0097-3165(79)90074-8
+9,2002,earlier,published,380,379,1,Vsemirnov & Rzhevskii,Exclusion of 380 points,vsemirnov-rzhevskii-2002,https://doi.org/10.1070/RM2002v057n05ABEH000559
+9,2006-08-16,earlier,published,379,366,13,Bachoc & Vallentin,Three-point SDP,bachoc-vallentin-2008,https://arxiv.org/abs/math/0608426
+9,2009-02-06,earlier,published,366,364,2,Mittelmann & Vallentin,SDP of degree 12,mittelmann-vallentin-2009-v1,https://arxiv.org/abs/0902.1105v1
+9,2016-09-16,earlier,published,364,363,1,Machado & de Oliveira Filho,High-precision SDP,machado-oliveira-2018,https://arxiv.org/abs/1609.05167
+9,2026-12-12 16:43:26,race,reported,363,361,2,Chance Kremer,Three-point SDP · wave 5,wave5,https://github.com/calistra-labs/calistra-math-proofs/blob/81edfc84dfdf82e794148a087cc53072f03b4689/README.md
+9,2026-12-27 11:32:56,race,reported,361,360,1,Alexey Kravatskiy,Projected neighbors,2eb9210-neighbors,https://github.com/alexlegeartis/KissingNumbers/commit/2eb9210df39a1eb3d527ccf7a7d5602f811103bc
+10,1955-07,earlier,derived,3527,825,2702,R. A. Rankin,Weighted spherical caps,rankin,https://doi.org/10.1017/S2040618500033219
+10,1978-09,earlier,published,825,648,177,Coxeter / Böröczky,Simplex density bound,boroczky-1978,https://doi.org/10.1007/BF01902361
+10,1979,earlier,derived,648,605,43,V. I. Levenshtein,Universal LP bound,levenshtein,https://arxiv.org/pdf/1507.03631#page=5
+10,1979,earlier,published,605,595,10,Odlyzko & Sloane,Linear programming,odlyzko-sloane-1979,https://doi.org/10.1016/0097-3165(79)90074-8
+10,2005-01-27,earlier,published,595,594,1,F. Pfender,Additional inequalities,pfender-2005,https://arxiv.org/abs/math/0501493
+10,2006-08-16,earlier,published,594,567,27,Bachoc & Vallentin,Three-point SDP,bachoc-vallentin-2008,https://arxiv.org/abs/math/0608426
+10,2009-02-06,earlier,published,567,556,11,Mittelmann & Vallentin,SDP of degree 12,mittelmann-vallentin-2009-v1,https://arxiv.org/abs/0902.1105v1
+10,2009-05-04,earlier,published,556,554,2,Mittelmann & Vallentin,SDP through degree 14,mittelmann-vallentin-2009,https://arxiv.org/abs/0902.1105v2
+10,2016-09-16,earlier,published,554,553,1,Machado & de Oliveira Filho,High-precision SDP,machado-oliveira-2018,https://arxiv.org/abs/1609.05167
+10,2026-11-13,race,reported,553,552,1,U. Nyam-Osor,Zenodo preprint,nyam-osor-2026,https://doi.org/10.5281/zenodo.24187437
+10,2026-12-12 16:43:26,race,reported,552,550,2,Chance Kremer,Three-point SDP · wave 5,wave5,https://github.com/calistra-labs/calistra-math-proofs/blob/81edfc84dfdf82e794148a087cc53072f03b4689/README.md
+10,2026-12-27 00:12:53,race,reported,550,548,2,Alexey Kravatskiy,Bisector caps,1062b11-bisectors,https://github.com/alexlegeartis/KissingNumbers/commit/1062b1127e9b40c4aa026bae298661bb6e13fb91
+10,2026-12-27 12:37:09,race,reported,548,547,1,Alexey Kravatskiy,Projected neighbors,1c50ed2-neighbors,https://github.com/alexlegeartis/KissingNumbers/commit/1c50ed22c4793b03df49020c7115eaac16ab45e1
+11,1955-07,earlier,derived,7399,1322,6077,R. A. Rankin,Weighted spherical caps,rankin,https://doi.org/10.1017/S2040618500033219
+11,1978-09,earlier,published,1322,1035,287,Coxeter / Böröczky,Simplex density bound,boroczky-1978,https://doi.org/10.1007/BF01902361
+11,1979,earlier,derived,1035,945,90,V. I. Levenshtein,Universal LP bound,levenshtein,https://arxiv.org/pdf/1507.03631#page=5
+11,1979,earlier,published,945,915,30,Odlyzko & Sloane,Linear programming,odlyzko-sloane-1979,https://doi.org/10.1016/0097-3165(79)90074-8
+11,2009-02-06,earlier,published,915,873,42,Mittelmann & Vallentin,SDP of degree 12,mittelmann-vallentin-2009-v1,https://arxiv.org/abs/0902.1105v1
+11,2009-05-04,earlier,published,873,870,3,Mittelmann & Vallentin,SDP through degree 14,mittelmann-vallentin-2009,https://arxiv.org/abs/0902.1105v2
+11,2016-09-16,earlier,published,870,869,1,Machado & de Oliveira Filho,High-precision SDP,machado-oliveira-2018,https://arxiv.org/abs/1609.05167
+11,2022-02-24,earlier,published,869,868,1,Leijenhorst & de Laat,Clustered low-rank SDP,leijenhorst-de-laat-2022,https://arxiv.org/abs/2202.12077
+11,2026-11-14,race,reported,868,867,1,U. Nyam-Osor,Zenodo preprint,nyam-osor-2026-c,https://doi.org/10.5281/zenodo.24218556
+11,2026-12-12 16:43:26,race,reported,867,866,1,Chance Kremer,Three-point SDP · wave 5,wave5,https://github.com/calistra-labs/calistra-math-proofs/blob/81edfc84dfdf82e794148a087cc53072f03b4689/README.md
+11,2026-12-14 19:43:07,race,reported,866,865,1,Qiyuan Gu,Extended SDP results,gu2,https://doi.org/10.5281/zenodo.25202749
+11,2026-12-26 23:56:18,race,reported,865,864,1,Alexey Kravatskiy,Bisector caps,dc07048-bisectors,https://github.com/alexlegeartis/KissingNumbers/commit/dc07048b96a14d78940304b17975f2358f6a748b
+11,2026-12-27 00:12:53,race,reported,864,860,4,Alexey Kravatskiy,Bisector caps,1062b11-bisectors,https://github.com/alexlegeartis/KissingNumbers/commit/1062b1127e9b40c4aa026bae298661bb6e13fb91
+11,2026-12-27 00:24:01,race,reported,860,859,1,Alexey Kravatskiy,Bisector caps,3c89889-bisectors,https://github.com/alexlegeartis/KissingNumbers/commit/3c8988989cc0774d3a83b874940e9fde81ad949e
+11,2026-12-27 12:37:09,race,reported,859,858,1,Alexey Kravatskiy,Projected neighbors,1c50ed2-neighbors,https://github.com/alexlegeartis/KissingNumbers/commit/1c50ed22c4793b03df49020c7115eaac16ab45e1
+12,1955-07,earlier,derived,15455,2097,13358,R. A. Rankin,Weighted spherical caps,rankin,https://doi.org/10.1017/S2040618500033219
+12,1978-09,earlier,published,2097,1637,460,Coxeter / Böröczky,Simplex density bound,boroczky-1978,https://doi.org/10.1007/BF01902361
+12,1979,earlier,derived,1637,1478,159,V. I. Levenshtein,Universal LP bound,levenshtein,https://arxiv.org/pdf/1507.03631#page=5
+12,1979,earlier,published,1478,1416,62,Odlyzko & Sloane,Linear programming,odlyzko-sloane-1979,https://doi.org/10.1016/0097-3165(79)90074-8
+12,2009-02-06,earlier,published,1416,1362,54,Mittelmann & Vallentin,SDP of degree 12,mittelmann-vallentin-2009-v1,https://arxiv.org/abs/0902.1105v1
+12,2009-05-04,earlier,published,1362,1357,5,Mittelmann & Vallentin,SDP through degree 14,mittelmann-vallentin-2009,https://arxiv.org/abs/0902.1105v2
+12,2016-09-16,earlier,published,1357,1356,1,Machado & de Oliveira Filho,High-precision SDP,machado-oliveira-2018,https://arxiv.org/abs/1609.05167
+12,2022-02-24,earlier,published,1356,1355,1,Leijenhorst & de Laat,Clustered low-rank SDP,leijenhorst-de-laat-2022,https://arxiv.org/abs/2202.12077
+12,2026-12-05 13:38:36,race,reported,1355,1354,1,"Cai, Jiang, Luo & Yu","Rational SDP certificate, degree 23",cai12d23,https://github.com/jyyskywalker/Kissing_Number_Numeric_Upper_Bound/blob/0e97e8c44d26b696c5512935a75c58962ef75d76/README.md
+12,2026-12-12 16:43:26,race,reported,1354,1352,2,Chance Kremer,Three-point SDP · wave 5,wave5,https://github.com/calistra-labs/calistra-math-proofs/blob/81edfc84dfdf82e794148a087cc53072f03b4689/README.md
+12,2026-12-14 19:43:07,race,reported,1352,1347,5,Qiyuan Gu,Extended SDP results,gu2,https://doi.org/10.5281/zenodo.25202749
+12,2026-12-26 23:36:01,race,reported,1347,1346,1,Alexey Kravatskiy,Bisector caps,38fbf12-bisectors,https://github.com/alexlegeartis/KissingNumbers/commit/38fbf12fec40bc712fbe7537d1ca7e852456240f
+12,2026-12-27 12:37:09,race,reported,1346,1336,10,Alexey Kravatskiy,Projected neighbors,1c50ed2-neighbors,https://github.com/alexlegeartis/KissingNumbers/commit/1c50ed22c4793b03df49020c7115eaac16ab45e1
+13,1955-07,earlier,derived,32171,3298,28873,R. A. Rankin,Weighted spherical caps,rankin,https://doi.org/10.1017/S2040618500033219
+13,1978-09,earlier,published,3298,2569,729,Coxeter / Böröczky,Simplex density bound,boroczky-1978,https://doi.org/10.1007/BF01902361
+13,1979,earlier,derived,2569,2328,241,V. I. Levenshtein,Universal LP bound,levenshtein,https://arxiv.org/pdf/1507.03631#page=5
+13,1979,earlier,published,2328,2233,95,Odlyzko & Sloane,Linear programming,odlyzko-sloane-1979,https://doi.org/10.1016/0097-3165(79)90074-8
+13,2009-02-06,earlier,published,2233,2080,153,Mittelmann & Vallentin,SDP of degree 12,mittelmann-vallentin-2009-v1,https://arxiv.org/abs/0902.1105v1
+13,2009-05-04,earlier,published,2080,2069,11,Mittelmann & Vallentin,SDP through degree 14,mittelmann-vallentin-2009,https://arxiv.org/abs/0902.1105v2
+13,2016-09-16,earlier,published,2069,2066,3,Machado & de Oliveira Filho,High-precision SDP,machado-oliveira-2018,https://arxiv.org/abs/1609.05167
+13,2022-02-24,earlier,published,2066,2064,2,Leijenhorst & de Laat,Clustered low-rank SDP,leijenhorst-de-laat-2022,https://arxiv.org/abs/2202.12077
+13,2026-12-04,race,reported,2064,2063,1,K. Hashimoto,Rational SDD-SOS certificates,hashimoto-2026-spherical-codes,https://github.com/ramuza0113-sketch/kissing-spherical-lean4
+13,2026-12-12 02:22:56,race,reported,2063,2062,1,Chance Kremer,Three-point SDP · wave 4,wave4,https://github.com/calistra-labs/calistra-math-proofs/blob/d33462927e7e129571ccc55b8575e32f7f919385/README.md
+13,2026-12-26 23:36:01,race,reported,2062,2052,10,Alexey Kravatskiy,Bisector caps,38fbf12-bisectors,https://github.com/alexlegeartis/KissingNumbers/commit/38fbf12fec40bc712fbe7537d1ca7e852456240f
+13,2026-12-27 12:37:09,race,reported,2052,2031,21,Alexey Kravatskiy,Projected neighbors,1c50ed2-neighbors,https://github.com/alexlegeartis/KissingNumbers/commit/1c50ed22c4793b03df49020c7115eaac16ab45e1
+14,1955-07,earlier,derived,66765,5149,61616,R. A. Rankin,Weighted spherical caps,rankin,https://doi.org/10.1017/S2040618500033219
+14,1978-09,earlier,published,5149,4003,1146,Coxeter / Böröczky,Simplex density bound,boroczky-1978,https://doi.org/10.1007/BF01902361
+14,1979,earlier,derived,4003,3546,457,V. I. Levenshtein,Universal LP bound,levenshtein,https://arxiv.org/pdf/1507.03631#page=5
+14,1979,earlier,published,3546,3492,54,Odlyzko & Sloane,Linear programming,odlyzko-sloane-1979,https://doi.org/10.1016/0097-3165(79)90074-8
+14,2009-02-06,earlier,published,3492,3202,290,Mittelmann & Vallentin,SDP of degree 12,mittelmann-vallentin-2009-v1,https://arxiv.org/abs/0902.1105v1
+14,2009-05-04,earlier,published,3202,3183,19,Mittelmann & Vallentin,SDP through degree 14,mittelmann-vallentin-2009,https://arxiv.org/abs/0902.1105v2
+14,2016-09-16,earlier,published,3183,3177,6,Machado & de Oliveira Filho,High-precision SDP,machado-oliveira-2018,https://arxiv.org/abs/1609.05167
+14,2022-02-24,earlier,published,3177,3174,3,Leijenhorst & de Laat,Clustered low-rank SDP,leijenhorst-de-laat-2022,https://arxiv.org/abs/2202.12077
+14,2026-12-04,race,reported,3174,3173,1,K. Hashimoto,Rational SDD-SOS certificates,hashimoto-2026-spherical-codes,https://github.com/ramuza0113-sketch/kissing-spherical-lean4
+14,2026-12-08 18:37:16,race,reported,3173,3172,1,Chance Kremer,Three-point SDP · wave 1,wave1,https://github.com/calistra-labs/calistra-math-proofs/blob/80eb0e19026efb154e103d5dd8c4595838fcb38c/README.md
+14,2026-12-26 23:36:01,race,reported,3172,3153,19,Alexey Kravatskiy,Bisector caps,38fbf12-bisectors,https://github.com/alexlegeartis/KissingNumbers/commit/38fbf12fec40bc712fbe7537d1ca7e852456240f
+14,2026-12-27 12:37:09,race,reported,3153,3102,51,Alexey Kravatskiy,Projected neighbors,1c50ed2-neighbors,https://github.com/alexlegeartis/KissingNumbers/commit/1c50ed22c4793b03df49020c7115eaac16ab45e1
+15,1955-07,earlier,derived,138204,7989,130215,R. A. Rankin,Weighted spherical caps,rankin,https://doi.org/10.1017/S2040618500033219
+15,1978-09,earlier,published,7989,6198,1791,Coxeter / Böröczky,Simplex density bound,boroczky-1978,https://doi.org/10.1007/BF01902361
+15,1979,earlier,derived,6198,5460,738,V. I. Levenshtein,Universal LP bound,levenshtein,https://arxiv.org/pdf/1507.03631#page=5
+15,1979,earlier,published,5460,5431,29,Odlyzko & Sloane,Linear programming,odlyzko-sloane-1979,https://doi.org/10.1016/0097-3165(79)90074-8
+15,2009-02-06,earlier,published,5431,4893,538,Mittelmann & Vallentin,SDP of degree 12,mittelmann-vallentin-2009-v1,https://arxiv.org/abs/0902.1105v1
+15,2009-05-04,earlier,published,4893,4866,27,Mittelmann & Vallentin,SDP through degree 14,mittelmann-vallentin-2009,https://arxiv.org/abs/0902.1105v2
+15,2016-09-16,earlier,published,4866,4858,8,Machado & de Oliveira Filho,High-precision SDP,machado-oliveira-2018,https://arxiv.org/abs/1609.05167
+15,2022-02-24,earlier,published,4858,4853,5,Leijenhorst & de Laat,Clustered low-rank SDP,leijenhorst-de-laat-2022,https://arxiv.org/abs/2202.12077
+15,2026-12-06 22:29:19,race,reported,4853,4852,1,Chance Kremer,Three-point SDP · initial,initial,https://github.com/calistra-labs/calistra-math-proofs/blob/27d4beef47cc59a830c546b7035c412a6ad0578f/README.md
+15,2026-12-09 03:45:58,race,reported,4852,4851,1,Chance Kremer,Three-point SDP · wave 2,wave2,https://github.com/calistra-labs/calistra-math-proofs/blob/2d887fa1f7da1c2ea5a1dc6e822ba5130be12c04/README.md
+15,2026-12-26 23:36:01,race,reported,4851,4815,36,Alexey Kravatskiy,Bisector caps,38fbf12-bisectors,https://github.com/alexlegeartis/KissingNumbers/commit/38fbf12fec40bc712fbe7537d1ca7e852456240f
+15,2026-12-27 12:37:09,race,reported,4815,4714,101,Alexey Kravatskiy,Projected neighbors,1c50ed2-neighbors,https://github.com/alexlegeartis/KissingNumbers/commit/1c50ed22c4793b03df49020c7115eaac16ab45e1
+16,1955-07,earlier,derived,285446,12327,273119,R. A. Rankin,Weighted spherical caps,rankin,https://doi.org/10.1017/S2040618500033219
+16,1978-09,earlier,published,12327,9544,2783,Coxeter / Böröczky,Simplex density bound,boroczky-1978,https://doi.org/10.1007/BF01902361
+16,1979,earlier,derived,9544,8364,1180,V. I. Levenshtein,Universal LP bound,levenshtein,https://arxiv.org/pdf/1507.03631#page=5
+16,1979,earlier,published,8364,8313,51,Odlyzko & Sloane,Linear programming,odlyzko-sloane-1979,https://doi.org/10.1016/0097-3165(79)90074-8
+16,2005-01-27,earlier,published,8313,8312,1,F. Pfender,Additional inequalities,pfender-2005,https://arxiv.org/abs/math/0501493
+16,2009-02-06,earlier,published,8312,7432,880,Mittelmann & Vallentin,SDP of degree 12,mittelmann-vallentin-2009-v1,https://arxiv.org/abs/0902.1105v1
+16,2009-05-04,earlier,published,7432,7355,77,Mittelmann & Vallentin,SDP through degree 14,mittelmann-vallentin-2009,https://arxiv.org/abs/0902.1105v2
+16,2016-09-16,earlier,published,7355,7332,23,Machado & de Oliveira Filho,High-precision SDP,machado-oliveira-2018,https://arxiv.org/abs/1609.05167
+16,2022-02-24,earlier,published,7332,7320,12,Leijenhorst & de Laat,Clustered low-rank SDP,leijenhorst-de-laat-2022,https://arxiv.org/abs/2202.12077
+16,2026-11-14,race,reported,7320,7319,1,U. Nyam-Osor,Zenodo preprint,nyam-osor-2026-b,https://doi.org/10.5281/zenodo.24215730
+16,2026-12-06 22:29:19,race,reported,7319,7316,3,Chance Kremer,Three-point SDP · initial,initial,https://github.com/calistra-labs/calistra-math-proofs/blob/27d4beef47cc59a830c546b7035c412a6ad0578f/README.md
+16,2026-12-08 06:03:24,race,reported,7316,7314,2,"Cai, Jiang, Luo & Yu","Rational SDP certificate, degree 24",cai16d24,https://github.com/jyyskywalker/Kissing_Number_Numeric_Upper_Bound/blob/f4217b2dffd62902dd63384ef15d2b4e033d650b/README.md
+16,2026-12-10 09:12:02,race,reported,7314,7313,1,"Cai, Jiang, Luo & Yu","Rational SDP certificate, degree 25",cai16d25,https://github.com/jyyskywalker/Kissing_Number_Numeric_Upper_Bound/blob/a59ccd2f6c3641336dbe846395ae264be3ca5b91/README.md
+16,2026-12-12 02:22:56,race,reported,7313,7312,1,Chance Kremer,Three-point SDP · wave 4,wave4,https://github.com/calistra-labs/calistra-math-proofs/blob/d33462927e7e129571ccc55b8575e32f7f919385/README.md
+16,2026-12-26 00:55:53,race,reported,7312,7311,1,Alexey Kravatskiy,Three-point certificate,a122e8f-legacy,https://github.com/alexlegeartis/KissingNumbers/commit/a122e8f908327298260004860d03dac68a5907d0
+16,2026-12-26 23:36:01,race,reported,7311,7272,39,Alexey Kravatskiy,Bisector caps,38fbf12-bisectors,https://github.com/alexlegeartis/KissingNumbers/commit/38fbf12fec40bc712fbe7537d1ca7e852456240f
+16,2026-12-27 12:37:09,race,reported,7272,7117,155,Alexey Kravatskiy,Projected neighbors,1c50ed2-neighbors,https://github.com/alexlegeartis/KissingNumbers/commit/1c50ed22c4793b03df49020c7115eaac16ab45e1
+17,1955-07,earlier,derived,588408,18926,569482,R. A. Rankin,Weighted spherical caps,rankin,https://doi.org/10.1017/S2040618500033219
+17,1978-09,earlier,published,18926,14628,4298,Coxeter / Böröczky,Simplex density bound,boroczky-1978,https://doi.org/10.1007/BF01902361
+17,1979,earlier,derived,14628,12373,2255,V. I. Levenshtein,Universal LP bound,levenshtein,https://arxiv.org/pdf/1507.03631#page=5
+17,1979,earlier,published,12373,12215,158,Odlyzko & Sloane,Linear programming,odlyzko-sloane-1979,https://doi.org/10.1016/0097-3165(79)90074-8
+17,2005-01-27,earlier,published,12215,12210,5,F. Pfender,Additional inequalities,pfender-2005,https://arxiv.org/abs/math/0501493
+17,2009-02-06,earlier,published,12210,11333,877,Mittelmann & Vallentin,SDP of degree 12,mittelmann-vallentin-2009-v1,https://arxiv.org/abs/0902.1105v1
+17,2009-05-04,earlier,published,11333,11072,261,Mittelmann & Vallentin,SDP through degree 14,mittelmann-vallentin-2009,https://arxiv.org/abs/0902.1105v2
+17,2016-09-16,earlier,published,11072,11014,58,Machado & de Oliveira Filho,High-precision SDP,machado-oliveira-2018,https://arxiv.org/abs/1609.05167
+17,2022-02-24,earlier,published,11014,10978,36,Leijenhorst & de Laat,Clustered low-rank SDP,leijenhorst-de-laat-2022,https://arxiv.org/abs/2202.12077
+17,2026-12-04,race,reported,10978,10974,4,K. Hashimoto,Rational SDD-SOS certificates,hashimoto-2026-spherical-codes,https://github.com/ramuza0113-sketch/kissing-spherical-lean4
+17,2026-12-06 22:29:19,race,reported,10974,10966,8,Chance Kremer,Three-point SDP · initial,initial,https://github.com/calistra-labs/calistra-math-proofs/blob/27d4beef47cc59a830c546b7035c412a6ad0578f/README.md
+17,2026-12-08 11:00:58,race,reported,10966,10957,9,"Cai, Jiang, Luo & Yu","Rational SDP certificate, degree 24",cai17d24,https://github.com/jyyskywalker/Kissing_Number_Numeric_Upper_Bound/blob/550c9b412ad7d583e8a23fb70f6c19677f3de5e0/README.md
+17,2026-12-09 21:31:20,race,reported,10957,10954,3,"Cai, Jiang, Luo & Yu","Rational SDP certificate, degree 25",cai17d25,https://github.com/jyyskywalker/Kissing_Number_Numeric_Upper_Bound/blob/5a4d431c9a48925a7ed6627f6715459f6e702107/README.md
+17,2026-12-12 02:22:56,race,reported,10954,10951,3,Chance Kremer,Three-point SDP · wave 4,wave4,https://github.com/calistra-labs/calistra-math-proofs/blob/d33462927e7e129571ccc55b8575e32f7f919385/README.md
+17,2026-12-26 15:25:37,race,reported,10951,10950,1,Alexey Kravatskiy,Coupled three-point SDP,56279d4-edges,https://github.com/alexlegeartis/KissingNumbers/commit/56279d4b7e69eabeda31fdbcec4bfa017452a9be
+17,2026-12-27 12:37:09,race,reported,10950,10824,126,Alexey Kravatskiy,Projected neighbors,1c50ed2-neighbors,https://github.com/alexlegeartis/KissingNumbers/commit/1c50ed22c4793b03df49020c7115eaac16ab45e1
+18,1955-07,earlier,derived,1210821,28932,1181889,R. A. Rankin,Weighted spherical caps,rankin,https://doi.org/10.1017/S2040618500033219
+18,1978-09,earlier,published,28932,22324,6608,Coxeter / Böröczky,Simplex density bound,boroczky-1978,https://doi.org/10.1007/BF01902361
+18,1979,earlier,derived,22324,18199,4125,V. I. Levenshtein,Universal LP bound,levenshtein,https://arxiv.org/pdf/1507.03631#page=5
+18,1979,earlier,published,18199,17877,322,Odlyzko & Sloane,Linear programming,odlyzko-sloane-1979,https://doi.org/10.1016/0097-3165(79)90074-8
+18,2009-02-06,earlier,published,17877,17034,843,Mittelmann & Vallentin,SDP of degree 12,mittelmann-vallentin-2009-v1,https://arxiv.org/abs/0902.1105v1
+18,2009-05-04,earlier,published,17034,16572,462,Mittelmann & Vallentin,SDP through degree 14,mittelmann-vallentin-2009,https://arxiv.org/abs/0902.1105v2
+18,2016-09-16,earlier,published,16572,16469,103,Machado & de Oliveira Filho,High-precision SDP,machado-oliveira-2018,https://arxiv.org/abs/1609.05167
+18,2022-02-24,earlier,published,16469,16406,63,Leijenhorst & de Laat,Clustered low-rank SDP,leijenhorst-de-laat-2022,https://arxiv.org/abs/2202.12077
+18,2026-12-06 22:29:19,race,reported,16406,16393,13,Chance Kremer,Three-point SDP · initial,initial,https://github.com/calistra-labs/calistra-math-proofs/blob/27d4beef47cc59a830c546b7035c412a6ad0578f/README.md
+18,2026-12-08 18:37:16,race,reported,16393,16380,13,Chance Kremer,Three-point SDP · wave 1,wave1,https://github.com/calistra-labs/calistra-math-proofs/blob/80eb0e19026efb154e103d5dd8c4595838fcb38c/README.md
+18,2026-12-09 20:06:01,race,reported,16380,16375,5,"Cai, Jiang, Luo & Yu","Rational SDP certificate, degree 25",cai18d25,https://github.com/jyyskywalker/Kissing_Number_Numeric_Upper_Bound/blob/37d9e5e0f24accbd16a8c9fc115e4af9b15dbe8f/README.md
+18,2026-12-12 02:22:56,race,reported,16375,16369,6,Chance Kremer,Three-point SDP · wave 4,wave4,https://github.com/calistra-labs/calistra-math-proofs/blob/d33462927e7e129571ccc55b8575e32f7f919385/README.md
+18,2026-12-14 19:43:07,race,reported,16369,16368,1,Qiyuan Gu,Extended SDP results,gu2,https://doi.org/10.5281/zenodo.25202749
+18,2026-12-26 15:25:37,race,reported,16368,16366,2,Alexey Kravatskiy,Coupled three-point SDP,56279d4-edges,https://github.com/alexlegeartis/KissingNumbers/commit/56279d4b7e69eabeda31fdbcec4bfa017452a9be
+18,2026-12-27 12:37:09,race,reported,16366,16292,74,Alexey Kravatskiy,Projected neighbors,1c50ed2-neighbors,https://github.com/alexlegeartis/KissingNumbers/commit/1c50ed22c4793b03df49020c7115eaac16ab45e1
+19,1955-07,earlier,derived,2487778,44052,2443726,R. A. Rankin,Weighted spherical caps,rankin,https://doi.org/10.1017/S2040618500033219
+19,1978-09,earlier,published,44052,33940,10112,Coxeter / Böröczky,Simplex density bound,boroczky-1978,https://doi.org/10.1007/BF01902361
+19,1979,earlier,derived,33940,26771,7169,V. I. Levenshtein,Universal LP bound,levenshtein,https://arxiv.org/pdf/1507.03631#page=5
+19,1979,earlier,published,26771,25901,870,Odlyzko & Sloane,Linear programming,odlyzko-sloane-1979,https://doi.org/10.1016/0097-3165(79)90074-8
+19,1994,earlier,published,25901,25900,1,P. G. Boyvalenkov,Further LP restrictions,boyvalenkov-1994,https://math.bas.bg/wp-content/uploads/2021/01/Boyvalenkov-publications.pdf
+19,2009-02-06,earlier,published,25900,25636,264,Mittelmann & Vallentin,SDP of degree 12,mittelmann-vallentin-2009-v1,https://arxiv.org/abs/0902.1105v1
+19,2009-05-04,earlier,published,25636,24812,824,Mittelmann & Vallentin,SDP through degree 14,mittelmann-vallentin-2009,https://arxiv.org/abs/0902.1105v2
+19,2016-09-16,earlier,published,24812,24575,237,Machado & de Oliveira Filho,High-precision SDP,machado-oliveira-2018,https://arxiv.org/abs/1609.05167
+19,2022-02-24,earlier,published,24575,24417,158,Leijenhorst & de Laat,Clustered low-rank SDP,leijenhorst-de-laat-2022,https://arxiv.org/abs/2202.12077
+19,2026-12-08 18:37:16,race,reported,24417,24378,39,Chance Kremer,Three-point SDP · wave 1,wave1,https://github.com/calistra-labs/calistra-math-proofs/blob/80eb0e19026efb154e103d5dd8c4595838fcb38c/README.md
+19,2026-12-09 19:09:58,race,reported,24378,24372,6,"Cai, Jiang, Luo & Yu","Rational SDP certificate, degree 25",cai19d25,https://github.com/jyyskywalker/Kissing_Number_Numeric_Upper_Bound/blob/04f163a0db97f115d509cc054aa6af3528bf7a3f/README.md
+19,2026-12-12 02:22:56,race,reported,24372,24368,4,Chance Kremer,Three-point SDP · wave 4,wave4,https://github.com/calistra-labs/calistra-math-proofs/blob/d33462927e7e129571ccc55b8575e32f7f919385/README.md
+19,2026-12-14 18:22:54,race,reported,24368,24366,2,Qiyuan Gu,Retained SDP terms,gu1,https://doi.org/10.5281/zenodo.25199928
+19,2026-12-26 11:14:03,race,reported,24366,24365,1,Alexey Kravatskiy,Three-point certificate,9a57e30-legacy,https://github.com/alexlegeartis/KissingNumbers/commit/9a57e30599e05fd9de2f8ebcccc20bdb23c82bbd
+19,2026-12-26 15:25:37,race,reported,24365,24364,1,Alexey Kravatskiy,Coupled three-point SDP,56279d4-edges,https://github.com/alexlegeartis/KissingNumbers/commit/56279d4b7e69eabeda31fdbcec4bfa017452a9be
+19,2026-12-27 12:37:09,race,reported,24364,24305,59,Alexey Kravatskiy,Projected neighbors,1c50ed2-neighbors,https://github.com/alexlegeartis/KissingNumbers/commit/1c50ed22c4793b03df49020c7115eaac16ab45e1
+20,1955-07,earlier,derived,5104370,66838,5037532,R. A. Rankin,Weighted spherical caps,rankin,https://doi.org/10.1017/S2040618500033219
+20,1978-09,earlier,published,66838,51421,15417,Coxeter / Böröczky,Simplex density bound,boroczky-1978,https://doi.org/10.1007/BF01902361
+20,1979,earlier,derived,51421,39655,11766,V. I. Levenshtein,Universal LP bound,levenshtein,https://arxiv.org/pdf/1507.03631#page=5
+20,1979,earlier,published,39655,37974,1681,Odlyzko & Sloane,Linear programming,odlyzko-sloane-1979,https://doi.org/10.1016/0097-3165(79)90074-8
+20,2009-02-06,earlier,published,37974,37844,130,Mittelmann & Vallentin,SDP of degree 12,mittelmann-vallentin-2009-v1,https://arxiv.org/abs/0902.1105v1
+20,2009-05-04,earlier,published,37844,36764,1080,Mittelmann & Vallentin,SDP through degree 14,mittelmann-vallentin-2009,https://arxiv.org/abs/0902.1105v2
+20,2016-09-16,earlier,published,36764,36402,362,Machado & de Oliveira Filho,High-precision SDP,machado-oliveira-2018,https://arxiv.org/abs/1609.05167
+20,2022-02-24,earlier,published,36402,36195,207,Leijenhorst & de Laat,Clustered low-rank SDP,leijenhorst-de-laat-2022,https://arxiv.org/abs/2202.12077
+20,2026-12-08 18:37:16,race,reported,36195,36128,67,Chance Kremer,Three-point SDP · wave 1,wave1,https://github.com/calistra-labs/calistra-math-proofs/blob/80eb0e19026efb154e103d5dd8c4595838fcb38c/README.md
+20,2026-12-26 10:07:08,race,reported,36128,36127,1,Alexey Kravatskiy,Three-point certificate,d25fe7b-legacy,https://github.com/alexlegeartis/KissingNumbers/commit/d25fe7b7db4f14b952f51755eeb5bd345bcd44d2
+20,2026-12-26 15:25:37,race,reported,36127,36125,2,Alexey Kravatskiy,Coupled three-point SDP,56279d4-edges,https://github.com/alexlegeartis/KissingNumbers/commit/56279d4b7e69eabeda31fdbcec4bfa017452a9be
+20,2026-12-27 12:37:09,race,reported,36125,36098,27,Alexey Kravatskiy,Projected neighbors,1c50ed2-neighbors,https://github.com/alexlegeartis/KissingNumbers/commit/1c50ed22c4793b03df49020c7115eaac16ab45e1
+21,1955-07,earlier,derived,10459975,101085,10358890,R. A. Rankin,Weighted spherical caps,rankin,https://doi.org/10.1017/S2040618500033219
+21,1978-09,earlier,published,101085,77664,23421,Coxeter / Böröczky,Simplex density bound,boroczky-1978,https://doi.org/10.1007/BF01902361
+21,1979,earlier,derived,77664,59693,17971,V. I. Levenshtein,Universal LP bound,levenshtein,https://arxiv.org/pdf/1507.03631#page=5
+21,1979,earlier,published,59693,56852,2841,Odlyzko & Sloane,Linear programming,odlyzko-sloane-1979,https://doi.org/10.1016/0097-3165(79)90074-8
+21,1994,earlier,published,56852,56851,1,P. G. Boyvalenkov,Further LP restrictions,boyvalenkov-1994,https://math.bas.bg/wp-content/uploads/2021/01/Boyvalenkov-publications.pdf
+21,2009-02-06,earlier,published,56851,56079,772,Mittelmann & Vallentin,SDP of degree 12,mittelmann-vallentin-2009-v1,https://arxiv.org/abs/0902.1105v1
+21,2009-05-04,earlier,published,56079,54584,1495,Mittelmann & Vallentin,SDP through degree 14,mittelmann-vallentin-2009,https://arxiv.org/abs/0902.1105v2
+21,2016-09-16,earlier,published,54584,53878,706,Machado & de Oliveira Filho,High-precision SDP,machado-oliveira-2018,https://arxiv.org/abs/1609.05167
+21,2022-02-24,earlier,published,53878,53524,354,Leijenhorst & de Laat,Clustered low-rank SDP,leijenhorst-de-laat-2022,https://arxiv.org/abs/2202.12077
+21,2026-12-08 18:37:16,race,reported,53524,53423,101,Chance Kremer,Three-point SDP · wave 1,wave1,https://github.com/calistra-labs/calistra-math-proofs/blob/80eb0e19026efb154e103d5dd8c4595838fcb38c/README.md
+21,2026-12-17 15:13:41,race,reported,53423,53422,1,Chance Kremer,December 17 certificates,dec17,https://github.com/calistra-labs/calistra-math-proofs/blob/ed6b6ad2b93a44d1bd4b8960de01589a9558e0ce/kissing-upper-bounds/december-17/bounds.tsv
+21,2026-12-26 10:24:00,race,reported,53422,53421,1,Alexey Kravatskiy,Three-point certificate,c885d9a-legacy,https://github.com/alexlegeartis/KissingNumbers/commit/c885d9ace64c0c74985eec224bea6a31f3dd2d2f
+21,2026-12-26 15:25:37,race,reported,53421,53419,2,Alexey Kravatskiy,Coupled three-point SDP,56279d4-edges,https://github.com/alexlegeartis/KissingNumbers/commit/56279d4b7e69eabeda31fdbcec4bfa017452a9be
+21,2026-12-27 12:37:09,race,reported,53419,53414,5,Alexey Kravatskiy,Projected neighbors,1c50ed2-neighbors,https://github.com/alexlegeartis/KissingNumbers/commit/1c50ed22c4793b03df49020c7115eaac16ab45e1
+22,1955-07,earlier,derived,21410545,152430,21258115,R. A. Rankin,Weighted spherical caps,rankin,https://doi.org/10.1017/S2040618500033219
+22,1978-09,earlier,published,152430,116965,35465,Coxeter / Böröczky,Simplex density bound,boroczky-1978,https://doi.org/10.1007/BF01902361
+22,1979,earlier,derived,116965,88391,28574,V. I. Levenshtein,Universal LP bound,levenshtein,https://arxiv.org/pdf/1507.03631#page=5
+22,1979,earlier,published,88391,86537,1854,Odlyzko & Sloane,Linear programming,odlyzko-sloane-1979,https://doi.org/10.1016/0097-3165(79)90074-8
+22,2009-02-06,earlier,published,86537,84922,1615,Mittelmann & Vallentin,SDP of degree 12,mittelmann-vallentin-2009-v1,https://arxiv.org/abs/0902.1105v1
+22,2009-05-04,earlier,published,84922,82340,2582,Mittelmann & Vallentin,SDP through degree 14,mittelmann-vallentin-2009,https://arxiv.org/abs/0902.1105v2
+22,2016-09-16,earlier,published,82340,81376,964,Machado & de Oliveira Filho,High-precision SDP,machado-oliveira-2018,https://arxiv.org/abs/1609.05167
+22,2022-02-24,earlier,published,81376,80810,566,Leijenhorst & de Laat,Clustered low-rank SDP,leijenhorst-de-laat-2022,https://arxiv.org/abs/2202.12077
+22,2026-12-08 18:37:16,race,reported,80810,80638,172,Chance Kremer,Three-point SDP · wave 1,wave1,https://github.com/calistra-labs/calistra-math-proofs/blob/80eb0e19026efb154e103d5dd8c4595838fcb38c/README.md
+22,2026-12-17 15:13:41,race,reported,80638,80634,4,Chance Kremer,December 17 certificates,dec17,https://github.com/calistra-labs/calistra-math-proofs/blob/ed6b6ad2b93a44d1bd4b8960de01589a9558e0ce/kissing-upper-bounds/december-17/bounds.tsv
+22,2026-12-26 10:07:08,race,reported,80634,80633,1,Alexey Kravatskiy,Three-point certificate,d25fe7b-legacy,https://github.com/alexlegeartis/KissingNumbers/commit/d25fe7b7db4f14b952f51755eeb5bd345bcd44d2
+22,2026-12-26 15:25:37,race,reported,80633,80629,4,Alexey Kravatskiy,Coupled three-point SDP,56279d4-edges,https://github.com/alexlegeartis/KissingNumbers/commit/56279d4b7e69eabeda31fdbcec4bfa017452a9be
+22,2026-12-27 12:37:09,race,reported,80629,80619,10,Alexey Kravatskiy,Projected neighbors,1c50ed2-neighbors,https://github.com/alexlegeartis/KissingNumbers/commit/1c50ed22c4793b03df49020c7115eaac16ab45e1
+23,1955-07,earlier,derived,43780148,229241,43550907,R. A. Rankin,Weighted spherical caps,rankin,https://doi.org/10.1017/S2040618500033219
+23,1978-09,earlier,published,229241,175696,53545,Coxeter / Böröczky,Simplex density bound,boroczky-1978,https://doi.org/10.1007/BF01902361
+23,1979,earlier,derived,175696,130340,45356,V. I. Levenshtein,Universal LP bound,levenshtein,https://arxiv.org/pdf/1507.03631#page=5
+23,1979,earlier,published,130340,128096,2244,Odlyzko & Sloane,Linear programming,odlyzko-sloane-1979,https://doi.org/10.1016/0097-3165(79)90074-8
+23,1994,earlier,published,128096,128095,1,P. G. Boyvalenkov,Further LP restrictions,boyvalenkov-1994,https://math.bas.bg/wp-content/uploads/2021/01/Boyvalenkov-publications.pdf
+23,2009-02-06,earlier,published,128095,127323,772,Mittelmann & Vallentin,SDP of degree 12,mittelmann-vallentin-2009-v1,https://arxiv.org/abs/0902.1105v1
+23,2009-05-04,earlier,published,127323,124416,2907,Mittelmann & Vallentin,SDP through degree 14,mittelmann-vallentin-2009,https://arxiv.org/abs/0902.1105v2
+23,2016-09-16,earlier,published,124416,123328,1088,Machado & de Oliveira Filho,High-precision SDP,machado-oliveira-2018,https://arxiv.org/abs/1609.05167
+23,2022-02-24,earlier,published,123328,122351,977,Leijenhorst & de Laat,Clustered low-rank SDP,leijenhorst-de-laat-2022,https://arxiv.org/abs/2202.12077
+23,2026-12-08 18:37:16,race,reported,122351,122092,259,Chance Kremer,Three-point SDP · wave 1,wave1,https://github.com/calistra-labs/calistra-math-proofs/blob/80eb0e19026efb154e103d5dd8c4595838fcb38c/README.md
+23,2026-12-14 18:22:54,race,reported,122092,122084,8,Qiyuan Gu,Retained SDP terms,gu1,https://doi.org/10.5281/zenodo.25199928
+23,2026-12-26 00:55:53,race,reported,122084,122083,1,Alexey Kravatskiy,Three-point certificate,a122e8f-legacy,https://github.com/alexlegeartis/KissingNumbers/commit/a122e8f908327298260004860d03dac68a5907d0
+23,2026-12-26 15:25:37,race,reported,122083,122076,7,Alexey Kravatskiy,Coupled three-point SDP,56279d4-edges,https://github.com/alexlegeartis/KissingNumbers/commit/56279d4b7e69eabeda31fdbcec4bfa017452a9be
+23,2026-12-27 12:37:09,race,reported,122076,122065,11,Alexey Kravatskiy,Projected neighbors,1c50ed2-neighbors,https://github.com/alexlegeartis/KissingNumbers/commit/1c50ed22c4793b03df49020c7115eaac16ab45e1
+24,1955-07,earlier,derived,89437026,343910,89093116,R. A. Rankin,Weighted spherical caps,rankin,https://doi.org/10.1017/S2040618500033219
+24,1978-09,earlier,published,343910,263285,80625,Coxeter / Böröczky,Simplex density bound,boroczky-1978,https://doi.org/10.1007/BF01902361
+24,1979,earlier,published,263285,196560,66725,Levenshtein and Odlyzko & Sloane,Independent linear programming proofs,exact,https://arxiv.org/pdf/1507.03631#page=5
+25,1955-07,earlier,derived,182549900,514765,182035135,R. A. Rankin,Weighted spherical caps,rankin,https://doi.org/10.1017/S2040618500033219
+25,1978-09,earlier,derived,514765,393669,121096,Coxeter / Böröczky,Simplex density bound,simplex,https://www.math.bas.bg/serdica/2012/2012-507-522.pdf#page=4
+25,1979,earlier,derived,393669,282687,110982,V. I. Levenshtein,Universal LP bound,levenshtein,https://arxiv.org/pdf/1507.03631#page=5
+25,1993-08,earlier,published,282687,278364,4323,Boyvalenkov & Dodunekov,Refined LP polynomials,boyvalenkov-dodunekov,https://www.researchgate.net/publication/270274593_Some_new_bounds_on_the_kissing_numbers
+25,1999,earlier,by,278364,278363,1,Conway & Sloane via Pfender,Two-point LP,pfender-lp,https://arxiv.org/pdf/math/0501493#page=12
+25,2005-01-27,earlier,published,278363,278083,280,F. Pfender,Additional inequalities,pfender-2005,https://arxiv.org/abs/math/0501493
+25,2026-08-26,earlier,by,278083,265006,13077,Leijenhorst & de Laat,Cohn table · ref. 10,august,https://github.com/alexlegeartis/KissingNumbers/blob/75a4047263135c4b4a84b9dd58c4bbbbf03177bd/verifications/closed/dim32-44-ers-audit/data/cohn_kissing.html#L439-L605
+25,2026-12-08 18:37:16,race,reported,265006,264296,710,Chance Kremer,Three-point SDP · wave 1,wave1,https://github.com/calistra-labs/calistra-math-proofs/blob/80eb0e19026efb154e103d5dd8c4595838fcb38c/README.md
+25,2026-12-17 15:13:41,race,reported,264296,264281,15,Chance Kremer,December 17 certificates,dec17,https://github.com/calistra-labs/calistra-math-proofs/blob/ed6b6ad2b93a44d1bd4b8960de01589a9558e0ce/kissing-upper-bounds/december-17/bounds.tsv
+25,2026-12-26 00:09:36,race,reported,264281,264266,15,Alexey Kravatskiy,Three-point certificate,d8cac52-legacy,https://github.com/alexlegeartis/KissingNumbers/commit/d8cac5216df9114c57b650f5dde6931104c9411a
+25,2026-12-26 15:25:37,race,reported,264266,264261,5,Alexey Kravatskiy,Coupled three-point SDP,56279d4-edges,https://github.com/alexlegeartis/KissingNumbers/commit/56279d4b7e69eabeda31fdbcec4bfa017452a9be
+25,2026-12-27 13:09:07,race,reported,264261,264257,4,Alexey Kravatskiy,Refined coupled SDP,642144d-refined,https://github.com/alexlegeartis/KissingNumbers/commit/642144dcda4b994bd82d5cfb41c4651397e73a6e
+26,1955-07,earlier,derived,372305567,768885,371536682,R. A. Rankin,Weighted spherical caps,rankin,https://doi.org/10.1017/S2040618500033219
+26,1978-09,earlier,derived,768885,587419,181466,Coxeter / Böröczky,Simplex density bound,simplex,https://www.math.bas.bg/serdica/2012/2012-507-522.pdf#page=4
+26,1979,earlier,derived,587419,403767,183652,V. I. Levenshtein,Universal LP bound,levenshtein,https://arxiv.org/pdf/1507.03631#page=5
+26,1993-08,earlier,published,403767,396976,6791,Boyvalenkov & Dodunekov,Refined LP polynomials,boyvalenkov-dodunekov,https://www.researchgate.net/publication/270274593_Some_new_bounds_on_the_kissing_numbers
+26,1999,earlier,by,396976,396974,2,Conway & Sloane via Pfender,Two-point LP,pfender-lp,https://arxiv.org/pdf/math/0501493#page=12
+26,2005-01-27,earlier,published,396974,396447,527,F. Pfender,Additional inequalities,pfender-2005,https://arxiv.org/abs/math/0501493
+26,2026-08-26,earlier,by,396447,367775,28672,Leijenhorst & de Laat,Cohn table · ref. 10,august,https://github.com/alexlegeartis/KissingNumbers/blob/75a4047263135c4b4a84b9dd58c4bbbbf03177bd/verifications/closed/dim32-44-ers-audit/data/cohn_kissing.html#L439-L605
+26,2026-12-08 18:37:16,race,reported,367775,366121,1654,Chance Kremer,Three-point SDP · wave 1,wave1,https://github.com/calistra-labs/calistra-math-proofs/blob/80eb0e19026efb154e103d5dd8c4595838fcb38c/README.md
+26,2026-12-17 15:13:41,race,reported,366121,366102,19,Chance Kremer,December 17 certificates,dec17,https://github.com/calistra-labs/calistra-math-proofs/blob/ed6b6ad2b93a44d1bd4b8960de01589a9558e0ce/kissing-upper-bounds/december-17/bounds.tsv
+26,2026-12-26 00:09:36,race,reported,366102,366088,14,Alexey Kravatskiy,Three-point certificate,d8cac52-legacy,https://github.com/alexlegeartis/KissingNumbers/commit/d8cac5216df9114c57b650f5dde6931104c9411a
+26,2026-12-26 15:25:37,race,reported,366088,366076,12,Alexey Kravatskiy,Coupled three-point SDP,56279d4-edges,https://github.com/alexlegeartis/KissingNumbers/commit/56279d4b7e69eabeda31fdbcec4bfa017452a9be
+26,2026-12-27 13:09:07,race,reported,366076,366056,20,Alexey Kravatskiy,Refined coupled SDP,642144d-refined,https://github.com/alexlegeartis/KissingNumbers/commit/642144dcda4b994bd82d5cfb41c4651397e73a6e
+27,1955-07,earlier,derived,758747592,1146216,757601376,R. A. Rankin,Weighted spherical caps,rankin,https://doi.org/10.1017/S2040618500033219
+27,1978-09,earlier,derived,1146216,874863,271353,Coxeter / Böröczky,Simplex density bound,simplex,https://www.math.bas.bg/serdica/2012/2012-507-522.pdf#page=4
+27,1979,earlier,derived,874863,575641,299222,V. I. Levenshtein,Universal LP bound,levenshtein,https://arxiv.org/pdf/1507.03631#page=5
+27,1993-08,earlier,published,575641,560690,14951,Boyvalenkov & Dodunekov,Refined LP polynomials,boyvalenkov-dodunekov,https://www.researchgate.net/publication/270274593_Some_new_bounds_on_the_kissing_numbers
+27,2026-08-26,earlier,by,560690,522212,38478,Leijenhorst & de Laat,Cohn table · ref. 10,august,https://github.com/alexlegeartis/KissingNumbers/blob/75a4047263135c4b4a84b9dd58c4bbbbf03177bd/verifications/closed/dim32-44-ers-audit/data/cohn_kissing.html#L439-L605
+27,2026-12-08 18:37:16,race,reported,522212,521195,1017,Chance Kremer,Three-point SDP · wave 1,wave1,https://github.com/calistra-labs/calistra-math-proofs/blob/80eb0e19026efb154e103d5dd8c4595838fcb38c/README.md
+27,2026-12-09 03:45:58,race,reported,521195,519809,1386,Chance Kremer,Three-point SDP · wave 2,wave2,https://github.com/calistra-labs/calistra-math-proofs/blob/2d887fa1f7da1c2ea5a1dc6e822ba5130be12c04/README.md
+27,2026-12-17 15:13:41,race,reported,519809,519758,51,Chance Kremer,December 17 certificates,dec17,https://github.com/calistra-labs/calistra-math-proofs/blob/ed6b6ad2b93a44d1bd4b8960de01589a9558e0ce/kissing-upper-bounds/december-17/bounds.tsv
+27,2026-12-26 00:09:36,race,reported,519758,519757,1,Alexey Kravatskiy,Three-point certificate,d8cac52-legacy,https://github.com/alexlegeartis/KissingNumbers/commit/d8cac5216df9114c57b650f5dde6931104c9411a
+27,2026-12-26 15:25:37,race,reported,519757,519755,2,Alexey Kravatskiy,Coupled three-point SDP,56279d4-edges,https://github.com/alexlegeartis/KissingNumbers/commit/56279d4b7e69eabeda31fdbcec4bfa017452a9be
+27,2026-12-27 13:09:07,race,reported,519755,519748,7,Alexey Kravatskiy,Refined coupled SDP,642144d-refined,https://github.com/alexlegeartis/KissingNumbers/commit/642144dcda4b994bd82d5cfb41c4651397e73a6e
+28,1955-07,earlier,derived,1545248411,1705627,1543542784,R. A. Rankin,Weighted spherical caps,rankin,https://doi.org/10.1017/S2040618500033219
+28,1978-09,earlier,derived,1705627,1300666,404961,Coxeter / Böröczky,Simplex density bound,simplex,https://www.math.bas.bg/serdica/2012/2012-507-522.pdf#page=4
+28,1979,earlier,derived,1300666,823484,477182,V. I. Levenshtein,Universal LP bound,levenshtein,https://arxiv.org/pdf/1507.03631#page=5
+28,1993-08,earlier,published,823484,790708,32776,Boyvalenkov & Dodunekov,Refined LP polynomials,boyvalenkov-dodunekov,https://www.researchgate.net/publication/270274593_Some_new_bounds_on_the_kissing_numbers
+28,2026-08-26,earlier,by,790708,752292,38416,Leijenhorst & de Laat,Cohn table · ref. 10,august,https://github.com/alexlegeartis/KissingNumbers/blob/75a4047263135c4b4a84b9dd58c4bbbbf03177bd/verifications/closed/dim32-44-ers-audit/data/cohn_kissing.html#L439-L605
+28,2026-12-09 12:03:22,race,reported,752292,749409,2883,Chance Kremer,Three-point SDP · wave 3,wave3,https://github.com/calistra-labs/calistra-math-proofs/blob/7148a089e372e1b147ec0ec87a68704b7d54a85d/README.md
+28,2026-12-17 15:13:41,race,reported,749409,749121,288,Chance Kremer,December 17 certificates,dec17,https://github.com/calistra-labs/calistra-math-proofs/blob/ed6b6ad2b93a44d1bd4b8960de01589a9558e0ce/kissing-upper-bounds/december-17/bounds.tsv
+28,2026-12-26 00:09:36,race,reported,749121,749119,2,Alexey Kravatskiy,Three-point certificate,d8cac52-legacy,https://github.com/alexlegeartis/KissingNumbers/commit/d8cac5216df9114c57b650f5dde6931104c9411a
+28,2026-12-26 15:25:37,race,reported,749119,749112,7,Alexey Kravatskiy,Coupled three-point SDP,56279d4-edges,https://github.com/alexlegeartis/KissingNumbers/commit/56279d4b7e69eabeda31fdbcec4bfa017452a9be
+28,2026-12-27 13:09:07,race,reported,749112,749102,10,Alexey Kravatskiy,Refined coupled SDP,642144d-refined,https://github.com/alexlegeartis/KissingNumbers/commit/642144dcda4b994bd82d5cfb41c4651397e73a6e
+29,1955-07,earlier,derived,3145019395,2533768,3142485627,R. A. Rankin,Weighted spherical caps,rankin,https://doi.org/10.1017/S2040618500033219
+29,1978-09,earlier,derived,2533768,1930527,603241,Coxeter / Böröczky,Simplex density bound,simplex,https://www.math.bas.bg/serdica/2012/2012-507-522.pdf#page=4
+29,1979,earlier,derived,1930527,1189516,741011,V. I. Levenshtein,Universal LP bound,levenshtein,https://arxiv.org/pdf/1507.03631#page=5
+29,1993-08,earlier,published,1189516,1130873,58643,Boyvalenkov & Dodunekov,Refined LP polynomials,boyvalenkov-dodunekov,https://www.researchgate.net/publication/270274593_Some_new_bounds_on_the_kissing_numbers
+29,2026-08-26,earlier,by,1130873,1075991,54882,Leijenhorst & de Laat,Cohn table · ref. 10,august,https://github.com/alexlegeartis/KissingNumbers/blob/75a4047263135c4b4a84b9dd58c4bbbbf03177bd/verifications/closed/dim32-44-ers-audit/data/cohn_kissing.html#L439-L605
+29,2026-12-08 18:37:16,race,reported,1075991,1075058,933,Chance Kremer,Three-point SDP · wave 1,wave1,https://github.com/calistra-labs/calistra-math-proofs/blob/80eb0e19026efb154e103d5dd8c4595838fcb38c/README.md
+29,2026-12-09 03:45:58,race,reported,1075058,1073065,1993,Chance Kremer,Three-point SDP · wave 2,wave2,https://github.com/calistra-labs/calistra-math-proofs/blob/2d887fa1f7da1c2ea5a1dc6e822ba5130be12c04/README.md
+29,2026-12-17 15:13:41,race,reported,1073065,1072949,116,Chance Kremer,December 17 certificates,dec17,https://github.com/calistra-labs/calistra-math-proofs/blob/ed6b6ad2b93a44d1bd4b8960de01589a9558e0ce/kissing-upper-bounds/december-17/bounds.tsv
+29,2026-12-26 00:09:36,race,reported,1072949,1072948,1,Alexey Kravatskiy,Three-point certificate,d8cac52-legacy,https://github.com/alexlegeartis/KissingNumbers/commit/d8cac5216df9114c57b650f5dde6931104c9411a
+29,2026-12-26 15:25:37,race,reported,1072948,1072947,1,Alexey Kravatskiy,Coupled three-point SDP,56279d4-edges,https://github.com/alexlegeartis/KissingNumbers/commit/56279d4b7e69eabeda31fdbcec4bfa017452a9be
+29,2026-12-27 13:09:07,race,reported,1072947,1072936,11,Alexey Kravatskiy,Refined coupled SDP,642144d-refined,https://github.com/alexlegeartis/KissingNumbers/commit/642144dcda4b994bd82d5cfb41c4651397e73a6e
+30,1955-07,earlier,derived,6397217596,3758050,6393459546,R. A. Rankin,Weighted spherical caps,rankin,https://doi.org/10.1017/S2040618500033219
+30,1978-09,earlier,derived,3758050,2860992,897058,Coxeter / Böröczky,Simplex density bound,simplex,https://www.math.bas.bg/serdica/2012/2012-507-522.pdf#page=4
+30,1979,earlier,derived,2860992,1749877,1111115,V. I. Levenshtein,Universal LP bound,levenshtein,https://arxiv.org/pdf/1507.03631#page=5
+30,1993-08,earlier,published,1749877,1653914,95963,Boyvalenkov & Dodunekov,Refined LP polynomials,boyvalenkov-dodunekov,https://www.researchgate.net/publication/270274593_Some_new_bounds_on_the_kissing_numbers
+30,2026-08-26,earlier,by,1653914,1537707,116207,Leijenhorst & de Laat,Cohn table · ref. 10,august,https://github.com/alexlegeartis/KissingNumbers/blob/75a4047263135c4b4a84b9dd58c4bbbbf03177bd/verifications/closed/dim32-44-ers-audit/data/cohn_kissing.html#L439-L605
+30,2026-12-09 03:45:58,race,reported,1537707,1535145,2562,Chance Kremer,Three-point SDP · wave 2,wave2,https://github.com/calistra-labs/calistra-math-proofs/blob/2d887fa1f7da1c2ea5a1dc6e822ba5130be12c04/README.md
+30,2026-12-17 15:13:41,race,reported,1535145,1534672,473,Chance Kremer,December 17 certificates,dec17,https://github.com/calistra-labs/calistra-math-proofs/blob/ed6b6ad2b93a44d1bd4b8960de01589a9558e0ce/kissing-upper-bounds/december-17/bounds.tsv
+30,2026-12-26 00:09:36,race,reported,1534672,1534666,6,Alexey Kravatskiy,Three-point certificate,d8cac52-legacy,https://github.com/alexlegeartis/KissingNumbers/commit/d8cac5216df9114c57b650f5dde6931104c9411a
+30,2026-12-26 15:25:37,race,reported,1534666,1534649,17,Alexey Kravatskiy,Coupled three-point SDP,56279d4-edges,https://github.com/alexlegeartis/KissingNumbers/commit/56279d4b7e69eabeda31fdbcec4bfa017452a9be
+30,2026-12-27 13:09:07,race,reported,1534649,1534631,18,Alexey Kravatskiy,Refined coupled SDP,642144d-refined,https://github.com/alexlegeartis/KissingNumbers/commit/642144dcda4b994bd82d5cfb41c4651397e73a6e
+31,1955-07,earlier,derived,13005246069,5565631,12999680438,R. A. Rankin,Weighted spherical caps,rankin,https://doi.org/10.1017/S2040618500033219
+31,1978-09,earlier,derived,5565631,4233797,1331834,Coxeter / Böröczky,Simplex density bound,simplex,https://www.math.bas.bg/serdica/2012/2012-507-522.pdf#page=4
+31,1979,earlier,derived,4233797,2544312,1689485,V. I. Levenshtein,Universal LP bound,levenshtein,https://arxiv.org/pdf/1507.03631#page=5
+31,1993-08,earlier,published,2544312,2442779,101533,Boyvalenkov & Dodunekov,Refined LP polynomials,boyvalenkov-dodunekov,https://www.researchgate.net/publication/270274593_Some_new_bounds_on_the_kissing_numbers
+31,2026-08-26,earlier,by,2442779,2213487,229292,Leijenhorst & de Laat,Cohn table · ref. 10,august,https://github.com/alexlegeartis/KissingNumbers/blob/75a4047263135c4b4a84b9dd58c4bbbbf03177bd/verifications/closed/dim32-44-ers-audit/data/cohn_kissing.html#L439-L605
+31,2026-12-09 12:03:22,race,reported,2213487,2211182,2305,Chance Kremer,Three-point SDP · wave 3,wave3,https://github.com/calistra-labs/calistra-math-proofs/blob/7148a089e372e1b147ec0ec87a68704b7d54a85d/README.md
+31,2026-12-17 15:13:41,race,reported,2211182,2209208,1974,Chance Kremer,December 17 certificates,dec17,https://github.com/calistra-labs/calistra-math-proofs/blob/ed6b6ad2b93a44d1bd4b8960de01589a9558e0ce/kissing-upper-bounds/december-17/bounds.tsv
+31,2026-12-26 00:09:36,race,reported,2209208,2209202,6,Alexey Kravatskiy,Three-point certificate,d8cac52-legacy,https://github.com/alexlegeartis/KissingNumbers/commit/d8cac5216df9114c57b650f5dde6931104c9411a
+31,2026-12-26 15:25:37,race,reported,2209202,2209188,14,Alexey Kravatskiy,Coupled three-point SDP,56279d4-edges,https://github.com/alexlegeartis/KissingNumbers/commit/56279d4b7e69eabeda31fdbcec4bfa017452a9be
+31,2026-12-27 13:09:07,race,reported,2209188,2209175,13,Alexey Kravatskiy,Refined coupled SDP,642144d-refined,https://github.com/alexlegeartis/KissingNumbers/commit/642144dcda4b994bd82d5cfb41c4651397e73a6e
+32,1955-07,earlier,derived,26425362350,8231170,26417131180,R. A. Rankin,Weighted spherical caps,rankin,https://doi.org/10.1017/S2040618500033219
+32,1978-09,earlier,derived,8231170,6256830,1974340,Coxeter / Böröczky,Simplex density bound,simplex,https://www.math.bas.bg/serdica/2012/2012-507-522.pdf#page=4
+32,1979,earlier,derived,6256830,3675672,2581158,V. I. Levenshtein,Universal LP bound,levenshtein,https://arxiv.org/pdf/1507.03631#page=5
+32,1993-08,earlier,published,3675672,3525159,150513,Boyvalenkov & Dodunekov,Refined LP polynomials,boyvalenkov-dodunekov,https://www.researchgate.net/publication/270274593_Some_new_bounds_on_the_kissing_numbers
+32,2026-08-26,earlier,by,3525159,3162316,362843,Leijenhorst & de Laat,Cohn table · ref. 10,august,https://github.com/alexlegeartis/KissingNumbers/blob/75a4047263135c4b4a84b9dd58c4bbbbf03177bd/verifications/closed/dim32-44-ers-audit/data/cohn_kissing.html#L439-L605
+32,2026-12-09 03:45:58,race,reported,3162316,3157062,5254,Chance Kremer,Three-point SDP · wave 2,wave2,https://github.com/calistra-labs/calistra-math-proofs/blob/2d887fa1f7da1c2ea5a1dc6e822ba5130be12c04/README.md
+32,2026-12-17 15:13:41,race,reported,3157062,3156581,481,Chance Kremer,December 17 certificates,dec17,https://github.com/calistra-labs/calistra-math-proofs/blob/ed6b6ad2b93a44d1bd4b8960de01589a9558e0ce/kissing-upper-bounds/december-17/bounds.tsv
+32,2026-12-26 00:09:36,race,reported,3156581,3156565,16,Alexey Kravatskiy,Three-point certificate,d8cac52-legacy,https://github.com/alexlegeartis/KissingNumbers/commit/d8cac5216df9114c57b650f5dde6931104c9411a
+32,2026-12-26 15:25:37,race,reported,3156565,3156552,13,Alexey Kravatskiy,Coupled three-point SDP,56279d4-edges,https://github.com/alexlegeartis/KissingNumbers/commit/56279d4b7e69eabeda31fdbcec4bfa017452a9be
+32,2026-12-27 13:09:07,race,reported,3156552,3156517,35,Alexey Kravatskiy,Refined coupled SDP,642144d-refined,https://github.com/alexlegeartis/KissingNumbers/commit/642144dcda4b994bd82d5cfb41c4651397e73a6e
+33,1955-07,earlier,derived,53667592533,12157375,53655435158,R. A. Rankin,Weighted spherical caps,rankin,https://doi.org/10.1017/S2040618500033219
+33,1978-09,earlier,derived,12157375,9234729,2922646,Coxeter / Böröczky,Simplex density bound,simplex,https://www.math.bas.bg/serdica/2012/2012-507-522.pdf#page=4
+33,1979,earlier,derived,9234729,5435486,3799243,V. I. Levenshtein,Universal LP bound,levenshtein,https://arxiv.org/pdf/1507.03631#page=5
+33,2026-08-26,earlier,by,5435486,4494570,940916,Leijenhorst & de Laat,Cohn table · ref. 10,august,https://github.com/alexlegeartis/KissingNumbers/blob/75a4047263135c4b4a84b9dd58c4bbbbf03177bd/verifications/closed/dim32-44-ers-audit/data/cohn_kissing.html#L439-L605
+33,2026-12-09 03:45:58,race,reported,4494570,4488275,6295,Chance Kremer,Three-point SDP · wave 2,wave2,https://github.com/calistra-labs/calistra-math-proofs/blob/2d887fa1f7da1c2ea5a1dc6e822ba5130be12c04/README.md
+33,2026-12-17 15:13:41,race,reported,4488275,4486401,1874,Chance Kremer,December 17 certificates,dec17,https://github.com/calistra-labs/calistra-math-proofs/blob/ed6b6ad2b93a44d1bd4b8960de01589a9558e0ce/kissing-upper-bounds/december-17/bounds.tsv
+33,2026-12-26 00:09:36,race,reported,4486401,4486364,37,Alexey Kravatskiy,Three-point certificate,d8cac52-legacy,https://github.com/alexlegeartis/KissingNumbers/commit/d8cac5216df9114c57b650f5dde6931104c9411a
+33,2026-12-26 15:25:37,race,reported,4486364,4486251,113,Alexey Kravatskiy,Coupled three-point SDP,56279d4-edges,https://github.com/alexlegeartis/KissingNumbers/commit/56279d4b7e69eabeda31fdbcec4bfa017452a9be
+33,2026-12-27 13:09:07,race,reported,4486251,4486196,55,Alexey Kravatskiy,Refined coupled SDP,642144d-refined,https://github.com/alexlegeartis/KissingNumbers/commit/642144dcda4b994bd82d5cfb41c4651397e73a6e
+34,1955-07,earlier,derived,108944341137,17934191,108926406946,R. A. Rankin,Weighted spherical caps,rankin,https://doi.org/10.1017/S2040618500033219
+34,1978-09,earlier,derived,17934191,13613540,4320651,Coxeter / Böröczky,Simplex density bound,simplex,https://www.math.bas.bg/serdica/2012/2012-507-522.pdf#page=4
+34,1979,earlier,derived,13613540,7708395,5905145,V. I. Levenshtein,Universal LP bound,levenshtein,https://arxiv.org/pdf/1507.03631#page=5
+34,2026-08-26,earlier,by,7708395,6422593,1285802,Leijenhorst & de Laat,Cohn table · ref. 10,august,https://github.com/alexlegeartis/KissingNumbers/blob/75a4047263135c4b4a84b9dd58c4bbbbf03177bd/verifications/closed/dim32-44-ers-audit/data/cohn_kissing.html#L439-L605
+34,2026-12-09 03:45:58,race,reported,6422593,6415039,7554,Chance Kremer,Three-point SDP · wave 2,wave2,https://github.com/calistra-labs/calistra-math-proofs/blob/2d887fa1f7da1c2ea5a1dc6e822ba5130be12c04/README.md
+34,2026-12-17 15:13:41,race,reported,6415039,6408358,6681,Chance Kremer,December 17 certificates,dec17,https://github.com/calistra-labs/calistra-math-proofs/blob/ed6b6ad2b93a44d1bd4b8960de01589a9558e0ce/kissing-upper-bounds/december-17/bounds.tsv
+34,2026-12-26 00:09:36,race,reported,6408358,6402491,5867,Alexey Kravatskiy,Three-point certificate,d8cac52-legacy,https://github.com/alexlegeartis/KissingNumbers/commit/d8cac5216df9114c57b650f5dde6931104c9411a
+34,2026-12-26 15:25:37,race,reported,6402491,6401588,903,Alexey Kravatskiy,Coupled three-point SDP,56279d4-edges,https://github.com/alexlegeartis/KissingNumbers/commit/56279d4b7e69eabeda31fdbcec4bfa017452a9be
+34,2026-12-27 13:09:07,race,reported,6401588,6401118,470,Alexey Kravatskiy,Refined coupled SDP,642144d-refined,https://github.com/alexlegeartis/KissingNumbers/commit/642144dcda4b994bd82d5cfb41c4651397e73a6e
+35,1955-07,earlier,derived,221059995248,26425143,221033570105,R. A. Rankin,Weighted spherical caps,rankin,https://doi.org/10.1017/S2040618500033219
+35,1978-09,earlier,derived,26425143,20045836,6379307,Coxeter / Böröczky,Simplex density bound,simplex,https://www.math.bas.bg/serdica/2012/2012-507-522.pdf#page=4
+35,1979,earlier,derived,20045836,10814753,9231083,V. I. Levenshtein,Universal LP bound,levenshtein,https://arxiv.org/pdf/1507.03631#page=5
+35,2026-08-26,earlier,by,10814753,9162403,1652350,Leijenhorst & de Laat,Cohn table · ref. 10,august,https://github.com/alexlegeartis/KissingNumbers/blob/75a4047263135c4b4a84b9dd58c4bbbbf03177bd/verifications/closed/dim32-44-ers-audit/data/cohn_kissing.html#L439-L605
+35,2026-12-09 03:45:58,race,reported,9162403,9129495,32908,Chance Kremer,Three-point SDP · wave 2,wave2,https://github.com/calistra-labs/calistra-math-proofs/blob/2d887fa1f7da1c2ea5a1dc6e822ba5130be12c04/README.md
+35,2026-12-17 15:13:41,race,reported,9129495,9110559,18936,Chance Kremer,December 17 certificates,dec17,https://github.com/calistra-labs/calistra-math-proofs/blob/ed6b6ad2b93a44d1bd4b8960de01589a9558e0ce/kissing-upper-bounds/december-17/bounds.tsv
+35,2026-12-26 00:09:36,race,reported,9110559,9108879,1680,Alexey Kravatskiy,Three-point certificate,d8cac52-legacy,https://github.com/alexlegeartis/KissingNumbers/commit/d8cac5216df9114c57b650f5dde6931104c9411a
+35,2026-12-26 15:25:37,race,reported,9108879,9108609,270,Alexey Kravatskiy,Coupled three-point SDP,56279d4-edges,https://github.com/alexlegeartis/KissingNumbers/commit/56279d4b7e69eabeda31fdbcec4bfa017452a9be
+35,2026-12-27 13:09:07,race,reported,9108609,9108359,250,Alexey Kravatskiy,Refined coupled SDP,642144d-refined,https://github.com/alexlegeartis/KissingNumbers/commit/642144dcda4b994bd82d5cfb41c4651397e73a6e
+36,1955-07,earlier,derived,448372630098,38893225,448333736873,R. A. Rankin,Weighted spherical caps,rankin,https://doi.org/10.1017/S2040618500033219
+36,1978-09,earlier,derived,38893225,29485604,9407621,Coxeter / Böröczky,Simplex density bound,simplex,https://www.math.bas.bg/serdica/2012/2012-507-522.pdf#page=4
+36,1979,earlier,derived,29485604,15139956,14345648,V. I. Levenshtein,Universal LP bound,levenshtein,https://arxiv.org/pdf/1507.03631#page=5
+36,2026-08-26,earlier,by,15139956,13017098,2122858,Leijenhorst & de Laat,Cohn table · ref. 10,august,https://github.com/alexlegeartis/KissingNumbers/blob/75a4047263135c4b4a84b9dd58c4bbbbf03177bd/verifications/closed/dim32-44-ers-audit/data/cohn_kissing.html#L439-L605
+36,2026-12-09 03:45:58,race,reported,13017098,12987549,29549,Chance Kremer,Three-point SDP · wave 2,wave2,https://github.com/calistra-labs/calistra-math-proofs/blob/2d887fa1f7da1c2ea5a1dc6e822ba5130be12c04/README.md
+36,2026-12-17 15:13:41,race,reported,12987549,12914734,72815,Chance Kremer,December 17 certificates,dec17,https://github.com/calistra-labs/calistra-math-proofs/blob/ed6b6ad2b93a44d1bd4b8960de01589a9558e0ce/kissing-upper-bounds/december-17/bounds.tsv
+36,2026-12-26 00:09:36,race,reported,12914734,12913680,1054,Alexey Kravatskiy,Three-point certificate,d8cac52-legacy,https://github.com/alexlegeartis/KissingNumbers/commit/d8cac5216df9114c57b650f5dde6931104c9411a
+36,2026-12-26 15:25:37,race,reported,12913680,12912796,884,Alexey Kravatskiy,Coupled three-point SDP,56279d4-edges,https://github.com/alexlegeartis/KissingNumbers/commit/56279d4b7e69eabeda31fdbcec4bfa017452a9be
+36,2026-12-27 13:09:07,race,reported,12912796,12912106,690,Alexey Kravatskiy,Refined coupled SDP,642144d-refined,https://github.com/alexlegeartis/KissingNumbers/commit/642144dcda4b994bd82d5cfb41c4651397e73a6e
+37,1955-07,earlier,derived,909078034484,57184307,909020850177,R. A. Rankin,Weighted spherical caps,rankin,https://doi.org/10.1017/S2040618500033219
+37,1978-09,earlier,derived,57184307,43326462,13857845,Coxeter / Böröczky,Simplex density bound,simplex,https://www.math.bas.bg/serdica/2012/2012-507-522.pdf#page=4
+37,1979,earlier,derived,43326462,21249596,22076866,V. I. Levenshtein,Universal LP bound,levenshtein,https://arxiv.org/pdf/1507.03631#page=5
+37,2026-08-26,earlier,by,21249596,18498316,2751280,Leijenhorst & de Laat,Cohn table · ref. 10,august,https://github.com/alexlegeartis/KissingNumbers/blob/75a4047263135c4b4a84b9dd58c4bbbbf03177bd/verifications/closed/dim32-44-ers-audit/data/cohn_kissing.html#L439-L605
+37,2026-12-12 02:22:56,race,reported,18498316,18346983,151333,Chance Kremer,Three-point SDP · wave 4,wave4,https://github.com/calistra-labs/calistra-math-proofs/blob/d33462927e7e129571ccc55b8575e32f7f919385/README.md
+37,2026-12-17 15:13:41,race,reported,18346983,18332877,14106,Chance Kremer,December 17 certificates,dec17,https://github.com/calistra-labs/calistra-math-proofs/blob/ed6b6ad2b93a44d1bd4b8960de01589a9558e0ce/kissing-upper-bounds/december-17/bounds.tsv
+37,2026-12-26 00:09:36,race,reported,18332877,18298795,34082,Alexey Kravatskiy,Three-point certificate,d8cac52-legacy,https://github.com/alexlegeartis/KissingNumbers/commit/d8cac5216df9114c57b650f5dde6931104c9411a
+37,2026-12-26 15:25:37,race,reported,18298795,18295395,3400,Alexey Kravatskiy,Coupled three-point SDP,56279d4-edges,https://github.com/alexlegeartis/KissingNumbers/commit/56279d4b7e69eabeda31fdbcec4bfa017452a9be
+37,2026-12-27 13:09:07,race,reported,18295395,18292870,2525,Alexey Kravatskiy,Refined coupled SDP,642144d-refined,https://github.com/alexlegeartis/KissingNumbers/commit/642144dcda4b994bd82d5cfb41c4651397e73a6e
+38,1955-07,earlier,derived,1842490536101,83994211,1842406541890,R. A. Rankin,Weighted spherical caps,rankin,https://doi.org/10.1017/S2040618500033219
+38,1978-09,earlier,derived,83994211,63602820,20391391,Coxeter / Böröczky,Simplex density bound,simplex,https://www.math.bas.bg/serdica/2012/2012-507-522.pdf#page=4
+38,1979,earlier,derived,63602820,30064145,33538675,V. I. Levenshtein,Universal LP bound,levenshtein,https://arxiv.org/pdf/1507.03631#page=5
+38,2026-08-26,earlier,by,30064145,26496684,3567461,Leijenhorst & de Laat,Cohn table · ref. 10,august,https://github.com/alexlegeartis/KissingNumbers/blob/75a4047263135c4b4a84b9dd58c4bbbbf03177bd/verifications/closed/dim32-44-ers-audit/data/cohn_kissing.html#L439-L605
+38,2026-12-09 12:03:22,race,reported,26496684,26346940,149744,Chance Kremer,Three-point SDP · wave 3,wave3,https://github.com/calistra-labs/calistra-math-proofs/blob/7148a089e372e1b147ec0ec87a68704b7d54a85d/README.md
+38,2026-12-17 15:13:41,race,reported,26346940,26061649,285291,Chance Kremer,December 17 certificates,dec17,https://github.com/calistra-labs/calistra-math-proofs/blob/ed6b6ad2b93a44d1bd4b8960de01589a9558e0ce/kissing-upper-bounds/december-17/bounds.tsv
+38,2026-12-26 00:09:36,race,reported,26061649,26046144,15505,Alexey Kravatskiy,Three-point certificate,d8cac52-legacy,https://github.com/alexlegeartis/KissingNumbers/commit/d8cac5216df9114c57b650f5dde6931104c9411a
+38,2026-12-26 15:25:37,race,reported,26046144,26045031,1113,Alexey Kravatskiy,Coupled three-point SDP,56279d4-edges,https://github.com/alexlegeartis/KissingNumbers/commit/56279d4b7e69eabeda31fdbcec4bfa017452a9be
+38,2026-12-27 13:09:07,race,reported,26045031,26041731,3300,Alexey Kravatskiy,Refined coupled SDP,642144d-refined,https://github.com/alexlegeartis/KissingNumbers/commit/642144dcda4b994bd82d5cfb41c4651397e73a6e
+39,1955-07,earlier,derived,3733013871501,123257393,3732890614108,R. A. Rankin,Weighted spherical caps,rankin,https://doi.org/10.1017/S2040618500033219
+39,1978-09,earlier,derived,123257393,93282544,29974849,Coxeter / Böröczky,Simplex density bound,simplex,https://www.math.bas.bg/serdica/2012/2012-507-522.pdf#page=4
+39,1979,earlier,derived,93282544,43178460,50104084,V. I. Levenshtein,Universal LP bound,levenshtein,https://arxiv.org/pdf/1507.03631#page=5
+39,2026-08-26,earlier,by,43178460,37826766,5351694,Leijenhorst & de Laat,Cohn table · ref. 10,august,https://github.com/alexlegeartis/KissingNumbers/blob/75a4047263135c4b4a84b9dd58c4bbbbf03177bd/verifications/closed/dim32-44-ers-audit/data/cohn_kissing.html#L439-L605
+39,2026-12-12 16:43:26,race,reported,37826766,37486355,340411,Chance Kremer,Three-point SDP · wave 4b,wave4b,https://github.com/calistra-labs/calistra-math-proofs/blob/81edfc84dfdf82e794148a087cc53072f03b4689/README.md
+39,2026-12-17 15:13:41,race,reported,37486355,37262308,224047,Chance Kremer,December 17 certificates,dec17,https://github.com/calistra-labs/calistra-math-proofs/blob/ed6b6ad2b93a44d1bd4b8960de01589a9558e0ce/kissing-upper-bounds/december-17/bounds.tsv
+39,2026-12-26 00:09:36,race,reported,37262308,37260066,2242,Alexey Kravatskiy,Three-point certificate,d8cac52-legacy,https://github.com/alexlegeartis/KissingNumbers/commit/d8cac5216df9114c57b650f5dde6931104c9411a
+39,2026-12-26 15:25:37,race,reported,37260066,37256616,3450,Alexey Kravatskiy,Coupled three-point SDP,56279d4-edges,https://github.com/alexlegeartis/KissingNumbers/commit/56279d4b7e69eabeda31fdbcec4bfa017452a9be
+39,2026-12-27 13:09:07,race,reported,37256616,37253746,2870,Alexey Kravatskiy,Refined coupled SDP,642144d-refined,https://github.com/alexlegeartis/KissingNumbers/commit/642144dcda4b994bd82d5cfb41c4651397e73a6e
+40,1955-07,earlier,derived,7560869797890,180712287,7560689085603,R. A. Rankin,Weighted spherical caps,rankin,https://doi.org/10.1017/S2040618500033219
+40,1978-09,earlier,derived,180712287,136692486,44019801,Coxeter / Böröczky,Simplex density bound,simplex,https://www.math.bas.bg/serdica/2012/2012-507-522.pdf#page=4
+40,1979,earlier,derived,136692486,63102780,73589706,V. I. Levenshtein,Universal LP bound,levenshtein,https://arxiv.org/pdf/1507.03631#page=5
+40,2026-08-26,earlier,by,63102780,53589200,9513580,Leijenhorst & de Laat,Cohn table · ref. 10,august,https://github.com/alexlegeartis/KissingNumbers/blob/75a4047263135c4b4a84b9dd58c4bbbbf03177bd/verifications/closed/dim32-44-ers-audit/data/cohn_kissing.html#L439-L605
+40,2026-12-12 02:22:56,race,reported,53589200,53564135,25065,Chance Kremer,Three-point SDP · wave 4,wave4,https://github.com/calistra-labs/calistra-math-proofs/blob/d33462927e7e129571ccc55b8575e32f7f919385/README.md
+40,2026-12-17 15:13:41,race,reported,53564135,53163832,400303,Chance Kremer,December 17 certificates,dec17,https://github.com/calistra-labs/calistra-math-proofs/blob/ed6b6ad2b93a44d1bd4b8960de01589a9558e0ce/kissing-upper-bounds/december-17/bounds.tsv
+40,2026-12-26 00:09:36,race,reported,53163832,53038080,125752,Alexey Kravatskiy,Three-point certificate,d8cac52-legacy,https://github.com/alexlegeartis/KissingNumbers/commit/d8cac5216df9114c57b650f5dde6931104c9411a
+40,2026-12-26 11:14:03,race,reported,53038080,53027000,11080,Alexey Kravatskiy,Three-point certificate,9a57e30-legacy,https://github.com/alexlegeartis/KissingNumbers/commit/9a57e30599e05fd9de2f8ebcccc20bdb23c82bbd
+40,2026-12-26 15:25:37,race,reported,53027000,53015686,11314,Alexey Kravatskiy,Coupled three-point SDP,56279d4-edges,https://github.com/alexlegeartis/KissingNumbers/commit/56279d4b7e69eabeda31fdbcec4bfa017452a9be
+40,2026-12-27 13:09:07,race,reported,53015686,53013286,2400,Alexey Kravatskiy,Refined coupled SDP,642144d-refined,https://github.com/alexlegeartis/KissingNumbers/commit/642144dcda4b994bd82d5cfb41c4651397e73a6e
+41,1955-07,earlier,derived,15309067993775,264723191,15308803270584,R. A. Rankin,Weighted spherical caps,rankin,https://doi.org/10.1017/S2040618500033219
+41,1978-09,earlier,derived,264723191,200136893,64586298,Coxeter / Böröczky,Simplex density bound,simplex,https://www.math.bas.bg/serdica/2012/2012-507-522.pdf#page=4
+41,1979,earlier,derived,200136893,89333061,110803832,V. I. Levenshtein,Universal LP bound,levenshtein,https://arxiv.org/pdf/1507.03631#page=5
+41,2026-08-26,earlier,by,89333061,76287040,13046021,Leijenhorst & de Laat,Cohn table · ref. 10,august,https://github.com/alexlegeartis/KissingNumbers/blob/75a4047263135c4b4a84b9dd58c4bbbbf03177bd/verifications/closed/dim32-44-ers-audit/data/cohn_kissing.html#L439-L605
+41,2026-12-12 02:22:56,race,reported,76287040,76092464,194576,Chance Kremer,Three-point SDP · wave 4,wave4,https://github.com/calistra-labs/calistra-math-proofs/blob/d33462927e7e129571ccc55b8575e32f7f919385/README.md
+41,2026-12-17 15:13:41,race,reported,76092464,75693698,398766,Chance Kremer,December 17 certificates,dec17,https://github.com/calistra-labs/calistra-math-proofs/blob/ed6b6ad2b93a44d1bd4b8960de01589a9558e0ce/kissing-upper-bounds/december-17/bounds.tsv
+41,2026-12-26 00:09:36,race,reported,75693698,75169000,524698,Alexey Kravatskiy,Three-point certificate,d8cac52-legacy,https://github.com/alexlegeartis/KissingNumbers/commit/d8cac5216df9114c57b650f5dde6931104c9411a
+41,2026-12-26 11:14:03,race,reported,75169000,75154500,14500,Alexey Kravatskiy,Three-point certificate,9a57e30-legacy,https://github.com/alexlegeartis/KissingNumbers/commit/9a57e30599e05fd9de2f8ebcccc20bdb23c82bbd
+41,2026-12-26 15:25:37,race,reported,75154500,75153373,1127,Alexey Kravatskiy,Coupled three-point SDP,56279d4-edges,https://github.com/alexlegeartis/KissingNumbers/commit/56279d4b7e69eabeda31fdbcec4bfa017452a9be
+41,2026-12-27 13:09:07,race,reported,75153373,75150848,2525,Alexey Kravatskiy,Refined coupled SDP,642144d-refined,https://github.com/alexlegeartis/KissingNumbers/commit/642144dcda4b994bd82d5cfb41c4651397e73a6e
+42,1955-07,earlier,derived,30988252994317,387474494,30987865519823,R. A. Rankin,Weighted spherical caps,rankin,https://doi.org/10.1017/S2040618500033219
+42,1978-09,earlier,derived,387474494,292795670,94678824,Coxeter / Böröczky,Simplex density bound,simplex,https://www.math.bas.bg/serdica/2012/2012-507-522.pdf#page=4
+42,1979,earlier,derived,292795670,128850876,163944794,V. I. Levenshtein,Universal LP bound,levenshtein,https://arxiv.org/pdf/1507.03631#page=5
+42,2026-08-26,earlier,by,128850876,108404055,20446821,Leijenhorst & de Laat,Cohn table · ref. 10,august,https://github.com/alexlegeartis/KissingNumbers/blob/75a4047263135c4b4a84b9dd58c4bbbbf03177bd/verifications/closed/dim32-44-ers-audit/data/cohn_kissing.html#L439-L605
+42,2026-12-12 02:22:56,race,reported,108404055,106919591,1484464,Chance Kremer,Three-point SDP · wave 4,wave4,https://github.com/calistra-labs/calistra-math-proofs/blob/d33462927e7e129571ccc55b8575e32f7f919385/README.md
+42,2026-12-14 18:22:54,race,reported,106919591,106531936,387655,Qiyuan Gu,Retained SDP terms,gu1,https://doi.org/10.5281/zenodo.25199928
+42,2026-12-17 15:13:41,race,reported,106531936,106456831,75105,Chance Kremer,December 17 certificates,dec17,https://github.com/calistra-labs/calistra-math-proofs/blob/ed6b6ad2b93a44d1bd4b8960de01589a9558e0ce/kissing-upper-bounds/december-17/bounds.tsv
+42,2026-12-26 00:09:36,race,reported,106456831,106390751,66080,Alexey Kravatskiy,Three-point certificate,d8cac52-legacy,https://github.com/alexlegeartis/KissingNumbers/commit/d8cac5216df9114c57b650f5dde6931104c9411a
+42,2026-12-26 11:14:03,race,reported,106390751,106250000,140751,Alexey Kravatskiy,Three-point certificate,9a57e30-legacy,https://github.com/alexlegeartis/KissingNumbers/commit/9a57e30599e05fd9de2f8ebcccc20bdb23c82bbd
+42,2026-12-26 15:25:37,race,reported,106250000,106242035,7965,Alexey Kravatskiy,Coupled three-point SDP,56279d4-edges,https://github.com/alexlegeartis/KissingNumbers/commit/56279d4b7e69eabeda31fdbcec4bfa017452a9be
+42,2026-12-27 13:09:07,race,reported,106242035,106220635,21400,Alexey Kravatskiy,Refined coupled SDP,642144d-refined,https://github.com/alexlegeartis/KissingNumbers/commit/642144dcda4b994bd82d5cfb41c4651397e73a6e
+43,1955-07,earlier,derived,62707983309870,566705090,62707416604780,R. A. Rankin,Weighted spherical caps,rankin,https://doi.org/10.1017/S2040618500033219
+43,1978-09,earlier,derived,566705090,428028537,138676553,Coxeter / Böröczky,Simplex density bound,simplex,https://www.math.bas.bg/serdica/2012/2012-507-522.pdf#page=4
+43,1979,earlier,derived,428028537,185798334,242230203,V. I. Levenshtein,Universal LP bound,levenshtein,https://arxiv.org/pdf/1507.03631#page=5
+43,2026-08-26,earlier,by,185798334,153813582,31984752,Leijenhorst & de Laat,Cohn table · ref. 10,august,https://github.com/alexlegeartis/KissingNumbers/blob/75a4047263135c4b4a84b9dd58c4bbbbf03177bd/verifications/closed/dim32-44-ers-audit/data/cohn_kissing.html#L439-L605
+43,2026-12-12 02:22:56,race,reported,153813582,153703238,110344,Chance Kremer,Three-point SDP · wave 4,wave4,https://github.com/calistra-labs/calistra-math-proofs/blob/d33462927e7e129571ccc55b8575e32f7f919385/README.md
+43,2026-12-17 15:13:41,race,reported,153703238,152809387,893851,Chance Kremer,December 17 certificates,dec17,https://github.com/calistra-labs/calistra-math-proofs/blob/ed6b6ad2b93a44d1bd4b8960de01589a9558e0ce/kissing-upper-bounds/december-17/bounds.tsv
+43,2026-12-26 00:09:36,race,reported,152809387,151020570,1788817,Alexey Kravatskiy,Three-point certificate,d8cac52-legacy,https://github.com/alexlegeartis/KissingNumbers/commit/d8cac5216df9114c57b650f5dde6931104c9411a
+43,2026-12-26 11:14:03,race,reported,151020570,150960000,60570,Alexey Kravatskiy,Three-point certificate,9a57e30-legacy,https://github.com/alexlegeartis/KissingNumbers/commit/9a57e30599e05fd9de2f8ebcccc20bdb23c82bbd
+43,2026-12-26 15:25:37,race,reported,150960000,150947410,12590,Alexey Kravatskiy,Coupled three-point SDP,56279d4-edges,https://github.com/alexlegeartis/KissingNumbers/commit/56279d4b7e69eabeda31fdbcec4bfa017452a9be
+43,2026-12-27 13:09:07,race,reported,150947410,150915410,32000,Alexey Kravatskiy,Refined coupled SDP,642144d-refined,https://github.com/alexlegeartis/KissingNumbers/commit/642144dcda4b994bd82d5cfb41c4651397e73a6e
+44,1955-07,earlier,derived,126862016199660,828226150,126861187973510,R. A. Rankin,Weighted spherical caps,rankin,https://doi.org/10.1017/S2040618500033219
+44,1978-09,earlier,derived,828226150,625267607,202958543,Coxeter / Böröczky,Simplex density bound,simplex,https://www.math.bas.bg/serdica/2012/2012-507-522.pdf#page=4
+44,1979,earlier,derived,625267607,258337380,366930227,V. I. Levenshtein,Universal LP bound,levenshtein,https://arxiv.org/pdf/1507.03631#page=5
+44,2026-08-26,earlier,by,258337380,220788272,37549108,Leijenhorst & de Laat,Cohn table · ref. 10,august,https://github.com/alexlegeartis/KissingNumbers/blob/75a4047263135c4b4a84b9dd58c4bbbbf03177bd/verifications/closed/dim32-44-ers-audit/data/cohn_kissing.html#L439-L605
+44,2026-12-12 16:43:26,race,reported,220788272,219273067,1515205,Chance Kremer,Three-point SDP · wave 4b,wave4b,https://github.com/calistra-labs/calistra-math-proofs/blob/81edfc84dfdf82e794148a087cc53072f03b4689/README.md
+44,2026-12-17 15:13:41,race,reported,219273067,213523086,5749981,Chance Kremer,December 17 certificates,dec17,https://github.com/calistra-labs/calistra-math-proofs/blob/ed6b6ad2b93a44d1bd4b8960de01589a9558e0ce/kissing-upper-bounds/december-17/bounds.tsv
+44,2026-12-26 00:09:36,race,reported,213523086,213074125,448961,Alexey Kravatskiy,Three-point certificate,d8cac52-legacy,https://github.com/alexlegeartis/KissingNumbers/commit/d8cac5216df9114c57b650f5dde6931104c9411a
+44,2026-12-26 11:14:03,race,reported,213074125,212930000,144125,Alexey Kravatskiy,Three-point certificate,9a57e30-legacy,https://github.com/alexlegeartis/KissingNumbers/commit/9a57e30599e05fd9de2f8ebcccc20bdb23c82bbd
+44,2026-12-26 15:25:37,race,reported,212930000,212786746,143254,Alexey Kravatskiy,Coupled three-point SDP,56279d4-edges,https://github.com/alexlegeartis/KissingNumbers/commit/56279d4b7e69eabeda31fdbcec4bfa017452a9be
+44,2026-12-27 13:09:07,race,reported,212786746,212696746,90000,Alexey Kravatskiy,Refined coupled SDP,642144d-refined,https://github.com/alexlegeartis/KissingNumbers/commit/642144dcda4b994bd82d5cfb41c4651397e73a6e
+45,1955-07,earlier,derived,256583469129206,1209574392,256582259554814,R. A. Rankin,Weighted spherical caps,rankin,https://doi.org/10.1017/S2040618500033219
+45,1978-09,earlier,derived,1209574392,912762663,296811729,Coxeter / Böröczky,Simplex density bound,simplex,https://www.math.bas.bg/serdica/2012/2012-507-522.pdf#page=4
+45,1979,earlier,derived,912762663,357539235,555223428,V. I. Levenshtein,Universal LP bound,levenshtein,https://arxiv.org/pdf/1507.03631#page=5
+45,2026-08-26,earlier,by,357539235,316735249,40803986,Leijenhorst & de Laat,Cohn table · ref. 10,august,https://github.com/alexlegeartis/KissingNumbers/blob/75a4047263135c4b4a84b9dd58c4bbbbf03177bd/verifications/closed/dim32-44-ers-audit/data/cohn_kissing.html#L439-L605
+45,2026-12-12 16:43:26,race,reported,316735249,313338129,3397120,Chance Kremer,Three-point SDP · wave 4b,wave4b,https://github.com/calistra-labs/calistra-math-proofs/blob/81edfc84dfdf82e794148a087cc53072f03b4689/README.md
+45,2026-12-17 15:13:41,race,reported,313338129,305760626,7577503,Chance Kremer,December 17 certificates,dec17,https://github.com/calistra-labs/calistra-math-proofs/blob/ed6b6ad2b93a44d1bd4b8960de01589a9558e0ce/kissing-upper-bounds/december-17/bounds.tsv
+45,2026-12-26 00:09:36,race,reported,305760626,305324303,436323,Alexey Kravatskiy,Three-point certificate,d8cac52-legacy,https://github.com/alexlegeartis/KissingNumbers/commit/d8cac5216df9114c57b650f5dde6931104c9411a
+45,2026-12-26 11:14:03,race,reported,305324303,305205000,119303,Alexey Kravatskiy,Three-point certificate,9a57e30-legacy,https://github.com/alexlegeartis/KissingNumbers/commit/9a57e30599e05fd9de2f8ebcccc20bdb23c82bbd
+45,2026-12-26 15:25:37,race,reported,305205000,305045000,160000,Alexey Kravatskiy,Coupled three-point SDP,56279d4-edges,https://github.com/alexlegeartis/KissingNumbers/commit/56279d4b7e69eabeda31fdbcec4bfa017452a9be
+45,2026-12-27 13:09:07,race,reported,305045000,304894000,151000,Alexey Kravatskiy,Refined coupled SDP,642144d-refined,https://github.com/alexlegeartis/KissingNumbers/commit/642144dcda4b994bd82d5cfb41c4651397e73a6e
+46,1955-07,earlier,derived,518822655063388,1765310652,518820889752736,R. A. Rankin,Weighted spherical caps,rankin,https://doi.org/10.1017/S2040618500033219
+46,1978-09,earlier,derived,1765310652,1331561622,433749030,Coxeter / Böröczky,Simplex density bound,simplex,https://www.math.bas.bg/serdica/2012/2012-507-522.pdf#page=4
+46,1979,earlier,derived,1331561622,494750448,836811174,V. I. Levenshtein,Universal LP bound,levenshtein,https://arxiv.org/pdf/1507.03631#page=5
+46,2026-08-26,earlier,by,494750448,441900184,52850264,Leijenhorst & de Laat,Cohn table · ref. 10,august,https://github.com/alexlegeartis/KissingNumbers/blob/75a4047263135c4b4a84b9dd58c4bbbbf03177bd/verifications/closed/dim32-44-ers-audit/data/cohn_kissing.html#L439-L605
+46,2026-12-12 16:43:26,race,reported,441900184,432000814,9899370,Chance Kremer,Three-point SDP · wave 4b,wave4b,https://github.com/calistra-labs/calistra-math-proofs/blob/81edfc84dfdf82e794148a087cc53072f03b4689/README.md
+46,2026-12-17 15:13:41,race,reported,432000814,431453713,547101,Chance Kremer,December 17 certificates,dec17,https://github.com/calistra-labs/calistra-math-proofs/blob/ed6b6ad2b93a44d1bd4b8960de01589a9558e0ce/kissing-upper-bounds/december-17/bounds.tsv
+46,2026-12-26 00:09:36,race,reported,431453713,429932406,1521307,Alexey Kravatskiy,Three-point certificate,d8cac52-legacy,https://github.com/alexlegeartis/KissingNumbers/commit/d8cac5216df9114c57b650f5dde6931104c9411a
+46,2026-12-26 11:14:03,race,reported,429932406,429330000,602406,Alexey Kravatskiy,Three-point certificate,9a57e30-legacy,https://github.com/alexlegeartis/KissingNumbers/commit/9a57e30599e05fd9de2f8ebcccc20bdb23c82bbd
+46,2026-12-26 15:25:37,race,reported,429330000,429008107,321893,Alexey Kravatskiy,Coupled three-point SDP,56279d4-edges,https://github.com/alexlegeartis/KissingNumbers/commit/56279d4b7e69eabeda31fdbcec4bfa017452a9be
+46,2026-12-27 13:09:07,race,reported,429008107,428863107,145000,Alexey Kravatskiy,Refined coupled SDP,642144d-refined,https://github.com/alexlegeartis/KissingNumbers/commit/642144dcda4b994bd82d5cfb41c4651397e73a6e
+47,1955-07,earlier,derived,1048834531796411,2574701490,1048831957094921,R. A. Rankin,Weighted spherical caps,rankin,https://doi.org/10.1017/S2040618500033219
+47,1978-09,earlier,derived,2574701490,1941279532,633421958,Coxeter / Böröczky,Simplex density bound,simplex,https://www.math.bas.bg/serdica/2012/2012-507-522.pdf#page=4
+47,1979,earlier,derived,1941279532,687679671,1253599861,V. I. Levenshtein,Universal LP bound,levenshtein,https://arxiv.org/pdf/1507.03631#page=5
+47,2026-08-26,earlier,by,687679671,621658419,66021252,Leijenhorst & de Laat,Cohn table · ref. 10,august,https://github.com/alexlegeartis/KissingNumbers/blob/75a4047263135c4b4a84b9dd58c4bbbbf03177bd/verifications/closed/dim32-44-ers-audit/data/cohn_kissing.html#L439-L605
+47,2026-12-12 16:43:26,race,reported,621658419,600426299,21232120,Chance Kremer,Three-point SDP · wave 4b,wave4b,https://github.com/calistra-labs/calistra-math-proofs/blob/81edfc84dfdf82e794148a087cc53072f03b4689/README.md
+47,2026-12-17 15:13:41,race,reported,600426299,600268411,157888,Chance Kremer,December 17 certificates,dec17,https://github.com/calistra-labs/calistra-math-proofs/blob/ed6b6ad2b93a44d1bd4b8960de01589a9558e0ce/kissing-upper-bounds/december-17/bounds.tsv
+47,2026-12-26 00:09:36,race,reported,600268411,599075082,1193329,Alexey Kravatskiy,Three-point certificate,d8cac52-legacy,https://github.com/alexlegeartis/KissingNumbers/commit/d8cac5216df9114c57b650f5dde6931104c9411a
+47,2026-12-26 11:14:03,race,reported,599075082,598700000,375082,Alexey Kravatskiy,Three-point certificate,9a57e30-legacy,https://github.com/alexlegeartis/KissingNumbers/commit/9a57e30599e05fd9de2f8ebcccc20bdb23c82bbd
+47,2026-12-26 15:25:37,race,reported,598700000,598589566,110434,Alexey Kravatskiy,Coupled three-point SDP,56279d4-edges,https://github.com/alexlegeartis/KissingNumbers/commit/56279d4b7e69eabeda31fdbcec4bfa017452a9be
+47,2026-12-27 13:09:07,race,reported,598589566,598416566,173000,Alexey Kravatskiy,Refined coupled SDP,642144d-refined,https://github.com/alexlegeartis/KissingNumbers/commit/642144dcda4b994bd82d5cfb41c4651397e73a6e
+48,1955-07,earlier,derived,2119810850666181,3752851076,2119807097815105,R. A. Rankin,Weighted spherical caps,rankin,https://doi.org/10.1017/S2040618500033219
+48,1978-09,earlier,derived,3752851076,2828456424,924394652,Coxeter / Böröczky,Simplex density bound,simplex,https://www.math.bas.bg/serdica/2012/2012-507-522.pdf#page=4
+48,1979,earlier,derived,2828456424,965383821,1863072603,V. I. Levenshtein,Universal LP bound,levenshtein,https://arxiv.org/pdf/1507.03631#page=5
+48,2026-08-26,earlier,by,965383821,867897072,97486749,Leijenhorst & de Laat,Cohn table · ref. 10,august,https://github.com/alexlegeartis/KissingNumbers/blob/75a4047263135c4b4a84b9dd58c4bbbbf03177bd/verifications/closed/dim32-44-ers-audit/data/cohn_kissing.html#L439-L605
+48,2026-12-12 16:43:26,race,reported,867897072,847279348,20617724,Chance Kremer,Three-point SDP · wave 4b,wave4b,https://github.com/calistra-labs/calistra-math-proofs/blob/81edfc84dfdf82e794148a087cc53072f03b4689/README.md
+48,2026-12-17 15:13:41,race,reported,847279348,846960383,318965,Chance Kremer,December 17 certificates,dec17,https://github.com/calistra-labs/calistra-math-proofs/blob/ed6b6ad2b93a44d1bd4b8960de01589a9558e0ce/kissing-upper-bounds/december-17/bounds.tsv
+48,2026-12-26 00:09:36,race,reported,846960383,840594531,6365852,Alexey Kravatskiy,Three-point certificate,d8cac52-legacy,https://github.com/alexlegeartis/KissingNumbers/commit/d8cac5216df9114c57b650f5dde6931104c9411a
+48,2026-12-26 11:14:03,race,reported,840594531,836250000,4344531,Alexey Kravatskiy,Three-point certificate,9a57e30-legacy,https://github.com/alexlegeartis/KissingNumbers/commit/9a57e30599e05fd9de2f8ebcccc20bdb23c82bbd
+48,2026-12-26 14:11:10,race,reported,836250000,835210000,1040000,Alexey Kravatskiy,Three-point certificate,c87dc5a-legacy,https://github.com/alexlegeartis/KissingNumbers/commit/c87dc5a79c731e966d4587faedc03c36b8422fab
+48,2026-12-26 14:53:00,race,reported,835210000,834580000,630000,Alexey Kravatskiy,Three-point certificate,4c8060c-legacy,https://github.com/alexlegeartis/KissingNumbers/commit/4c8060c8737968ce3086cbf60f8629fe529aedc2
+48,2026-12-26 15:25:37,race,reported,834580000,834573813,6187,Alexey Kravatskiy,Coupled three-point SDP,56279d4-edges,https://github.com/alexlegeartis/KissingNumbers/commit/56279d4b7e69eabeda31fdbcec4bfa017452a9be
+48,2026-12-27 13:09:07,race,reported,834573813,834570813,3000,Alexey Kravatskiy,Refined coupled SDP,642144d-refined,https://github.com/alexlegeartis/KissingNumbers/commit/642144dcda4b994bd82d5cfb41c4651397e73a6e
+49,1955-07,earlier,derived,4283446691292410,5466826702,4283441224465708,R. A. Rankin,Weighted spherical caps,rankin,https://doi.org/10.1017/S2040618500033219
+49,1978-09,earlier,derived,5466826702,4118661071,1348165631,Coxeter / Böröczky,Simplex density bound,simplex,https://www.math.bas.bg/serdica/2012/2012-507-522.pdf#page=4
+49,1979,earlier,derived,4118661071,1378785054,2739876017,V. I. Levenshtein,Universal LP bound,levenshtein,https://arxiv.org/pdf/1507.03631#page=5
+49,2026-08-29,earlier,cutoff,1378785054,1266000146,112784908,Two-point LP,All-degree comparison,twopoint,https://github.com/alexlegeartis/KissingNumbers/blob/56279d4b7e69eabeda31fdbcec4bfa017452a9be/upper_bounds/bounds_9_96.csv
+49,2026-12-26 15:25:37,race,reported,1266000146,1265727508,272638,Alexey Kravatskiy,Contact bands,56279d4-bands,https://github.com/alexlegeartis/KissingNumbers/commit/56279d4b7e69eabeda31fdbcec4bfa017452a9be
+49,2026-12-27 13:36:20,race,reported,1265727508,1265670214,57294,Alexey Kravatskiy,Two projections,920777b-projected,https://github.com/alexlegeartis/KissingNumbers/commit/920777bec7fc341cd4c8e95486ba46356c91a21b
+50,1955-07,earlier,derived,8653654152146263,7959009115,8653646193137148,R. A. Rankin,Weighted spherical caps,rankin,https://doi.org/10.1017/S2040618500033219
+50,1978-09,earlier,derived,7959009115,5994012994,1964996121,Coxeter / Böröczky,Simplex density bound,simplex,https://www.math.bas.bg/serdica/2012/2012-507-522.pdf#page=4
+50,1979,earlier,derived,5994012994,1987637535,4006375459,V. I. Levenshtein,Universal LP bound,levenshtein,https://arxiv.org/pdf/1507.03631#page=5
+50,2026-08-29,earlier,cutoff,1987637535,1801914444,185723091,Two-point LP,All-degree comparison,twopoint,https://github.com/alexlegeartis/KissingNumbers/blob/56279d4b7e69eabeda31fdbcec4bfa017452a9be/upper_bounds/bounds_9_96.csv
+50,2026-12-26 15:25:37,race,reported,1801914444,1801911976,2468,Alexey Kravatskiy,Contact bands,56279d4-bands,https://github.com/alexlegeartis/KissingNumbers/commit/56279d4b7e69eabeda31fdbcec4bfa017452a9be
+50,2026-12-27 13:36:20,race,reported,1801911976,1801911298,678,Alexey Kravatskiy,Two projections,920777b-projected,https://github.com/alexlegeartis/KissingNumbers/commit/920777bec7fc341cd4c8e95486ba46356c91a21b
+50,2026-12-29 12:15:57,race,reported,1801911298,1801911296,2,Alexey Kravatskiy,Refitted height layers,2016adb-layered,https://github.com/alexlegeartis/KissingNumbers/commit/2016adbf2bcc9b41e8dbdbe6cf6d3e2417c32103
+51,1955-07,earlier,derived,17479104550855502,11580892114,17479092969963388,R. A. Rankin,Weighted spherical caps,rankin,https://doi.org/10.1017/S2040618500033219
+51,1978-09,earlier,derived,11580892114,8718538973,2862353141,Coxeter / Böröczky,Simplex density bound,simplex,https://www.math.bas.bg/serdica/2012/2012-507-522.pdf#page=4
+51,1979,earlier,derived,8718538973,2796756192,5921782781,V. I. Levenshtein,Universal LP bound,levenshtein,https://arxiv.org/pdf/1507.03631#page=5
+51,2026-08-29,earlier,cutoff,2796756192,2508698400,288057792,Two-point LP,All-degree comparison,twopoint,https://github.com/alexlegeartis/KissingNumbers/blob/56279d4b7e69eabeda31fdbcec4bfa017452a9be/upper_bounds/bounds_9_96.csv
+51,2026-12-26 15:25:37,race,reported,2508698400,2508696666,1734,Alexey Kravatskiy,Contact bands,56279d4-bands,https://github.com/alexlegeartis/KissingNumbers/commit/56279d4b7e69eabeda31fdbcec4bfa017452a9be
+51,2026-12-27 13:36:20,race,reported,2508696666,2508696023,643,Alexey Kravatskiy,Two projections,920777b-projected,https://github.com/alexlegeartis/KissingNumbers/commit/920777bec7fc341cd4c8e95486ba46356c91a21b
+51,2026-12-29 12:15:57,race,reported,2508696023,2508696021,2,Alexey Kravatskiy,Refitted height layers,2016adb-layered,https://github.com/alexlegeartis/KissingNumbers/commit/2016adbf2bcc9b41e8dbdbe6cf6d3e2417c32103
+52,1955-07,earlier,derived,35298452072301035,16841989960,35298435230311075,R. A. Rankin,Weighted spherical caps,rankin,https://doi.org/10.1017/S2040618500033219
+52,1978-09,earlier,derived,16841989960,12674854186,4167135774,Coxeter / Böröczky,Simplex density bound,simplex,https://www.math.bas.bg/serdica/2012/2012-507-522.pdf#page=4
+52,1979,earlier,derived,12674854186,4018247730,8656606456,V. I. Levenshtein,Universal LP bound,levenshtein,https://arxiv.org/pdf/1507.03631#page=5
+52,2026-08-29,earlier,cutoff,4018247730,3526592975,491654755,Two-point LP,All-degree comparison,twopoint,https://github.com/alexlegeartis/KissingNumbers/blob/56279d4b7e69eabeda31fdbcec4bfa017452a9be/upper_bounds/bounds_9_96.csv
+52,2026-12-26 15:25:37,race,reported,3526592975,3526526782,66193,Alexey Kravatskiy,Contact bands,56279d4-bands,https://github.com/alexlegeartis/KissingNumbers/commit/56279d4b7e69eabeda31fdbcec4bfa017452a9be
+52,2026-12-27 13:36:20,race,reported,3526526782,3526519084,7698,Alexey Kravatskiy,Two projections,920777b-projected,https://github.com/alexlegeartis/KissingNumbers/commit/920777bec7fc341cd4c8e95486ba46356c91a21b
+52,2026-12-29 11:58:53,race,reported,3526519084,3526519083,1,Alexey Kravatskiy,2 height layers,layers2,https://github.com/alexlegeartis/KissingUpperBounds/blob/cc5a2a966e92fddd01129b25daed415bcbe22a9d/research/signed_harmonic/runs/20261229/layers_49_96.json
+53,1955-07,earlier,derived,71270883476369071,24480580934,71270858995788137,R. A. Rankin,Weighted spherical caps,rankin,https://doi.org/10.1017/S2040618500033219
+53,1978-09,earlier,derived,24480580934,18417207643,6063373291,Coxeter / Böröczky,Simplex density bound,simplex,https://www.math.bas.bg/serdica/2012/2012-507-522.pdf#page=4
+53,1979,earlier,derived,18417207643,5703095252,12714112391,V. I. Levenshtein,Universal LP bound,levenshtein,https://arxiv.org/pdf/1507.03631#page=5
+53,2026-08-29,earlier,cutoff,5703095252,5037931328,665163924,Two-point LP,All-degree comparison,twopoint,https://github.com/alexlegeartis/KissingNumbers/blob/56279d4b7e69eabeda31fdbcec4bfa017452a9be/upper_bounds/bounds_9_96.csv
+53,2026-12-26 15:25:37,race,reported,5037931328,5037102300,829028,Alexey Kravatskiy,Contact bands,56279d4-bands,https://github.com/alexlegeartis/KissingNumbers/commit/56279d4b7e69eabeda31fdbcec4bfa017452a9be
+53,2026-12-27 13:36:20,race,reported,5037102300,5036790777,311523,Alexey Kravatskiy,Two projections,920777b-projected,https://github.com/alexlegeartis/KissingNumbers/commit/920777bec7fc341cd4c8e95486ba46356c91a21b
+53,2026-12-29 12:15:57,race,reported,5036790777,5036790681,96,Alexey Kravatskiy,Refitted height layers,2016adb-layered,https://github.com/alexlegeartis/KissingNumbers/commit/2016adbf2bcc9b41e8dbdbe6cf6d3e2417c32103
+54,1955-07,earlier,derived,143877079167219857,35566001946,143877043601217911,R. A. Rankin,Weighted spherical caps,rankin,https://doi.org/10.1017/S2040618500033219
+54,1978-09,earlier,derived,35566001946,26748167069,8817834877,Coxeter / Böröczky,Simplex density bound,simplex,https://www.math.bas.bg/serdica/2012/2012-507-522.pdf#page=4
+54,1979,earlier,derived,26748167069,7855316735,18892850334,V. I. Levenshtein,Universal LP bound,levenshtein,https://arxiv.org/pdf/1507.03631#page=5
+54,2026-08-29,earlier,cutoff,7855316735,7208886031,646430704,Two-point LP,All-degree comparison,twopoint,https://github.com/alexlegeartis/KissingNumbers/blob/56279d4b7e69eabeda31fdbcec4bfa017452a9be/upper_bounds/bounds_9_96.csv
+54,2026-12-26 15:25:37,race,reported,7208886031,7201653301,7232730,Alexey Kravatskiy,Contact bands,56279d4-bands,https://github.com/alexlegeartis/KissingNumbers/commit/56279d4b7e69eabeda31fdbcec4bfa017452a9be
+54,2026-12-27 13:36:20,race,reported,7201653301,7201272624,380677,Alexey Kravatskiy,Two projections,920777b-projected,https://github.com/alexlegeartis/KissingNumbers/commit/920777bec7fc341cd4c8e95486ba46356c91a21b
+54,2026-12-29 12:15:57,race,reported,7201272624,7201264529,8095,Alexey Kravatskiy,Refitted height layers,2016adb-layered,https://github.com/alexlegeartis/KissingNumbers/commit/2016adbf2bcc9b41e8dbdbe6cf6d3e2417c32103
+55,1955-07,earlier,derived,290400189543971828,51646517377,290400137897454451,R. A. Rankin,Weighted spherical caps,rankin,https://doi.org/10.1017/S2040618500033219
+55,1978-09,earlier,derived,51646517377,38829442457,12817074920,Coxeter / Böröczky,Simplex density bound,simplex,https://www.math.bas.bg/serdica/2012/2012-507-522.pdf#page=4
+55,1979,earlier,derived,38829442457,10775793010,28053649447,V. I. Levenshtein,Universal LP bound,levenshtein,https://arxiv.org/pdf/1507.03631#page=5
+55,2026-08-29,earlier,cutoff,10775793010,9994015688,781777322,Two-point LP,All-degree comparison,twopoint,https://github.com/alexlegeartis/KissingNumbers/blob/56279d4b7e69eabeda31fdbcec4bfa017452a9be/upper_bounds/bounds_9_96.csv
+55,2026-12-26 15:25:37,race,reported,9994015688,9877764095,116251593,Alexey Kravatskiy,Contact bands,56279d4-bands,https://github.com/alexlegeartis/KissingNumbers/commit/56279d4b7e69eabeda31fdbcec4bfa017452a9be
+55,2026-12-27 13:36:20,race,reported,9877764095,9869455894,8308201,Alexey Kravatskiy,Two projections,920777b-projected,https://github.com/alexlegeartis/KissingNumbers/commit/920777bec7fc341cd4c8e95486ba46356c91a21b
+55,2026-12-29 12:15:57,race,reported,9869455894,9869443000,12894,Alexey Kravatskiy,Refitted height layers,2016adb-layered,https://github.com/alexlegeartis/KissingNumbers/commit/2016adbf2bcc9b41e8dbdbe6cf6d3e2417c32103
+56,1955-07,earlier,derived,586044591005243516,74962998541,586044516042244975,R. A. Rankin,Weighted spherical caps,rankin,https://doi.org/10.1017/S2040618500033219
+56,1978-09,earlier,derived,74962998541,56341996335,18621002206,Coxeter / Böröczky,Simplex density bound,simplex,https://www.math.bas.bg/serdica/2012/2012-507-522.pdf#page=4
+56,1979,earlier,derived,56341996335,14785261395,41556734940,V. I. Levenshtein,Universal LP bound,levenshtein,https://arxiv.org/pdf/1507.03631#page=5
+56,2026-08-29,earlier,cutoff,14785261395,13890134640,895126755,Two-point LP,All-degree comparison,twopoint,https://github.com/alexlegeartis/KissingNumbers/blob/56279d4b7e69eabeda31fdbcec4bfa017452a9be/upper_bounds/bounds_9_96.csv
+56,2026-12-26 15:25:37,race,reported,13890134640,13692233958,197900682,Alexey Kravatskiy,Contact bands,56279d4-bands,https://github.com/alexlegeartis/KissingNumbers/commit/56279d4b7e69eabeda31fdbcec4bfa017452a9be
+56,2026-12-27 13:36:20,race,reported,13692233958,13655045833,37188125,Alexey Kravatskiy,Two projections,920777b-projected,https://github.com/alexlegeartis/KissingNumbers/commit/920777bec7fc341cd4c8e95486ba46356c91a21b
+56,2026-12-29 12:15:57,race,reported,13655045833,13655019217,26616,Alexey Kravatskiy,Refitted height layers,2016adb-layered,https://github.com/alexlegeartis/KissingNumbers/commit/2016adbf2bcc9b41e8dbdbe6cf6d3e2417c32103
+57,1955-07,earlier,derived,1182484457787617279,108757608299,1182484349030008980,R. A. Rankin,Weighted spherical caps,rankin,https://doi.org/10.1017/S2040618500033219
+57,1978-09,earlier,derived,108757608299,81717290092,27040318207,Coxeter / Böröczky,Simplex density bound,simplex,https://www.math.bas.bg/serdica/2012/2012-507-522.pdf#page=4
+57,1979,earlier,derived,81717290092,20381651566,61335638526,V. I. Levenshtein,Universal LP bound,levenshtein,https://arxiv.org/pdf/1507.03631#page=5
+57,2026-08-29,earlier,cutoff,20381651566,18892931453,1488720113,Two-point LP,All-degree comparison,twopoint,https://github.com/alexlegeartis/KissingNumbers/blob/56279d4b7e69eabeda31fdbcec4bfa017452a9be/upper_bounds/bounds_9_96.csv
+57,2026-12-26 15:25:37,race,reported,18892931453,18845963565,46967888,Alexey Kravatskiy,Contact bands,56279d4-bands,https://github.com/alexlegeartis/KissingNumbers/commit/56279d4b7e69eabeda31fdbcec4bfa017452a9be
+57,2026-12-27 13:36:20,race,reported,18845963565,18819931734,26031831,Alexey Kravatskiy,Two projections,920777b-projected,https://github.com/alexlegeartis/KissingNumbers/commit/920777bec7fc341cd4c8e95486ba46356c91a21b
+57,2026-12-29 12:15:57,race,reported,18819931734,18819922868,8866,Alexey Kravatskiy,Refitted height layers,2016adb-layered,https://github.com/alexlegeartis/KissingNumbers/commit/2016adbf2bcc9b41e8dbdbe6cf6d3e2417c32103
+58,1955-07,earlier,derived,2385578053627090079,157719598058,2385577895907492021,R. A. Rankin,Weighted spherical caps,rankin,https://doi.org/10.1017/S2040618500033219
+58,1978-09,earlier,derived,157719598058,118471173510,39248424548,Coxeter / Böröczky,Simplex density bound,simplex,https://www.math.bas.bg/serdica/2012/2012-507-522.pdf#page=4
+58,1979,earlier,derived,118471173510,28376750509,90094423001,V. I. Levenshtein,Universal LP bound,levenshtein,https://arxiv.org/pdf/1507.03631#page=5
+58,2026-08-29,earlier,cutoff,28376750509,25902451228,2474299281,Two-point LP,All-degree comparison,twopoint,https://github.com/alexlegeartis/KissingNumbers/blob/56279d4b7e69eabeda31fdbcec4bfa017452a9be/upper_bounds/bounds_9_96.csv
+58,2026-12-26 15:25:37,race,reported,25902451228,25851685239,50765989,Alexey Kravatskiy,Contact bands,56279d4-bands,https://github.com/alexlegeartis/KissingNumbers/commit/56279d4b7e69eabeda31fdbcec4bfa017452a9be
+58,2026-12-27 13:36:20,race,reported,25851685239,25826350320,25334919,Alexey Kravatskiy,Two projections,920777b-projected,https://github.com/alexlegeartis/KissingNumbers/commit/920777bec7fc341cd4c8e95486ba46356c91a21b
+58,2026-12-29 12:15:57,race,reported,25826350320,25826345441,4879,Alexey Kravatskiy,Refitted height layers,2016adb-layered,https://github.com/alexlegeartis/KissingNumbers/commit/2016adbf2bcc9b41e8dbdbe6cf6d3e2417c32103
+59,1955-07,earlier,derived,4812020901912932034,228628932717,4812020673283999317,R. A. Rankin,Weighted spherical caps,rankin,https://doi.org/10.1017/S2040618500033219
+59,1978-09,earlier,derived,228628932717,171685839901,56943092816,Coxeter / Böröczky,Simplex density bound,simplex,https://www.math.bas.bg/serdica/2012/2012-507-522.pdf#page=4
+59,1979,earlier,derived,171685839901,40181595110,131504244791,V. I. Levenshtein,Universal LP bound,levenshtein,https://arxiv.org/pdf/1507.03631#page=5
+59,2026-08-29,earlier,cutoff,40181595110,36226627636,3954967474,Two-point LP,All-degree comparison,twopoint,https://github.com/alexlegeartis/KissingNumbers/blob/56279d4b7e69eabeda31fdbcec4bfa017452a9be/upper_bounds/bounds_9_96.csv
+59,2026-12-26 15:25:37,race,reported,36226627636,36173467652,53159984,Alexey Kravatskiy,Contact bands,56279d4-bands,https://github.com/alexlegeartis/KissingNumbers/commit/56279d4b7e69eabeda31fdbcec4bfa017452a9be
+59,2026-12-27 13:36:20,race,reported,36173467652,36137352666,36114986,Alexey Kravatskiy,Two projections,920777b-projected,https://github.com/alexlegeartis/KissingNumbers/commit/920777bec7fc341cd4c8e95486ba46356c91a21b
+59,2026-12-29 12:15:57,race,reported,36137352666,36137346713,5953,Alexey Kravatskiy,Refitted height layers,2016adb-layered,https://github.com/alexlegeartis/KissingNumbers/commit/2016adbf2bcc9b41e8dbdbe6cf6d3e2417c32103
+60,1955-07,earlier,derived,9705082331732865394,331285269088,9705082000447596306,R. A. Rankin,Weighted spherical caps,rankin,https://doi.org/10.1017/S2040618500033219
+60,1978-09,earlier,derived,331285269088,248705314120,82579954968,Coxeter / Böröczky,Simplex density bound,simplex,https://www.math.bas.bg/serdica/2012/2012-507-522.pdf#page=4
+60,1979,earlier,derived,248705314120,57773222635,190932091485,V. I. Levenshtein,Universal LP bound,levenshtein,https://arxiv.org/pdf/1507.03631#page=5
+60,2026-08-29,earlier,cutoff,57773222635,51003168537,6770054098,Two-point LP,All-degree comparison,twopoint,https://github.com/alexlegeartis/KissingNumbers/blob/56279d4b7e69eabeda31fdbcec4bfa017452a9be/upper_bounds/bounds_9_96.csv
+60,2026-12-26 15:25:37,race,reported,51003168537,50981748850,21419687,Alexey Kravatskiy,Contact bands,56279d4-bands,https://github.com/alexlegeartis/KissingNumbers/commit/56279d4b7e69eabeda31fdbcec4bfa017452a9be
+60,2026-12-27 13:36:20,race,reported,50981748850,50968606702,13142148,Alexey Kravatskiy,Two projections,920777b-projected,https://github.com/alexlegeartis/KissingNumbers/commit/920777bec7fc341cd4c8e95486ba46356c91a21b
+60,2026-12-29 11:58:53,race,reported,50968606702,50968606699,3,Alexey Kravatskiy,2 height layers,layers2,https://github.com/alexlegeartis/KissingUpperBounds/blob/cc5a2a966e92fddd01129b25daed415bcbe22a9d/research/signed_harmonic/runs/20261229/layers_49_96.json
+60,2026-12-29 12:15:57,race,reported,50968606699,50968590653,16046,Alexey Kravatskiy,Refitted height layers,2016adb-layered,https://github.com/alexlegeartis/KissingNumbers/commit/2016adbf2bcc9b41e8dbdbe6cf6d3e2417c32103
+61,1955-07,earlier,derived,19570901912072712819,479848431136,19570901432224281683,R. A. Rankin,Weighted spherical caps,rankin,https://doi.org/10.1017/S2040618500033219
+61,1978-09,earlier,derived,479848431136,360138808909,119709622227,Coxeter / Böröczky,Simplex density bound,simplex,https://www.math.bas.bg/serdica/2012/2012-507-522.pdf#page=4
+61,1979,earlier,derived,360138808909,80656166588,279482642321,V. I. Levenshtein,Universal LP bound,levenshtein,https://arxiv.org/pdf/1507.03631#page=5
+61,2026-08-29,earlier,cutoff,80656166588,70233864561,10422302027,Two-point LP,All-degree comparison,twopoint,https://github.com/alexlegeartis/KissingNumbers/blob/56279d4b7e69eabeda31fdbcec4bfa017452a9be/upper_bounds/bounds_9_96.csv
+61,2026-12-26 15:25:37,race,reported,70233864561,70208257367,25607194,Alexey Kravatskiy,Contact bands,56279d4-bands,https://github.com/alexlegeartis/KissingNumbers/commit/56279d4b7e69eabeda31fdbcec4bfa017452a9be
+61,2026-12-27 13:36:20,race,reported,70208257367,70203596885,4660482,Alexey Kravatskiy,Two projections,920777b-projected,https://github.com/alexlegeartis/KissingNumbers/commit/920777bec7fc341cd4c8e95486ba46356c91a21b
+61,2026-12-29 12:15:57,race,reported,70203596885,70203569349,27536,Alexey Kravatskiy,Refitted height layers,2016adb-layered,https://github.com/alexlegeartis/KissingNumbers/commit/2016adbf2bcc9b41e8dbdbe6cf6d3e2417c32103
+62,1955-07,earlier,derived,39460656533807727532,694772138714,39460655839035588818,R. A. Rankin,Weighted spherical caps,rankin,https://doi.org/10.1017/S2040618500033219
+62,1978-09,earlier,derived,694772138714,521307851036,173464287678,Coxeter / Böröczky,Simplex density bound,simplex,https://www.math.bas.bg/serdica/2012/2012-507-522.pdf#page=4
+62,1979,earlier,derived,521307851036,114901290600,406406560436,V. I. Levenshtein,Universal LP bound,levenshtein,https://arxiv.org/pdf/1507.03631#page=5
+62,2026-08-29,earlier,cutoff,114901290600,96960846254,17940444346,Two-point LP,All-degree comparison,twopoint,https://github.com/alexlegeartis/KissingNumbers/blob/56279d4b7e69eabeda31fdbcec4bfa017452a9be/upper_bounds/bounds_9_96.csv
+62,2026-12-26 15:25:37,race,reported,96960846254,96949601396,11244858,Alexey Kravatskiy,Contact bands,56279d4-bands,https://github.com/alexlegeartis/KissingNumbers/commit/56279d4b7e69eabeda31fdbcec4bfa017452a9be
+62,2026-12-27 13:36:20,race,reported,96949601396,96946168825,3432571,Alexey Kravatskiy,Two projections,920777b-projected,https://github.com/alexlegeartis/KissingNumbers/commit/920777bec7fc341cd4c8e95486ba46356c91a21b
+62,2026-12-29 12:15:57,race,reported,96946168825,96946167981,844,Alexey Kravatskiy,Refitted height layers,2016adb-layered,https://github.com/alexlegeartis/KissingNumbers/commit/2016adbf2bcc9b41e8dbdbe6cf6d3e2417c32103
+63,1955-07,earlier,derived,79553901272786072510,1005592817961,79553900267193254549,R. A. Rankin,Weighted spherical caps,rankin,https://doi.org/10.1017/S2040618500033219
+63,1978-09,earlier,derived,1005592817961,754332914974,251259902987,Coxeter / Böröczky,Simplex density bound,simplex,https://www.math.bas.bg/serdica/2012/2012-507-522.pdf#page=4
+63,1979,earlier,derived,754332914974,162988131392,591344783582,V. I. Levenshtein,Universal LP bound,levenshtein,https://arxiv.org/pdf/1507.03631#page=5
+63,2026-08-29,earlier,cutoff,162988131392,135764403104,27223728288,Two-point LP,All-degree comparison,twopoint,https://github.com/alexlegeartis/KissingNumbers/blob/56279d4b7e69eabeda31fdbcec4bfa017452a9be/upper_bounds/bounds_9_96.csv
+63,2026-12-26 15:25:37,race,reported,135764403104,135741514151,22888953,Alexey Kravatskiy,Contact bands,56279d4-bands,https://github.com/alexlegeartis/KissingNumbers/commit/56279d4b7e69eabeda31fdbcec4bfa017452a9be
+63,2026-12-27 13:36:20,race,reported,135741514151,135737941640,3572511,Alexey Kravatskiy,Two projections,920777b-projected,https://github.com/alexlegeartis/KissingNumbers/commit/920777bec7fc341cd4c8e95486ba46356c91a21b
+63,2026-12-29 12:15:57,race,reported,135737941640,135737939174,2466,Alexey Kravatskiy,Refitted height layers,2016adb-layered,https://github.com/alexlegeartis/KissingNumbers/commit/2016adbf2bcc9b41e8dbdbe6cf6d3e2417c32103
+64,1955-07,earlier,derived,160362987250788592138,1454950582655,160362985795838009483,R. A. Rankin,Weighted spherical caps,rankin,https://doi.org/10.1017/S2040618500033219
+64,1978-09,earlier,derived,1454950582655,1091141421129,363809161526,Coxeter / Böröczky,Simplex density bound,simplex,https://www.math.bas.bg/serdica/2012/2012-507-522.pdf#page=4
+64,1979,earlier,derived,1091141421129,223255863376,867885557753,V. I. Levenshtein,Universal LP bound,levenshtein,https://arxiv.org/pdf/1507.03631#page=5
+64,2026-08-29,earlier,cutoff,223255863376,192262501350,30993362026,Two-point LP,All-degree comparison,twopoint,https://github.com/alexlegeartis/KissingNumbers/blob/56279d4b7e69eabeda31fdbcec4bfa017452a9be/upper_bounds/bounds_9_96.csv
+64,2026-12-26 15:25:37,race,reported,192262501350,192189731429,72769921,Alexey Kravatskiy,Contact bands,56279d4-bands,https://github.com/alexlegeartis/KissingNumbers/commit/56279d4b7e69eabeda31fdbcec4bfa017452a9be
+64,2026-12-27 13:36:20,race,reported,192189731429,192180520746,9210683,Alexey Kravatskiy,Two projections,920777b-projected,https://github.com/alexlegeartis/KissingNumbers/commit/920777bec7fc341cd4c8e95486ba46356c91a21b
+64,2026-12-29 11:58:53,race,reported,192180520746,192180520744,2,Alexey Kravatskiy,2 height layers,layers2,https://github.com/alexlegeartis/KissingUpperBounds/blob/cc5a2a966e92fddd01129b25daed415bcbe22a9d/research/signed_harmonic/runs/20261229/layers_49_96.json
+64,2026-12-29 12:15:57,race,reported,192180520744,192180482184,38560,Alexey Kravatskiy,Refitted height layers,2016adb-layered,https://github.com/alexlegeartis/KissingNumbers/commit/2016adbf2bcc9b41e8dbdbe6cf6d3e2417c32103
+65,1955-07,earlier,derived,323216827041956533951,2104385357357,323216824937571176594,R. A. Rankin,Weighted spherical caps,rankin,https://doi.org/10.1017/S2040618500033219
+65,1978-09,earlier,derived,2104385357357,1577802877025,526582480332,Coxeter / Böröczky,Simplex density bound,simplex,https://www.math.bas.bg/serdica/2012/2012-507-522.pdf#page=4
+65,1979,earlier,derived,1577802877025,304377095269,1273425781756,V. I. Levenshtein,Universal LP bound,levenshtein,https://arxiv.org/pdf/1507.03631#page=5
+65,2026-08-29,earlier,cutoff,304377095269,270809537041,33567558228,Two-point LP,All-degree comparison,twopoint,https://github.com/alexlegeartis/KissingNumbers/blob/56279d4b7e69eabeda31fdbcec4bfa017452a9be/upper_bounds/bounds_9_96.csv
+65,2026-12-26 15:25:37,race,reported,270809537041,270694350860,115186181,Alexey Kravatskiy,Contact bands,56279d4-bands,https://github.com/alexlegeartis/KissingNumbers/commit/56279d4b7e69eabeda31fdbcec4bfa017452a9be
+65,2026-12-27 13:36:20,race,reported,270694350860,270626889837,67461023,Alexey Kravatskiy,Two projections,920777b-projected,https://github.com/alexlegeartis/KissingNumbers/commit/920777bec7fc341cd4c8e95486ba46356c91a21b
+65,2026-12-29 11:58:53,race,reported,270626889837,270626889799,38,Alexey Kravatskiy,2 height layers,layers2,https://github.com/alexlegeartis/KissingUpperBounds/blob/cc5a2a966e92fddd01129b25daed415bcbe22a9d/research/signed_harmonic/runs/20261229/layers_49_96.json
+65,2026-12-29 11:58:53,race,reported,270626889799,270626889777,22,Alexey Kravatskiy,16 height layers,layers16,https://github.com/alexlegeartis/KissingUpperBounds/blob/cc5a2a966e92fddd01129b25daed415bcbe22a9d/research/signed_harmonic/runs/20261229/layers_49_96.json
+65,2026-12-29 12:15:57,race,reported,270626889777,270626860070,29707,Alexey Kravatskiy,Refitted height layers,2016adb-layered,https://github.com/alexlegeartis/KissingNumbers/commit/2016adbf2bcc9b41e8dbdbe6cf6d3e2417c32103
+66,1955-07,earlier,derived,651377222724253480038,3042689798159,651377219681563681879,R. A. Rankin,Weighted spherical caps,rankin,https://doi.org/10.1017/S2040618500033219
+66,1978-09,earlier,derived,3042689798159,2280775221316,761914576843,Coxeter / Böröczky,Simplex density bound,simplex,https://www.math.bas.bg/serdica/2012/2012-507-522.pdf#page=4
+66,1979,earlier,derived,2280775221316,414767105879,1866008115437,V. I. Levenshtein,Universal LP bound,levenshtein,https://arxiv.org/pdf/1507.03631#page=5
+66,2026-08-29,earlier,cutoff,414767105879,375034798318,39732307561,Two-point LP,All-degree comparison,twopoint,https://github.com/alexlegeartis/KissingNumbers/blob/56279d4b7e69eabeda31fdbcec4bfa017452a9be/upper_bounds/bounds_9_96.csv
+66,2026-12-26 15:25:37,race,reported,375034798318,369953536269,5081262049,Alexey Kravatskiy,Contact bands,56279d4-bands,https://github.com/alexlegeartis/KissingNumbers/commit/56279d4b7e69eabeda31fdbcec4bfa017452a9be
+66,2026-12-27 13:36:20,race,reported,369953536269,369673164123,280372146,Alexey Kravatskiy,Two projections,920777b-projected,https://github.com/alexlegeartis/KissingNumbers/commit/920777bec7fc341cd4c8e95486ba46356c91a21b
+66,2026-12-29 11:58:53,race,reported,369673164123,369673163967,156,Alexey Kravatskiy,2 height layers,layers2,https://github.com/alexlegeartis/KissingUpperBounds/blob/cc5a2a966e92fddd01129b25daed415bcbe22a9d/research/signed_harmonic/runs/20261229/layers_49_96.json
+66,2026-12-29 12:15:57,race,reported,369673163967,369673148132,15835,Alexey Kravatskiy,Refitted height layers,2016adb-layered,https://github.com/alexlegeartis/KissingNumbers/commit/2016adbf2bcc9b41e8dbdbe6cf6d3e2417c32103
+67,1955-07,earlier,derived,1312567036672957268975,4397944039413,1312567032275013229562,R. A. Rankin,Weighted spherical caps,rankin,https://doi.org/10.1017/S2040618500033219
+67,1978-09,earlier,derived,4397944039413,3295902867612,1102041171801,Coxeter / Böröczky,Simplex density bound,simplex,https://www.math.bas.bg/serdica/2012/2012-507-522.pdf#page=4
+67,1979,earlier,derived,3295902867612,567309809788,2728593057824,V. I. Levenshtein,Universal LP bound,levenshtein,https://arxiv.org/pdf/1507.03631#page=5
+67,2026-08-29,earlier,cutoff,567309809788,519917479617,47392330171,Two-point LP,All-degree comparison,twopoint,https://github.com/alexlegeartis/KissingNumbers/blob/56279d4b7e69eabeda31fdbcec4bfa017452a9be/upper_bounds/bounds_9_96.csv
+67,2026-12-26 15:25:37,race,reported,519917479617,510314842491,9602637126,Alexey Kravatskiy,Contact bands,56279d4-bands,https://github.com/alexlegeartis/KissingNumbers/commit/56279d4b7e69eabeda31fdbcec4bfa017452a9be
+67,2026-12-27 13:36:20,race,reported,510314842491,509254696209,1060146282,Alexey Kravatskiy,Two projections,920777b-projected,https://github.com/alexlegeartis/KissingNumbers/commit/920777bec7fc341cd4c8e95486ba46356c91a21b
+67,2026-12-29 12:15:57,race,reported,509254696209,509254683126,13083,Alexey Kravatskiy,Refitted height layers,2016adb-layered,https://github.com/alexlegeartis/KissingNumbers/commit/2016adbf2bcc9b41e8dbdbe6cf6d3e2417c32103
+68,1955-07,earlier,derived,2644613488847394612792,6354851175754,2644613482492543437038,R. A. Rankin,Weighted spherical caps,rankin,https://doi.org/10.1017/S2040618500033219
+68,1978-09,earlier,derived,6354851175754,4761375729756,1593475445998,Coxeter / Böröczky,Simplex density bound,simplex,https://www.math.bas.bg/serdica/2012/2012-507-522.pdf#page=4
+68,1979,earlier,derived,4761375729756,782645348487,3978730381269,V. I. Levenshtein,Universal LP bound,levenshtein,https://arxiv.org/pdf/1507.03631#page=5
+68,2026-08-29,earlier,cutoff,782645348487,704998128824,77647219663,Two-point LP,All-degree comparison,twopoint,https://github.com/alexlegeartis/KissingNumbers/blob/56279d4b7e69eabeda31fdbcec4bfa017452a9be/upper_bounds/bounds_9_96.csv
+68,2026-12-26 15:25:37,race,reported,704998128824,700478762634,4519366190,Alexey Kravatskiy,Contact bands,56279d4-bands,https://github.com/alexlegeartis/KissingNumbers/commit/56279d4b7e69eabeda31fdbcec4bfa017452a9be
+68,2026-12-27 13:36:20,race,reported,700478762634,699389908839,1088853795,Alexey Kravatskiy,Two projections,920777b-projected,https://github.com/alexlegeartis/KissingNumbers/commit/920777bec7fc341cd4c8e95486ba46356c91a21b
+68,2026-12-29 11:58:53,race,reported,699389908839,699389908818,21,Alexey Kravatskiy,2 height layers,layers2,https://github.com/alexlegeartis/KissingUpperBounds/blob/cc5a2a966e92fddd01129b25daed415bcbe22a9d/research/signed_harmonic/runs/20261229/layers_49_96.json
+68,2026-12-29 11:58:53,race,reported,699389908818,699389908803,15,Alexey Kravatskiy,16 height layers,layers16,https://github.com/alexlegeartis/KissingUpperBounds/blob/cc5a2a966e92fddd01129b25daed415bcbe22a9d/research/signed_harmonic/runs/20261229/layers_49_96.json
+68,2026-12-29 12:15:57,race,reported,699389908803,699389881597,27206,Alexey Kravatskiy,Refitted height layers,2016adb-layered,https://github.com/alexlegeartis/KissingNumbers/commit/2016adbf2bcc9b41e8dbdbe6cf6d3e2417c32103
+69,1955-07,earlier,derived,5327900681361680899921,9179702614324,5327900672181978285597,R. A. Rankin,Weighted spherical caps,rankin,https://doi.org/10.1017/S2040618500033219
+69,1978-09,earlier,derived,9179702614324,6876388763948,2303313850376,Coxeter / Böröczky,Simplex density bound,simplex,https://www.math.bas.bg/serdica/2012/2012-507-522.pdf#page=4
+69,1979,earlier,derived,6876388763948,1095839810847,5780548953101,V. I. Levenshtein,Universal LP bound,levenshtein,https://arxiv.org/pdf/1507.03631#page=5
+69,2026-08-29,earlier,cutoff,1095839810847,972378142553,123461668294,Two-point LP,All-degree comparison,twopoint,https://github.com/alexlegeartis/KissingNumbers/blob/56279d4b7e69eabeda31fdbcec4bfa017452a9be/upper_bounds/bounds_9_96.csv
+69,2026-12-26 15:25:37,race,reported,972378142553,967234140393,5144002160,Alexey Kravatskiy,Contact bands,56279d4-bands,https://github.com/alexlegeartis/KissingNumbers/commit/56279d4b7e69eabeda31fdbcec4bfa017452a9be
+69,2026-12-27 13:36:20,race,reported,967234140393,966345622331,888518062,Alexey Kravatskiy,Two projections,920777b-projected,https://github.com/alexlegeartis/KissingNumbers/commit/920777bec7fc341cd4c8e95486ba46356c91a21b
+69,2026-12-29 11:58:53,race,reported,966345622331,966345622317,14,Alexey Kravatskiy,2 height layers,layers2,https://github.com/alexlegeartis/KissingUpperBounds/blob/cc5a2a966e92fddd01129b25daed415bcbe22a9d/research/signed_harmonic/runs/20261229/layers_49_96.json
+70,1955-07,earlier,derived,10732590865635307316227,13256323583361,10732590852378983732866,R. A. Rankin,Weighted spherical caps,rankin,https://doi.org/10.1017/S2040618500033219
+70,1978-09,earlier,derived,13256323583361,9928003844605,3328319738756,Coxeter / Böröczky,Simplex density bound,simplex,https://www.math.bas.bg/serdica/2012/2012-507-522.pdf#page=4
+70,1979,earlier,derived,9928003844605,1571333613850,8356670230755,V. I. Levenshtein,Universal LP bound,levenshtein,https://arxiv.org/pdf/1507.03631#page=5
+70,2026-08-29,earlier,cutoff,1571333613850,1364063600860,207270012990,Two-point LP,All-degree comparison,twopoint,https://github.com/alexlegeartis/KissingNumbers/blob/56279d4b7e69eabeda31fdbcec4bfa017452a9be/upper_bounds/bounds_9_96.csv
+70,2026-12-26 15:25:37,race,reported,1364063600860,1364022340069,41260791,Alexey Kravatskiy,Contact bands,56279d4-bands,https://github.com/alexlegeartis/KissingNumbers/commit/56279d4b7e69eabeda31fdbcec4bfa017452a9be
+70,2026-12-27 13:36:20,race,reported,1364022340069,1363992540132,29799937,Alexey Kravatskiy,Two projections,920777b-projected,https://github.com/alexlegeartis/KissingNumbers/commit/920777bec7fc341cd4c8e95486ba46356c91a21b
+70,2026-12-29 12:15:57,race,reported,1363992540132,1363992538125,2007,Alexey Kravatskiy,Refitted height layers,2016adb-layered,https://github.com/alexlegeartis/KissingNumbers/commit/2016adbf2bcc9b41e8dbdbe6cf6d3e2417c32103
+71,1955-07,earlier,derived,21617668749200104227609,19137817012272,21617668730062287215337,R. A. Rankin,Weighted spherical caps,rankin,https://doi.org/10.1017/S2040618500033219
+71,1978-09,earlier,derived,19137817012272,14329811435185,4808005577087,Coxeter / Böröczky,Simplex density bound,simplex,https://www.math.bas.bg/serdica/2012/2012-507-522.pdf#page=4
+71,1979,earlier,derived,14329811435185,2190351361885,12139460073300,V. I. Levenshtein,Universal LP bound,levenshtein,https://arxiv.org/pdf/1507.03631#page=5
+71,2026-08-29,earlier,cutoff,2190351361885,1869091941986,321259419899,Two-point LP,All-degree comparison,twopoint,https://github.com/alexlegeartis/KissingNumbers/blob/56279d4b7e69eabeda31fdbcec4bfa017452a9be/upper_bounds/bounds_9_96.csv
+71,2026-12-26 15:25:37,race,reported,1869091941986,1869085625085,6316901,Alexey Kravatskiy,Contact bands,56279d4-bands,https://github.com/alexlegeartis/KissingNumbers/commit/56279d4b7e69eabeda31fdbcec4bfa017452a9be
+71,2026-12-27 13:36:20,race,reported,1869085625085,1869085044336,580749,Alexey Kravatskiy,Two projections,920777b-projected,https://github.com/alexlegeartis/KissingNumbers/commit/920777bec7fc341cd4c8e95486ba46356c91a21b
+71,2026-12-29 11:58:53,race,reported,1869085044336,1869085044016,320,Alexey Kravatskiy,2 height layers,layers2,https://github.com/alexlegeartis/KissingUpperBounds/blob/cc5a2a966e92fddd01129b25daed415bcbe22a9d/research/signed_harmonic/runs/20261229/layers_49_96.json
+71,2026-12-29 12:15:57,race,reported,1869085044016,1869085043762,254,Alexey Kravatskiy,Refitted height layers,2016adb-layered,https://github.com/alexlegeartis/KissingNumbers/commit/2016adbf2bcc9b41e8dbdbe6cf6d3e2417c32103
+72,1955-07,earlier,derived,43538173527787742357079,27621033806877,43538173500166708550202,R. A. Rankin,Weighted spherical caps,rankin,https://doi.org/10.1017/S2040618500033219
+72,1978-09,earlier,derived,27621033806877,20677564034310,6943469772567,Coxeter / Böröczky,Simplex density bound,simplex,https://www.math.bas.bg/serdica/2012/2012-507-522.pdf#page=4
+72,1979,earlier,derived,20677564034310,3082879504282,17594684530028,V. I. Levenshtein,Universal LP bound,levenshtein,https://arxiv.org/pdf/1507.03631#page=5
+72,2026-08-26,earlier,by,3082879504282,2545617287927,537262216355,H. Cohn (table),Archived 72D row,august72,https://github.com/alexlegeartis/KissingNumbers/blob/75a4047263135c4b4a84b9dd58c4bbbbf03177bd/verifications/closed/dim32-44-ers-audit/data/cohn_kissing.html#L606-L612
+72,2026-10-29 22:13:11,race,reported,2545617287927,2545610861876,6426051,Alexey Kravatskiy,Conditional cap inequality,cap72,https://github.com/alexlegeartis/KissingUpperBounds/blob/b4746bf9576c3ff4ae281f04fc38615b943c973d/research/conditional_cap_72_20261029/README.md
+72,2026-12-26 15:25:37,race,reported,2545610861876,2545570257244,40604632,Alexey Kravatskiy,Contact bands,56279d4-bands,https://github.com/alexlegeartis/KissingNumbers/commit/56279d4b7e69eabeda31fdbcec4bfa017452a9be
+72,2026-12-27 13:36:20,race,reported,2545570257244,2545567277226,2980018,Alexey Kravatskiy,Two projections,920777b-projected,https://github.com/alexlegeartis/KissingNumbers/commit/920777bec7fc341cd4c8e95486ba46356c91a21b
+73,1955-07,earlier,derived,87677831857125206293785,39853729379546,87677831817271476914239,R. A. Rankin,Weighted spherical caps,rankin,https://doi.org/10.1017/S2040618500033219
+73,1978-09,earlier,derived,39853729379546,29829215687586,10024513691960,Coxeter / Böröczky,Simplex density bound,simplex,https://www.math.bas.bg/serdica/2012/2012-507-522.pdf#page=4
+73,1979,earlier,derived,29829215687586,4413647006528,25415568681058,V. I. Levenshtein,Universal LP bound,levenshtein,https://arxiv.org/pdf/1507.03631#page=5
+73,2026-08-29,earlier,cutoff,4413647006528,3491984930941,921662075587,Two-point LP,All-degree comparison,twopoint,https://github.com/alexlegeartis/KissingNumbers/blob/56279d4b7e69eabeda31fdbcec4bfa017452a9be/upper_bounds/bounds_9_96.csv
+73,2026-12-26 15:25:37,race,reported,3491984930941,3491829371978,155558963,Alexey Kravatskiy,Contact bands,56279d4-bands,https://github.com/alexlegeartis/KissingNumbers/commit/56279d4b7e69eabeda31fdbcec4bfa017452a9be
+73,2026-12-27 13:36:20,race,reported,3491829371978,3491823908852,5463126,Alexey Kravatskiy,Two projections,920777b-projected,https://github.com/alexlegeartis/KissingNumbers/commit/920777bec7fc341cd4c8e95486ba46356c91a21b
+73,2026-12-29 11:58:53,race,reported,3491823908852,3491823908851,1,Alexey Kravatskiy,2 height layers,layers2,https://github.com/alexlegeartis/KissingUpperBounds/blob/cc5a2a966e92fddd01129b25daed415bcbe22a9d/research/signed_harmonic/runs/20261229/layers_49_96.json
+73,2026-12-29 11:58:53,race,reported,3491823908851,3491823908850,1,Alexey Kravatskiy,16 height layers,layers16,https://github.com/alexlegeartis/KissingUpperBounds/blob/cc5a2a966e92fddd01129b25daed415bcbe22a9d/research/signed_harmonic/runs/20261229/layers_49_96.json
+74,1955-07,earlier,derived,176550430253020258474980,57488722362166,176550430195531536112814,R. A. Rankin,Weighted spherical caps,rankin,https://doi.org/10.1017/S2040618500033219
+74,1978-09,earlier,derived,57488722362166,43020051858007,14468670504159,Coxeter / Böröczky,Simplex density bound,simplex,https://www.math.bas.bg/serdica/2012/2012-507-522.pdf#page=4
+74,1979,earlier,derived,43020051858007,6031544790960,36988507067047,V. I. Levenshtein,Universal LP bound,levenshtein,https://arxiv.org/pdf/1507.03631#page=5
+74,2026-08-29,earlier,cutoff,6031544790960,4857481386490,1174063404470,Two-point LP,All-degree comparison,twopoint,https://github.com/alexlegeartis/KissingNumbers/blob/56279d4b7e69eabeda31fdbcec4bfa017452a9be/upper_bounds/bounds_9_96.csv
+74,2026-12-26 15:25:37,race,reported,4857481386490,4857206414111,274972379,Alexey Kravatskiy,Contact bands,56279d4-bands,https://github.com/alexlegeartis/KissingNumbers/commit/56279d4b7e69eabeda31fdbcec4bfa017452a9be
+74,2026-12-27 13:36:20,race,reported,4857206414111,4857198210162,8203949,Alexey Kravatskiy,Two projections,920777b-projected,https://github.com/alexlegeartis/KissingNumbers/commit/920777bec7fc341cd4c8e95486ba46356c91a21b
+74,2026-12-29 11:58:53,race,reported,4857198210162,4857198210102,60,Alexey Kravatskiy,2 height layers,layers2,https://github.com/alexlegeartis/KissingUpperBounds/blob/cc5a2a966e92fddd01129b25daed415bcbe22a9d/research/signed_harmonic/runs/20261229/layers_49_96.json
+74,2026-12-29 11:58:53,race,reported,4857198210102,4857198210088,14,Alexey Kravatskiy,16 height layers,layers16,https://github.com/alexlegeartis/KissingUpperBounds/blob/cc5a2a966e92fddd01129b25daed415bcbe22a9d/research/signed_harmonic/runs/20261229/layers_49_96.json
+75,1955-07,earlier,derived,355474318804601060532646,82905629082440,355474318721695431450206,R. A. Rankin,Weighted spherical caps,rankin,https://doi.org/10.1017/S2040618500033219
+75,1978-09,earlier,derived,82905629082440,62028262091117,20877366991323,Coxeter / Böröczky,Simplex density bound,simplex,https://www.math.bas.bg/serdica/2012/2012-507-522.pdf#page=4
+75,1979,earlier,derived,62028262091117,8191221581275,53837040509842,V. I. Levenshtein,Universal LP bound,levenshtein,https://arxiv.org/pdf/1507.03631#page=5
+75,2026-08-29,earlier,cutoff,8191221581275,6852831275159,1338390306116,Two-point LP,All-degree comparison,twopoint,https://github.com/alexlegeartis/KissingNumbers/blob/56279d4b7e69eabeda31fdbcec4bfa017452a9be/upper_bounds/bounds_9_96.csv
+75,2026-12-26 15:25:37,race,reported,6852831275159,6852637837118,193438041,Alexey Kravatskiy,Contact bands,56279d4-bands,https://github.com/alexlegeartis/KissingNumbers/commit/56279d4b7e69eabeda31fdbcec4bfa017452a9be
+75,2026-12-27 13:36:20,race,reported,6852637837118,6852628694261,9142857,Alexey Kravatskiy,Two projections,920777b-projected,https://github.com/alexlegeartis/KissingNumbers/commit/920777bec7fc341cd4c8e95486ba46356c91a21b
+76,1955-07,earlier,derived,715664045322199608730111,119529735270543,715664045202669873459568,R. A. Rankin,Weighted spherical caps,rankin,https://doi.org/10.1017/S2040618500033219
+76,1978-09,earlier,derived,119529735270543,89413011927281,30116723343262,Coxeter / Böröczky,Simplex density bound,simplex,https://www.math.bas.bg/serdica/2012/2012-507-522.pdf#page=4
+76,1979,earlier,derived,89413011927281,11101741127932,78311270799349,V. I. Levenshtein,Universal LP bound,levenshtein,https://arxiv.org/pdf/1507.03631#page=5
+76,2026-08-29,earlier,cutoff,11101741127932,9610490960822,1491250167110,Two-point LP,All-degree comparison,twopoint,https://github.com/alexlegeartis/KissingNumbers/blob/56279d4b7e69eabeda31fdbcec4bfa017452a9be/upper_bounds/bounds_9_96.csv
+76,2026-12-26 15:25:37,race,reported,9610490960822,9599302420233,11188540589,Alexey Kravatskiy,Contact bands,56279d4-bands,https://github.com/alexlegeartis/KissingNumbers/commit/56279d4b7e69eabeda31fdbcec4bfa017452a9be
+76,2026-12-27 13:36:20,race,reported,9599302420233,9599206170281,96249952,Alexey Kravatskiy,Two projections,920777b-projected,https://github.com/alexlegeartis/KissingNumbers/commit/920777bec7fc341cd4c8e95486ba46356c91a21b
+76,2026-12-29 11:58:53,race,reported,9599206170281,9599206169205,1076,Alexey Kravatskiy,2 height layers,layers2,https://github.com/alexlegeartis/KissingUpperBounds/blob/cc5a2a966e92fddd01129b25daed415bcbe22a9d/research/signed_harmonic/runs/20261229/layers_49_96.json
+76,2026-12-29 12:15:57,race,reported,9599206169205,9599206115693,53512,Alexey Kravatskiy,Refitted height layers,2016adb-layered,https://github.com/alexlegeartis/KissingNumbers/commit/2016adbf2bcc9b41e8dbdbe6cf6d3e2417c32103
+77,1955-07,earlier,derived,1440697127622805631617814,172290473736377,1440697127450515157881437,R. A. Rankin,Weighted spherical caps,rankin,https://doi.org/10.1017/S2040618500033219
+77,1978-09,earlier,derived,172290473736377,128856696776938,43433776959439,Coxeter / Böröczky,Simplex density bound,simplex,https://www.math.bas.bg/serdica/2012/2012-507-522.pdf#page=4
+77,1979,earlier,derived,128856696776938,15077015047161,113779681729777,V. I. Levenshtein,Universal LP bound,levenshtein,https://arxiv.org/pdf/1507.03631#page=5
+77,2026-08-29,earlier,cutoff,15077015047161,13271027619478,1805987427683,Two-point LP,All-degree comparison,twopoint,https://github.com/alexlegeartis/KissingNumbers/blob/56279d4b7e69eabeda31fdbcec4bfa017452a9be/upper_bounds/bounds_9_96.csv
+77,2026-12-26 15:25:37,race,reported,13271027619478,13075396565073,195631054405,Alexey Kravatskiy,Contact bands,56279d4-bands,https://github.com/alexlegeartis/KissingNumbers/commit/56279d4b7e69eabeda31fdbcec4bfa017452a9be
+77,2026-12-27 13:36:20,race,reported,13075396565073,13065886510331,9510054742,Alexey Kravatskiy,Two projections,920777b-projected,https://github.com/alexlegeartis/KissingNumbers/commit/920777bec7fc341cd4c8e95486ba46356c91a21b
+77,2026-12-29 11:58:53,race,reported,13065886510331,13065886510017,314,Alexey Kravatskiy,2 height layers,layers2,https://github.com/alexlegeartis/KissingUpperBounds/blob/cc5a2a966e92fddd01129b25daed415bcbe22a9d/research/signed_harmonic/runs/20261229/layers_49_96.json
+77,2026-12-29 11:58:53,race,reported,13065886510017,13065886510016,1,Alexey Kravatskiy,16 height layers,layers16,https://github.com/alexlegeartis/KissingUpperBounds/blob/cc5a2a966e92fddd01129b25daed415bcbe22a9d/research/signed_harmonic/runs/20261229/layers_49_96.json
+77,2026-12-29 12:15:57,race,reported,13065886510016,13065886504983,5033,Alexey Kravatskiy,Refitted height layers,2016adb-layered,https://github.com/alexlegeartis/KissingNumbers/commit/2016adbf2bcc9b41e8dbdbe6cf6d3e2417c32103
+78,1955-07,earlier,derived,2900011170706451362971705,248280509669221,2900011170458170853302484,R. A. Rankin,Weighted spherical caps,rankin,https://doi.org/10.1017/S2040618500033219
+78,1978-09,earlier,derived,248280509669221,185656880653216,62623629016005,Coxeter / Böröczky,Simplex density bound,simplex,https://www.math.bas.bg/serdica/2012/2012-507-522.pdf#page=4
+78,1979,earlier,derived,185656880653216,20607782876946,165049097776270,V. I. Levenshtein,Universal LP bound,levenshtein,https://arxiv.org/pdf/1507.03631#page=5
+78,2026-08-29,earlier,cutoff,20607782876946,18391454457794,2216328419152,Two-point LP,All-degree comparison,twopoint,https://github.com/alexlegeartis/KissingNumbers/blob/56279d4b7e69eabeda31fdbcec4bfa017452a9be/upper_bounds/bounds_9_96.csv
+78,2026-12-26 15:25:37,race,reported,18391454457794,17919168736143,472285721651,Alexey Kravatskiy,Contact bands,56279d4-bands,https://github.com/alexlegeartis/KissingNumbers/commit/56279d4b7e69eabeda31fdbcec4bfa017452a9be
+78,2026-12-27 13:36:20,race,reported,17919168736143,17880787962357,38380773786,Alexey Kravatskiy,Two projections,920777b-projected,https://github.com/alexlegeartis/KissingNumbers/commit/920777bec7fc341cd4c8e95486ba46356c91a21b
+78,2026-12-29 11:58:53,race,reported,17880787962357,17880787961998,359,Alexey Kravatskiy,2 height layers,layers2,https://github.com/alexlegeartis/KissingUpperBounds/blob/cc5a2a966e92fddd01129b25daed415bcbe22a9d/research/signed_harmonic/runs/20261229/layers_49_96.json
+78,2026-12-29 12:15:57,race,reported,17880787961998,17880787883210,78788,Alexey Kravatskiy,Refitted height layers,2016adb-layered,https://github.com/alexlegeartis/KissingNumbers/commit/2016adbf2bcc9b41e8dbdbe6cf6d3e2417c32103
+79,1955-07,earlier,derived,5837018498841561120031520,357703041628006,5837018498483858078403514,R. A. Rankin,Weighted spherical caps,rankin,https://doi.org/10.1017/S2040618500033219
+79,1978-09,earlier,derived,357703041628006,267433260940512,90269780687494,Coxeter / Böröczky,Simplex density bound,simplex,https://www.math.bas.bg/serdica/2012/2012-507-522.pdf#page=4
+79,1979,earlier,derived,267433260940512,28501825815102,238931435125410,V. I. Levenshtein,Universal LP bound,levenshtein,https://arxiv.org/pdf/1507.03631#page=5
+79,2026-08-29,earlier,cutoff,28501825815102,24995537246149,3506288568953,Two-point LP,All-degree comparison,twopoint,https://github.com/alexlegeartis/KissingNumbers/blob/56279d4b7e69eabeda31fdbcec4bfa017452a9be/upper_bounds/bounds_9_96.csv
+79,2026-12-26 15:25:37,race,reported,24995537246149,24647366372055,348170874094,Alexey Kravatskiy,Contact bands,56279d4-bands,https://github.com/alexlegeartis/KissingNumbers/commit/56279d4b7e69eabeda31fdbcec4bfa017452a9be
+79,2026-12-27 13:36:20,race,reported,24647366372055,24586524114298,60842257757,Alexey Kravatskiy,Two projections,920777b-projected,https://github.com/alexlegeartis/KissingNumbers/commit/920777bec7fc341cd4c8e95486ba46356c91a21b
+79,2026-12-29 11:58:53,race,reported,24586524114298,24586524087569,26729,Alexey Kravatskiy,2 height layers,layers2,https://github.com/alexlegeartis/KissingUpperBounds/blob/cc5a2a966e92fddd01129b25daed415bcbe22a9d/research/signed_harmonic/runs/20261229/layers_49_96.json
+79,2026-12-29 11:58:53,race,reported,24586524087569,24586524068308,19261,Alexey Kravatskiy,16 height layers,layers16,https://github.com/alexlegeartis/KissingUpperBounds/blob/cc5a2a966e92fddd01129b25daed415bcbe22a9d/research/signed_harmonic/runs/20261229/layers_49_96.json
+79,2026-12-29 12:15:57,race,reported,24586524068308,24586523478382,589926,Alexey Kravatskiy,Refitted height layers,2016adb-layered,https://github.com/alexlegeartis/KissingNumbers/commit/2016adbf2bcc9b41e8dbdbe6cf6d3e2417c32103
+80,1955-07,earlier,derived,11747562959505662822807779,515233117555193,11747562958990429705252586,R. A. Rankin,Weighted spherical caps,rankin,https://doi.org/10.1017/S2040618500033219
+80,1978-09,earlier,derived,515233117555193,385143473193684,130089644361509,Coxeter / Böröczky,Simplex density bound,simplex,https://www.math.bas.bg/serdica/2012/2012-507-522.pdf#page=4
+80,1979,earlier,derived,385143473193684,40181968229720,344961504963964,V. I. Levenshtein,Universal LP bound,levenshtein,https://arxiv.org/pdf/1507.03631#page=5
+80,2026-08-29,earlier,cutoff,40181968229720,34701084083393,5480884146327,Two-point LP,All-degree comparison,twopoint,https://github.com/alexlegeartis/KissingNumbers/blob/56279d4b7e69eabeda31fdbcec4bfa017452a9be/upper_bounds/bounds_9_96.csv
+80,2026-12-26 15:25:37,race,reported,34701084083393,34303845026423,397239056970,Alexey Kravatskiy,Contact bands,56279d4-bands,https://github.com/alexlegeartis/KissingNumbers/commit/56279d4b7e69eabeda31fdbcec4bfa017452a9be
+80,2026-12-27 13:36:20,race,reported,34303845026423,34241475255213,62369771210,Alexey Kravatskiy,Two projections,920777b-projected,https://github.com/alexlegeartis/KissingNumbers/commit/920777bec7fc341cd4c8e95486ba46356c91a21b
+80,2026-12-29 11:58:53,race,reported,34241475255213,34241475248162,7051,Alexey Kravatskiy,2 height layers,layers2,https://github.com/alexlegeartis/KissingUpperBounds/blob/cc5a2a966e92fddd01129b25daed415bcbe22a9d/research/signed_harmonic/runs/20261229/layers_49_96.json
+80,2026-12-29 11:58:53,race,reported,34241475248162,34241475248096,66,Alexey Kravatskiy,16 height layers,layers16,https://github.com/alexlegeartis/KissingUpperBounds/blob/cc5a2a966e92fddd01129b25daed415bcbe22a9d/research/signed_harmonic/runs/20261229/layers_49_96.json
+80,2026-12-29 12:15:57,race,reported,34241475248096,34241474511226,736870,Alexey Kravatskiy,Refitted height layers,2016adb-layered,https://github.com/alexlegeartis/KissingNumbers/commit/2016adbf2bcc9b41e8dbdbe6cf6d3e2417c32103
+81,1955-07,earlier,derived,23641262563979038219547765,741973577431842,23641262563237064642115923,R. A. Rankin,Weighted spherical caps,rankin,https://doi.org/10.1017/S2040618500033219
+81,1978-09,earlier,derived,741973577431842,554542409538863,187431167892979,Coxeter / Böröczky,Simplex density bound,simplex,https://www.math.bas.bg/serdica/2012/2012-507-522.pdf#page=4
+81,1979,earlier,derived,554542409538863,56934039598159,497608369940704,V. I. Levenshtein,Universal LP bound,levenshtein,https://arxiv.org/pdf/1507.03631#page=5
+81,2026-08-29,earlier,cutoff,56934039598159,47837146276863,9096893321296,Two-point LP,All-degree comparison,twopoint,https://github.com/alexlegeartis/KissingNumbers/blob/56279d4b7e69eabeda31fdbcec4bfa017452a9be/upper_bounds/bounds_9_96.csv
+81,2026-12-26 15:25:37,race,reported,47837146276863,47829067594553,8078682310,Alexey Kravatskiy,Contact bands,56279d4-bands,https://github.com/alexlegeartis/KissingNumbers/commit/56279d4b7e69eabeda31fdbcec4bfa017452a9be
+81,2026-12-27 13:36:20,race,reported,47829067594553,47826839373184,2228221369,Alexey Kravatskiy,Two projections,920777b-projected,https://github.com/alexlegeartis/KissingNumbers/commit/920777bec7fc341cd4c8e95486ba46356c91a21b
+81,2026-12-29 11:58:53,race,reported,47826839373184,47826839365612,7572,Alexey Kravatskiy,2 height layers,layers2,https://github.com/alexlegeartis/KissingUpperBounds/blob/cc5a2a966e92fddd01129b25daed415bcbe22a9d/research/signed_harmonic/runs/20261229/layers_49_96.json
+81,2026-12-29 11:58:53,race,reported,47826839365612,47826839352296,13316,Alexey Kravatskiy,16 height layers,layers16,https://github.com/alexlegeartis/KissingUpperBounds/blob/cc5a2a966e92fddd01129b25daed415bcbe22a9d/research/signed_harmonic/runs/20261229/layers_49_96.json
+81,2026-12-29 12:15:57,race,reported,47826839352296,47826829496720,9855576,Alexey Kravatskiy,Refitted height layers,2016adb-layered,https://github.com/alexlegeartis/KissingNumbers/commit/2016adbf2bcc9b41e8dbdbe6cf6d3e2417c32103
+82,1955-07,earlier,derived,47573001642630528971191465,1068264889716158,47573001641562264081475307,R. A. Rankin,Weighted spherical caps,rankin,https://doi.org/10.1017/S2040618500033219
+82,1978-09,earlier,derived,1068264889716158,798278350973592,269986538742566,Coxeter / Böröczky,Simplex density bound,simplex,https://www.math.bas.bg/serdica/2012/2012-507-522.pdf#page=4
+82,1979,earlier,derived,798278350973592,79057284840696,719221066132896,V. I. Levenshtein,Universal LP bound,levenshtein,https://arxiv.org/pdf/1507.03631#page=5
+82,2026-08-29,earlier,cutoff,79057284840696,64804865871430,14252418969266,Two-point LP,All-degree comparison,twopoint,https://github.com/alexlegeartis/KissingNumbers/blob/56279d4b7e69eabeda31fdbcec4bfa017452a9be/upper_bounds/bounds_9_96.csv
+82,2026-12-26 15:25:37,race,reported,64804865871430,64794651863457,10214007973,Alexey Kravatskiy,Contact bands,56279d4-bands,https://github.com/alexlegeartis/KissingNumbers/commit/56279d4b7e69eabeda31fdbcec4bfa017452a9be
+82,2026-12-27 13:36:20,race,reported,64794651863457,64793187662273,1464201184,Alexey Kravatskiy,Two projections,920777b-projected,https://github.com/alexlegeartis/KissingNumbers/commit/920777bec7fc341cd4c8e95486ba46356c91a21b
+82,2026-12-29 11:58:53,race,reported,64793187662273,64793187651776,10497,Alexey Kravatskiy,2 height layers,layers2,https://github.com/alexlegeartis/KissingUpperBounds/blob/cc5a2a966e92fddd01129b25daed415bcbe22a9d/research/signed_harmonic/runs/20261229/layers_49_96.json
+82,2026-12-29 11:58:53,race,reported,64793187651776,64793187637087,14689,Alexey Kravatskiy,16 height layers,layers16,https://github.com/alexlegeartis/KissingUpperBounds/blob/cc5a2a966e92fddd01129b25daed415bcbe22a9d/research/signed_harmonic/runs/20261229/layers_49_96.json
+82,2026-12-29 12:15:57,race,reported,64793187637087,64793173732458,13904629,Alexey Kravatskiy,Refitted height layers,2016adb-layered,https://github.com/alexlegeartis/KissingNumbers/commit/2016adbf2bcc9b41e8dbdbe6cf6d3e2417c32103
+83,1955-07,earlier,derived,95723428274239652953671052,1537721003300820,95723428272701931950370232,R. A. Rankin,Weighted spherical caps,rankin,https://doi.org/10.1017/S2040618500033219
+83,1978-09,earlier,derived,1537721003300820,1148903321800683,388817681500137,Coxeter / Böröczky,Simplex density bound,simplex,https://www.math.bas.bg/serdica/2012/2012-507-522.pdf#page=4
+83,1979,earlier,derived,1148903321800683,112273829209753,1036629492590930,V. I. Levenshtein,Universal LP bound,levenshtein,https://arxiv.org/pdf/1507.03631#page=5
+83,2026-08-29,earlier,cutoff,112273829209753,87473564463012,24800264746741,Two-point LP,All-degree comparison,twopoint,https://github.com/alexlegeartis/KissingNumbers/blob/56279d4b7e69eabeda31fdbcec4bfa017452a9be/upper_bounds/bounds_9_96.csv
+83,2026-12-26 15:25:37,race,reported,87473564463012,87467933588689,5630874323,Alexey Kravatskiy,Contact bands,56279d4-bands,https://github.com/alexlegeartis/KissingNumbers/commit/56279d4b7e69eabeda31fdbcec4bfa017452a9be
+83,2026-12-27 13:36:20,race,reported,87467933588689,87466859848065,1073740624,Alexey Kravatskiy,Two projections,920777b-projected,https://github.com/alexlegeartis/KissingNumbers/commit/920777bec7fc341cd4c8e95486ba46356c91a21b
+83,2026-12-29 11:58:53,race,reported,87466859848065,87466859831526,16539,Alexey Kravatskiy,2 height layers,layers2,https://github.com/alexlegeartis/KissingUpperBounds/blob/cc5a2a966e92fddd01129b25daed415bcbe22a9d/research/signed_harmonic/runs/20261229/layers_49_96.json
+83,2026-12-29 11:58:53,race,reported,87466859831526,87466859829133,2393,Alexey Kravatskiy,16 height layers,layers16,https://github.com/alexlegeartis/KissingUpperBounds/blob/cc5a2a966e92fddd01129b25daed415bcbe22a9d/research/signed_harmonic/runs/20261229/layers_49_96.json
+83,2026-12-29 12:15:57,race,reported,87466859829133,87466858579638,1249495,Alexey Kravatskiy,Refitted height layers,2016adb-layered,https://github.com/alexlegeartis/KissingNumbers/commit/2016adbf2bcc9b41e8dbdbe6cf6d3e2417c32103
+84,1955-07,earlier,derived,192594777530809024429440652,2213025237565736,192594777528595999191874916,R. A. Rankin,Weighted spherical caps,rankin,https://doi.org/10.1017/S2040618500033219
+84,1978-09,earlier,derived,2213025237565736,1653195722120373,559829515445363,Coxeter / Böröczky,Simplex density bound,simplex,https://www.math.bas.bg/serdica/2012/2012-507-522.pdf#page=4
+84,1979,earlier,derived,1653195722120373,156436376039071,1496759346081302,V. I. Levenshtein,Universal LP bound,levenshtein,https://arxiv.org/pdf/1507.03631#page=5
+84,2026-08-29,earlier,cutoff,156436376039071,119511470125888,36924905913183,Two-point LP,All-degree comparison,twopoint,https://github.com/alexlegeartis/KissingNumbers/blob/56279d4b7e69eabeda31fdbcec4bfa017452a9be/upper_bounds/bounds_9_96.csv
+84,2026-12-26 15:25:37,race,reported,119511470125888,119500747905924,10722219964,Alexey Kravatskiy,Contact bands,56279d4-bands,https://github.com/alexlegeartis/KissingNumbers/commit/56279d4b7e69eabeda31fdbcec4bfa017452a9be
+84,2026-12-27 13:36:20,race,reported,119500747905924,119498870109665,1877796259,Alexey Kravatskiy,Two projections,920777b-projected,https://github.com/alexlegeartis/KissingNumbers/commit/920777bec7fc341cd4c8e95486ba46356c91a21b
+84,2026-12-29 12:15:57,race,reported,119498870109665,119498868119115,1990550,Alexey Kravatskiy,Refitted height layers,2016adb-layered,https://github.com/alexlegeartis/KissingNumbers/commit/2016adbf2bcc9b41e8dbdbe6cf6d3e2417c32103
+85,1955-07,earlier,derived,387471785661987275910033297,3184252463988381,387471785658803023446044916,R. A. Rankin,Weighted spherical caps,rankin,https://doi.org/10.1017/S2040618500033219
+85,1978-09,earlier,derived,3184252463988381,2378366332857138,805886131131243,Coxeter / Böröczky,Simplex density bound,simplex,https://www.math.bas.bg/serdica/2012/2012-507-522.pdf#page=4
+85,1979,earlier,derived,2378366332857138,212168776125903,2166197556731235,V. I. Levenshtein,Universal LP bound,levenshtein,https://arxiv.org/pdf/1507.03631#page=5
+85,2026-08-29,earlier,cutoff,212168776125903,165558040629679,46610735496224,Two-point LP,All-degree comparison,twopoint,https://github.com/alexlegeartis/KissingNumbers/blob/56279d4b7e69eabeda31fdbcec4bfa017452a9be/upper_bounds/bounds_9_96.csv
+85,2026-12-26 15:25:37,race,reported,165558040629679,165536228270576,21812359103,Alexey Kravatskiy,Contact bands,56279d4-bands,https://github.com/alexlegeartis/KissingNumbers/commit/56279d4b7e69eabeda31fdbcec4bfa017452a9be
+85,2026-12-27 13:36:20,race,reported,165536228270576,165533799192909,2429077667,Alexey Kravatskiy,Two projections,920777b-projected,https://github.com/alexlegeartis/KissingNumbers/commit/920777bec7fc341cd4c8e95486ba46356c91a21b
+85,2026-12-29 11:58:53,race,reported,165533799192909,165533799177019,15890,Alexey Kravatskiy,2 height layers,layers2,https://github.com/alexlegeartis/KissingUpperBounds/blob/cc5a2a966e92fddd01129b25daed415bcbe22a9d/research/signed_harmonic/runs/20261229/layers_49_96.json
+85,2026-12-29 11:58:53,race,reported,165533799177019,165533799177018,1,Alexey Kravatskiy,16 height layers,layers16,https://github.com/alexlegeartis/KissingUpperBounds/blob/cc5a2a966e92fddd01129b25daed415bcbe22a9d/research/signed_harmonic/runs/20261229/layers_49_96.json
+86,1955-07,earlier,derived,779481288583355890554741256,4580816900821759,779481288578775073653919497,R. A. Rankin,Weighted spherical caps,rankin,https://doi.org/10.1017/S2040618500033219
+86,1978-09,earlier,derived,4580816900821759,3420966935152549,1159849965669210,Coxeter / Böröczky,Simplex density bound,simplex,https://www.math.bas.bg/serdica/2012/2012-507-522.pdf#page=4
+86,1979,earlier,derived,3420966935152549,286545807393928,3134421127758621,V. I. Levenshtein,Universal LP bound,levenshtein,https://arxiv.org/pdf/1507.03631#page=5
+86,2026-08-29,earlier,cutoff,286545807393928,233333161506162,53212645887766,Two-point LP,All-degree comparison,twopoint,https://github.com/alexlegeartis/KissingNumbers/blob/56279d4b7e69eabeda31fdbcec4bfa017452a9be/upper_bounds/bounds_9_96.csv
+86,2026-12-26 15:25:37,race,reported,233333161506162,233254970856366,78190649796,Alexey Kravatskiy,Contact bands,56279d4-bands,https://github.com/alexlegeartis/KissingNumbers/commit/56279d4b7e69eabeda31fdbcec4bfa017452a9be
+86,2026-12-27 13:36:20,race,reported,233254970856366,233244657776127,10313080239,Alexey Kravatskiy,Two projections,920777b-projected,https://github.com/alexlegeartis/KissingNumbers/commit/920777bec7fc341cd4c8e95486ba46356c91a21b
+86,2026-12-29 11:58:53,race,reported,233244657776127,233244657735789,40338,Alexey Kravatskiy,2 height layers,layers2,https://github.com/alexlegeartis/KissingUpperBounds/blob/cc5a2a966e92fddd01129b25daed415bcbe22a9d/research/signed_harmonic/runs/20261229/layers_49_96.json
+86,2026-12-29 11:58:53,race,reported,233244657735789,233244657735777,12,Alexey Kravatskiy,16 height layers,layers16,https://github.com/alexlegeartis/KissingUpperBounds/blob/cc5a2a966e92fddd01129b25daed415bcbe22a9d/research/signed_harmonic/runs/20261229/layers_49_96.json
+86,2026-12-29 12:15:57,race,reported,233244657735777,233244620328777,37407000,Alexey Kravatskiy,Refitted height layers,2016adb-layered,https://github.com/alexlegeartis/KissingNumbers/commit/2016adbf2bcc9b41e8dbdbe6cf6d3e2417c32103
+87,1955-07,earlier,derived,1567985453618620717867104480,6588622469678795,1567985453612032095397425685,R. A. Rankin,Weighted spherical caps,rankin,https://doi.org/10.1017/S2040618500033219
+87,1978-09,earlier,derived,6588622469678795,4919676597808618,1668945871870177,Coxeter / Böröczky,Simplex density bound,simplex,https://www.math.bas.bg/serdica/2012/2012-507-522.pdf#page=4
+87,1979,earlier,derived,4919676597808618,386912621717708,4532763976090910,V. I. Levenshtein,Universal LP bound,levenshtein,https://arxiv.org/pdf/1507.03631#page=5
+87,2026-08-29,earlier,cutoff,386912621717708,326733249278277,60179372439431,Two-point LP,All-degree comparison,twopoint,https://github.com/alexlegeartis/KissingNumbers/blob/56279d4b7e69eabeda31fdbcec4bfa017452a9be/upper_bounds/bounds_9_96.csv
+87,2026-12-26 15:25:37,race,reported,326733249278277,326266650637167,466598641110,Alexey Kravatskiy,Contact bands,56279d4-bands,https://github.com/alexlegeartis/KissingNumbers/commit/56279d4b7e69eabeda31fdbcec4bfa017452a9be
+87,2026-12-27 13:36:20,race,reported,326266650637167,326148527737526,118122899641,Alexey Kravatskiy,Two projections,920777b-projected,https://github.com/alexlegeartis/KissingNumbers/commit/920777bec7fc341cd4c8e95486ba46356c91a21b
+87,2026-12-29 11:58:53,race,reported,326148527737526,326148527691082,46444,Alexey Kravatskiy,2 height layers,layers2,https://github.com/alexlegeartis/KissingUpperBounds/blob/cc5a2a966e92fddd01129b25daed415bcbe22a9d/research/signed_harmonic/runs/20261229/layers_49_96.json
+87,2026-12-29 12:15:57,race,reported,326148527691082,326148499309814,28381268,Alexey Kravatskiy,Refitted height layers,2016adb-layered,https://github.com/alexlegeartis/KissingNumbers/commit/2016adbf2bcc9b41e8dbdbe6cf6d3e2417c32103
+88,1955-07,earlier,derived,3153913350350240236226249931,9474677503653433,3153913350340765558722596498,R. A. Rankin,Weighted spherical caps,rankin,https://doi.org/10.1017/S2040618500033219
+88,1978-09,earlier,derived,9474677503653433,7073650810971761,2401026692681672,Coxeter / Böröczky,Simplex density bound,simplex,https://www.math.bas.bg/serdica/2012/2012-507-522.pdf#page=4
+88,1979,earlier,derived,7073650810971761,524437861760034,6549212949211727,V. I. Levenshtein,Universal LP bound,levenshtein,https://arxiv.org/pdf/1507.03631#page=5
+88,2026-08-29,earlier,cutoff,524437861760034,448985879580729,75451982179305,Two-point LP,All-degree comparison,twopoint,https://github.com/alexlegeartis/KissingNumbers/blob/56279d4b7e69eabeda31fdbcec4bfa017452a9be/upper_bounds/bounds_9_96.csv
+88,2026-12-26 15:25:37,race,reported,448985879580729,442329888945642,6655990635087,Alexey Kravatskiy,Contact bands,56279d4-bands,https://github.com/alexlegeartis/KissingNumbers/commit/56279d4b7e69eabeda31fdbcec4bfa017452a9be
+88,2026-12-27 13:36:20,race,reported,442329888945642,441960861223019,369027722623,Alexey Kravatskiy,Two projections,920777b-projected,https://github.com/alexlegeartis/KissingNumbers/commit/920777bec7fc341cd4c8e95486ba46356c91a21b
+88,2026-12-29 11:58:53,race,reported,441960861223019,441960861214897,8122,Alexey Kravatskiy,2 height layers,layers2,https://github.com/alexlegeartis/KissingUpperBounds/blob/cc5a2a966e92fddd01129b25daed415bcbe22a9d/research/signed_harmonic/runs/20261229/layers_49_96.json
+88,2026-12-29 12:15:57,race,reported,441960861214897,441960815058820,46156077,Alexey Kravatskiy,Refitted height layers,2016adb-layered,https://github.com/alexlegeartis/KissingNumbers/commit/2016adbf2bcc9b41e8dbdbe6cf6d3e2417c32103
+89,1955-07,earlier,derived,6343508477682148452428233706,13622417424470414,6343508477668526035003763292,R. A. Rankin,Weighted spherical caps,rankin,https://doi.org/10.1017/S2040618500033219
+89,1978-09,earlier,derived,13622417424470414,10168849914625565,3453567509844849,Coxeter / Böröczky,Simplex density bound,simplex,https://www.math.bas.bg/serdica/2012/2012-507-522.pdf#page=4
+89,1979,earlier,derived,10168849914625565,716867095317946,9451982819307619,V. I. Levenshtein,Universal LP bound,levenshtein,https://arxiv.org/pdf/1507.03631#page=5
+89,2026-08-29,earlier,cutoff,716867095317946,622923974705339,93943120612607,Two-point LP,All-degree comparison,twopoint,https://github.com/alexlegeartis/KissingNumbers/blob/56279d4b7e69eabeda31fdbcec4bfa017452a9be/upper_bounds/bounds_9_96.csv
+89,2026-12-26 15:25:37,race,reported,622923974705339,602661311228189,20262663477150,Alexey Kravatskiy,Contact bands,56279d4-bands,https://github.com/alexlegeartis/KissingNumbers/commit/56279d4b7e69eabeda31fdbcec4bfa017452a9be
+89,2026-12-27 13:36:20,race,reported,602661311228189,601597456433449,1063854794740,Alexey Kravatskiy,Two projections,920777b-projected,https://github.com/alexlegeartis/KissingNumbers/commit/920777bec7fc341cd4c8e95486ba46356c91a21b
+89,2026-12-29 11:58:53,race,reported,601597456433449,601597456212839,220610,Alexey Kravatskiy,2 height layers,layers2,https://github.com/alexlegeartis/KissingUpperBounds/blob/cc5a2a966e92fddd01129b25daed415bcbe22a9d/research/signed_harmonic/runs/20261229/layers_49_96.json
+89,2026-12-29 12:15:57,race,reported,601597456212839,601597427012275,29200564,Alexey Kravatskiy,Refitted height layers,2016adb-layered,https://github.com/alexlegeartis/KissingNumbers/commit/2016adbf2bcc9b41e8dbdbe6cf6d3e2417c32103
+90,1955-07,earlier,derived,12757981114848159146921992018,19582386437951709,12757981114828576760484040309,R. A. Rankin,Weighted spherical caps,rankin,https://doi.org/10.1017/S2040618500033219
+90,1978-09,earlier,derived,19582386437951709,14615811428505939,4966575009445770,Coxeter / Böröczky,Simplex density bound,simplex,https://www.math.bas.bg/serdica/2012/2012-507-522.pdf#page=4
+90,1979,earlier,derived,14615811428505939,994038717396314,13621772711109625,V. I. Levenshtein,Universal LP bound,levenshtein,https://arxiv.org/pdf/1507.03631#page=5
+90,2026-08-29,earlier,cutoff,994038717396314,850500547811701,143538169584613,Two-point LP,All-degree comparison,twopoint,https://github.com/alexlegeartis/KissingNumbers/blob/56279d4b7e69eabeda31fdbcec4bfa017452a9be/upper_bounds/bounds_9_96.csv
+90,2026-12-26 15:25:37,race,reported,850500547811701,828567189216862,21933358594839,Alexey Kravatskiy,Contact bands,56279d4-bands,https://github.com/alexlegeartis/KissingNumbers/commit/56279d4b7e69eabeda31fdbcec4bfa017452a9be
+90,2026-12-27 13:36:20,race,reported,828567189216862,826134055117888,2433134098974,Alexey Kravatskiy,Two projections,920777b-projected,https://github.com/alexlegeartis/KissingNumbers/commit/920777bec7fc341cd4c8e95486ba46356c91a21b
+90,2026-12-29 11:58:53,race,reported,826134055117888,826134054925794,192094,Alexey Kravatskiy,2 height layers,layers2,https://github.com/alexlegeartis/KissingUpperBounds/blob/cc5a2a966e92fddd01129b25daed415bcbe22a9d/research/signed_harmonic/runs/20261229/layers_49_96.json
+90,2026-12-29 12:15:57,race,reported,826134054925794,826134009232537,45693257,Alexey Kravatskiy,Refitted height layers,2016adb-layered,https://github.com/alexlegeartis/KissingNumbers/commit/2016adbf2bcc9b41e8dbdbe6cf6d3e2417c32103
+91,1955-07,earlier,derived,25657105029653937481666476372,28144946579059077,25657105029625792535087417295,R. A. Rankin,Weighted spherical caps,rankin,https://doi.org/10.1017/S2040618500033219
+91,1978-09,earlier,derived,28144946579059077,21003833075358316,7141113503700761,Coxeter / Böröczky,Simplex density bound,simplex,https://www.math.bas.bg/serdica/2012/2012-507-522.pdf#page=4
+91,1979,earlier,derived,21003833075358316,1410042538682401,19593790536675915,V. I. Levenshtein,Universal LP bound,levenshtein,https://arxiv.org/pdf/1507.03631#page=5
+91,2026-08-29,earlier,cutoff,1410042538682401,1183941484995850,226101053686551,Two-point LP,All-degree comparison,twopoint,https://github.com/alexlegeartis/KissingNumbers/blob/56279d4b7e69eabeda31fdbcec4bfa017452a9be/upper_bounds/bounds_9_96.csv
+91,2026-12-26 15:25:37,race,reported,1183941484995850,1162241963013606,21699521982244,Alexey Kravatskiy,Contact bands,56279d4-bands,https://github.com/alexlegeartis/KissingNumbers/commit/56279d4b7e69eabeda31fdbcec4bfa017452a9be
+91,2026-12-27 13:36:20,race,reported,1162241963013606,1159312020310525,2929942703081,Alexey Kravatskiy,Two projections,920777b-projected,https://github.com/alexlegeartis/KissingNumbers/commit/920777bec7fc341cd4c8e95486ba46356c91a21b
+91,2026-12-29 11:58:53,race,reported,1159312020310525,1159312020112179,198346,Alexey Kravatskiy,2 height layers,layers2,https://github.com/alexlegeartis/KissingUpperBounds/blob/cc5a2a966e92fddd01129b25daed415bcbe22a9d/research/signed_harmonic/runs/20261229/layers_49_96.json
+91,2026-12-29 12:15:57,race,reported,1159312020112179,1159312010651568,9460611,Alexey Kravatskiy,Refitted height layers,2016adb-layered,https://github.com/alexlegeartis/KissingNumbers/commit/2016adbf2bcc9b41e8dbdbe6cf6d3e2417c32103
+92,1955-07,earlier,derived,51594950433977612898475436490,40444573477379647,51594950433937168324998056843,R. A. Rankin,Weighted spherical caps,rankin,https://doi.org/10.1017/S2040618500033219
+92,1978-09,earlier,derived,40444573477379647,30178685918118944,10265887559260703,Coxeter / Böröczky,Simplex density bound,simplex,https://www.math.bas.bg/serdica/2012/2012-507-522.pdf#page=4
+92,1979,earlier,derived,30178685918118944,1964645475984769,28214040442134175,V. I. Levenshtein,Universal LP bound,levenshtein,https://arxiv.org/pdf/1507.03631#page=5
+92,2026-08-29,earlier,cutoff,1964645475984769,1606771678994076,357873796990693,Two-point LP,All-degree comparison,twopoint,https://github.com/alexlegeartis/KissingNumbers/blob/56279d4b7e69eabeda31fdbcec4bfa017452a9be/upper_bounds/bounds_9_96.csv
+92,2026-12-26 15:25:37,race,reported,1606771678994076,1606752717476364,18961517712,Alexey Kravatskiy,Contact bands,56279d4-bands,https://github.com/alexlegeartis/KissingNumbers/commit/56279d4b7e69eabeda31fdbcec4bfa017452a9be
+92,2026-12-27 13:36:20,race,reported,1606752717476364,1606750269236043,2448240321,Alexey Kravatskiy,Two projections,920777b-projected,https://github.com/alexlegeartis/KissingNumbers/commit/920777bec7fc341cd4c8e95486ba46356c91a21b
+92,2026-12-29 11:58:53,race,reported,1606750269236043,1606750268653082,582961,Alexey Kravatskiy,2 height layers,layers2,https://github.com/alexlegeartis/KissingUpperBounds/blob/cc5a2a966e92fddd01129b25daed415bcbe22a9d/research/signed_harmonic/runs/20261229/layers_49_96.json
+92,2026-12-29 12:15:57,race,reported,1606750268653082,1606750267078869,1574213,Alexey Kravatskiy,Refitted height layers,2016adb-layered,https://github.com/alexlegeartis/KissingNumbers/commit/2016adbf2bcc9b41e8dbdbe6cf6d3e2417c32103
+93,1955-07,earlier,derived,103748341393306046572413651523,58109440981591784,103748341393247937131432059739,R. A. Rankin,Weighted spherical caps,rankin,https://doi.org/10.1017/S2040618500033219
+93,1978-09,earlier,derived,58109440981591784,43354061387609819,14755379593981965,Coxeter / Böröczky,Simplex density bound,simplex,https://www.math.bas.bg/serdica/2012/2012-507-522.pdf#page=4
+93,1979,earlier,derived,43354061387609819,2738382228505823,40615679159103996,V. I. Levenshtein,Universal LP bound,levenshtein,https://arxiv.org/pdf/1507.03631#page=5
+93,2026-08-29,earlier,cutoff,2738382228505823,2162236507977720,576145720528103,Two-point LP,All-degree comparison,twopoint,https://github.com/alexlegeartis/KissingNumbers/blob/56279d4b7e69eabeda31fdbcec4bfa017452a9be/upper_bounds/bounds_9_96.csv
+93,2026-12-26 15:25:37,race,reported,2162236507977720,2162215441054304,21066923416,Alexey Kravatskiy,Contact bands,56279d4-bands,https://github.com/alexlegeartis/KissingNumbers/commit/56279d4b7e69eabeda31fdbcec4bfa017452a9be
+93,2026-12-27 13:36:20,race,reported,2162215441054304,2162213619496517,1821557787,Alexey Kravatskiy,Two projections,920777b-projected,https://github.com/alexlegeartis/KissingNumbers/commit/920777bec7fc341cd4c8e95486ba46356c91a21b
+93,2026-12-29 11:58:53,race,reported,2162213619496517,2162213619366907,129610,Alexey Kravatskiy,2 height layers,layers2,https://github.com/alexlegeartis/KissingUpperBounds/blob/cc5a2a966e92fddd01129b25daed415bcbe22a9d/research/signed_harmonic/runs/20261229/layers_49_96.json
+93,2026-12-29 12:15:57,race,reported,2162213619366907,2162213599478622,19888285,Alexey Kravatskiy,Refitted height layers,2016adb-layered,https://github.com/alexlegeartis/KissingNumbers/commit/2016adbf2bcc9b41e8dbdbe6cf6d3e2417c32103
+94,1955-07,earlier,derived,208607581149312761500129286878,83475932552080499,208607581149229285567577206379,R. A. Rankin,Weighted spherical caps,rankin,https://doi.org/10.1017/S2040618500033219
+94,1978-09,earlier,derived,83475932552080499,62271374840273113,21204557711807386,Coxeter / Böröczky,Simplex density bound,simplex,https://www.math.bas.bg/serdica/2012/2012-507-522.pdf#page=4
+94,1979,earlier,derived,62271374840273113,3915453006452804,58355921833820309,V. I. Levenshtein,Universal LP bound,levenshtein,https://arxiv.org/pdf/1507.03631#page=5
+94,2026-08-29,earlier,cutoff,3915453006452804,2899676456438364,1015776550014440,Two-point LP,All-degree comparison,twopoint,https://github.com/alexlegeartis/KissingNumbers/blob/56279d4b7e69eabeda31fdbcec4bfa017452a9be/upper_bounds/bounds_9_96.csv
+94,2026-12-26 15:25:37,race,reported,2899676456438364,2899670827433828,5629004536,Alexey Kravatskiy,Contact bands,56279d4-bands,https://github.com/alexlegeartis/KissingNumbers/commit/56279d4b7e69eabeda31fdbcec4bfa017452a9be
+94,2026-12-27 13:36:20,race,reported,2899670827433828,2899670179818553,647615275,Alexey Kravatskiy,Two projections,920777b-projected,https://github.com/alexlegeartis/KissingNumbers/commit/920777bec7fc341cd4c8e95486ba46356c91a21b
+94,2026-12-29 11:58:53,race,reported,2899670179818553,2899670179749818,68735,Alexey Kravatskiy,2 height layers,layers2,https://github.com/alexlegeartis/KissingUpperBounds/blob/cc5a2a966e92fddd01129b25daed415bcbe22a9d/research/signed_harmonic/runs/20261229/layers_49_96.json
+94,2026-12-29 11:58:53,race,reported,2899670179749818,2899670179694923,54895,Alexey Kravatskiy,16 height layers,layers16,https://github.com/alexlegeartis/KissingUpperBounds/blob/cc5a2a966e92fddd01129b25daed415bcbe22a9d/research/signed_harmonic/runs/20261229/layers_49_96.json
+94,2026-12-29 12:15:57,race,reported,2899670179694923,2899670179669552,25371,Alexey Kravatskiy,Refitted height layers,2016adb-layered,https://github.com/alexlegeartis/KissingNumbers/commit/2016adbf2bcc9b41e8dbdbe6cf6d3e2417c32103
+95,1955-07,earlier,derived,419425183982011600987213075346,119896221159668090,419425183981891704766053407256,R. A. Rankin,Weighted spherical caps,rankin,https://doi.org/10.1017/S2040618500033219
+95,1978-09,earlier,derived,119896221159668090,89428878348946115,30467342810721975,Coxeter / Böröczky,Simplex density bound,simplex,https://www.math.bas.bg/serdica/2012/2012-507-522.pdf#page=4
+95,1979,earlier,derived,89428878348946115,5320817606287946,84108060742658169,V. I. Levenshtein,Universal LP bound,levenshtein,https://arxiv.org/pdf/1507.03631#page=5
+95,2026-08-29,earlier,cutoff,5320817606287946,3944898201387178,1375919404900768,Two-point LP,All-degree comparison,twopoint,https://github.com/alexlegeartis/KissingNumbers/blob/56279d4b7e69eabeda31fdbcec4bfa017452a9be/upper_bounds/bounds_9_96.csv
+95,2026-12-26 15:25:37,race,reported,3944898201387178,3944821532319628,76669067550,Alexey Kravatskiy,Contact bands,56279d4-bands,https://github.com/alexlegeartis/KissingNumbers/commit/56279d4b7e69eabeda31fdbcec4bfa017452a9be
+95,2026-12-27 13:36:20,race,reported,3944821532319628,3944814957022371,6575297257,Alexey Kravatskiy,Two projections,920777b-projected,https://github.com/alexlegeartis/KissingNumbers/commit/920777bec7fc341cd4c8e95486ba46356c91a21b
+95,2026-12-29 11:58:53,race,reported,3944814957022371,3944814956914294,108077,Alexey Kravatskiy,2 height layers,layers2,https://github.com/alexlegeartis/KissingUpperBounds/blob/cc5a2a966e92fddd01129b25daed415bcbe22a9d/research/signed_harmonic/runs/20261229/layers_49_96.json
+95,2026-12-29 11:58:53,race,reported,3944814956914294,3944814956821118,93176,Alexey Kravatskiy,16 height layers,layers16,https://github.com/alexlegeartis/KissingUpperBounds/blob/cc5a2a966e92fddd01129b25daed415bcbe22a9d/research/signed_harmonic/runs/20261229/layers_49_96.json
+95,2026-12-29 12:15:57,race,reported,3944814956821118,3944814953310056,3511062,Alexey Kravatskiy,Refitted height layers,2016adb-layered,https://github.com/alexlegeartis/KissingNumbers/commit/2016adbf2bcc9b41e8dbdbe6cf6d3e2417c32103
+96,1955-07,earlier,derived,843247231924066873042294651806,172179241008314716,843247231923894693801286337090,R. A. Rankin,Weighted spherical caps,rankin,https://doi.org/10.1017/S2040618500033219
+96,1978-09,earlier,derived,172179241008314716,128410102311064685,43769138697250031,Coxeter / Böröczky,Simplex density bound,simplex,https://www.math.bas.bg/serdica/2012/2012-507-522.pdf#page=4
+96,1979,earlier,derived,128410102311064685,7179212160301016,121230890150763669,V. I. Levenshtein,Universal LP bound,levenshtein,https://arxiv.org/pdf/1507.03631#page=5
+96,2026-08-29,earlier,cutoff,7179212160301016,5452873172126473,1726338988174543,Two-point LP,All-degree comparison,twopoint,https://github.com/alexlegeartis/KissingNumbers/blob/56279d4b7e69eabeda31fdbcec4bfa017452a9be/upper_bounds/bounds_9_96.csv
+96,2026-12-26 15:25:37,race,reported,5452873172126473,5452866716034046,6456092427,Alexey Kravatskiy,Contact bands,56279d4-bands,https://github.com/alexlegeartis/KissingNumbers/commit/56279d4b7e69eabeda31fdbcec4bfa017452a9be
+96,2026-12-27 13:36:20,race,reported,5452866716034046,5452865596357624,1119676422,Alexey Kravatskiy,Two projections,920777b-projected,https://github.com/alexlegeartis/KissingNumbers/commit/920777bec7fc341cd4c8e95486ba46356c91a21b
+96,2026-12-29 12:15:57,race,reported,5452865596357624,5452865595861910,495714,Alexey Kravatskiy,Refitted height layers,2016adb-layered,https://github.com/alexlegeartis/KissingNumbers/commit/2016adbf2bcc9b41e8dbdbe6cf6d3e2417c32103

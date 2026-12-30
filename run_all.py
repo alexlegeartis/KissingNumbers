@@ -1034,16 +1034,15 @@ def _sota_records():
             if not package or dimension in registry:
                 raise ValueError('ambiguous registry row: %s' % line.strip())
             registry[dimension] = (value, package.group(1))
+    from common.readme_bounds import project_rows
     records = {}
-    with open(os.path.join(HERE, 'README.md'), encoding='utf-8') as fh:
-        for line in fh:
-            cells = line.split('|')
-            if len(cells) < 11 or not cells[1].strip().isdigit() or cells[5].strip() != '**SOTA**':
-                continue
-            dimension = int(cells[1])
-            value = int(''.join(c for c in cells[4] if c.isdigit()))
-            if dimension in records or registry[dimension][0] != value:
-                raise ValueError('SOTA/registry mismatch in dimension %d' % dimension)
+    rows = project_rows()
+    if rows.keys() != registry.keys():
+        raise ValueError('README and verification registry dimensions differ')
+    for dimension, (value, leading) in rows.items():
+        if registry[dimension][0] != value:
+            raise ValueError('SOTA/registry mismatch in dimension %d' % dimension)
+        if leading:
             records[dimension] = registry[dimension]
     if not records:
         raise ValueError('README.md contains no recognised SOTA rows')

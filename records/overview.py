@@ -1,0 +1,243 @@
+"""Per-dimension project comparisons, measured from the first strict advance."""
+
+from collections import Counter, defaultdict
+import csv
+from dataclasses import dataclass
+from datetime import date
+from decimal import Decimal
+from io import StringIO
+from posixpath import normpath
+
+from common.readme_bounds import project_rows
+from credits import TEAM, contributor
+from project_chart import draw
+from timeline import HERE
+
+ROOT = HERE.parent
+BEGIN = "<!-- comparisons:start -->"
+END = "<!-- comparisons:end -->"
+
+
+@dataclass(frozen=True)
+class Entry:
+    value: int
+    who: str
+    when: str
+    source: str
+    kind: str
+    method: str
+
+    @property
+    def date(self):
+        if len(self.when) >= 10 and self.when[:4] == "2026":
+            stamp = date.fromisoformat(self.when[:10]).strftime("%d %b %Y").lstrip("0")
+        else:
+            stamp = self.when[:4]
+        if self.kind in ("sum", "derived"):
+            return f"{stamp[:4]} inputs"
+        if self.kind == "cutoff":
+            return "2026 comparison"
+        return "by " + stamp if self.kind == "by" else stamp
+
+    @property
+    def link(self):
+        return self.source if self.source.startswith("https://") else normpath("records/" + self.source)
+
+
+@dataclass(frozen=True)
+class Comparison:
+    previous: Entry
+    result: Entry
+    external: Entry | None
+    latest: int
+    amounts: dict[str, int]
+    percent: Decimal
+    gap: Decimal | None
+    other_ties: tuple[Entry, ...]
+
+    @property
+    def shares(self):
+        return {who: Decimal(100)*n / sum(self.amounts.values()) for who, n in self.amounts.items()}
+
+
+def entry(r, n):
+    return Entry(n, contributor(r.credit), r.when, r.source, r.kind, r.method)
+
+
+def compare(records, observations, latest, floor=None):
+    """Use strict records for credit and all valid observations for personal bests."""
+    first = next((i for i, e in enumerate(records) if e.who == TEAM), None)
+    if first is None:
+        return None
+    if not first:
+        raise ValueError("Missing starting record")
+    old = records[first-1]
+    direction = 1 if floor is None else -1
+    best = max if floor is None else min
+    # Retrospective calculations are comparisons, not independent submissions.
+    external = [e for e in observations if e.who != TEAM and
+                e.kind not in {"sum", "derived", "elementary", "cutoff", "context"}]
+    other = best(external, key=lambda e: e.value, default=None)
+    tied = {}
+    for e in external:
+        if e.value == other.value and e.who != other.who:
+            tied.setdefault(e.who, e)
+    project = best((e for e in observations if e.who == TEAM), key=lambda e: e.value)
+    amounts = Counter()
+    before = old.value
+    for e in records[first:]:
+        change = direction*(e.value-before)
+        if change < 1:
+            raise ValueError("Only strict integer changes enter the record chain")
+        amounts[e.who] += change
+        before = e.value
+    if before != latest or sum(amounts.values()) != direction*(latest-old.value):
+        raise ValueError("Contributions do not reconcile")
+    gain = Decimal(100)*direction*(project.value-old.value)
+    gap = gain/(old.value-floor) if floor is not None else None
+    return Comparison(old, project, other, latest, dict(amounts), gain/old.value, gap, tuple(tied.values()))
+
+
+def lower_rows(past, history, latest):
+    result = {}
+    for d, steps in history.items():
+        archive = [entry(s.source, s.count) for s in past[d]]
+        records = [e for e, s in zip(archive, past[d], strict=True) if s.status in {"initial", "record"}]
+        for s in steps:
+            if s.report.withdrawn:
+                continue
+            r = s.report
+            kind = "by" if r.reference.startswith("By ") else "reported"
+            e = Entry(r.count, contributor(r.credit), r.when, r.source, kind, r.reference)
+            archive.append(e)
+            if s.added:
+                records.append(e)
+        if row := compare(records, archive, latest[d]):
+            result[d] = row
+    return result
+
+
+def upper_rows(entries, drops, latest, lower):
+    archive = defaultdict(list)
+    for r in sorted(entries, key=lambda r: r.when):
+        for d, n in r.values():
+            archive[d].append(entry(r, n))
+    result = {}
+    for d, steps in drops.items():
+        records = [archive[d][0], *(entry(s.source, s.upper) for s in steps)]
+        if row := compare(records, archive[d], latest[d], lower[d]):
+            result[d] = row
+    return result
+
+
+def methods():
+    """Retain the precise package and certificate links for each release value."""
+    result = {}
+    for line in (ROOT / "RELEASE_COMPARISONS.md").read_text(encoding="utf-8").splitlines():
+        cells = [x.strip() for x in line.strip("|").split("|")]
+        if len(cells) not in (8, 10) or not cells[0].isdigit():
+            continue
+        n = int("".join(cells[3].strip("*").replace(",", "").split()))
+        upper = len(cells) == 8
+        result[upper, int(cells[0]), n] = cells[7 if upper else 8]
+    return result
+
+
+def percent(p):
+    return f"{p:,.6f}".rstrip("0").rstrip(".") + "%"
+
+
+def table_row(d, r, upper, lower, links):
+    def value(e):
+        v = f"{e.value:,}"
+        return f"**{v}**" if e.value == r.latest else v
+
+    def cited(e):
+        who = e.method.split(" (")[0] if e.kind == "sum" else e.who
+        return f"{value(e)}<br>[{who}]({e.link}) · {e.date}"
+
+    old, new, ext = r.previous, r.result, r.external
+    page = "UPPER" if upper else "README"
+    dimension = f"[{d}](records/{page}.md#{d}d)"
+    if upper:
+        dimension += f"<br>[{lower[d]:,}](records/README.md#{d}d)"
+    method = links.get((upper, d, new.value), f"[{new.method}]({new.link})")
+    project = f"{value(new)}<br>{method} · {new.date}"
+    outside = cited(ext) if ext else "—"
+    if ext == old:
+        outside = f"{value(ext)}<br>At start"
+    for e in r.other_ties:
+        outside += f"<br>[{e.who}]({e.link}) · {e.date}"
+    share = f"{percent(r.shares[TEAM])}<br>{r.amounts[TEAM]:,}"
+    cells = [dimension, cited(old), project, outside, percent(r.percent), share]
+    if upper:
+        cells.append(percent(r.gap))
+    return "| " + " | ".join(cells) + " |"
+
+
+def spreadsheet(rows):
+    raw = StringIO()
+    writer = csv.writer(raw, lineterminator="\n")
+    writer.writerow(["dimension", "starting_record", "project_best", "external_best", "latest",
+                     "project_gain_percent", "gap_closed_percent", "contributor", "spheres", "share_percent"])
+    for d, r in rows.items():
+        for who, n in r.amounts.items():
+            writer.writerow([d, r.previous.value, r.result.value, r.external.value if r.external else "",
+                             r.latest, r.percent, r.gap, who, n, r.shares[who]])
+    return raw.getvalue()
+
+
+def section(name, rows, lower, links):
+    upper = name == "upper"
+    anchor = "unrestricted-records" if upper else "results-and-construction-history"
+    page = "UPPER" if upper else "README"
+    verb = "excluded" if upper else "added"
+    count = sum(r.latest == r.result.value for r in rows.values())
+    tied = sum(bool(r.external and r.latest == r.result.value == r.external.value) for r in rows.values())
+    ties = f" (including {tied} ties)" if tied else ""
+    if upper:
+        note = ("Only reductions of at least one sphere count. **Gap closed** divides the project’s "
+                "reduction by the difference between the starting upper bound and the current lower "
+                "bound linked under the dimension. The [49–96D two-point LP comparisons]"
+                "(records/UPPER_SOURCES.md#opening-comparisons) were certified in December.")
+    else:
+        note = ("Dates marked *inputs* refer to the ingredients of a derived construction. "
+                "The [release comparisons](RELEASE_COMPARISONS.md#results-and-construction-history) "
+                "retain the original baselines, methods and record periods.")
+    stem = "upper-chronology" if upper else "chronology"
+    out = [f'<a id="{anchor}"></a>', "", f"## {name.title()} bounds", "",
+           f"**{name.title()} bounds in {len(rows)} dimensions** · {count} leading{ties} · "
+           f"[Full history](records/{page}.md#by-dimension) · [CSV](records/{stem}.csv) · "
+           f"[Contributors](records/{page}.md#spheres-{verb}) · [Shares by dimension](records/{name}-shares.csv)",
+           "", note, "",
+           f"[![Kissing number {name} bounds, percentage gains and contributions]"
+           f"(records/{name}-comparison.svg)](records/{name}-comparison.svg)", ""]
+    cols = ["n / lower" if upper else "n", "Starting record", "This project", "Best external",
+            "Gain", f"Project share<br>Spheres {verb}"]
+    if upper:
+        cols.append("Gap closed")
+    out += ["| " + " | ".join(cols) + " |", "|--:|:--|:--|:--|" + "--:|"*(len(cols)-4)]
+    out.extend(table_row(d, row, upper, lower, links) for d, row in rows.items())
+    out.extend(["", "[Back to top](#kissing-numbers-in-dimensions-996) · "
+                "[Current intervals for all 96 dimensions](records/UPPER.md#by-dimension)"])
+    return "\n".join(out)
+
+
+def outputs(past, history, lower, entries, drops, upper, day):
+    text = (ROOT / "README.md").read_text(encoding="utf-8")
+    before, remaining = text.split(BEGIN)
+    _, after = remaining.split(END)
+    links = methods()
+    files, sections = {}, []
+    for name, rows, latest in [
+            ("lower", lower_rows(past, history, lower), lower),
+            ("upper", upper_rows(entries, drops, upper, lower), upper)]:
+        sections.append(section(name, rows, lower, links))
+        files[f"{name}-shares.csv"] = spreadsheet(rows)
+        files[f"{name}-comparison.svg"] = draw(name, rows, latest, day)
+    readme = before + "\n\n".join([BEGIN, *sections, END]) + after
+    registered = {d: n for d, (n, _) in project_rows(readme, upper=True).items()}
+    if registered != {d: n for d, n in upper.items() if d >= 9 and d != 24}:
+        raise ValueError("README and upper certificate values differ")
+    files["../README.md"] = readme
+    return files

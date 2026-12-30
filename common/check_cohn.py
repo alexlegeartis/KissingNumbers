@@ -6,8 +6,10 @@ from pathlib import Path
 import re
 
 if __package__:
+    from .readme_bounds import project_rows
     from .published import COHN_CURRENT, COHN_SNAPSHOT, COHN_UPPER
 else:
+    from readme_bounds import project_rows
     from published import COHN_CURRENT, COHN_SNAPSHOT, COHN_UPPER
 
 
@@ -68,7 +70,10 @@ def check():
     if (len(sources) != sum(len(s["dimensions"]) for s in COHN_SNAPSHOT["other_lower_bound_sources"])
             or set(credited).intersection(sources)):
         raise ValueError("Overlapping comparison sources")
-    readme = table("README.md", 10)
+    readme = table("RELEASE_COMPARISONS.md", 10)
+    current = project_rows()
+    if current.keys() != readme.keys():
+        raise ValueError("README and release dimensions differ")
     registry = table("RESULTS.md", 6)
     if set(readme) != set(registry) or set(readme) & COHN_CURRENT.keys() != set(credited) | sources.keys():
         raise ValueError("Inconsistent README, RESULTS or comparison dimension sets")
@@ -84,7 +89,7 @@ def check():
     ahead, behind = {}, {}
     for d, row in readme.items():
         ours = number(row[3])
-        if ours != number(registry[d][2]):
+        if ours != number(registry[d][2]) or ours != current[d][0]:
             raise ValueError(f"{d}D repository values disagree")
         if d not in targets:
             continue

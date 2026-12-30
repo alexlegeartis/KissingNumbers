@@ -1,0 +1,33 @@
+"""Read the project column and record markers in the main comparison tables."""
+
+from pathlib import Path
+import re
+
+
+def project_rows(text=None, *, upper=False):
+    if text is None:
+        text = (Path(__file__).resolve().parents[1] / "README.md").read_text(encoding="utf-8")
+    page = "UPPER" if upper else "README"
+    rows = {}
+    for line in text.splitlines():
+        if not line.startswith("| [") or f"](records/{page}.md#" not in line.split("|")[1].partition("<br>")[0]:
+            continue
+        cells = [c.strip() for c in line.strip("|").split("|")]
+        dim = re.fullmatch(r"\[(\d+)\]\(records/" + page + r"\.md#\1d\)", cells[0].split("<br>")[0])
+        if not dim or len(cells) != (7 if upper else 6):
+            raise ValueError(f"Bad comparison row: {line}")
+        d = int(dim[1])
+        values = [cell.partition("<br>")[0] for cell in cells[2:4]]
+        project, outside = [int(x.strip("*").replace(",", "")) if x != "—" else None
+                            for x in values]
+        if d in rows or not project:
+            raise ValueError(f"Repeated or missing project value in {d}D")
+        best = (min if upper else max)(project, outside) if outside else project
+        for label, value in zip(values, (project, outside)):
+            expected = "—" if value is None else f"**{value:,}**" if value == best else f"{value:,}"
+            if label != expected:
+                raise ValueError(f"Wrong record marker in {d}D: {label}")
+        rows[d] = project, project == best
+    if not rows:
+        raise ValueError(f"No project rows for {page}")
+    return rows

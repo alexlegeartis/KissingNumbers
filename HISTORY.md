@@ -1,6 +1,6 @@
 # Research history
 
-Dated milestones and comparison history retained from the main README. [Current results](README.md#results-and-construction-history).
+Dated milestones and comparison history retained from the main README. [Current results](README.md#results-and-construction-history) · [Lower-bound history from 1611](records/CHRONOLOGY.md) · [Spheres added by contributor](records/README.md#spheres-added) · [Timelines by dimension](records/README.md#by-dimension) · [Upper-bound history](records/UPPER.md) · [Spheres excluded by contributor](records/UPPER.md#spheres-excluded).
 
 ## Recent updates
 
@@ -952,8 +952,10 @@ while this work was in progress.
 These are the registered construction results compared with their recorded baselines;
 the October doubled-support construction raises 96D above the retained ERS value. The list includes the superseded
 results above. An earlier improvement remains a constructive result after a larger
-configuration is found. The literature status of the 70D and 71D consequences of the
-one-point distribution of Γ₇₂'s minimal shell still merits specialist review.
+configuration is found. For 71D, [Chua’s 2001 conditional theta series](https://oeis.org/A064163)
+and [Nebe’s 2010 lattice](https://arxiv.org/abs/1008.2862) together give 2,603,658,750.
+The [71D history](records/README.md#71d) counts the subsequent November gains.
+Priority for the two-normal section in 70D still merits specialist review.
 
 
 ## Retained README milestones through 4 December 2026
