@@ -1,14 +1,13 @@
 cff-version: 1.2.0
-message: "If you use these bounds or this verification code, please cite it."
-title: "Kissing numbers: new lower bounds in dimensions 18 through 96, with verification packages"
+message: "Please cite the version of this repository that you used."
+title: "Lower and upper bounds for kissing numbers in dimensions 9–96"
 abstract: >-
-  Verification packages for constructive kissing-number lower bounds in 70
-  dimensions: 18, 25-46, 49-71 and 73-96. The 25 November 2026 repository
-  snapshot records the constructions, exact checks, inherited inputs and
-  source-attributed comparisons. An entry in the registry is not necessarily
-  the current world record; later external constructions are identified
-  separately. The paper and PDF retain their earlier 66-result checkpoint
-  documented in common/manuscript_scope.json.
+  This repository provides constructions for kissing-number lower bounds in
+  70 dimensions (18, 25–46, 49–71 and 73–96) and certificates for unrestricted
+  upper bounds in 87 dimensions (9–23 and 25–96). The verification packages
+  document the exact checks and the mathematical results they rely on.
+  Tables for dimensions 1–96 trace each bound to its source and distinguish
+  this project's results from those of other authors.
 authors:
   - family-names: Kravatskiy
     given-names: Alexey
@@ -17,19 +16,20 @@ authors:
       MIRIAI (Moscow Independent Research Institute of Artificial
       Intelligence), Moscow, Russia
 repository-code: "https://github.com/alexlegeartis/KissingNumbers"
-url: "https://github.com/alexlegeartis/KissingNumbers/tree/457c3d1dd85fba09aa9c252ba66a837b69afd231"
-version: "2026.11.25"
-commit: "457c3d1dd85fba09aa9c252ba66a837b69afd231"
-date-released: "2026-11-25"
+version: "2026.12.31"
+date-released: "2026-12-31"
 license: MIT
 keywords:
   - kissing number
+  - lower bounds
+  - upper bounds
   - sphere packing
   - spherical codes
   - Leech lattice
   - extremal even unimodular lattice
   - spherical design
-  - linear programming bound
+  - linear programming
+  - semidefinite programming
   - exact verification
 references:
   - type: article
@@ -38,7 +38,7 @@ references:
       - family-names: Cohn
         given-names: Henry
     url: "https://cohn.mit.edu/kissing-numbers"
-    notes: "The published state of the art against which every claim here is measured."
+    notes: "A source for the historical comparisons of lower and upper bounds."
   - type: article
     title: "Even unimodular extremal lattices"
     authors:
@@ -49,11 +49,7 @@ references:
     year: 1984
     start: 43
     end: 48
-    notes: >-
-      The minimal shell of an extremal even unimodular lattice of dimension
-      0 mod 24 is a spherical 11-design.  This is the input to dimensions 46
-      and 47, recovered, and to the four claimed cross-sections 68, 69, 70
-      and 71.
+    notes: "The spherical 11-design property used in the lattice section constructions."
   - type: article
     title: "An even unimodular 72-dimensional lattice of minimum 8"
     authors:
@@ -64,4 +60,4 @@ references:
     year: 2012
     start: 237
     end: 247
-    notes: "Gamma_72, the lattice behind dimensions 70, 71 and 73-95."
+    notes: "The 72-dimensional lattice Gamma_72 used in several lower-bound constructions."

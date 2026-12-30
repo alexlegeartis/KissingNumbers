@@ -101,6 +101,7 @@ CHECKS
 Nothing here needs anything outside this directory.  Where a check is about the author's
 working folder -- the root README, the paper's PDF -- it says so and stands down in a clone.
 """
+import csv
 import fnmatch
 import json
 import importlib.util
@@ -3602,36 +3603,23 @@ else:
         _rng = runs(_ds)
         print("   %-10s %2d dims  %-12s %s" % (_st, len(_ds), _rng, LEGEND[_st]))
 
-# The counts quoted in the front matter drift when a dimension is added: CITATION.cff still
-# said 44 and omitted 68-69 long after they were claimed.  Tie them to the claim list.
+# Check both lists in the citation abstract against their own registries.
 _cff = os.path.join(HERE, 'CITATION.cff')
 if os.path.exists(_cff):
-    _t = io.open(_cff, encoding='utf-8').read()
-    _t = _t.replace('\r\n', '\n')
-    if ('in %d\n  dimensions' % len(claims)) not in _t:
-        bad("CITATION.cff does not say '%d dimensions'" % len(claims))
-    else:
-        print("   CITATION.cff agrees that there are %d" % len(claims))
-    # ... and the COUNT being guarded is why the LIST drifted: the abstract still ended at
-    # 73-95 after dimension 96 was claimed, because nothing compared the enumeration.  A
-    # guarded number beside an unguarded list is the scoped-claim trap.
-    _abs = ' '.join(_t.split())
-    _abs = _abs[_abs.index('dimensions:'):] if 'dimensions:' in _abs else ''
-    _abs = _abs[:_abs.index('.')] if '.' in _abs else _abs
-    _listed = set()
-    for _tok in re.findall(r'(\d+)\s*-\s*(\d+)|(\d+)', _abs):
-        if _tok[2]:
-            _listed.add(int(_tok[2]))
+    with io.open(_cff, encoding='utf-8') as _file:
+        _abstract = re.split(r'\n\S', _file.read().partition('abstract:')[2], maxsplit=1)[0]
+        _abstract = ' '.join(_abstract.split()).replace('–', '-')
+    with io.open(os.path.join(HERE, 'upper_bounds', 'bounds_9_96.csv'), encoding='utf-8') as _file:
+        _upper_dims = {int(row['dimension']) for row in csv.DictReader(_file)}
+    for _kind, _dims in [('lower', {d for d, _v, _p, _h in claims}), ('upper', _upper_dims)]:
+        _coverage = re.search(r'\b%s bounds in (\d+) dimensions \(([^)]+)\)' % _kind, _abstract)
+        if not _coverage or int(_coverage.group(1)) != len(_dims):
+            bad("CITATION.cff should report %s bounds in %d dimensions" % (_kind, len(_dims)))
+        elif _coverage.group(2).replace(' and ', ', ') != runs(_dims):
+            bad("CITATION.cff gives %s dimensions %s, expected %s"
+                % (_kind, _coverage.group(2), runs(_dims)))
         else:
-            _listed |= set(range(int(_tok[0]), int(_tok[1]) + 1))
-    _want = {d for d, _v, _p, _h in claims}
-    if _listed != _want:
-        bad("CITATION.cff enumerates %s, the claims are %s (missing %s, extra %s)"
-            % (runs(sorted(_listed)), runs(sorted(_want)),
-               runs(sorted(_want - _listed)) or 'none',
-               runs(sorted(_listed - _want)) or 'none'))
-    else:
-        print("   CITATION.cff enumerates exactly those %d dimensions" % len(_listed))
+            print("   CITATION.cff matches all %d %s-bound dimensions" % (len(_dims), _kind))
 _rm = os.path.join(HERE, 'README.md')
 if os.path.exists(_rm):
     _t = io.open(_rm, encoding='utf-8').read()

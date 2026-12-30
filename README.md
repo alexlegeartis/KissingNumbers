@@ -396,21 +396,22 @@ These commands have different verification scopes. See [coverage and inherited i
 
 ## Licence, citation, and how this was made
 
-MIT (see [LICENSE](LICENSE)). [CITATION.cff](CITATION.cff) supplies GitHub’s
-“Cite this repository” metadata. For the verified constructions and code, cite
-the dated repository snapshot rather than the older manuscript:
+The project is available under the [MIT licence](LICENSE). For the constructions,
+upper-bound certificates, tables or verification code, cite the snapshot you used.
+GitHub uses [CITATION.cff](CITATION.cff) for “Cite this repository”.
 
-> A. Kravatskiy, *Kissing numbers: new lower bounds in dimensions 18 through 96, with verification packages*, repository snapshot 2026.11.25, Nov. 25, 2026. [Online]. Available: [GitHub, commit `457c3d1`](https://github.com/alexlegeartis/KissingNumbers/tree/457c3d1dd85fba09aa9c252ba66a837b69afd231).
+> A. Kravatskiy. *Lower and upper bounds for kissing numbers in dimensions 9–96*. Version 2026.12.31, 31 December 2026. [GitHub](https://github.com/alexlegeartis/KissingNumbers).
 
-For a construction published after this snapshot, cite the specific commit
-containing its verification package. The manuscript PDF is a separate, older
-checkpoint.
+For an individual bound, cite the commit containing its [construction](verifications/README.md)
+or [upper-bound certificate](upper_bounds/README.md). For results by other authors,
+follow the links in the [table for dimensions 1–96](BOUNDS.md) to the original sources.
+The [manuscript](paper/kissing46.pdf) covers [an earlier set of lower bounds](common/manuscript_scope.json).
 
-The constructions, the verification code and the write-ups in this repository were developed
-by the author working with **Claude Code** (Anthropic), **ChatGPT Pro (GPT 6)**, and **Astra & Sol 6.1 in Codex**. The repository is deliberately
-structured so that someone else can pick it up the same way: every package states its idea in
-prose before its code, every negative result says what was tried and why it failed, and
-[KNOWLEDGE.md](KNOWLEDGE.md) preserves the working record, including failed approaches.
+The author worked with **Claude Code** (Anthropic), **ChatGPT Pro (GPT 6)** and
+**Astra & Sol 6.1 in Codex** to develop the constructions and upper-bound proofs,
+write the verification code and prepare the documentation. The [reproduction guide](REPRODUCIBILITY.md)
+explains how to check both kinds of bounds. [KNOWLEDGE.md](KNOWLEDGE.md) records
+the research process, including approaches that failed.
 
 Alexey Kravatskiy, MIRIAI (Moscow Independent Research Institute of Artificial Intelligence),
 Moscow, Russia. [kravatskii.a@miriai.org](mailto:kravatskii.a@miriai.org)
