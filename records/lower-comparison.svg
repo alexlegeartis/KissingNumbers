@@ -6,7 +6,7 @@
 <text x="43.0" y="52.0" fill="#142338" text-anchor="start" font-size="38" font-weight="bold">Kissing number lower bounds in dimensions 1–96</text>
 <text x="1395.0" y="50.0" fill="#50657d" text-anchor="end" font-size="24">30 December 2026</text>
 <path d="M43.0 73.0L1395.0 73.0" stroke="#142338" stroke-width="1.6"/>
-<text x="43.0" y="111.0" fill="#142338" text-anchor="start" font-size="24" font-weight="bold">Spheres   ·   log scale</text>
+<text x="43.0" y="111.0" fill="#142338" text-anchor="start" font-size="24" font-weight="bold">Spheres (log scale)</text>
 <circle cx="850.0" cy="103.0" r="5.1" fill="#006c69" stroke="#006c69" stroke-width="2.3"/>
 <text x="867.0" y="111.0" fill="#006c69" text-anchor="start" font-size="22" font-weight="bold">This project</text>
 <circle cx="1170.0" cy="103.0" r="5.1" fill="#798da0" stroke="#798da0" stroke-width="2.3"/>
@@ -354,7 +354,7 @@
 <path d="M203.4 586.9L226.4 610.9" stroke="#94a9be" stroke-width="1"/>
 <text x="226.4" y="632.9" fill="#142338" text-anchor="middle" font-size="21" font-weight="bold">8D</text>
 <path d="M417.1 457.0L452.1 480.0" stroke="#94a9be" stroke-width="1"/>
-<text x="452.1" y="502.0" fill="#142338" text-anchor="middle" font-size="21" font-weight="bold">24D · Leech</text>
+<text x="452.1" y="502.0" fill="#142338" text-anchor="middle" font-size="21" font-weight="bold">24D (Leech)</text>
 <path d="M737.4 330.8L705.4 294.8" stroke="#94a9be" stroke-width="1"/>
 <text x="705.4" y="286.8" fill="#142338" text-anchor="middle" font-size="21" font-weight="bold">48D</text>
 <path d="M1057.8 238.4L1022.8 202.4" stroke="#94a9be" stroke-width="1"/>
@@ -382,9 +382,9 @@
 <text x="608.0" y="389.0" fill="#006c69" text-anchor="end" font-size="22" font-weight="bold">188.41%</text>
 <path d="M216.0 213.0L216.0 399.0" stroke="#142338" stroke-width="1"/>
 <rect x="820" y="442" width="572.00" height="226" fill="white"/>
-<text x="845.0" y="475.0" fill="#006c69" text-anchor="start" font-size="27" font-weight="bold">25D  ·  0.276571% increase</text>
+<text x="845.0" y="475.0" fill="#006c69" text-anchor="start" font-size="27" font-weight="bold">0.276571% increase in 25D</text>
 <path d="M845.0 489.0L1374.0 489.0" stroke="#142338" stroke-width="1"/>
-<text x="845.0" y="523.0" fill="#50657d" text-anchor="start" font-size="22">Ma et al. · PackingStar (2025)</text>
+<text x="845.0" y="523.0" fill="#50657d" text-anchor="start" font-size="22">Ma et al., PackingStar v1 (2025)</text>
 <text x="1373.0" y="523.0" fill="#50657d" text-anchor="end" font-size="22" font-weight="bold">197,056</text>
 <text x="845.0" y="563.0" fill="#142338" text-anchor="start" font-size="22">This project (2026)</text>
 <text x="1373.0" y="563.0" fill="#006c69" text-anchor="end" font-size="22" font-weight="bold">197,601</text>
@@ -574,7 +574,7 @@
 <rect x="1028" y="1121" width="261.14" height="15" fill="#006c69"/>
 <rect x="1289.14" y="1121" width="6.86" height="15" fill="#4079aa"/>
 <text x="1388.0" y="1135.0" fill="#006c69" text-anchor="end" font-size="20" font-weight="bold">97.44%</text>
-<text x="43.0" y="1232.0" fill="#006c69" text-anchor="start" font-size="21" font-weight="bold">100% this project  ·  39 dimensions</text>
+<text x="43.0" y="1232.0" fill="#006c69" text-anchor="start" font-size="21" font-weight="bold">100% this project (39 dimensions)</text>
 <text x="386.0" y="1232.0" fill="#142338" text-anchor="start" font-size="21">18, 42, 46, 60–71, 73–96</text>
 </g>
 </svg>

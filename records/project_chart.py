@@ -54,7 +54,7 @@ def draw(name, rows, latest, day):
     text(43, 52, title, 38, bold=True)
     text(1395, 50, day.strftime("%d %B %Y"), 24, SLATE, "end")
     line(43, 73, 1395, 73, INK, 1.6)
-    text(43, 111, "Spheres   ·   log scale", 24, bold=True)
+    text(43, 111, "Spheres (log scale)", 24, bold=True)
     keys = [("leading", "This project"), ("later", "Later result by others"), ("other", "Other bounds")]
     if all(r.result.value == r.latest for r in rows.values()):
         keys.pop(1)
@@ -85,7 +85,7 @@ def draw(name, rows, latest, day):
 
     for d, dx, dy in [(8, 23, 55), (24, 35, 54), (48, -32, -53), (72, -35, -53), (96, -40, 67)]:
         line(x(d), y(d)+(9 if dy > 0 else -9), x(d)+dx, y(d)+dy+(-22 if dy > 0 else 8))
-        label = f"{d}D" if d != 24 else "24D · Leech"
+        label = f"{d}D" if d != 24 else "24D (Leech)"
         text(x(d)+dx, y(d)+dy, label, 21, INK, "middle", True)
     text(742, 756, "Dimension", 24, INK, "middle", True)
 
@@ -104,9 +104,9 @@ def draw(name, rows, latest, day):
     d = 16 if upper else 25
     row = rows[d]
     rect(820, 442, 572, 226)
-    text(845, 475, f"{d}D  ·  {row.percent:.6g}% {change}", 27, color, bold=True)
+    text(845, 475, f"{row.percent:.6g}% {change} in {d}D", 27, color, bold=True)
     line(845, 489, 1374, 489, INK)
-    for i, (who, e) in enumerate([(row.previous.who, row.previous), ("This project", row.result)]):
+    for i, (who, e) in enumerate([(row.previous.label, row.previous), ("This project", row.result)]):
         text(845, 523+i*40, f"{who} ({e.when[:4]})", 22, SLATE if not i else INK)
         text(1373, 523+i*40, f"{e.value:,}", 22, color if i else SLATE, "end", True)
     line(845, 581, 1374, 581)

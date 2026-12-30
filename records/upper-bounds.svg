@@ -418,8 +418,8 @@
 <circle cx="639.0" cy="196.0" r="6" fill="#142338" stroke="white"/>
 <text x="670.0" y="202.0" text-anchor="start" font-size="21" fill="#142338" font-weight="bold">Exact value</text>
 <text x="626.0" y="263.0" text-anchor="start" font-size="19" fill="#142338" font-weight="bold">Opening upper bounds</text>
-<text x="626.0" y="289.0" text-anchor="start" font-size="18" fill="#50657d">1–48D · August table</text>
-<text x="626.0" y="314.0" text-anchor="start" font-size="18" fill="#50657d">49–96D · Two-point LP</text>
+<text x="626.0" y="289.0" text-anchor="start" font-size="18" fill="#50657d">1–48D (August table)</text>
+<text x="626.0" y="314.0" text-anchor="start" font-size="18" fill="#50657d">49–96D (two-point LP)</text>
 <rect x="728" y="545" width="726.0" height="284" fill="#ffffff"/>
 <text x="749.0" y="571.0" text-anchor="start" font-size="26" fill="#142338" font-weight="bold">Spheres excluded by contributor</text>
 <text x="758.0" y="601.0" text-anchor="start" font-size="18" fill="#50657d">Contributor or team</text>

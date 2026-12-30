@@ -8,6 +8,8 @@ from itertools import groupby
 from pathlib import Path
 import re
 
+from credits import source_label, source_link
+
 HERE = Path(__file__).resolve().parent
 CUTOFF = "2026-08-29"
 DIMENSIONS = range(1, 97)
@@ -17,7 +19,7 @@ KINDS = {
     "construction": "Construction",
     "published": "Publication",
     "reported": "Report",
-    "by": "Known by",
+    "by": "Dated source",
     "derived": "Derived",
     "cutoff": "Retrospective comparison",
     "sum": "Direct sum",
@@ -144,16 +146,22 @@ def earlier_rows(earlier):
         r = m.source
         prev = f"{m.before:,}" if m.before else "—"
         delta = f"+{m.count - m.before:,}" if m.before else "—"
-        prefix = {"sum": "*inputs* ", "derived": "*inputs* ", "by": "*by* ",
+        prefix = {"sum": "*inputs* ", "derived": "*inputs* ", "by": "*documented* ",
                   "cutoff": "*cutoff* "}.get(r.kind, "")
         if r.kind in {"elementary", "sum"}:
             title = re.sub(r"(\d+)D\b", r"[\1D](#\1d)", r.method)
             link = f"[{KINDS[r.kind]}]({r.source})"
         else:
-            title = f"{r.credit} · {r.method}"
+            title = f"{source_label(r.credit, r.source)}<br>{r.method}"
             link = f"[{KINDS[r.kind]}](CHRONOLOGY.md#{r.id})"
         yield (f"| {prefix}{r.when or '—'} | {title} | {prev} | {m.count:,} | "
                f"{delta} | {link} |")
+
+
+def note_citation(match):
+    link = source_link(match[2])
+    version = link.partition("#")[0].rsplit("v", 1)[-1]
+    return f"[{match[1]} v{version}]({link})"
 
 
 def guide(sources, past, history, date_label):
@@ -166,9 +174,9 @@ def guide(sources, past, history, date_label):
     lines = [
         "# A history of kissing number lower bounds, 1–96D",
         "",
-        f"Through {date_label} · [All dimensions](#dimension-index) · "
-        "[Source notes](#source-notes) · [Full data](chronology.csv) · "
-        "[The 2026 race](README.md#spheres-added) · [Upper bounds](UPPER.md)",
+        f"Through {date_label} &emsp; [All dimensions](#dimension-index) &emsp; "
+        "[Source notes](#source-notes) &emsp; [Full data](chronology.csv) &emsp; "
+        "[The 2026 race](README.md#spheres-added) &emsp; [Upper bounds](UPPER.md)",
         "",
         "The question asks how many non-overlapping unit spheres can touch one central sphere. "
         "A configuration of N points with pairwise angles at least 60° proves **τ(d) ≥ N**. "
@@ -184,7 +192,7 @@ def guide(sources, past, history, date_label):
         "* **Construction** dates the object giving the lower bound. The numerical count may "
         "have appeared later. **Publication** uses the first located paper or preprint for the "
         "listed step. **Report** may be a communication described by a subsequent paper.",
-        "* **By** gives a dated observation when the exact first appearance is uncertain. "
+        "* **Documented** dates the source confirming the count. The first result may be older. "
         "The year or month is left at its known precision. Entries from one release can show "
         "successive stages of its argument. When one paper compares several methods "
         "on the same date, the order shows how much each method achieves. It need "
@@ -215,8 +223,8 @@ def guide(sources, past, history, date_label):
         "It also makes [Chua’s conditional 2001 count in 71D](#chua) applicable. "
         "[25D](README.md#25d) illustrates the progression from laminated lattices through "
         "Cohn and collaborators, Kallal–Kan–Wang and PackingStar. In [31D](README.md#31d) "
-        "the first PackingStar release stopped at 238,078.",
-        "* **2026.** The next [PackingStar release](#ps2) supplied 238,350 in 31D. "
+        "[PackingStar v1](#ps1) reported 238,078.",
+        "* **2026.** [PackingStar v2](#ps2) raised the 31D count to 238,350. "
         "[43D](README.md#43d) shows why preprint versions matter. The earlier 2,060,399 step "
         "lies between the code bound and the later enumeration of a 1982 cross-section. "
         "For the subsequent race see [attribution and corrections](SOURCES.md).",
@@ -235,13 +243,13 @@ def guide(sources, past, history, date_label):
     for d, earlier in past.items():
         first = direct[d]
         if first:
-            prefix = "by " if first.kind == "by" else ""
-            evidence = f"[{prefix}{first.when} · {first.credit}](#{first.id})"
+            prefix = "Documented " if first.kind == "by" else ""
+            evidence = f"[{source_label(first.credit, first.source)}](#{first.id})<br>{prefix}{first.when}"
         else:
             evidence = "*Derived only*"
             report = next((s.report for s in history.get(d, []) if not s.report.withdrawn), None)
             if report:
-                evidence += f" · [{report.when[:10]} · {report.credit}]({report.source})"
+                evidence += f"<br>[{source_label(report.credit, report.source)}]({report.source}) ({report.when[:10]})"
         latest = history[d][-1].best if history.get(d) else earlier[-1].best
         lines.append(f"| [{d}D](README.md#{d}d) | {evidence} | {earlier[-1].best:,} | "
                      f"[**{latest:,}**](README.md#{d}d) |")
@@ -300,7 +308,7 @@ def guide(sources, past, history, date_label):
         "least one position, and adjacent layers have a support-size ratio of four. "
         "This yields **2²⁸ + 30,828 × 2,048 + 16Q + 2d**.",
         "",
-        "| Dimension | Q from [Bao and Ji, Theorem 4.9](https://arxiv.org/html/1401.2022#S4) | Result |",
+        "| Dimension | Q from [Bao and Ji v1, Theorem 4.9](https://arxiv.org/pdf/1401.2022v1#page=13) | Result |",
         "|--:|--:|--:|",
         *(f"| [{d}D](README.md#{d}d) | {(n - 2**28 - 30828 * 2048 - 2*d) // 16:,} | {n:,} |"
           for d, n in sorted(pair for s in sources if s.id in {'sqs65', 'sqs', 'sqs71'}
@@ -334,11 +342,12 @@ def guide(sources, past, history, date_label):
         values = list(r.values())
         if len(values) > 24:
             a, b = values[0][0], values[-1][0]
-            dims = f"[{a}D](README.md#{a}d) through [{b}D](README.md#{b}d) · [All counts](literature.csv)"
+            dims = f"[{a}D](README.md#{a}d) through [{b}D](README.md#{b}d) &emsp; [All counts](literature.csv)"
         else:
-            dims = " · ".join(f"[{d}D](README.md#{d}d) {n:,}" for d, n in values)
+            dims = " &emsp; ".join(f"[{d}D](README.md#{d}d) {n:,}" for d, n in values)
+        notes = re.sub(r"\[([^\]]+)\]\((https://arxiv\.org/[^)]+)\)", note_citation, r.notes)
         lines += ["", f"### {r.id.upper()}", "",
-                  f"**[{r.credit} · {r.when}]({r.source})** · {KINDS[r.kind]} · {r.method}",
-                  "", dims, "", r.notes]
-    lines += ["", "[Dimension index](#dimension-index) · [Update instructions](SOURCES.md#updating-the-history)"]
+                  f"**[{source_label(r.credit, r.source)}]({source_link(r.source)})** ({r.when})<br>{KINDS[r.kind]}, {r.method}",
+                  "", dims, "", notes]
+    lines += ["", "[Dimension index](#dimension-index) &emsp; [Update instructions](SOURCES.md#updating-the-history)"]
     return "\n".join(lines) + "\n"

@@ -14,7 +14,7 @@ import re
 import subprocess
 import sys
 
-from credits import JOINT, PROJECT, contributor
+from credits import JOINT, PROJECT, contributor, source_label
 from timeline import (check_openings, earlier_rows, full_csv, guide, literature,
                       reconstruct)
 
@@ -247,9 +247,9 @@ def markdown(start, history, date, past):
     lines = [
         "# Kissing number lower bounds in dimensions 1–96",
         "",
-        "[Timeline by dimension](#by-dimension) · [Historical sources](CHRONOLOGY.md) · "
-        "[Full chronology (CSV)](chronology.csv) · [Contributor totals](#spheres-added) · "
-        "[Figure](lower-bounds.svg) · [Upper bounds](UPPER.md)",
+        "[Timeline by dimension](#by-dimension) &emsp; [Historical sources](CHRONOLOGY.md) &emsp; "
+        "[Full chronology (CSV)](chronology.csv) &emsp; [Contributor totals](#spheres-added) &emsp; "
+        "[Figure](lower-bounds.svg) &emsp; [Upper bounds](UPPER.md)",
         "",
         "Each dimension traces the earlier constructions and the 2026 race in one table. "
         "Inferred bounds are marked separately. The contributor totals cover only the race.",
@@ -262,8 +262,8 @@ def markdown(start, history, date, past):
         "For example, going from 197,586 to 197,601 in [25D](#25d) earned **one** sphere "
         "because Ma had already reached 197,600.",
         "",
-        "[Race events (CSV)](events.csv) · "
-        "[Attribution and sources](SOURCES.md) · [Update instructions](SOURCES.md#updating-the-history) · "
+        "[Race events (CSV)](events.csv) &emsp; "
+        "[Attribution and sources](SOURCES.md) &emsp; [Update instructions](SOURCES.md#updating-the-history) &emsp; "
         "[Current constructions](../README.md#results-and-construction-history)",
         "",
         "This project includes the joint work with H. Cohn and B. Lindow in 25–31D. The sums span separate problems. "
@@ -275,7 +275,7 @@ def markdown(start, history, date, past):
     ]
     for name, gain in by_name.most_common():
         dims = [s.report.dimension for s in steps if contributor(s.report.credit) == name]
-        lines.append(f"| {name} | {small[name]:,} | {gain-small[name]:,} | **{gain:,}** | "
+        lines.append(f"| {source_label(name)} | {small[name]:,} | {gain-small[name]:,} | **{gain:,}** | "
                      f"{len(set(dims))} | {len(dims):,} |")
     low = sum(small.values())
     total = sum(by_name.values())
@@ -297,14 +297,14 @@ def markdown(start, history, date, past):
             last = records[-1].report
             gain = last.count - start[d]
             lines.append(f"| [{d}](#{d}d) | {start[d]:,} | {last.count:,} | "
-                         f"+{gain:,} | +{gain/start[d]:.3%} | {contributor(last.credit)} |")
+                         f"+{gain:,} | +{gain/start[d]:.3%} | {source_label(contributor(last.credit), last.source)} |")
         else:
             n = earlier[-1].best
             lines.append(f"| [{d}](#{d}d) | {n:,} | {n:,} | 0 | 0% | — |")
 
     lines += ["", "## Record changes", "",
               "The [historical guide](CHRONOLOGY.md) distinguishes construction dates, publications "
-              "and **derived** comparisons. *By* means known by that date. *Inputs* dates the "
+              "and **derived** comparisons. *Documented* dates the source confirming the count. *Inputs* dates the "
               "ingredients of a retrospective calculation. *Cutoff* marks the comparison date in "
               "[96D](CHRONOLOGY.md#ers96). The first entry in each chain has no "
               "predecessor. Race timestamps use Moscow time."]
@@ -313,11 +313,11 @@ def markdown(start, history, date, past):
     for d, earlier in past.items():
         rows = history.get(d, [])
         gains = totals(rows)
-        summary = " · ".join(f"{author} **+{n:,}**" for author, n in gains.most_common())
+        summary = ", ".join(f"{source_label(author)} **+{n:,}**" for author, n in gains.most_common())
         latest = rows[-1].best if rows else earlier[-1].best
         lines += ["", f"### {d}D", "", f"**τ({d}) ≥ {latest:,}**"]
         if summary:
-            lines += ["", "Race contributions · " + summary]
+            lines += ["", "**Race contributions**  " + summary]
         lines += ["", "| Date | Construction or contributor | Previous | New bound | Increase | Source |",
                   "|:--|:--|--:|--:|--:|:--|"]
         lines.extend(earlier_rows(earlier))
@@ -325,29 +325,29 @@ def markdown(start, history, date, past):
             if not s.added:
                 continue
             r = s.report
-            prefix = "*by* " if r.reference.startswith("By ") else ""
+            prefix = "*documented* " if r.reference.startswith("By ") else ""
             ref = r.reference.removeprefix("By ")
             if r.source.startswith(GITHUB + "commit/"):
                 # The CSV preserves the entire subject. Keep historical registry
                 # totals out of the tooltip alongside today's results.
                 subject = r.subject.partition(" and register ")[0]
-                title = r.when + " MSK" + (" · " + subject if subject else "")
+                title = r.when + " MSK" + (" — " + subject if subject else "")
                 commits[ref] = f'{r.source} "{escape(title)}"'
                 link = f"[{ref}][]"
             else:
                 link = f"[{ref}]({r.source})"
-            lines.append(f"| {prefix}{r.when[:10]} | {r.credit} | {s.before:,} | "
+            lines.append(f"| {prefix}{r.when[:10]} | {source_label(r.credit, r.source)} | {s.before:,} | "
                          f"{r.count:,} | **+{s.added:,}** | {link} |")
-        other = [f"[{m.source.when} · {m.source.credit} · {m.count:,}](CHRONOLOGY.md#{m.source.id})"
+        other = [f"[{source_label(m.source.credit, m.source.source)} ({m.source.when}), {m.count:,}](CHRONOLOGY.md#{m.source.id})"
                  for m in earlier if m.status in {"tie", "below"}]
         if other:
-            lines += ["", "Other early comparisons with no increase · " + " · ".join(other)]
+            lines += ["", "**Other early comparisons with no increase**  " + ", ".join(other)]
         if d == 71:
             lines += ["", "The [2001 conditional count](CHRONOLOGY.md#chua) became applicable in "
                       "2010. The [first repository release](../verifications/improved/dim70-71-gamma72-cross-sections/) "
                       "matched it on 30 August 2026."]
-        lines += ["", "[All dimensions](#by-dimension) · [Historical sources](CHRONOLOGY.md) · "
-                  f"[Contributors](#spheres-added) · [Upper history](UPPER.md#{d}d)"]
+        lines += ["", "[All dimensions](#by-dimension) &emsp; [Historical sources](CHRONOLOGY.md) &emsp; "
+                  f"[Contributors](#spheres-added) &emsp; [Upper history](UPPER.md#{d}d)"]
     lines.append("")
     lines.extend(f"[{key}]: {url}" for key, url in sorted(commits.items()))
     return "\n".join(lines) + "\n"

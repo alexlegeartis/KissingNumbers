@@ -9,7 +9,7 @@ from io import StringIO
 import json
 import re
 
-from credits import contributor
+from credits import contributor, source_label, source_link
 from timeline import CUTOFF, DIMENSIONS, HERE, KINDS, Source
 from upper_math import geometry, levenshtein, simplex
 
@@ -244,7 +244,7 @@ def ranking(opening, upper):
 
 
 def label(r):
-    prefix = {"derived": "*formula* ", "by": "*by* ", "cutoff": "*comparison* "}
+    prefix = {"derived": "*formula* ", "by": "*documented* ", "cutoff": "*comparison* "}
     return prefix.get(r.kind, "") + (r.when[:10] or "Undated")
 
 
@@ -254,9 +254,9 @@ def guide(initial, rows, lower, start, upper, date):
     ranked = ranking(start, upper)
     lines = [
         "# Kissing number upper bounds in dimensions 1–96", "",
-        f"Through {date} · [By dimension](#by-dimension) · [Contributors](#spheres-excluded) · "
-        "[Methods and sources](UPPER_SOURCES.md) · [All decreases](upper-chronology.csv) · "
-        "[Current intervals](upper-summary.csv) · [Lower bounds](CHRONOLOGY.md)", "",
+        f"Through {date} &emsp; [By dimension](#by-dimension) &emsp; [Contributors](#spheres-excluded) &emsp; "
+        "[Methods and sources](UPPER_SOURCES.md) &emsp; [All decreases](upper-chronology.csv) &emsp; "
+        "[Current intervals](upper-summary.csv) &emsp; [Lower bounds](CHRONOLOGY.md)", "",
         "An upper bound U rules out every configuration of U + 1 spheres. Each table "
         "follows the **smallest integer upper bound** in the sources reviewed here. "
         "Only a decrease of at least one sphere enters the history. "
@@ -308,20 +308,20 @@ def guide(initial, rows, lower, start, upper, date):
                      f"{upper[d]-lower[d]:,} | {start[d]:,} | {reduction} |")
 
     lines += ["", "## History", "",
-              "The **formula** tag dates a theorem evaluated here. **By** gives the latest "
-              "possible date of an earlier result. **Comparison** marks the retrospective LP "
+              "The **formula** tag dates a theorem evaluated here. **Documented** dates the cited source. The "
+              "original result may be older. **Comparison** marks the retrospective LP "
               "baseline. Only bold decreases count in the 2026 race. "
               "Source links in the method column open the paper, data or commit. "
               "The [CSV](upper-chronology.csv) preserves Moscow timestamps when available.", "",
-              "[Early history and notation](UPPER_SOURCES.md) · [Source index](#sources)"]
+              "[Early history and notation](UPPER_SOURCES.md) &emsp; [Source index](#sources)"]
     references = {}
     for d, series in rows.items():
         origin, n = initial[d]
         references[origin.id] = origin
         interval = (f"τ({d}) = {upper[d]:,}" if d in SOLVED
                     else f"{lower[d]:,} ≤ τ({d}) ≤ {upper[d]:,}")
-        lines += ["", f"### {d}D", "", f"**{interval}** · "
-                  f"[Initial upper bound of {n:,}][{origin.id}] · [Lower history](README.md#{d}d)"]
+        lines += ["", f"### {d}D", "", f"**{interval}** &emsp; "
+                  f"[Initial upper bound of {n:,}][{origin.id}] &emsp; [Lower history](README.md#{d}d)"]
         if d == 3:
             lines += ["", "In 1694 [Newton and Gregory](CHRONOLOGY.md#newton) "
                       "discussed whether a thirteenth sphere would fit. The proof came in 1953."]
@@ -332,18 +332,20 @@ def guide(initial, rows, lower, start, upper, date):
             r = step.source
             references[r.id] = r
             drop = f"**{step.reduction:,}**" if step.race else f"{step.reduction:,}"
-            lines.append(f"| {label(r)} | {r.credit} | [{r.method}][{r.id}] | {step.before:,} | "
+            method = r.method.replace(" · ", ", ")
+            lines.append(f"| {label(r)} | {source_label(r.credit, r.source)} | [{method}][{r.id}] | {step.before:,} | "
                          f"{step.upper:,} | {drop} |")
-        lines += ["", "[By dimension](#by-dimension) · [Contributors](#spheres-excluded) · "
+        lines += ["", "[By dimension](#by-dimension) &emsp; [Contributors](#spheres-excluded) &emsp; "
                   "[Sources](#sources)"]
     lines += ["", "## Sources", "",
               "The [bibliography](upper-literature.csv) records the dated external observations. "
               "See [calculation and release notes](UPPER_SOURCES.md) for formulas and Git replay.", ""]
     for r in sorted(references.values(), key=lambda item: item.when):
         if r.notes:
-            lines.append(f"* {label(r)} · [{r.credit}, {r.method}][{r.id}]. {r.notes}")
+            method = r.method.replace(" · ", ", ")
+            lines.append(f"* {label(r)} [{source_label(r.credit, r.source)}, {method}][{r.id}]. {r.notes}")
     lines.append("")
-    lines.extend(f"[{key}]: {r.source}" for key, r in sorted(references.items()))
+    lines.extend(f"[{key}]: {source_link(r.source)}" for key, r in sorted(references.items()))
     return "\n".join(lines) + "\n"
 
 

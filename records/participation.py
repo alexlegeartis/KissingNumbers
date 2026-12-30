@@ -67,12 +67,12 @@ def panel(rows, color, text, line, rect):
             text(x+417, v, label, 20, color, "end", True)
         y += height*30 + 7
     if solo:
-        text(43, y, f"100% this project  ·  {len(solo)} dimension{'s' if len(solo) != 1 else ''}",
+        text(43, y, f"100% this project ({len(solo)} dimension{'s' if len(solo) != 1 else ''})",
              21, color, bold=True)
         text(386, y, ranges(solo), 21, INK)
         y += 33
     if missing:
-        text(43, y, "Historical gaps  ·  no percentage", 21, SLATE, bold=True)
+        text(43, y, "Historical gaps (no percentage)", 21, SLATE, bold=True)
         text(386, y, ranges(missing), 21, SLATE)
         y += 33
     return y+7

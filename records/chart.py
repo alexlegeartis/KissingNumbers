@@ -1,7 +1,7 @@
 """The README figure, drawn directly from the scored history. No plotting dependencies."""
 
 from collections import Counter
-from credits import TEAM, contributor
+from credits import TEAM, contributor, source_label
 from html import escape
 from math import cos, log10, pi, sin
 
@@ -167,7 +167,7 @@ def draw(start, history, date, project):
             rect(693, v, 727, 26, "#f1f5f8")
         dims = [d for d, rows in records.items() for s in rows if contributor(s.report.credit) in members]
         n = sum(amounts[member] for member in members)
-        label(705, v + 19, name, 19, bold=last)
+        label(705, v + 19, source_label(name), 19, bold=last)
         label(998, v + 19, len(set(dims)), 19, anchor="end", bold=last)
         label(1126, v + 19, f"{len(dims):,}", 19, anchor="end", bold=last)
         label(1300, v + 19, f"+{n:,}", 19, INK if last else RED, "end", True)
@@ -265,8 +265,8 @@ def draw_upper(lower, upper, start, ranking, contributions, date):
         dot(639, v, color, 6)
         label(670, v+6, text, 21, color, bold=True)
     label(626, 263, "Opening upper bounds", 19, bold=True)
-    label(626, 289, "1–48D · August table", 18, MUTED)
-    label(626, 314, "49–96D · Two-point LP", 18, MUTED)
+    label(626, 289, "1–48D (August table)", 18, MUTED)
+    label(626, 314, "49–96D (two-point LP)", 18, MUTED)
 
     # Keep the ranges separate. A single high-dimensional reduction can
     # outweigh the entire small-dimensional race by orders of magnitude.

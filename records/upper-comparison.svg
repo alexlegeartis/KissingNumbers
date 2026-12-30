@@ -6,7 +6,7 @@
 <text x="43.0" y="52.0" fill="#142338" text-anchor="start" font-size="38" font-weight="bold">Kissing number upper bounds in dimensions 1–96</text>
 <text x="1395.0" y="50.0" fill="#50657d" text-anchor="end" font-size="24">30 December 2026</text>
 <path d="M43.0 73.0L1395.0 73.0" stroke="#142338" stroke-width="1.6"/>
-<text x="43.0" y="111.0" fill="#142338" text-anchor="start" font-size="24" font-weight="bold">Spheres   ·   log scale</text>
+<text x="43.0" y="111.0" fill="#142338" text-anchor="start" font-size="24" font-weight="bold">Spheres (log scale)</text>
 <circle cx="850.0" cy="103.0" r="5.1" fill="#b32b1d" stroke="#b32b1d" stroke-width="2.3"/>
 <text x="867.0" y="111.0" fill="#b32b1d" text-anchor="start" font-size="22" font-weight="bold">This project</text>
 <circle cx="1170.0" cy="103.0" r="5.1" fill="#798da0" stroke="#798da0" stroke-width="2.3"/>
@@ -358,7 +358,7 @@
 <path d="M203.4 613.4L226.4 637.4" stroke="#94a9be" stroke-width="1"/>
 <text x="226.4" y="659.4" fill="#142338" text-anchor="middle" font-size="21" font-weight="bold">8D</text>
 <path d="M417.1 516.0L452.1 539.0" stroke="#94a9be" stroke-width="1"/>
-<text x="452.1" y="561.0" fill="#142338" text-anchor="middle" font-size="21" font-weight="bold">24D · Leech</text>
+<text x="452.1" y="561.0" fill="#142338" text-anchor="middle" font-size="21" font-weight="bold">24D (Leech)</text>
 <path d="M737.4 376.7L705.4 340.7" stroke="#94a9be" stroke-width="1"/>
 <text x="705.4" y="332.7" fill="#142338" text-anchor="middle" font-size="21" font-weight="bold">48D</text>
 <path d="M1057.8 260.2L1022.8 224.2" stroke="#94a9be" stroke-width="1"/>
@@ -386,7 +386,7 @@
 <text x="608.0" y="389.0" fill="#b32b1d" text-anchor="end" font-size="22" font-weight="bold">2.67%</text>
 <path d="M216.0 213.0L216.0 399.0" stroke="#142338" stroke-width="1"/>
 <rect x="820" y="442" width="572.00" height="226" fill="white"/>
-<text x="845.0" y="475.0" fill="#b32b1d" text-anchor="start" font-size="27" font-weight="bold">16D  ·  2.66685% reduction</text>
+<text x="845.0" y="475.0" fill="#b32b1d" text-anchor="start" font-size="27" font-weight="bold">2.66685% reduction in 16D</text>
 <path d="M845.0 489.0L1374.0 489.0" stroke="#142338" stroke-width="1"/>
 <text x="845.0" y="523.0" fill="#50657d" text-anchor="start" font-size="22">Chance Kremer (2026)</text>
 <text x="1373.0" y="523.0" fill="#50657d" text-anchor="end" font-size="22" font-weight="bold">7,312</text>
@@ -396,7 +396,7 @@
 <text x="845.0" y="619.0" fill="#b32b1d" text-anchor="start" font-size="23" font-weight="bold">This project excluded all 195 spheres</text>
 <path d="M43.0 780.0L1395.0 780.0" stroke="#142338" stroke-width="1.5"/>
 <text x="43.0" y="820.0" fill="#142338" text-anchor="start" font-size="28" font-weight="bold">Share of progress since the first project improvement</text>
-<text x="43.0" y="858.0" fill="#b32b1d" text-anchor="start" font-size="21" font-weight="bold">100% this project  ·  87 dimensions</text>
+<text x="43.0" y="858.0" fill="#b32b1d" text-anchor="start" font-size="21" font-weight="bold">100% this project (87 dimensions)</text>
 <text x="386.0" y="858.0" fill="#142338" text-anchor="start" font-size="21">9–23, 25–96</text>
 </g>
 </svg>

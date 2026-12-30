@@ -9,7 +9,7 @@ from io import StringIO
 from posixpath import normpath
 
 from common.readme_bounds import project_rows
-from credits import TEAM, contributor
+from credits import TEAM, contributor, source_label, source_link
 from project_chart import draw
 from timeline import HERE
 
@@ -31,15 +31,34 @@ class Entry:
     def date(self):
         if self.kind in ("sum", "derived"):
             return f"{self.when[:4]} inputs"
-        if len(self.when) >= 10 and self.when[:4] == "2026":
+        if len(self.when) >= 10:
             stamp = date.fromisoformat(self.when[:10]).strftime("%d %b %Y").lstrip("0")
+        elif len(self.when) == 7:
+            stamp = date.fromisoformat(self.when + "-01").strftime("%b %Y")
         else:
-            stamp = self.when[:4]
-        return "by " + stamp if self.kind == "by" else stamp
+            stamp = self.when
+        if "2511.13391" in self.source:
+            return f"Table 2 ({stamp})"
+        if self.kind == "by":
+            if "2607.20359v4#S5" in self.source:
+                return f"Table 5 ({stamp})"
+            action = {"Brouwer’s table": "Last modified", "H. Cohn (table)": "Archived",
+                      "Conway & Sloane tables": "Third edition",
+                      "Y. Yu · LoopOPT": "First run recorded"}.get(self.who, "Documented")
+            return f"{action} {stamp}"
+        return stamp
 
     @property
     def link(self):
-        return self.source if self.source.startswith("https://") else normpath("records/" + self.source)
+        if not self.source.startswith("https://"):
+            return normpath("records/" + self.source)
+        return source_link(self.source)
+
+    @property
+    def label(self):
+        if self.kind == "sum":
+            return self.method.split(" (")[0]
+        return source_label(self.who, self.link)
 
 
 @dataclass(frozen=True)
@@ -162,8 +181,7 @@ def table_row(d, r, upper, lower, links):
                 proof = "verifications/improved/dim88-96-z8-golay/#attribution-and-comparison-scope"
                 source = e.link
             return f"{value(e)}<br>[{e.who}]({proof})<br>[{e.method}]({source})"
-        who = e.method.split(" (")[0] if e.kind == "sum" else e.who
-        return f"{value(e)}<br>[{who}]({e.link}) · {e.date}"
+        return f"{value(e)}<br>[{e.label}]({e.link})<br>{e.date}"
 
     old, new, ext = r.previous, r.result, r.external
     page = "UPPER" if upper else "README"
@@ -171,12 +189,12 @@ def table_row(d, r, upper, lower, links):
     if upper:
         dimension += f"<br>[{lower[d]:,}](records/README.md#{d}d)"
     method = links.get((upper, d, new.value), f"[{new.method}]({new.link})")
-    project = f"{value(new)}<br>{method} · {new.date}"
+    project = f"{value(new)}<br>{method}<br>{new.date}"
     outside = cited(ext) if ext else "—"
     if ext == old:
         outside = f"{value(ext)}<br>At start"
     for e in r.other_ties:
-        outside += f"<br>[{e.who}]({e.link}) · {e.date}"
+        outside += f"<br>[{e.label}]({e.link})<br>{e.date}"
     share = f"{percent(r.shares[TEAM])}<br>{r.amounts[TEAM]:,}"
     cells = [dimension, cited(old), project, outside, percent(r.percent), share]
     if upper:
@@ -203,6 +221,7 @@ def section(name, rows, lower, links):
     verb = "excluded" if upper else "added"
     count = sum(r.latest == r.result.value for r in rows.values())
     tied = sum(bool(r.external and r.latest == r.result.value == r.external.value) for r in rows.values())
+    coverage = f"all {count}" if count == len(rows) else f"{count} of {len(rows)}"
     ties = f" (including {tied} ties)" if tied else ""
     if upper:
         note = ("Only reductions of at least one sphere count. **Gap closed** divides the project’s "
@@ -221,9 +240,9 @@ def section(name, rows, lower, links):
                 "retain the original baselines, methods and record periods.")
     stem = "upper-chronology" if upper else "chronology"
     out = [f'<a id="{anchor}"></a>', "", f"## {name.title()} bounds", "",
-           f"**{name.title()} bounds in {len(rows)} dimensions** · {count} leading{ties} · "
-           f"[Full history](records/{page}.md#by-dimension) · [CSV](records/{stem}.csv) · "
-           f"[Contributors](records/{page}.md#spheres-{verb}) · [Shares by dimension](records/{name}-shares.csv)",
+           f"**This project holds the record in {coverage} dimensions{ties}**", "",
+           f"[Full history](records/{page}.md#by-dimension) &emsp; [CSV](records/{stem}.csv) &emsp; "
+           f"[Contributors](records/{page}.md#spheres-{verb}) &emsp; [Shares by dimension](records/{name}-shares.csv)",
            "", note, "",
            f"[![Kissing number {name} bounds, percentage gains and contributions]"
            f"(records/{name}-comparison.svg)](records/{name}-comparison.svg)", ""]
@@ -233,7 +252,7 @@ def section(name, rows, lower, links):
         cols.append("Gap closed")
     out += ["| " + " | ".join(cols) + " |", "|--:|:--|:--|:--|" + "--:|"*(len(cols)-4)]
     out.extend(table_row(d, row, upper, lower, links) for d, row in rows.items())
-    out.extend(["", "[Back to top](#kissing-numbers-in-dimensions-996) · "
+    out.extend(["", "[Back to top](#kissing-numbers-in-dimensions-996) &emsp; "
                 "[Current intervals for all 96 dimensions](records/UPPER.md#by-dimension)"])
     return "\n".join(out)
 

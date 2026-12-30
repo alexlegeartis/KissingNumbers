@@ -55,6 +55,20 @@ class Comparisons(unittest.TestCase):
         self.assertIn("**201,236**<br>[Rustem Takhanov]", self.block)
         self.assertNotIn("Kravatskiy", self.block)
 
+    def test_visible_sources_and_dates(self):
+        self.assertNotIn("·", self.block)
+        self.assertNotRegex(self.block, r"\bby \d")
+        for label, url in re.findall(r"\[([^\]]+)\]\((https://arxiv\.org/[^)]+)\)", self.block):
+            revision = re.search(r"v\d+(?=#|$)", url)
+            self.assertIsNotNone(revision, url)
+            self.assertIn(revision[0], label)
+        for d in range(25, 32):
+            row = next(s for s in self.block.splitlines() if s.startswith(f"| [{d}]("))
+            version, page, day = (1, 6, "17 Nov 2025") if d <= 30 else (2, 7, "21 Jan 2026")
+            self.assertIn(f"[Ma et al., PackingStar v{version}]"
+                          f"(https://arxiv.org/pdf/2511.13391v{version}#page={page})"
+                          f"<br>Table 2 ({day})", row)
+
     def test_integer_exclusions(self):
         r = self.tables["upper"][9][TEAM]
         self.assertEqual((r["starting_record"], r["project_best"], r["spheres"]), ("361", "360", "1"))
@@ -101,6 +115,7 @@ class Comparisons(unittest.TestCase):
             self.assertIn(f"(records/{figure})\n\n| n", self.block)
             for svg in (figure, name+"-bounds.svg"):
                 labels = [el.text for el in ElementTree.parse(HERE / svg).findall(".//{*}text")]
+                self.assertNotIn("·", " ".join(labels))
                 self.assertIn(TEAM, labels)
                 self.assertNotIn("Kravatskiy", " ".join(labels))
         self.assertEqual(self.block.count("!["), 2)
