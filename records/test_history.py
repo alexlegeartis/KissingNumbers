@@ -11,6 +11,7 @@ from xml.etree import ElementTree
 from build import (PROJECT, REBUILT, ROOT, Report, opening, parse_row, reports,
                    repository, score, totals, verify)
 from chart import DIMS, draw
+from credits import contributor, source_label
 from timeline import check_openings, full_csv, literature, reconstruct
 from common.published import COHN
 
@@ -172,6 +173,11 @@ class ArchiveTests(unittest.TestCase):
     def test_figure_ranks_proportional_gains(self):
         doc = ElementTree.fromstring(draw(self.start, self.history, "test", PROJECT))
         text = [el.text for el in doc.findall("{*}g/{*}text")]
+        self.assertFalse(any(t.startswith("Other credits") for t in text))
+        for d in DIMS:
+            for step in self.history[d]:
+                if step.added:
+                    self.assertIn(source_label(contributor(step.report.credit)), text)
         for d in DIMS:
             best = self.history[d][-1].best if self.history[d] else self.start[d]
             self.assertIn(f"{best:,}", text)

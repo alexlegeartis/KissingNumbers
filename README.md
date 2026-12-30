@@ -22,7 +22,7 @@ In [25D](records/README.md#25d) the lower bound rose from 197,056 to 197,601. Th
 
 **This project set the current record in 67 of 70 dimensions and matched it in 3.**
 
-[Full history](records/README.md#by-dimension) &emsp; [CSV](records/chronology.csv) &emsp; [Contributors](records/README.md#spheres-added) &emsp; [Shares by dimension](records/lower-shares.csv)
+[Full history](records/README.md#by-dimension) &emsp; [CSV](records/chronology.csv) &emsp; [Contributors](records/README.md#spheres-added) &emsp; [Shares by dimension](#lower-shares) &emsp; [Shares CSV](records/lower-shares.csv)
 
 Dates marked *inputs* refer to the ingredients of a derived construction. In [96D](records/CHRONOLOGY.md#ers96), the 28 October calculation combines earlier results to reconstruct the starting value for 29 August 2026. The [release comparisons](RELEASE_COMPARISONS.md#results-and-construction-history) retain the original baselines, methods and record periods.
 
@@ -101,6 +101,148 @@ Dates marked *inputs* refer to the ingredients of a derived construction. In [96
 | [95](records/README.md#95d) | 68,719,476,736<br>[Duursma, Greferath, Litsyn & Schmidt](https://doi.org/10.1109/18.923742)<br>2001 inputs | **117,106,757,232**<br>[Parity checks for the signed dodecacode](verifications/improved/dim94-96-dodecacode-parity/)<br>29 Dec 2026 | — | 70.41276% | 100%<br>48,387,280,496 |
 | [96](records/README.md#96d) | 141,736,018,112<br>[Edel–Rains–Sloane (1998) + Golay lift (2001)](verifications/improved/dim88-96-z8-golay/#attribution-and-comparison-scope)<br>[Evaluated 28 Oct 2026](common/source_review_20261028_z8.json) | **209,315,424,288**<br>[Parity checks for the signed dodecacode](verifications/improved/dim94-96-dodecacode-parity/)<br>29 Dec 2026 | — | 47.679769% | 100%<br>67,579,406,176 |
 
+<a id="lower-shares"></a>
+
+<details>
+<summary>Show contributions by dimension</summary>
+
+These dimensions have at least two contributors. Shares count strict changes from the starting record. Select a dimension to see the individual steps.
+
+| Dimension | Contributor or team | Spheres added | Share |
+|--:|:--|--:|--:|
+| **[25D](records/README.md#25d)** | This project | 527 | 96.697248% |
+|  | Rustem Takhanov | 9 | 1.651376% |
+|  | S. Ma (LLMCoSolver) | 5 | 0.917431% |
+|  | Takhanov & Yun | 3 | 0.550459% |
+|  | Yang et al. | 1 | 0.183486% |
+| **[26D](records/README.md#26d)** | This project | 2,520 | 93.819806% |
+|  | PackingStar | 70 | 2.606106% |
+|  | Takhanov & Yun | 62 | 2.308265% |
+|  | Rustem Takhanov | 34 | 1.265823% |
+| **[27D](records/README.md#27d)** | This project | 9,509 | 94.485294% |
+|  | PackingStar | 251 | 2.494038% |
+|  | Rustem Takhanov | 224 | 2.225755% |
+|  | Ben Lindow | 57 | 0.566375% |
+|  | Takhanov & Yun | 22 | 0.218601% |
+|  | Yang et al. | 1 | 0.009936% |
+| **[28D](records/README.md#28d)** | This project | 13,214 | 64.295446% |
+|  | PackingStar | 5,270 | 25.642273% |
+|  | Rustem Takhanov | 1,792 | 8.719346% |
+|  | Kevin Li | 276 | 1.342935% |
+| **[29D](records/README.md#29d)** | This project | 16,733 | 71.386519% |
+|  | PackingStar | 5,231 | 22.316553% |
+|  | Rustem Takhanov | 949 | 4.048635% |
+|  | Kevin Li | 525 | 2.239761% |
+|  | Takhanov & Yun | 2 | 0.008532% |
+| **[30D](records/README.md#30d)** | This project | 17,872 | 60.747791% |
+|  | PackingStar | 9,175 | 31.186268% |
+|  | Rustem Takhanov | 1,132 | 3.847723% |
+|  | Kevin Li | 1,061 | 3.60639% |
+|  | Chance Kremer | 180 | 0.611829% |
+| **[31D](records/README.md#31d)** | This project | 29,156 | 74.248752% |
+|  | PackingStar | 4,477 | 11.401141% |
+|  | Rustem Takhanov | 3,142 | 8.001426% |
+|  | Kevin Li | 2,413 | 6.144953% |
+|  | Chance Kremer | 68 | 0.173169% |
+|  | Y. Yu (LoopOPT) | 8 | 0.020373% |
+|  | Takhanov & Yun | 4 | 0.010186% |
+| **[32D](records/README.md#32d)** | This project | 79,480 | 99.939644% |
+|  | S. Ma (LLMCoSolver) | 32 | 0.040237% |
+|  | Y. Yu (LoopOPT) | 16 | 0.020119% |
+| **[33D](records/README.md#33d)** | This project | 64,340 | 88.659226% |
+|  | Hyeongbin Park | 4,138 | 5.702081% |
+|  | Y. Yu (LoopOPT) | 3,024 | 4.167011% |
+|  | Chance Kremer | 700 | 0.964586% |
+|  | S. Ma (LLMCoSolver) | 252 | 0.347251% |
+|  | Philip Carder | 116 | 0.159846% |
+| **[34D](records/README.md#34d)** | This project | 51,750 | 77.974325% |
+|  | Hyeongbin Park | 12,734 | 19.186958% |
+|  | Y. Yu (LoopOPT) | 1,408 | 2.121504% |
+|  | S. Ma (LLMCoSolver) | 256 | 0.385728% |
+|  | Chance Kremer | 208 | 0.313404% |
+|  | Philip Carder | 12 | 0.018081% |
+| **[35D](records/README.md#35d)** | Hyeongbin Park | 40,772 | 56.874233% |
+|  | This project | 29,711 | 41.444872% |
+|  | Y. Yu (LoopOPT) | 1,008 | 1.406093% |
+|  | S. Ma (LLMCoSolver) | 108 | 0.150653% |
+|  | Chance Kremer | 77 | 0.10741% |
+|  | Philip Carder | 12 | 0.016739% |
+| **[36D](records/README.md#36d)** | This project | 32,110 | 51.000635% |
+|  | Hyeongbin Park | 18,797 | 29.855464% |
+|  | Chance Kremer | 10,240 | 16.264295% |
+|  | Philip Carder | 981 | 1.558132% |
+|  | S. Ma (LLMCoSolver) | 832 | 1.321474% |
+| **[37D](records/README.md#37d)** | This project | 52,410 | 51.28983% |
+|  | Chance Kremer | 32,188 | 31.500039% |
+|  | Hyeongbin Park | 15,050 | 14.728333% |
+|  | Philip Carder | 1,600 | 1.565803% |
+|  | S. Ma (LLMCoSolver) | 928 | 0.908166% |
+|  | David Shan | 8 | 0.007829% |
+| **[38D](records/README.md#38d)** | This project | 169,974 | 81.367762% |
+|  | Chance Kremer | 19,308 | 9.242877% |
+|  | Qihong Lin | 13,422 | 6.425207% |
+|  | S. Ma (LLMCoSolver) | 3,648 | 1.746324% |
+|  | Carder + project lift | 2,244 | 1.074219% |
+|  | Yang et al. | 288 | 0.137868% |
+|  | Philip Carder | 12 | 0.005744% |
+| **[39D](records/README.md#39d)** | This project | 241,928 | 92.604728% |
+|  | Yang et al. | 7,552 | 2.89074% |
+|  | S. Ma (LLMCoSolver) | 6,516 | 2.494182% |
+|  | Qihong Lin | 5,248 | 2.008819% |
+|  | Philip Carder | 4 | 0.001531% |
+| **[40D](records/README.md#40d)** | This project | 178,708 | 67.770463% |
+|  | Hyeongbin Park | 65,497 | 24.838071% |
+|  | Smart + ERS | 12,755 | 4.837009% |
+|  | S. Ma (LLMCoSolver) | 6,720 | 2.548389% |
+|  | Philip Carder | 16 | 0.006068% |
+| **[41D](records/README.md#41d)** | This project | 135,696 | 99.997052% |
+|  | S. Ma (LLMCoSolver) | 4 | 0.002948% |
+| **[43D](records/README.md#43d)** | This project | 393,207 | 99.941287% |
+|  | Chance Kremer | 180 | 0.045751% |
+|  | Philip Carder | 51 | 0.012963% |
+| **[44D](records/README.md#44d)** | This project | 787,377 | 99.999619% |
+|  | Chance Kremer | 3 | 0.000381% |
+| **[45D](records/README.md#45d)** | This project | 292,033 | 99.753037% |
+|  | Chance Kremer | 698 | 0.238424% |
+|  | Philip Carder | 25 | 0.00854% |
+| **[49D](records/README.md#49d)** | This project | 15,803 | 95.746743% |
+|  | S. Ma (LLMCoSolver) | 686 | 4.156316% |
+|  | Yang et al. | 16 | 0.09694% |
+| **[50D](records/README.md#50d)** | This project | 48,203 | 97.350298% |
+|  | S. Ma (LLMCoSolver) | 1,262 | 2.548723% |
+|  | Yang et al. | 50 | 0.10098% |
+| **[51D](records/README.md#51d)** | This project | 96,392 | 97.342058% |
+|  | S. Ma (LLMCoSolver) | 2,517 | 2.541808% |
+|  | Yang et al. | 114 | 0.115124% |
+|  | Joshua Smandych | 1 | 0.00101% |
+| **[52D](records/README.md#52d)** | This project | 192,703 | 97.341463% |
+|  | S. Ma (LLMCoSolver) | 5,000 | 2.525686% |
+|  | Yang et al. | 256 | 0.129315% |
+|  | Joshua Smandych | 7 | 0.003536% |
+| **[53D](records/README.md#53d)** | This project | 320,915 | 97.32601% |
+|  | S. Ma (LLMCoSolver) | 8,310 | 2.520229% |
+|  | Yang et al. | 474 | 0.143753% |
+|  | Joshua Smandych | 33 | 0.010008% |
+| **[54D](records/README.md#54d)** | This project | 568,399 | 95.839635% |
+|  | S. Ma (LLMCoSolver) | 23,689 | 3.994281% |
+|  | Yang et al. | 868 | 0.146356% |
+|  | Joshua Smandych | 117 | 0.019728% |
+| **[55D](records/README.md#55d)** | This project | 993,506 | 95.875774% |
+|  | S. Ma (LLMCoSolver) | 40,828 | 3.940002% |
+|  | Yang et al. | 1,410 | 0.136068% |
+|  | Joshua Smandych | 499 | 0.048155% |
+| **[56D](records/README.md#56d)** | This project | 1,889,852 | 96.08575% |
+|  | S. Ma (LLMCoSolver) | 74,779 | 3.801989% |
+|  | Joshua Smandych | 2,208 | 0.112261% |
+| **[57D](records/README.md#57d)** | This project | 2,409,982 | 96.281739% |
+|  | S. Ma (LLMCoSolver) | 93,070 | 3.718261% |
+| **[58D](records/README.md#58d)** | This project | 4,004,782 | 96.600328% |
+|  | S. Ma (LLMCoSolver) | 140,941 | 3.399672% |
+| **[59D](records/README.md#59d)** | This project | 6,028,934 | 97.439868% |
+|  | S. Ma (LLMCoSolver) | 158,404 | 2.560132% |
+
+</details>
+
 [Back to top](#kissing-numbers-in-dimensions-996) &emsp; [Current intervals for all 96 dimensions](records/UPPER.md#by-dimension)
 
 <a id="unrestricted-records"></a>
@@ -109,7 +251,7 @@ Dates marked *inputs* refer to the ingredients of a derived construction. In [96
 
 **This project set the current record in all 87 dimensions.**
 
-[Full history](records/UPPER.md#by-dimension) &emsp; [CSV](records/upper-chronology.csv) &emsp; [Contributors](records/UPPER.md#spheres-excluded) &emsp; [Shares by dimension](records/upper-shares.csv)
+[Full history](records/UPPER.md#by-dimension) &emsp; [CSV](records/upper-chronology.csv) &emsp; [Contributors](records/UPPER.md#spheres-excluded) &emsp; [Shares CSV](records/upper-shares.csv)
 
 Only reductions of at least one sphere count. **Gap closed** divides the project’s reduction by the difference between the starting upper bound and the current lower bound linked under the dimension.
 

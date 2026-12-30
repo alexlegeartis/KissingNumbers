@@ -1,7 +1,7 @@
 """The README figure, drawn directly from the scored history. No plotting dependencies."""
 
 from collections import Counter
-from credits import TEAM, contributor, source_label
+from credits import contributor, source_label
 from html import escape
 from math import cos, log10, pi, sin
 
@@ -37,8 +37,12 @@ def draw(start, history, date, project):
     bounds = {d: rows[-1].best if rows else start[d] for d, rows in records.items()}
     gains = {d: n - start[d] for d, n in bounds.items()}
     total = sum(gains.values())
-    colors = {d: (RED if contributor(rows[-1].report.credit) == contributor(project) else TEAL) if rows else MUTED
-              for d, rows in records.items()}
+    leaders = {d: contributor(rows[-1].report.credit) for d, rows in records.items() if rows}
+    palette = {contributor(project): RED}
+    for name in leaders.values():
+        if name not in palette:
+            palette[name] = (TEAL, "#654a98", "#3069a4", "#976110")[(len(palette)-1) % 4]
+    colors = {d: palette[leaders[d]] if d in leaders else MUTED for d in DIMS}
     svg = [
         '<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="930" viewBox="0 0 1500 930" '
         'role="img" aria-labelledby="title description">',
@@ -107,9 +111,10 @@ def draw(start, history, date, project):
     label(627, 147, f"+{total:,}", 42, RED, bold=True)
     label(627, 178, "spheres above the opening bounds", 22)
     label(627, 221, "Last increase in each dimension", 20, bold=True)
-    for i, (color, text) in enumerate([(RED, TEAM), (TEAL, "Other contributors or teams"),
-                                       (MUTED, "No increase")]):
-        v = 249 + i * 30
+    key = [(color, source_label(name)) for name, color in palette.items() if name in leaders.values()]
+    key.append((MUTED, "No increase"))
+    for i, (color, text) in enumerate(key):
+        v = 247 + i * min(28, 87 / (len(key)-1))
         mark(638, v, color)
         label(659, v + 6, text, 19, color, bold=color != MUTED)
 
@@ -147,32 +152,32 @@ def draw(start, history, date, project):
     for rows in records.values():
         for s in rows:
             amounts[contributor(s.report.credit)] += s.added
-    names = [name for name, _ in amounts.most_common()]
-    groups = [(name, [name]) for name in names[:7]]
-    if len(names) > 7:
-        groups.append((f"Other credits ({len(names)-7})", names[7:]))
-    groups.append(("All contributors", names))
-    rect(673, 506, 767, 322, PAPER)
-    label(693, 541, "Spheres added by contributor in 11–48D", 26, bold=True)
-    for u, text in [(705, "Contributor or team"), (998, "Dimensions"), (1126, "Increases"),
-                    (1300, "Spheres"), (1407, "Share")]:
-        label(u, 572, text, 18, MUTED, "start" if u == 705 else "end")
-    line(693, 581, 1420, 581)
-    for i, (name, members) in enumerate(groups):
-        v = 582 + i * 26
-        last = i == len(groups) - 1
-        if last:
-            line(693, v, 1420, v)
-        elif i % 2 == 0:
-            rect(693, v, 727, 26, "#f1f5f8")
-        dims = [d for d, rows in records.items() for s in rows if contributor(s.report.credit) in members]
-        n = sum(amounts[member] for member in members)
-        label(705, v + 19, source_label(name), 19, bold=last)
-        label(998, v + 19, len(set(dims)), 19, anchor="end", bold=last)
-        label(1126, v + 19, f"{len(dims):,}", 19, anchor="end", bold=last)
-        label(1300, v + 19, f"+{n:,}", 19, INK if last else RED, "end", True)
-        label(1407, v + 19, f"{n/total:.1%}", 19, anchor="end", bold=last)
-    line(693, v + 27, 1420, v + 27)
+    # Keep every named contribution in two columns in the empty part of the plot.
+    names = amounts.most_common()
+    nrows = (len(names)+1)//2
+    h = min(25, 250 / nrows)
+    rect(578, 486, 876, 350, PAPER)
+    label(589, 515, "Spheres added by contributor in 11–48D", 25, bold=True)
+    for col in range(2):
+        u = 587 + col*440
+        label(u+5, 542, "Contributor or team", 17, MUTED)
+        for offset, text in [(222, "Dims"), (268, "Steps"), (355, "Added"), (416, "Share")]:
+            label(u+offset, 542, text, 17, MUTED, "end")
+        line(u, 550, u+422, 550)
+        for i, (name, n) in enumerate(names[col*nrows:(col+1)*nrows]):
+            v = 551 + i*h
+            if i % 2 == 0:
+                rect(u, v, 422, h, "#f1f5f8")
+            dims = [d for d, rows in records.items() for s in rows if contributor(s.report.credit) == name]
+            share = f"{n/total:.2%}" if n/total >= .0001 else "<0.01%"
+            size = min(17, h*.78)
+            label(u+5, v+h*.75, source_label(name), size)
+            for offset, text in [(222, len(set(dims))), (268, len(dims)), (355, f"+{n:,}"), (416, share)]:
+                label(u+offset, v+h*.75, text, size, RED if offset == 355 else INK, "end", offset == 355)
+        line(u, 551+nrows*h, u+422, 551+nrows*h)
+    label(589, 826, "All contributors", 18, bold=True)
+    label(1444, 826, f"{len(leaders)} dimensions, {sum(map(len, records.values())):,} increases, +{total:,} spheres",
+          18, anchor="end", bold=True)
     svg.append("</g>\n</svg>\n")
     return "\n".join(svg)
 
@@ -275,23 +280,20 @@ def draw_upper(lower, upper, start, ranking, contributions, date):
     for u, text in [(758, "Contributor or team"), (1042, "Dimensions"), (1195, "1–48D"), (1420, "49–96D")]:
         label(u, 601, text, 18, MUTED, "start" if u == 758 else "end")
     line(749, 610, 1430, 610)
-    named = contributions[:7]
-    if len(contributions) > 7:
-        named.append(("Other contributors", sum((a for _, a in contributions[7:]), Counter())))
     all_amounts = Counter({d: start[d]-upper[d] for d in ranking})
-    for i, (name, amounts) in enumerate([*named, ("All contributors", all_amounts)]):
-        h = 25 if len(named) <= 7 else 23
+    for i, (name, amounts) in enumerate([*contributions, ("All contributors", all_amounts)]):
+        h = min(25, 214 / (len(contributions)+1))
         v = 611 + i*h
-        last = i == len(named)
+        last = i == len(contributions)
         if last:
             line(749, v, 1430, v)
         elif i % 2 == 0:
             rect(749, v, 681, h, "#f1f5f8")
-        label(758, v+20, contributor(name), 19, bold=last)
-        label(1042, v+20, len(amounts), 19, anchor="end", bold=last)
+        label(758, v+h*.8, contributor(name), min(19, h*.8), bold=last)
+        label(1042, v+h*.8, len(amounts), min(19, h*.8), anchor="end", bold=last)
         small = sum(n for d, n in amounts.items() if d <= 48)
         for u, n in [(1195, small), (1420, sum(amounts.values())-small)]:
-            label(u, v+20, f"{n:,}" if n else "—", 19, INK if last else RED if n else MUTED, "end", True)
+            label(u, v+h*.8, f"{n:,}" if n else "—", min(19, h*.8), INK if last else RED if n else MUTED, "end", True)
     line(749, v+h+1, 1430, v+h+1)
     svg.append("</g>\n</svg>\n")
     return "\n".join(svg)

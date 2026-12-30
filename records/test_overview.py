@@ -10,8 +10,9 @@ from xml.etree import ElementTree
 
 from build import HERE, ROOT, git
 from common.readme_bounds import project_rows
-from credits import TEAM
+from credits import TEAM, source_label
 from overview import BEGIN, END, Entry, compare
+from participation import colors
 from upper import LP_COMMIT, TABLE
 
 
@@ -86,6 +87,22 @@ class Comparisons(unittest.TestCase):
             with self.assertRaises(ValueError):
                 project_rows(line.replace(matched, first))
         self.assertIn("Matched by this project", (HERE / "lower-comparison.svg").read_text())
+
+    def test_named_contributions(self):
+        self.assertEqual(len(set(colors(32, "#006c69"))), 32)
+        chart = ElementTree.parse(HERE / "lower-comparison.svg")
+        labels = {el.text for el in chart.findall(".//{*}text")}
+        self.assertNotIn("Others", labels)
+        segments = [el.text for el in chart.findall(".//{*}rect/{*}title")]
+        for d, credits in self.tables["lower"].items():
+            if len(credits) == 1:
+                continue
+            for name, row in credits.items():
+                label = source_label(name)
+                self.assertIn(label, labels)
+                count = f"{int(row['spheres']):,}"
+                self.assertTrue(any(t.startswith(f"{d}D — {label}, +{count} (") for t in segments))
+                self.assertIn(f"| {label} | {count} |", self.block)
 
     def test_visible_sources_and_dates(self):
         self.assertNotIn("·", self.block)

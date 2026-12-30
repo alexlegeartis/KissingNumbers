@@ -34,7 +34,11 @@ def draw(name, rows, latest, day):
         svg.append(f'<path d="M{x1:.1f} {y1:.1f}L{x2:.1f} {y2:.1f}" stroke="{stroke}" '
                    f'stroke-width="{width}"{rule}/>')
 
-    def rect(x, y, width, height, fill="white"):
+    def rect(x, y, width, height, fill="white", title=None):
+        if title:
+            svg.append(f'<rect x="{x:.9f}" y="{y}" width="{width:.9g}" height="{height}" fill="{fill}">'
+                       f'<title>{escape(title)}</title></rect>')
+            return
         svg.append(f'<rect x="{x}" y="{y}" width="{width:.2f}" height="{height}" fill="{fill}"/>')
 
     def dot(x, y, style):
@@ -61,8 +65,8 @@ def draw(name, rows, latest, day):
     if "matched" in styles.values():
         keys.append(("matched", "Matched by this project"))
     if "later" in styles.values():
-        keys.append(("later", "Later result by others"))
-    keys.append(("other", "Other bounds"))
+        keys.append(("later", "Later record"))
+    keys.append(("other", "Reference bounds"))
     positions = {2: (850, 1170), 3: (600, 835, 1170), 4: (340, 540, 860, 1170)}[len(keys)]
     for pos, (style, label) in zip(positions, keys, strict=True):
         dot(pos, 103, style)

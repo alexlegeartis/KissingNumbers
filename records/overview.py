@@ -226,6 +226,25 @@ def spreadsheet(rows):
     return raw.getvalue()
 
 
+def breakdown(name, rows, page, verb):
+    """Make small contributions readable without relying on color or a CSV download."""
+    mixed = [(d, r) for d, r in rows.items() if len(r.amounts) > 1]
+    if not mixed:
+        return []
+    out = ["", f'<a id="{name}-shares"></a>', "", "<details>",
+           "<summary>Show contributions by dimension</summary>", "",
+           "These dimensions have at least two contributors. Shares count strict changes from the starting record. "
+           "Select a dimension to see the individual steps.", "",
+           f"| Dimension | Contributor or team | Spheres {verb} | Share |", "|--:|:--|--:|--:|"]
+    for d, row in mixed:
+        link = f"**[{d}D](records/{page}.md#{d}d)**"
+        shares = row.shares
+        for who in sorted(shares, key=shares.get, reverse=True):
+            out.append(f"| {link} | {source_label(who)} | {row.amounts[who]:,} | {percent(shares[who])} |")
+            link = ""
+    return [*out, "", "</details>"]
+
+
 def section(name, rows, lower, links):
     upper = name == "upper"
     anchor = "unrestricted-records" if upper else "results-and-construction-history"
@@ -251,10 +270,12 @@ def section(name, rows, lower, links):
                 "The [release comparisons](RELEASE_COMPARISONS.md#results-and-construction-history) "
                 "retain the original baselines, methods and record periods.")
     stem = "upper-chronology" if upper else "chronology"
+    details = breakdown(name, rows, page, verb)
+    shares_link = f"[Shares by dimension](#{name}-shares) &emsp; " if details else ""
     out = [f'<a id="{anchor}"></a>', "", f"## {name.title()} bounds", "",
            f"**This project set the current record in {coverage} dimensions{matches}.**", "",
            f"[Full history](records/{page}.md#by-dimension) &emsp; [CSV](records/{stem}.csv) &emsp; "
-           f"[Contributors](records/{page}.md#spheres-{verb}) &emsp; [Shares by dimension](records/{name}-shares.csv)",
+           f"[Contributors](records/{page}.md#spheres-{verb}) &emsp; {shares_link}[Shares CSV](records/{name}-shares.csv)",
            "", note, "",
            f"[![Kissing number {name} bounds, percentage gains and contributions]"
            f"(records/{name}-comparison.svg)](records/{name}-comparison.svg)", ""]
@@ -264,6 +285,7 @@ def section(name, rows, lower, links):
         cols.append("Gap closed")
     out += ["| " + " | ".join(cols) + " |", "|--:|:--|:--|:--|" + "--:|"*(len(cols)-4)]
     out.extend(table_row(d, row, upper, lower, links) for d, row in rows.items())
+    out.extend(details)
     out.extend(["", "[Back to top](#kissing-numbers-in-dimensions-996) &emsp; "
                 "[Current intervals for all 96 dimensions](records/UPPER.md#by-dimension)"])
     return "\n".join(out)
